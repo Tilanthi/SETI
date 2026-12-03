@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+r"""r37-A5: proposed macro table, every value read from the A5 result files (or the
+v4.36 macro layer) -- none typed.  Writes results/A5/macros_A5.json
+{macro: {value, meaning, source}} and macros_A5.tex (\newcommand form, for a dry run).
+Run after rv_interval_a5, rv_dense_a5, crossings_a5, ch3oh_a5, calib_flags_a5,
+beam_agree_a5, daggers_a5, support_a5, projcodes_text_a5.
+"""
+import glob, json, math, os, re
+
+D = '/workspace/SETI/referee_r37/results/A5'
+CH = '/workspace/SETI/paper_20pc/v4.36/chain'
+J = lambda f: json.load(open(os.path.join(D, f)))  # noqa: E731
+M = {}
+
+
+def tv(name):
+    for f in sorted(glob.glob(os.path.join(CH, 'numbers', 'survey_numbers*.tex'))):
+        mm = re.search(r'\\(?:new|renew)command\{\\%s\}\{([^}]*)\}' % name, open(f, errors='ignore').read())
+        if mm and mm.group(1):
+            return mm.group(1)
+    raise KeyError(name)
+
+
+def m(k, v, meaning, source):
+    assert k.startswith('Ye') and k.isalpha() and k not in M, k
+    M[k] = dict(value=v, meaning=meaning, source=source)
+
+
+W = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+sgn = lambda x, f='%.0f': ('$+$' if x > 0 else '$-$' if x < 0 else '') + (f % abs(x))  # noqa: E731
+
+# ---------------------------------------------------------------- 1 rename + RV
+gid = tv('BkAlmaGaia')
+m('YeLupName', 'Gaia~DR3~%s' % gid, 'the serendipitous M dwarf, full Gaia DR3 designation (text, captions)',
+  'bookkeep_r13 G[source_id] via \\BkAlmaGaia')
+m('YeLupTab', '\\shortstack[l]{Gaia DR3\\\\%s}' % gid, 'two-line table cell form of the same name',
+  'bookkeep_r13 G[source_id]')
+RV = J('rv_intervals_a5.json')
+rows = sorted(RV['rows'], key=lambda r: r['nu_topo_GHz'])
+lo = max(r['rv_lo_kms'] for r in rows)
+hi = min(r['rv_hi_kms'] for r in rows)
+m('YeLupRvLo', sgn(math.ceil(lo)), 'lower end of the RV interval over which all four unattributed crossings stay >50 km/s from every mask transition (km/s, rounded inward)', 'rv_interval_a5.py')
+m('YeLupRvHi', sgn(math.floor(hi)), 'upper end of that interval (km/s, rounded inward)', 'rv_interval_a5.py')
+LET = 'ABCD'
+for L, r in zip(LET, rows):
+    m('YeLupFreq' + L, '%.3f' % r['nu_topo_GHz'], 'crossing %s, observatory-frame frequency (GHz)' % L, 'ledger.json')
+    m('YeLupRvLo' + L, sgn(math.ceil(r['rv_lo_kms'])), 'crossing %s: lowest RV keeping it unattributed (km/s)' % L, 'rv_interval_a5.py')
+    m('YeLupRvHi' + L, sgn(math.floor(r['rv_hi_kms'])), 'crossing %s: highest RV keeping it unattributed (km/s)' % L, 'rv_interval_a5.py')
+    m('YeLupNear' + L, r['nearest_at_rv0'], 'crossing %s: nearest mask transition at RV = 0 (key; integrator renders with maskcat tex)' % L, 'rv_interval_a5.py / maskcat_v412')
+    m('YeLupNearDv' + L, sgn(r['nearest_dv_at_rv0_kms']), 'crossing %s: offset from it at RV = 0 (km/s)' % L, 'rv_interval_a5.py')
+DL = [x for x in json.load(open(os.path.join(D, 'rv_denseline_a5.json'))) if x['species'] == 'DCO+'
+      and x['overlaps_mask_free_interval']]
+if DL:
+    x = min(DL, key=lambda x: abs(x['dv_at_rv0_kms']))
+    m('YeLupDcoDv', sgn(x['dv_at_rv0_kms']), 'offset of the 216.18 GHz crossing from DCO+(3-2) at RV = 0 (km/s)', 'rv_dense_a5.py')
+    m('YeLupDcoRvLo', sgn(math.floor(x['rv_coincident_lo'])), 'RV range over which DCO+(3-2) would lie within 50 km/s: low', 'rv_dense_a5.py')
+    m('YeLupDcoRvHi', sgn(math.ceil(x['rv_coincident_hi'])), 'same, high', 'rv_dense_a5.py')
+half = float(tv('MaskHalfKms'))
+m('YeRvMarginKms', '%d' % (half - int(tv('EcKepVKms'))),
+  'part of the mask half-width beyond the Keplerian speed of gas beyond 10 au: covers RV error and unknown RVs (km/s)',
+  '\\MaskHalfKms - \\EcKepVKms')
+
+# ---------------------------------------------------------------- 2 CH3OH etc.
+S = J('ch3oh_summary_a5.json')
+m('YeMethNExam', '%d' % S['n_unattributed'], 'unattributed crossings examined for CH3OH/DCO+/N2H+ (census 28 + tail 2 + hold-out 5 + extension 7)', 'ch3oh_a5.py')
+lowE = S['crossings_within50_Eu_le_150']
+ks = {(x[0], x[1], x[3]) for x in lowE}
+m('YeMethNMatch', '%d' % len(ks), 'of them within 50 km/s (star frame) of a CH3OH, DCO+ or N2H+ transition with E_u <= 150 K', 'ch3oh_a5.py')
+m('YeMethNMatchCensus', '%d' % len({k for k in ks if k[0] in ('census_or_tail', 'holdout')}), 'same, census + archival tail + hold-out only', 'ch3oh_a5.py')
+m('YeMethNMatchAnyEu', '%d' % S['n_crossings_within50'], 'same with no excitation cut (shows the test identifies nothing without one)', 'ch3oh_a5.py')
+bp = [x for x in lowE if 'Pic' in x[1]]
+bpb = min(bp, key=lambda x: abs(x[8]))
+m('YeBpicStarGHz', '%.3f' % bpb[3], 'beta Pic crossing, STAR-frame frequency (GHz) -- the frame of the printed 241.77', 'crossings_a5.py (ledger freq_stellar)')
+import csv
+for r in csv.DictReader(open(os.path.join(D, 'crossings_all_a5.csv'))):
+    if 'Pic' in r['star'] and abs(float(r['nu_star']) - bpb[3]) < 1e-3:
+        m('YeBpicTopoGHz', '%.3f' % float(r['nu_topo']), 'beta Pic crossing, observatory-frame frequency (GHz)', 'ledger.json')
+m('YeBpicMethTrans', 'CH$_3$OH($5_{-1}$--$4_{-1}$\\,E)', 'nearest CH3OH component', 'Splatalogue CDMS 5(1,5)-4(1,4) E vt=0')
+m('YeBpicMethGHz', '%.3f' % [x for x in J('splat_ch3oh_frozen_a5.json')['lines'] if abs(x['f'] - 241.7672) < 1e-3][0]['f'],
+  'its rest frequency (GHz)', 'splat_ch3oh_frozen_a5.json')
+m('YeBpicMethDv', sgn(bpb[8], '%.1f'), 'star-frame offset of the beta Pic crossing from it (km/s)', 'ch3oh_a5.py')
+
+# ---------------------------------------------------------------- 3 delivered calibration
+C = J('calib_summary_a5.json')
+m('YeCalNCrossBlk', '%d' % len(C['blocks_crossing_delivered']), 'blocks holding a crossing on the delivered calibration', 'calib_flags_a5.py')
+m('YeCalNCrossBlkOut', '%d' % sum(1 for b in C['blocks_crossing_delivered'] if not b[3]), 'of them outside the 52-block plan (the archival-tail blocks)', 'calib_flags_a5.py')
+m('YeCalNBestBlk', '%d' % len(C['blocks_bestlimit_delivered']), "blocks setting a system's best limit on the delivered calibration", 'calib_flags_a5.py')
+m('YeCalNBestSys', '%d' % C['n_systems_best_on_delivered'], 'systems whose best limit is on the delivered calibration', 'calib_flags_a5.py')
+m('YeCalNBestSysPlan', '%d' % C['n_systems_best_on_delivered_in_plan'], 'of them with the block inside the 52-block plan', 'calib_flags_a5.py')
+m('YeCalNBestSysOut', '%d' % C['n_systems_best_on_delivered_outside_plan'], 'of them outside it', 'calib_flags_a5.py')
+m('YeCalNOlderBlk', '%d' % C['n_blocks_older_extractor'], 'blocks whose products come from an older extractor (all on the delivered calibration)', 'calib_flags_a5.py')
+
+# ---------------------------------------------------------------- 4 beam
+B = J('beam_agree_a5.json')
+r12 = [r for r in B['rows'] if r['dish_m'] == 12.0 and r['c'] == 0.832][0]
+m('YeBeamAgreePct', '%.0f' % r12['dev_pct'], 'agreement of the Gaussian and CASA blocked-aperture beams at the furthest-off-axis searched window (0.83 lambda/D, 12 m), per cent -- one value for every mention', 'beam_agree_a5.py')
+m('YeBeamGaussWorst', '%.3f' % r12['gauss'], 'Gaussian response there', 'beam_agree_a5.py')
+m('YeBeamCasaWorst', '%.3f' % r12['casa'], 'blocked-aperture response there', 'beam_agree_a5.py')
+
+# ---------------------------------------------------------------- 5 rho
+K = json.load(open(os.path.join(CH, 'sens_r11.json')))['p90']
+inj = json.load(open(os.path.join(CH, 'inject_r29.json')))
+R = inj['rho']
+m('YeKappaA', '%.3f' % K, 'Class A class factor kappa, three decimals', 'sens_r11.json p90')
+m('YeRhoOneA', '%.4f' % R['A1'], 'rho_1 (Class A, N=1) to four figures, so kappa x rho_1 reproduces the printed factor', 'inject_r29.json rho A1')
+assert '%.2f' % (K * R['A1']) == tv('IjFacNOne')
+# kappa (3 d.p.) x rho_1 (4 d.p.) printed values reproduce \IjFacNOne at two decimals
+assert '%.2f' % (round(K, 3) * round(R['A1'], 4)) == tv('IjFacNOne')
+G = inj['groups']
+for k, nm in (('A1', 'AOne'), ('A2', 'ATwo'), ('A4', 'AFour'), ('B1', 'BOne'), ('B2', 'BTwo')):
+    m('YeRhoNWin' + nm, '%d' % G[k]['n_windows'], 'windows injected with their own response, class/mode %s' % k, 'inject_r29.json groups')
+    m('YeRhoNTone' + nm, '{:,}'.format(G[k]['n_tones']), 'carriers in those windows, %s' % k, 'inject_r29.json groups')
+m('YeRhoNWinA', '%d' % sum(G[k]['n_windows'] for k in G if k.startswith('A')), 'Class A windows for rho (= \\IjNWinA)', 'inject_r29.json')
+m('YeRhoNWinB', '%d' % sum(G[k]['n_windows'] for k in G if k.startswith('B')), 'Class B windows for rho', 'inject_r29.json')
+
+# ---------------------------------------------------------------- 6 daggers
+Dg = J('daggers_a5.json')
+m('YeDagNSys', '%d' % Dg['n_injected'], 'systems whose best window was injected (dagger)', 'daggers_a5.py')
+m('YeDagUseClass', 'the class factor' if Dg['all_injected_use_class_factor'] else 'their own point',
+  'what the daggered limits use', 'daggers_a5.py (p90_mult_adopted = kappa x rho)')
+m('YeDispNSys', '%d' % Dg['n_transferred_inside'], 'bounded systems inside the injected configurations to which the x0.81-1.12 dispersion applies (45 + 6 daggered)', 'daggers_a5.py')
+m('YeDagOwnMed', '%.1f' % (Dg['median_own_W'] / 1e15), 'median (1e15 W) if the daggered systems used their own injected point', 'daggers_a5.py')
+m('YeDagOwnNFifteen', '%d' % Dg['n_reach_1e15_own'], 'systems reaching 1e15 W in that case', 'daggers_a5.py')
+
+# ---------------------------------------------------------------- 8 C15 / C13
+Sp = J('support_a5.json')
+m('YeSuppNRecur', '%d' % Sp['per_route_overlapping']['recurrence'], 'supported attributed crossings that recur at the predicted cell', 'linesupport_r18.json')
+m('YeSuppNTrans', '%d' % Sp['per_route_overlapping']['transition'], '... with a second transition of the same species (all also recur)', 'linesupport_r18.json')
+m('YeSuppNGas', '%d' % Sp['per_route_overlapping']['gas'], '... with catalogued gas on the sightline', 'linesupport_r18.json')
+m('YeSuppNGasOnly', '%d' % Sp['exclusive_combinations'].get('gas', 0), '... with catalogued gas as their only support', 'linesupport_r18.json')
+m('YeNCrossAll', '%d' % Sp['n_crossings_all_sets'], 'crossings in every searched set', 'crossings_a5.py')
+m('YeLedgerRows', '%d' % Sp['deposit_threshold_crossings_rows'], 'rows of the deposited crossing ledger (census + archival tail)', 'deposit threshold_crossings.csv')
+
+json.dump(M, open(os.path.join(D, 'macros_A5.json'), 'w'), indent=1, ensure_ascii=False)
+with open(os.path.join(D, 'macros_A5.tex'), 'w') as fh:
+    fh.write('%% GENERATED by make_macros_a5.py (r37-A5 proposal) -- do not hand-edit.\n')
+    for k, v in M.items():
+        fh.write('\\newcommand{\\%s}{%s}\n' % (k, v['value']))
+for k, v in M.items():
+    print('%-22s %s' % (k, v['value']))

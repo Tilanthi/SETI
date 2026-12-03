@@ -6,6 +6,40 @@ Bump the **minor** number (1.00 → 1.01) for content edits/additions within
 the same broad draft stage; bump the **major** number (1.x → 2.00) once
 Paper II's actual results/discussion/conclusions sections are added.
 
+## v4.37 (2026-12-03)
+
+**Two referee reports on v4.36 (one major, one minor) plus the author's instructions: a major revision and a
+restructured paper with no appendices.** 17 pp (v4.36: 26). Response: `v4.37/RESPONSE_TO_REFEREES_v4.37.md`.
+
+- **Repeat test (R1-1) — real defect fixed.** The repeat reader followed the discovery's drift, not a frequency held
+  fixed in the star's frame. Rebuilt on the stationary track and validated with ~10,000 injected stationary tones.
+  61 Vir bound 0.06 → 0.05 of the discovery amplitude; 25 of 27 bounded, median 0.39 (unchanged); 7 too shallow by
+  injection (6 by calculation); hold-out line +8.47 → +9.91; HD 14055 follow-ups 0.37/0.57 → 0.36/0.51.
+- **Continuous drift (R1-2, C6).** The injections already drew continuous drifts; the v4.36 sentence was wrong. Paired
+  test: continuous/on-grid ratio 1.000 ± 0.001, nothing to propagate. "0.29 channel" deleted (max 0.25). Recovery
+  fractions replace "would not have been seen" (7 % at 0.5×, 90 % at 1×, 99.9 % at 1.5× EIRP90).
+- **Decorrelation (R1-3, C2).** σφ = QA0 antenna-based calibrator phase rms, after WVR, before referencing; check
+  sources (24 blocks) show a two-sided error (0.75–1.63) → "floor" withdrawn, correction an estimate; side-by-side
+  table. ε Eri imputed: 3.7 → 3.8 × 10^13 W (still deepest). HD 172555 check-source value printed beside the adopted.
+- **Counting rule (C1).** Six weaker cells vs 1.0 (P 0.0016) and every cell 34 vs 23.1 (P 0.023) in Results and the
+  abstract; joint correction over 8 computable readings: smallest 0.0117 → 0.09. The excess is a 7 m-array effect
+  (every cell 25 vs 13.7, P 0.005; 12 m 9 vs 9.4).
+- **Visibility test (R1-4, C3).** "Positive visibility response at the tested stellar coordinate"; 25 compact / 9
+  weaker of 34. Serendipitous star renamed Gaia DR3 6015967739554000768 (RV interval −131…+75 km/s).
+- **Interference (R1-5).** 569/550 (all window peaks, ordered groups) dropped; candidate test 0 vs 0.30; sub-threshold
+  fine-window cross-star excess (267 vs 214 after edge/centre cut) disclosed; fixed-IF inference deleted.
+- **Block dates (found in re-review).** Each block's own first-integration time now used: HD 139664 gains a separated
+  repeat → systems without a repeat 21 → 20.
+- Title 89–873 → 114–873 GHz; β Pic 241.77 GHz +8.3 km/s from CH3OH; delivered-calibration blocks named and marked;
+  one beam-agreement value (7 %); ρ1 0.9145; daggers use the class factor; ALMA project codes in the
+  Acknowledgements; broken acknowledgement sentence fixed; data record: cell_rules.py, 122 reproduced quantities,
+  data-set names, first-integration times.
+- Headlines unchanged: 51/23/28 crossings, 22.1 expected, P 0.13; median 1.3 × 10^15 W over 57 systems; 25 at
+  10^15 W; about 65 × Arecibo.
+- Build: make_v437.sh (v4.36 wording pins retired; 24 prose-coupled generators read the frozen v4.36 text) +
+  gate_v437.sh (lean invariant gate: no hand-typed numbers, identity audit, headline consistency, no appendix
+  references, abstract ≤ 1920 ASCII, AI/validation statements, deposit V1–V13, all generator drives).
+
 ## v4.09 (2026-10-04)
 
 **The repaired extraction becomes the search statistic, so four released threshold

@@ -1,0 +1,4 @@
+3103c3103
+< if DRIVE is None and FIELD != 'adopted' and MASKVAR is None and not AVAR:
+---
+> if DRIVE is None and FIELD != 'adopted' and not AVAR:   # r37-A4: also export the noSO reading

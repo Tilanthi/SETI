@@ -1,0 +1,125 @@
+% sections37/05_discussion.tex -- v4.37 (round 37, writer W2). 5 Discussion: what was searched; what the
+% non-detection constrains; what limits the conclusions; what a dedicated ALMA programme should do.
+% Every number is a macro (gate_v437 nohand check).
+\section{Discussion}\label{sec:discussion}
+
+The search found no carrier, so this section asks what range of signals it covered, what that absence rules
+against, what stops it saying more, and how a dedicated programme on the same telescope would do better.
+
+\subsection{What was searched}
+
+The new ground is millimetre and submillimetre frequency toward the nearest stars. The carrier search covers
+\CvUnionA\,GHz of sky frequency, in \CovNIslands{} separate intervals between \SurvFreqLoA{} and
+\SurvFreqHiA\,GHz. Most of that range had never been searched for narrowband emission from a nearby star
+(\S\ref{sec:intro}).
+
+That union overstates what was searched, because each star was observed at different frequencies and to
+different depths. Figure~\ref{fig:coverage} counts, at each frequency and power, the systems in which a carrier
+would have triggered the search. At $\CovEirpRefTex$\,W the covered range falls to \CovUnionAtRef\,GHz,
+\CovFracAtRef{} per cent of the union. However high the power, no frequency is covered toward more than
+\CovNMaxFull{} of the \NSysClassA{} systems. The search is deep toward a few systems at a few frequencies, and
+shallow or absent almost everywhere else.
+
+The archive's channels were chosen by other observers. They run from \SzChanFinestKHz\,kHz to
+\SzChanWidestMHz\,MHz, against about \SzChanLitHz\,Hz in the centimetre-wave carrier searches
+(Fig.~\ref{fig:context}). A carrier much narrower than a channel is measured against the noise of the whole
+channel, which is one reason these limits lie far above those at centimetre wavelengths. The \NCoarse{} coarse
+windows are too coarse to follow a drift. They limit only an unresolved narrowband excess, but stacked in the
+star's frame they reach $\SzProxEirpCensus$\,W toward Proxima Centauri (\S\ref{sec:stack}).
+
+\subsection{What the non-detection constrains}
+
+Each limit applies to one kind of signal: an unresolved carrier at the star, narrower than one channel, outside the
+line mask, radiating while ALMA observed, and drifting at a constant rate within the searched range. The drift
+ceiling corresponds to a line-of-sight acceleration of \AccelCeilMed--\AccelCeilMax\,m\,s$^{-2}$. That covers the
+orbital acceleration of every known planet in the sample. \AccelWorstName{} is covered only by the wider ceiling of
+its star's windows, and only as precisely as its host's mass and orbit are known (\S\ref{sec:caveats}). The constant-drift condition must
+hold over the searched track, which lasts a median of \AcTrackMedMin\,min in a carrier-search window
+(\S\ref{sec:caveats}).
+
+A limit is a single-epoch trigger sensitivity, not a sharp edge. In the injections, carriers at half of
+$\mathrm{EIRP}_{90}$ were still found \YbRecHalf{} times in a hundred, and half were found at \YbPowFifty{} of
+it. Carriers half again as strong as $\mathrm{EIRP}_{90}$ were found in \YbRecOneHalf{} per cent of trials. At the limit itself the recovery varied
+between windows from \YbRecWinLo{} to \YbRecWinHi{} per cent. Of \NSysALimSum{} carriers, one at each system's
+limit and at a frequency its best window covers, about \NtMissAtLimWord{} would have been missed.
+
+These powers are large by terrestrial standards. The Arecibo planetary radar had an EIRP of about
+$\AroEirp$\,W at \AroFreqGHz\,GHz \citep{EarthDetectingEarth2025}. The median limit is about \AroMedMult{} times
+that, and the deepest \AroDeepMult{} times. Put another way, the data of a typical system would have seen an
+Arecibo-like transmitter only from within about \AroDistMedPc\,pc of us (the median over systems of the distance
+at which it would sit exactly at that system's limit).
+
+A dish built for these frequencies is a fairer comparison. A \BenchDiam\,m dish radiating \BenchPowerMW\,MW with
+aperture efficiency \BenchEta{} has an EIRP of $\BenchTunedEirpLo$ to $\BenchTunedEirpHi$\,W when tuned to the
+low edge of each system's best window. That is above the limit of \BenchNSysTuned{} of the \NSysALimSum{}
+systems. Its beam, however, covers only $\BmSkyFrac$ of the sky. EIRP is not transmitter power, and these limits
+apply to such a transmitter only if its beam contains the Solar System.
+
+A signal that departs from this model is constrained less, or not at all. Emission as wide as the widest line in
+these fields needs \ScNBroadRatio{} times the power of a one-channel carrier. A carrier switched on for \DutyCycleMinPct{} per cent of
+the time needs \DutyPowFac{} times the power. Nothing is constrained inside the line mask. The analysis forms the total
+intensity, so it keeps a circularly polarised carrier but cannot use its polarisation to tell it from a line.
+Nor does the survey say anything about the stars within 40\,pc that ALMA has not observed, which are almost all
+of them.
+
+\subsection{What limits the conclusions}\label{sec:limitsconc}
+
+Four things stop the archive from saying more: repeat coverage, the depth of the repeats, molecular lines, and our
+inability to predict where a drifting carrier will be next.
+
+\emph{Repeat coverage.} An event becomes a testable claim only when the star is observed again in another session
+at the same frequency, and the archive holds such repeats only where observers happened to return. Of the
+\NSysClassA{} systems, \ZcNoRepNoSep{} were never observed in two separated sessions, and \ZcNoRepNoFreqWord{}
+more has no frequency in common between them. For these \ZcNoRepSys{} systems nothing could have been confirmed at
+any power. Where repeats exist, they cover \CvConfGHzDay\,GHz, \CvConfPctDay{} per cent of the searched range, and
+only \CvConfGHzYr\,GHz more than a year apart (Fig.~\ref{fig:coverage}).
+
+\emph{Depth of the repeats.} A repeat that exists can still be too shallow. Of the \RcNExcl{}
+unattributed crossings with a repeat, \YaNPowerLoMeas{} could not be tested at the weaker amplitude at which the
+discovery would only just have reached the trigger, even where the full discovery amplitude is bounded
+(\S\ref{sec:repeatmethod}).
+
+\emph{Molecular lines.} At these wavelengths the false positive is line emission. The mask attributes
+\MkNCoinc{} of the \CsNCross{} crossings, \LnAttrSupp{} of them with evidence beyond the frequency match. A line
+that fills the primary beam raises the star and its controls together, while a carrier raises only the star, so
+the comparison with the control positions helps. It cannot settle the question. Of the \LrStageN{} crossings that
+lead their field, \LrStageNCo{} are carbon monoxide toward \LrStageCoStars. The CO toward HD~48370 also gives a
+positive visibility response at the star, because that test asks only for a response there. Its compactness ratio
+is \YdHdRho: a point source of its $T_\star$ would give ${\rm Re}/\sigma$ near \YdHdReExp, since injected
+point sources this bright return a little more than their $T_\star$, and it gives \JqHdRe. Extended emission that peaks at the star can therefore pass both tests. Methanol, which the mask omits,
+may explain one crossing toward $\beta$~Pic (\S\ref{sec:betapic}).
+
+\emph{Where to look again.} A drifting carrier must be looked for at the frequency its drift predicts. One block
+measures the drift too poorly for that: by the nearest repeat, the predicted frequency is uncertain by a median of
+\ZtRegChanMed{} channels. The archive can therefore test a drifting carrier only through the widened window and
+the pair test, which can reject a link between two crossings but never confirm one.
+
+\emph{The background model in 7\,m data.} Three results depart from what the control positions predict. Just
+below the trigger the stars exceed their controls by a factor \CeNear, in 7\,m data only. The every-cell excess
+is also confined to the 7\,m windows, which hold \FfSixNSevenM{} of the \YdSixN{} weaker cells, while the 12\,m
+windows match their controls under every counting rule (\S\ref{sec:chance}). And the highest peaks of the fine
+windows coincide in sky frequency toward different stars more often than chance, an excess that \FhCoVerdict{}
+when the edge and centre channels are left out (\S\ref{sec:candidates}). Together these are the main unexplained
+pattern in the survey. Its most likely cause is instrumental, at least in the 7\,m data: a calibration error that
+varies with frequency, for example, would act on a star's continuum but not on the empty control positions. We
+have not tested this further, for instance by asking whether the excess grows with the continuum at the star.
+None of it rests on a candidate, and the data record holds what is needed to test it.
+
+\subsection{What a dedicated ALMA programme should do}
+
+Each of these limits has a remedy on the same telescope. A dedicated programme would choose its targets. This
+archive favours dusty discs, which are the worst case for line confusion, and covers least the M~dwarfs that host
+most nearby habitable-zone planets. It would use fine channels in every window, because the coarse windows of the
+archive cannot carry a carrier search. It would tune away from the bright molecular lines, which would recover
+most of the \MkMaskAGHz\,GHz the mask costs here (\S\ref{sec:vetting}) and remove many false positives.
+
+Above all, it would schedule repeat observations, at the same tuning and days to years apart, so that every
+crossing meets a separated epoch at the frequency it predicts. Already \PaNSysThree{} of the \NSysClassA{} systems
+have three epochs at a common frequency, but none has a crossing seen in more than one of them. A check source in
+every block would measure the decorrelation directly rather than estimate it. Keeping the cross-hand products
+would add polarisation as a test against lines.
+
+The first target is \YeLupName. Its \TwJxNCrossExcWord{} crossings give a positive visibility response at the tested stellar coordinate, they are not
+leakage from the phase centre, and no listed line explains them (\S\ref{sec:lupus}). One deeper epoch pointed at
+the star, at \TwJxExcBandLo--\TwJxExcBandHi\,GHz, with its radial velocity measured, would decide whether they
+return.
