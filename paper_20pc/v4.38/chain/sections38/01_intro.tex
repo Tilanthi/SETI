@@ -1,0 +1,88 @@
+% sections38/01_intro.tex -- v4.38 (round 38, writer W1). 1 Introduction, Part B.3: (1) question + why the archive can
+% answer part of it; (2) history in four sentences; (3) why mm/submm; (4) the signal in a plain picture; (5) what this
+% paper adds + roadmap. The Fig. 1 rescaling convention now lives in the Fig. 1 caption.
+% Every number must be a macro from numbers/*.tex (nohand gate).
+\section{Introduction}\label{sec:intro}
+
+Do nearby stars broadcast narrowband carriers at millimetre and
+submillimetre wavelengths, and how much can the ALMA archive tell us? The
+archive holds thousands of hours of observations made for other purposes,
+mostly of dust discs and forming planets, and many of those fields contain
+a nearby star. The archive cannot say whether such stars host
+transmitters, but it can say how loud one would have had to be, at the
+frequencies and times ALMA happened to look, for us to notice it.
+
+Searches for \emph{technosignatures}, detectable imprints of technology
+\citep{Sheikh2020,SETIreview2025}, began with the proposals of
+\citet{CocconiMorrison1959} and \citet{Drake1960}. They have since examined
+many thousands of stars, from Project Phoenix to today's targeted,
+commensal and machine-learning surveys
+\citep{Tarter2001,Backus2002,Zhang2020,Czech2021,FAST3IATLAS2025,LOFARdualsite2023,Choza2024,Morrison2023,Tremblay2024,SRT2025,Ma2023,GLOBULAR2025,AnomalyParkesGBT2025}.
+Almost all of it lies at centimetre wavelengths, and it covers only
+\HaystackFrac{} of the space of transmitter properties \citep{Wright2018}. At millimetre wavelengths only
+\SbPriorNStarA{} and \SbPriorNStarB{} stars have been observed, each in no
+more than \SbPriorBandMHz\,MHz around one line at \SbPriorFreqGHz\,GHz and
+with no allowance for drift \citep{Steffes1994,Mauersberger1996}, and ALMA has been searched only in Band~3, toward distant stars in
+calibrator fields \citep{Mason2025}.
+
+These frequencies have advantages: interstellar dispersion and
+scintillation are negligible, and a dish of given size has far more gain.
+They also have costs: system
+temperatures are higher, the atmosphere is opaque in places, and a
+\BenchDiam\,m dish at \BenchFreqGHz\,GHz has a beam only \BmArcsec{}
+arcsec wide, so a transmitter would have to be aimed at the Earth. Because
+we know nothing about such a transmitter, we state every limit as an
+equivalent isotropic radiated power (EIRP), which needs no model of it.
+
+The signal we seek is easy to picture: a needle-thin tone at the star,
+sliding slowly in frequency as a transmitter on a rotating, orbiting body
+must, absent from the empty sky around it, and present again on another
+night \citep{Sheikh2021}. Broadband leakage from a whole planet
+\citep{BRaTs2026} lies outside the search. Two things make this hard at short
+wavelengths: drift grows with frequency, and the sky is crowded with
+molecular lines \citep{Mason2025}, which, like interference, can also
+return. We therefore
+search over drift, compare every crossing of our trigger with a line catalogue and with
+control positions in the star's own field, and look for it again in a
+separate observation. Because ALMA is an interferometer, the control
+positions lie inside the same primary beam and replace the on--off pointing
+a single dish uses to reject interference.
+
+This paper adds frequency range and proximity: \NSysClassA{} systems within
+40\,pc searched from \SurvFreqLoA{} to \SurvFreqHiA\,GHz
+(Fig.~\ref{fig:context}). In minimum detectable received flux at the bare
+trigger, each search at its own channel width, our deepest window is a
+factor \FluxNatBestRatio{} deeper than the median window of the Band~3
+search, and our median window a factor \FluxNatMedRatio{} shallower.
+Section~\ref{sec:sample} describes the data, Section~\ref{sec:method} the
+method and Section~\ref{sec:results} the results;
+Sections~\ref{sec:discussion} and \ref{sec:conclusions} discuss what the
+non-detection means and what a dedicated programme should do.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/eirp_context_a.pdf}\\
+{\footnotesize (a)}\\[4pt]
+\includegraphics[width=\columnwidth]{figures/eirp_context_b.pdf}\\
+{\footnotesize (b)}
+\caption{This survey among published technosignature searches.
+\textbf{(a)} EIRP against distance, one point per star (the legend counts
+stars; the carrier search covers \ClassAStars{} stars in \NSysClassA{}
+systems): the deepest carrier-search window (blue) or, where there is none,
+the deepest coarse window (grey). Filled symbols, the bare
+$\LtCommonSnr\sigma$ threshold; open symbols, the 90\,per cent recovery
+power (\S\ref{sec:sensitivity}); \OffMark, $\epsilon$~Eri, beyond the
+offsets at which carriers were injected; \PtDeepInjStar, the deepest limit
+within them. Published thresholds are shown as published, at each
+programme's own threshold, and rescaled to a common
+$\LtCommonSnr\sigma$; the rescaling is an arithmetic convention and does not equalise
+the false-alarm rates of different searches.
+\textbf{(b)} Channel width against frequency (filled, carrier search; open,
+coarse windows). Searches with different channel widths are compared on the
+minimum detectable received flux, $F_{\rm min}=S_{\rm min}\,\delta\nu$, each
+at its own channel width $\delta\nu$, because a limit holds only for a
+signal narrower than the channel that set it. Only this survey's limits are
+calibrated with injected carriers. The plotted values are in the data
+record \citep{SIdeposit}.}
+\label{fig:context}
+\end{figure}

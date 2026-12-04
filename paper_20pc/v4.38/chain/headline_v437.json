@@ -1,0 +1,127 @@
+{
+ "_note": "r37-B0: Part D headline set. macro = the v4.36 macro carrying the value (to be confirmed/replaced by the integrator after A1-A5); regions = where Part D/B4/B5 require the fact; twins = other macros that MUST carry the same value (empty until declared). null macro = not yet assigned (gate fails unless --allow-unset).",
+ "headlines": [
+  {
+   "id": "crossings_total",
+   "macro": "CsNCross",
+   "regions": [
+    "abstract",
+    "results",
+    "conclusions"
+   ]
+  },
+  {
+   "id": "crossings_lines",
+   "macro": "MkNCoinc",
+   "regions": [
+    "abstract",
+    "results",
+    "conclusions"
+   ]
+  },
+  {
+   "id": "crossings_unattr",
+   "macro": "CeObs",
+   "regions": [
+    "abstract",
+    "results",
+    "conclusions"
+   ]
+  },
+  {
+   "id": "chance_expected",
+   "macro": "CeExp",
+   "regions": [
+    "abstract",
+    "results",
+    "conclusions"
+   ]
+  },
+  {
+   "id": "chance_P",
+   "macro": "CeProbNull",
+   "regions": [
+    "abstract",
+    "results",
+    "conclusions"
+   ]
+  },
+  {
+   "id": "everycell_P",
+   "macro": "YdCellP",
+   "regions": [
+    "abstract",
+    "results",
+    "conclusions"
+   ],
+   "note": "A7: 0.023 (0.07 after rule choice) must be in the main Results AND the abstract; the after-rule-choice macro to be added by A4 | r37-I/A24: macro = \\YdCellP (the name the v4.37 prose uses; yd_r37 D9 asserts = \\AcProbCell); after rule choice = \\YdGridBonf",
+   "twins": [
+    "AcProbCell"
+   ]
+  },
+  {
+   "id": "weakcell_P",
+   "macro": "ZaSecP",
+   "regions": [
+    "results"
+   ],
+   "note": "A7: 6 vs 1.0, P = 0.0016 (A4 to supply the macro) | r37-I/A24: \\YdSecP (yd_r37 D9 asserts = \\AcProbSec) | r38-I RESTATED (A3, ruling R1): the v4.38 text prints the block-resampled \\ZaSecP (za3_r38, control rate re-estimated per resampling; same value 0.0016), Results only",
+   "twins": [
+    "AcProbSec",
+    "YdSecP"
+   ]
+  },
+  {
+   "id": "systems_bounded",
+   "macro": "NSysALimSum",
+   "regions": [
+    "results"
+   ],
+   "note": " | r37-I: Part D asks that the 57 MATCH wherever it is printed, not that every region print it; the v4.37 abstract states the systems searched (\\\\NSysClassA) and the Conclusions do not restate the 57, so the required region is Results (H1 twins/values still enforce agreement)"
+  },
+  {
+   "id": "median_eirp90",
+   "macro": "EirpNinetySysMedA",
+   "regions": [
+    "abstract",
+    "results",
+    "conclusions"
+   ],
+   "note": "may move with A2 (continuous drift) / A3 (decorrelation)"
+  },
+  {
+   "id": "arecibo_multiple",
+   "macro": "AroMedMult",
+   "regions": [
+    "abstract",
+    "conclusions"
+   ]
+  },
+  {
+   "id": "count_1e15W",
+   "macro": "NSysEfifteen",
+   "regions": [
+    "results",
+    "conclusions"
+   ],
+   "note": "v4.36 also carries 25 in DcNomNEfifteen, SmcSysEfifteen, RsevSysEfifteen, NgNSysEfifteenInterp -- declare as twins only if they mean the same quantity"
+  },
+  {
+   "id": "systems_no_repeat",
+   "macro": "ZcNoRepSys",
+   "regions": [
+    "results",
+    "conclusions"
+   ],
+   "note": "21 = ZcNoRepNoSep (20, no separated sessions) + the shared-frequency case; confirm with A1"
+  },
+  {
+   "id": "vir61_fraction",
+   "macro": "ZwSxAbsMJy",
+   "regions": [
+    "results"
+   ],
+   "note": "A1: the 61 Vir stationary-emitter bound / fraction on the stellar-frame track | r37-I/A1: \\YaSxFive (61 Vir 0.05 S, stationary track) | r38-I RESTATED (A10/G5): the bound is printed absolutely first, \\ZwSxAbsMJy (a10_r38 asserts its fraction = \\YaSxFive); the v4.38 Conclusions no longer restate the 61 Vir bound (61 Vir \"examined and consistent with chance\", A13), so the required region is Results"
+  }
+ ]
+}

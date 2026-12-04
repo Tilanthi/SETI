@@ -1,0 +1,6 @@
+{
+ "40pc": {"context": "(?<![\\d.])40(?:~|\\\\,|\\s)*pc\\b", "reason": "the sample's defining radius (title and selection rule), a stated constant, not a measured quantity"},
+ "25mas": {"context": "(?<![\\d.])25(?:~|\\\\,|\\s)*mas\\b", "reason": "the parallax cut equivalent to 40 pc (1/0.025 arcsec), a stated selection constant"},
+ "recpower": {"context": "(?<![\\d.])90(?:~|\\\\,|\\s)*per(?:~|\\s)+cent(?:~|\\s)+recovery(?:~|\\s)+power", "reason": "r38 (A6, Part B.2(4)): the name of the paper's defined limit, 'the 90 per cent recovery power' (EIRP_90), not a measured quantity"},
+ "interval": {"context": "(?<![\\d.])(?:90|95)(?:~|\\\\,|\\s)*per(?:~|\\s)+cent(?:~|\\s)+intervals?\\b", "reason": "r38: the stated confidence level of an interval ('90/95 per cent interval'), a convention, not a measured quantity"}
+}

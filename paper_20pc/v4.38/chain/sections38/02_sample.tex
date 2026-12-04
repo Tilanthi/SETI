@@ -1,0 +1,121 @@
+% sections38/02_sample.tex -- v4.38 (round 38, writer W1). 2 Sample and data. Part B.3: Table 1 replaced by Fig. N1
+% (selection function, S4 generator; carries planet hosts and white dwarfs); calibration paragraph cut to three
+% sentences; the data record holds the processing history (said once, here).
+% Every number must be a macro from numbers/*.tex (nohand gate).
+\section{Sample and data}\label{sec:sample}
+
+Which stars did we search, and with what data? Every nearby star that
+public ALMA observations happened to cover: a sample that favours the
+nearest stars and debris-disc hosts, and so supports limits on individual
+systems, not an occurrence rate.
+
+\subsection{The stars}\label{sec:stars}
+
+Which stars qualify? Any star within 40\,pc with a good Gaia parallax that
+falls inside a public ALMA field. A star enters the sample if its Gaia~DR3 parallax is at least 25\,mas and
+measured to better than \PlxAdqlPct{} per cent, if it is brighter than
+$G=\SfCensusGLim$ \citep{GaiaDR3}, and if its position at the time of
+observation falls inside the field of a public ALMA \emph{execution block}
+(one continuous observation; \emph{block} below). A window is used only
+where the primary-beam response at the star is at least \BmFloorResp. We
+count \emph{systems}: a bound group counts once, however many of its stars
+were observed. The Gaia requirement removes all \BsNBright{} stars in this
+volume brighter than \BsBrightMag{} magnitude, which have no Gaia~DR3
+parallax.
+
+One star entered by chance, in fields aimed at the Lupus clouds. It is
+\YeLupName{} (\BkAlmaTwoMass), an \BkAlmaSpType{} dwarf at
+\BkAlmaDistPc\,pc with no catalogued radial velocity, \TwPbJx\,arcsec from
+the ALMA source \BkAlmaName{} at the centre of those fields. We call it
+\emph{the Lupus star} throughout.
+
+The archive chose the sample for us: \PctDiscProposal{} per cent of the
+searched stars were targets of debris-disc or planet-formation proposals.
+Figure~\ref{fig:selection} compares them with all \SfCensusN{} Gaia~DR3
+stars that meet the same cuts. Distance is the strongest bias, with the
+nearest stars over-represented by a factor of up to \SfTopRatio; A~stars,
+which host bright debris discs, come next. M~dwarfs, the commonest stars in
+the volume, are under-represented, and only \SfMClassAStars{} of them have
+fine-channel data.
+
+The bias falls hardest on the stars a designed search would choose first.
+Of the \CsIntNRow{} systems within \CsIntDistPc\,pc that host a confirmed
+planet, \CsIntNoClassA{} have no fine-channel data, and \ConcThreeSys{} systems
+supply \ConcThreeWin{} of the \NWindows{} windows. Nothing in this paper is
+an occurrence rate for the solar neighbourhood
+\citep{Wright2018,Margot2023,EarthDetectingEarth2025}.
+
+% Fig. N1 (S4 fig_n1_r38.py, round 3841 -> figures/selection_r38.pdf), replaces Table 1.
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/selection_r38.pdf}
+\caption{How the archive selected the sample. Each bar is the searched
+stars' share of a class divided by that class's share of the \SfCensusN{}
+Gaia~DR3 stars within 40\,pc with $G<\SfCensusGLim$, so a bar of one means
+no bias; the counts are searched : Gaia. Colour classes are bins in
+BP$-$RP, not MK types, with edges at \SfColEdgeAF, \SfColEdgeFG,
+\SfColEdgeGK{} and \SfColEdgeKM, normalised over the non-degenerate stars
+(\SfNColour{} searched). White dwarfs lie more than \SfDegGap\,mag below
+the Gaia main sequence and are normalised over the classified stars
+(\SfNClassified{} searched, \SfCensusNCol{} in Gaia). Gaia carries no planet
+information, so the planet-host bar (pale) compares the searched stars with
+the \SfNWorkList{} stars of the \emph{work list} (every star meeting the
+cuts that a public ALMA block covers), both joined by position to the
+\SfHostCatalogue{} \SfHostTable{} table (\SfHostDate). The
+\SfHostsSearched{} searched hosts carry \SfPlanetsSearched{} confirmed planets;
+\SfHostsSearchedStrict{} of these hosts have at least one planet below the
+deuterium-burning mass limit or without a measured mass.}
+\label{fig:selection}
+\end{figure}
+
+\subsection{Data sets and frequency coverage}\label{sec:datasets}
+
+What data enter the results? One main sample sets every limit and every
+expected count; two further sets test the method.
+
+Table~\ref{tab:datasets} defines the three data sets. The \emph{main
+sample} holds \NWindows{} spectral windows toward \NSystems{} systems. The
+\emph{check data} are processed identically but kept out of every
+expectation: a reserved set chosen by a hash of the block identifier, and
+blocks searched after the main sample was closed. The \emph{control stars
+beyond 40\,pc} test the vetting.
+
+The main sample splits cleanly by channel width into two experiments: no
+window has channels between \ScChanFineMaxMHz{} and \ScChanCoarseMinMHz\,MHz.
+The \NWinA{} fine-channel windows, toward \NSysClassA{} systems, make up
+the \emph{carrier search}, and every limit we quote comes from them unless
+we say otherwise. The other \NWinB{} windows are too coarse to follow a
+drift; they support only a search for excess emission in one channel.
+
+The carrier search covers \DnuA\,GHz in \DomAIslands{} separate intervals
+between \DomAFreqLo{} and \DomAFreqHi\,GHz; Fig.~\ref{fig:coverage} shows how
+this is shared among the systems and where a repeat observation exists. A transmitter between the covered intervals was
+never observable here, whatever its power. The archive is not exhausted:
+\LdgExtScope{} further blocks matching the same query were not processed.
+
+Most blocks were recalibrated with ALMA's final flags. The rest keep the
+calibration the archive delivered (the \YeCalNBestSys{} systems whose best
+limit depends on one are marked in Table~\ref{tab:persys}); measured at the
+control positions, this mix keeps the expected number of chance crossings
+between \RflCeLo{} and \RflCeHi. The data record \citep{SIdeposit} gives
+the calibration and processing history of every limit and crossing; we
+describe here only what changes a result.
+
+% Table 2 (integrator, T2; A7 reconciled window counts).
+\input{tab_datasets_v437}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/coverage_r27.pdf}
+\caption{Where the survey searched, and where a repeat observation could
+test it. Each panel is one ALMA band, its width proportional to the band's
+share of frequency; the curves count independent systems covering each sky
+frequency and step at the window edges. \emph{(a)}~All windows: blue, the
+carrier search; grey, the coarse windows. \emph{(b)}~The carrier search:
+covered once (grey); also covered in a separated session, more than a day
+away (\S\ref{sec:vetting}) (blue); separated by more than a year (dark).
+\emph{(c)}~The number of systems whose 90\,per cent recovery power at that
+frequency (single epoch; \S\ref{sec:sensitivity}) lies at or below the EIRP
+on the vertical axis; dashed, $\CovEirpRefTex$\,W.}
+\label{fig:coverage}
+\end{figure*}

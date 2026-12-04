@@ -6,6 +6,31 @@ Bump the **minor** number (1.00 → 1.01) for content edits/additions within
 the same broad draft stage; bump the **major** number (1.x → 2.00) once
 Paper II's actual results/discussion/conclusions sections are added.
 
+## v4.38 (2026-12-04)
+
+**Two referee reports on v4.37 (both major) and the author's merged plan (A1–A17, readability Part B).** 17 pp.
+- **Corrections:** Bonferroni value 0.09 attached to the smallest of the eight readings (0.0117 × 8), not to the
+  34-vs-23.1 every-cell result (nominal P 0.023); "EIRP" of Arecibo, not "power"; 90 % recovery power described as a
+  survey statistic from a pooled calibration; fitted drifts called apparent accelerations; intermittent-carrier sentence
+  restated; repeat bounds absolute first (61 Vir 6.0 mJy = 5.1 % of the measured peak); "found again" qualified as at a
+  fixed stellar-frame frequency (8 open pairs noted).
+- **Weaker cells:** block-resampled with the control rate re-estimated: 6 vs 1.0 (0.5–1.6), P 0.0016 (1,598 of 10^6);
+  conditional binomial 0.003; without the two line-primary windows 4 vs 1.0, P 0.028. Removed from the abstract;
+  "exploratory discrepancy relative to the control positions".
+- **Stellar ratio ×1.102 defined** (4 ≤ T < 5; 7 m 1.15, 12 m 1.03; rows scaled per array). Tests against continuum,
+  phase-centre offset and array: inconclusive.
+- **Coincidence test reconciled:** v4.37's 3,027 records included duplicate products and same-block pairs; on the 2,671
+  Table-1 records the cross-star excess disappears (944 vs 933, P 0.36).
+- **Lupus star:** full-catalogue line check; OCS 18–17 within −15 km/s of the 218.873 GHz crossing → possible OCS line,
+  three unexplained crossings; corrected minimum offset of other species 89 km/s (not 125); local P 0.014,
+  look-elsewhere 8 % (block resampling); beam response 0.96/0.73; follow-up list = the Lupus star only.
+- **Readability:** every section opens with its question and answer; 9 new generated figures (selection function,
+  search schematic, recovery curve, chance forest plot, β Pic control, repeat test, 7 m diagnostic, line offsets, Lupus
+  spectra); Tables 1 and old 4 removed; six numbered conclusions.
+- Data record: reproduce.py 151/151 (block_rates.py, recurrence_blocks.py, coincidences.py); figure programs deposited.
+- Headlines unchanged: 51/23/28, 22.1, P 0.13; median 1.3 × 10^15 W over 57 systems; 25 at 10^15 W; 20 without repeat.
+- Build: make_v437.sh RC 0, gate_v437.sh ALL CHECKS PASS (drives). PDF 529081e7, zip a6b40a29.
+
 ## v4.37 (2026-12-03)
 
 **Two referee reports on v4.36 (one major, one minor) plus the author's instructions: a major revision and a

@@ -1,0 +1,43 @@
+% sections38/06_conclusions.tex -- v4.38 (round 38, writer W2). Question restated; SIX numbered conclusions (Part B.3:
+% no carrier; chance (A1/A3 wording); sensitivity (A6 wording) incl. Proxima; repeat coverage; lines; follow-up (A13)
+\section{Conclusions}\label{sec:conclusions}
+
+Do nearby stars broadcast narrowband carriers at millimetre and submillimetre wavelengths, and how much can the
+ALMA archive tell us? We searched \NWinA{} archival carrier-search windows toward \NSysClassA{} star systems within
+40\,pc, between \SurvFreqLoA{} and \SurvFreqHiA\,GHz.
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item \emph{No carrier was detected or confirmed.} No unattributed crossing that could be tested is found again at
+a fixed stellar-frame frequency in a separated session. The pair test leaves \TjNOpen{} pairs of crossings in
+separated sessions joinable by a bounded drift track; since \OpJoinPctLo{} per cent of random pairs can be joined, this neither
+confirms nor excludes a recurring carrier.
+\item \emph{Under the adopted counting the crossings are consistent with chance:} \CeObs{} unattributed crossings
+against \CeExp{} expected ($P=\CeProbNull$). Counting the weaker cells too gives \YdCellObs{} against
+\YdCellExp{} (nominal $P=\YdCellP$); across the \YdGridN{} ways the comparison could have been made, the smallest
+nominal probability, \FfGridMinP, becomes \YdGridBonf{} after allowing for that choice. Part of the surplus is
+already present in the 7\,m-array windows under the adopted counting (\FhSevPrimObs{} against \FhSevPrimExp); the
+rest comes from \YdSixN{} weaker cells, \FfSixNSevenM{} of them in 7\,m data, an exploratory discrepancy relative
+to the control positions. Our tests show only that the surplus follows the 7\,m array; they name no cause
+(assumption~\ref{cav:controls}).
+\item \emph{Sensitivity.} Among the \NSysALimSum{} systems with a usable limit, the median 90 per cent recovery
+power of the carrier search, in each system's best window and a single epoch, is $\EirpNinetySysMedA$\,W EIRP,
+about \AroMedMult{} times the EIRP of the Arecibo planetary radar; \NSysEfifteen{} systems reach $10^{15}$\,W
+(assumptions~\ref{cav:decor} and~\ref{cav:transfer}). Proxima Centauri has only coarse windows, so its limits apply
+to an unresolved narrowband excess, not to a drifting carrier: $\SzProxEirpCensus$\,W stacked, for an excess that
+holds its frequency in the star's frame, and $\PxEirpCensB$\,W in a single epoch, for one on \PxPlanet.
+\item \emph{Repeat coverage is the main barrier.} For \ZcNoRepSys{} systems the archive holds no observation at the
+same frequency in two separated sessions, so nothing found there could have been confirmed at any power. Where repeats exist, the
+upper bound on a stationary emitter lies below the measured discovery peak for \YaNFracBelow{} of \RcNExcl{}
+crossings, at a median \YaFracMed{} of it.
+\item \emph{Molecular lines are the main false positive.} The mask attributes \MkNCoinc{} of the \CsNCross{}
+crossings to catalogued transitions, and extended line emission can pass the tests meant to single out a carrier.
+\item \emph{Follow-up and a dedicated programme.} The Lupus star has \ZbLupNUnexplWord{}
+unexplained crossings besides a possible OCS line, all in 7\,m data, where the background model is in doubt; only
+the one at \ZbLupFreqC\,GHz is as compact as a point source. Its count of trigger-bearing windows has a chance of
+\ZaLupPBlk{} for this star alone, but \ZaLupLookPct{} per cent once we allow for having picked it out. It merits a deeper
+epoch with the 12\,m array, which would test both the star and the 7\,m background. 61~Vir and HD~14055 were examined and are consistent with chance. A
+dedicated programme should repeat its tunings and favour M~dwarfs and fine channels (\S\ref{sec:programme}).
+\end{enumerate}
+
+Much remains unconstrained: a transmitter below these limits, switched off or beamed elsewhere while ALMA looked,
+between the covered frequencies, inside the line mask or outside the searched drifts, and every nearby star ALMA has
+not observed.

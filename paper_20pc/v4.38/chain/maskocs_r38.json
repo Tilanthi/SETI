@@ -1,0 +1,218 @@
+{
+ "generator": "maskocs_r38.py",
+ "round": 3821,
+ "ocs_lines_GHz": [
+  97.3012,
+  109.4631,
+  218.9034,
+  231.061,
+  243.218
+ ],
+ "moved": [
+  [
+   "A002_Xfe62c1_X398",
+   218.872908
+  ]
+ ],
+ "ctrl_moved": 2,
+ "largest": {
+  "adopted": [
+   28,
+   22.108190584714695,
+   0.1341660543936189
+  ],
+  "ocs": [
+   27,
+   21.895063671706428,
+   0.16923387406289414
+  ],
+  "ocs_interval": [
+   22.089130327518333,
+   29.981921815567514
+  ]
+ },
+ "adopted_cells": {
+  "fail": [],
+  "primary_obs": 28,
+  "primary_exp": 22.1081905847147,
+  "primary_p": 0.1341660543936189,
+  "win": {
+   "obs": 30,
+   "exp": 22.362192442232182,
+   "p": 0.07633136216422035,
+   "se": 0.0002238243604688298
+  },
+  "cell": {
+   "obs": 34,
+   "exp": 23.12419801478463,
+   "p": 0.023233709064269997,
+   "se": 8.871177717149652e-05
+  },
+  "sec_obs": 6,
+  "sec_exp": 1.01600743006993,
+  "sec_p": 0.0015925269353037263,
+  "ctrl_exc": 286,
+  "ctrl_sec": 8,
+  "sec_cells": [
+   [
+    "61 Vir",
+    "A002_Xc079b5_X82f",
+    346.229339,
+    5.103366
+   ],
+   [
+    "HD 10647",
+    "A002_Xff294f_Xaf70",
+    331.498833,
+    5.031779
+   ],
+   [
+    "bet Pic",
+    "A002_Xf5d76d_X32f1",
+    115.620019,
+    5.046397
+   ],
+   [
+    "HD161868",
+    "A002_Xff45a6_X10ca8",
+    345.866258,
+    5.051842
+   ],
+   [
+    "HD14055",
+    "A002_Xfff3d8_Xd46",
+    330.500879,
+    5.231248
+   ],
+   [
+    "HD14055",
+    "A002_Xfffde1_X3835",
+    345.009417,
+    5.072025
+   ]
+  ]
+ },
+ "ocs_cells": {
+  "fail": [],
+  "primary_obs": 27,
+  "primary_exp": 21.89506367170641,
+  "primary_p": 0.16923387406289414,
+  "win": {
+   "obs": 29,
+   "exp": 22.149065529223893,
+   "p": 0.09926366651630808,
+   "se": 0.0003051970513328095
+  },
+  "cell": {
+   "obs": 33,
+   "exp": 22.91107110177634,
+   "p": 0.0317221699929873,
+   "se": 0.0001240639285747261
+  },
+  "sec_obs": 6,
+  "sec_exp": 1.01600743006993,
+  "sec_p": 0.0015925269353037263,
+  "ctrl_exc": 286,
+  "ctrl_sec": 8,
+  "sec_cells": [
+   [
+    "61 Vir",
+    "A002_Xc079b5_X82f",
+    346.229339,
+    5.103366
+   ],
+   [
+    "HD 10647",
+    "A002_Xff294f_Xaf70",
+    331.498833,
+    5.031779
+   ],
+   [
+    "bet Pic",
+    "A002_Xf5d76d_X32f1",
+    115.620019,
+    5.046397
+   ],
+   [
+    "HD161868",
+    "A002_Xff45a6_X10ca8",
+    345.866258,
+    5.051842
+   ],
+   [
+    "HD14055",
+    "A002_Xfff3d8_Xd46",
+    330.500879,
+    5.231248
+   ],
+   [
+    "HD14055",
+    "A002_Xfffde1_X3835",
+    345.009417,
+    5.072025
+   ]
+  ]
+ },
+ "macros": {
+  "ZbMoNLines": {
+   "value": "5",
+   "meaning": "OCS transitions added (E_u < 150 K, in a searched island)"
+  },
+  "ZbMoObs": {
+   "value": "27",
+   "meaning": "largest cell, +OCS: observed"
+  },
+  "ZbMoExp": {
+   "value": "21.9",
+   "meaning": "largest cell, +OCS: expected"
+  },
+  "ZbMoProb": {
+   "value": "0.17",
+   "meaning": "largest cell, +OCS: P (printed by chance_v414's rule)"
+  },
+  "ZbMoNMoved": {
+   "value": "1",
+   "meaning": "crossings attributed by OCS"
+  },
+  "ZbMoNCtrlMoved": {
+   "value": "2",
+   "meaning": "control maxima newly attributed by OCS (retained profiles)"
+  },
+  "ZbMoWinObs": {
+   "value": "29",
+   "meaning": "any cell, +OCS: observed"
+  },
+  "ZbMoWinExp": {
+   "value": "22.1",
+   "meaning": "any cell, +OCS: expected"
+  },
+  "ZbMoWinP": {
+   "value": "0.099",
+   "meaning": "any cell, +OCS: P"
+  },
+  "ZbMoCellObs": {
+   "value": "33",
+   "meaning": "every cell, +OCS: observed"
+  },
+  "ZbMoCellExp": {
+   "value": "22.9",
+   "meaning": "every cell, +OCS: expected"
+  },
+  "ZbMoCellP": {
+   "value": "0.032",
+   "meaning": "every cell, +OCS: P"
+  },
+  "ZbMoSecObs": {
+   "value": "6",
+   "meaning": "weaker cells, +OCS: observed"
+  },
+  "ZbMoSecExp": {
+   "value": "1.0",
+   "meaning": "weaker cells, +OCS: expected"
+  },
+  "ZbMoSecP": {
+   "value": "0.0016",
+   "meaning": "weaker cells, +OCS: P (method of round 3740; S1 recomputes the adopted one)"
+  }
+ }
+}

@@ -1,0 +1,237 @@
+{
+ "generated_by": "za7_r38.py",
+ "round": 3814,
+ "macros": {
+  "ZaTrkChanMax": {
+   "value": "0.6",
+   "meaning": "largest motion of the stationary track in a block, channels"
+  },
+  "ZaTrkMaxDrift": {
+   "value": "34",
+   "meaning": "that block: drift, Hz/s"
+  },
+  "ZaTrkMaxHours": {
+   "value": "1.2",
+   "meaning": "that block: length, h"
+  },
+  "ZaTrkMaxChanKHz": {
+   "value": "244",
+   "meaning": "that block: channel width, kHz"
+  },
+  "ZaTrkFastChan": {
+   "value": "0.28",
+   "meaning": "the fastest-drifting block: motion, channels"
+  },
+  "ZaTrkFastHours": {
+   "value": "1.0",
+   "meaning": "the fastest-drifting block: length, h"
+  },
+  "ZaTrkFastChanKHz": {
+   "value": "488",
+   "meaning": "the fastest-drifting block: channel width, kHz"
+  },
+  "ZaTrkChanwMinKHz": {
+   "value": "244",
+   "meaning": "narrowest channel among the blocks read, kHz"
+  },
+  "ZaTrkDurMaxHours": {
+   "value": "1.2",
+   "meaning": "longest block read, h"
+  },
+  "ZaBarnPxPct": {
+   "value": "2",
+   "meaning": "NAME Barnards star: spread of the position factor, per cent"
+  },
+  "ZaBarnDecorPct": {
+   "value": "1",
+   "meaning": "NAME Barnards star: spread of the decorrelation factor between its blocks, per cent"
+  },
+  "ZaBarnNWin": {
+   "value": "12",
+   "meaning": "NAME Barnards star: coarse windows"
+  },
+  "ZaBarnNBlk": {
+   "value": "3",
+   "meaning": "NAME Barnards star: blocks"
+  },
+  "ZaBarnNSpw": {
+   "value": "4",
+   "meaning": "NAME Barnards star: spectral windows per block"
+  },
+  "ZaBarnFreqLo": {
+   "value": "223",
+   "meaning": "NAME Barnards star: lowest frequency, GHz"
+  },
+  "ZaBarnFreqHi": {
+   "value": "243",
+   "meaning": "NAME Barnards star: highest frequency, GHz"
+  },
+  "ZaBarnNoiseRatio": {
+   "value": "1.35",
+   "meaning": "NAME Barnards star: largest / smallest window noise"
+  },
+  "ZaWolfPxPct": {
+   "value": "0",
+   "meaning": "Wolf 359: spread of the position factor, per cent"
+  },
+  "ZaWolfDecorPct": {
+   "value": "5",
+   "meaning": "Wolf 359: spread of the decorrelation factor between its blocks, per cent"
+  },
+  "ZaWolfNWin": {
+   "value": "12",
+   "meaning": "Wolf 359: coarse windows"
+  },
+  "ZaWolfNBlk": {
+   "value": "3",
+   "meaning": "Wolf 359: blocks"
+  },
+  "ZaWolfNSpw": {
+   "value": "4",
+   "meaning": "Wolf 359: spectral windows per block"
+  },
+  "ZaWolfFreqLo": {
+   "value": "223",
+   "meaning": "Wolf 359: lowest frequency, GHz"
+  },
+  "ZaWolfFreqHi": {
+   "value": "243",
+   "meaning": "Wolf 359: highest frequency, GHz"
+  },
+  "ZaWolfNoiseRatio": {
+   "value": "1.46",
+   "meaning": "Wolf 359: largest / smallest window noise"
+  }
+ },
+ "a16": {
+  "n": 284,
+  "largest": {
+   "cid": "U22",
+   "star": "HD 69830",
+   "eb": "A002_X12277ed_X178c6",
+   "drift": 34.1875,
+   "dur_s": 4300.18,
+   "chanw": 244141.0,
+   "chan": 0.6021618808393511,
+   "stored": 0.601159
+  },
+  "fastest": {
+   "cid": "U02",
+   "star": "61 Vir",
+   "eb": "A002_Xc067f7_X822",
+   "drift": 39.8308,
+   "dur_s": 3426.14,
+   "chanw": 488281.0,
+   "chan": 0.2794823003803138,
+   "stored": 0.279257
+  },
+  "chanw_min": 244141.0,
+  "dur_max_s": 4331.71
+ },
+ "a17_Barn": {
+  "n": 12,
+  "blocks": [
+   "A002_Xfdf45f_X478e",
+   "A002_Xfe2e17_X282",
+   "A002_Xfe3986_X5c7e"
+  ],
+  "eirp": [
+   263374678400000.0,
+   308531476400000.0,
+   307866894400000.0,
+   253696044300000.0,
+   296874106300000.0,
+   296317915700000.0,
+   271299447300000.0,
+   330799584900000.0,
+   330287471400000.0,
+   282179162100000.0,
+   343235863000000.0,
+   347137170900000.0
+  ],
+  "rms": [
+   2.29815,
+   2.62445,
+   2.65943,
+   2.21349,
+   2.52493,
+   2.55896,
+   2.36547,
+   2.81055,
+   2.84664,
+   2.46008,
+   2.91576,
+   2.99098
+  ],
+  "eta_decor": [
+   0.9951652871,
+   0.9924472935,
+   0.9851933797,
+   0.9950787812,
+   0.9923123437,
+   0.9849298066,
+   0.9944519348,
+   0.9913346563,
+   0.9830213022,
+   0.9943593442,
+   0.9911902728,
+   0.9827396113
+  ],
+  "ratio_eirp": 1.3683192099341692,
+  "ratio_noise": 1.351250739781973,
+  "ratio_decor": 1.0126439146821027
+ },
+ "a17_Wolf": {
+  "n": 12,
+  "blocks": [
+   "A002_Xfdb69b_X667a",
+   "A002_Xfdc8ec_X4cec",
+   "A002_Xfddca6_Xcf25"
+  ],
+  "eirp": [
+   314124227600000.0,
+   376800156300000.0,
+   288606042100000.0,
+   292381826700000.0,
+   353909536900000.0,
+   269748895700000.0,
+   324454563200000.0,
+   395395674000000.0,
+   299570665200000.0,
+   340339051900000.0,
+   414727960800000.0,
+   314300579500000.0
+  ],
+  "rms": [
+   1.56461,
+   1.8165,
+   1.45128,
+   1.45593,
+   1.7047,
+   1.35633,
+   1.61259,
+   1.89288,
+   1.5053,
+   1.69106,
+   1.98363,
+   1.57916
+  ],
+  "eta_decor": [
+   0.9859225583,
+   0.9542528078,
+   0.9953768239,
+   0.9856718707,
+   0.9534516454,
+   0.9952940941,
+   0.9838565697,
+   0.9476641841,
+   0.9946946003,
+   0.9835886206,
+   0.9468120005,
+   0.9946060484
+  ],
+  "ratio_eirp": 1.5374593461218014,
+  "ratio_noise": 1.462498064630289,
+  "ratio_decor": 1.0512929952032226
+ }
+}
