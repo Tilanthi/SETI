@@ -1,0 +1,362 @@
+{
+ "YeLupName": {
+  "value": "Gaia~DR3~6015967739554000768",
+  "meaning": "the serendipitous M dwarf, full Gaia DR3 designation (text, captions)",
+  "source": "bookkeep_r13 G[source_id] via \\BkAlmaGaia"
+ },
+ "YeLupTab": {
+  "value": "\\shortstack[l]{Gaia DR3\\\\6015967739554000768}",
+  "meaning": "two-line table cell form of the same name",
+  "source": "bookkeep_r13 G[source_id]"
+ },
+ "YeLupRvLo": {
+  "value": "$-$131",
+  "meaning": "lower end of the RV interval over which all four unattributed crossings stay >50 km/s from every mask transition (km/s, rounded inward)",
+  "source": "rv_interval_a5.py"
+ },
+ "YeLupRvHi": {
+  "value": "$+$75",
+  "meaning": "upper end of that interval (km/s, rounded inward)",
+  "source": "rv_interval_a5.py"
+ },
+ "YeLupFreqA": {
+  "value": "216.184",
+  "meaning": "crossing A, observatory-frame frequency (GHz)",
+  "source": "ledger.json"
+ },
+ "YeLupRvLoA": {
+  "value": "$-$1313",
+  "meaning": "crossing A: lowest RV keeping it unattributed (km/s)",
+  "source": "rv_interval_a5.py"
+ },
+ "YeLupRvHiA": {
+  "value": "$+$1199",
+  "meaning": "crossing A: highest RV keeping it unattributed (km/s)",
+  "source": "rv_interval_a5.py"
+ },
+ "YeLupNearA": {
+  "value": "SiO(5-4)",
+  "meaning": "crossing A: nearest mask transition at RV = 0 (key; integrator renders with maskcat tex)",
+  "source": "rv_interval_a5.py / maskcat_v412"
+ },
+ "YeLupNearDvA": {
+  "value": "$-$1245",
+  "meaning": "crossing A: offset from it at RV = 0 (km/s)",
+  "source": "rv_interval_a5.py"
+ },
+ "YeLupFreqB": {
+  "value": "217.729",
+  "meaning": "crossing B, observatory-frame frequency (GHz)",
+  "source": "ledger.json"
+ },
+ "YeLupRvLoB": {
+  "value": "$-$806",
+  "meaning": "crossing B: lowest RV keeping it unattributed (km/s)",
+  "source": "rv_interval_a5.py"
+ },
+ "YeLupRvHiB": {
+  "value": "$+$631",
+  "meaning": "crossing B: highest RV keeping it unattributed (km/s)",
+  "source": "rv_interval_a5.py"
+ },
+ "YeLupNearB": {
+  "value": "H2CO(3(0,3)-2(0,2))",
+  "meaning": "crossing B: nearest mask transition at RV = 0 (key; integrator renders with maskcat tex)",
+  "source": "rv_interval_a5.py / maskcat_v412"
+ },
+ "YeLupNearDvB": {
+  "value": "$-$680",
+  "meaning": "crossing B: offset from it at RV = 0 (km/s)",
+  "source": "rv_interval_a5.py"
+ },
+ "YeLupFreqC": {
+  "value": "218.671",
+  "meaning": "crossing C, observatory-frame frequency (GHz)",
+  "source": "ledger.json"
+ },
+ "YeLupRvLoC": {
+  "value": "$-$214",
+  "meaning": "crossing C: lowest RV keeping it unattributed (km/s)",
+  "source": "rv_interval_a5.py"
+ },
+ "YeLupRvHiC": {
+  "value": "$+$75",
+  "meaning": "crossing C: highest RV keeping it unattributed (km/s)",
+  "source": "rv_interval_a5.py"
+ },
+ "YeLupNearC": {
+  "value": "H2CO(3(2,1)-2(2,0))",
+  "meaning": "crossing C: nearest mask transition at RV = 0 (key; integrator renders with maskcat tex)",
+  "source": "rv_interval_a5.py / maskcat_v412"
+ },
+ "YeLupNearDvC": {
+  "value": "$-$125",
+  "meaning": "crossing C: offset from it at RV = 0 (km/s)",
+  "source": "rv_interval_a5.py"
+ },
+ "YeLupFreqD": {
+  "value": "218.873",
+  "meaning": "crossing D, observatory-frame frequency (GHz)",
+  "source": "ledger.json"
+ },
+ "YeLupRvLoD": {
+  "value": "$-$131",
+  "meaning": "crossing D: lowest RV keeping it unattributed (km/s)",
+  "source": "rv_interval_a5.py"
+ },
+ "YeLupRvHiD": {
+  "value": "$+$864",
+  "meaning": "crossing D: highest RV keeping it unattributed (km/s)",
+  "source": "rv_interval_a5.py"
+ },
+ "YeLupNearD": {
+  "value": "H2CO(3(2,1)-2(2,0))",
+  "meaning": "crossing D: nearest mask transition at RV = 0 (key; integrator renders with maskcat tex)",
+  "source": "rv_interval_a5.py / maskcat_v412"
+ },
+ "YeLupNearDvD": {
+  "value": "$+$181",
+  "meaning": "crossing D: offset from it at RV = 0 (km/s)",
+  "source": "rv_interval_a5.py"
+ },
+ "YeLupDcoDv": {
+  "value": "$+$126",
+  "meaning": "offset of the 216.18 GHz crossing from DCO+(3-2) at RV = 0 (km/s)",
+  "source": "rv_dense_a5.py"
+ },
+ "YeLupDcoRvLo": {
+  "value": "$-$177",
+  "meaning": "RV range over which DCO+(3-2) would lie within 50 km/s: low",
+  "source": "rv_dense_a5.py"
+ },
+ "YeLupDcoRvHi": {
+  "value": "$-$76",
+  "meaning": "same, high",
+  "source": "rv_dense_a5.py"
+ },
+ "YeRvMarginKms": {
+  "value": "35",
+  "meaning": "part of the mask half-width beyond the Keplerian speed of gas beyond 10 au: covers RV error and unknown RVs (km/s)",
+  "source": "\\MaskHalfKms - \\EcKepVKms"
+ },
+ "YeMethNExam": {
+  "value": "42",
+  "meaning": "unattributed crossings examined for CH3OH/DCO+/N2H+ (census 28 + tail 2 + hold-out 5 + extension 7)",
+  "source": "ch3oh_a5.py"
+ },
+ "YeMethNMatch": {
+  "value": "4",
+  "meaning": "of them within 50 km/s (star frame) of a CH3OH, DCO+ or N2H+ transition with E_u <= 150 K",
+  "source": "ch3oh_a5.py"
+ },
+ "YeMethNMatchCensus": {
+  "value": "2",
+  "meaning": "same, census + archival tail + hold-out only",
+  "source": "ch3oh_a5.py"
+ },
+ "YeMethNMatchAnyEu": {
+  "value": "30",
+  "meaning": "same with no excitation cut (shows the test identifies nothing without one)",
+  "source": "ch3oh_a5.py"
+ },
+ "YeBpicStarGHz": {
+  "value": "241.774",
+  "meaning": "beta Pic crossing, STAR-frame frequency (GHz) -- the frame of the printed 241.77",
+  "source": "crossings_a5.py (ledger freq_stellar)"
+ },
+ "YeBpicTopoGHz": {
+  "value": "241.751",
+  "meaning": "beta Pic crossing, observatory-frame frequency (GHz)",
+  "source": "ledger.json"
+ },
+ "YeBpicMethTrans": {
+  "value": "CH$_3$OH($5_{-1}$--$4_{-1}$\\,E)",
+  "meaning": "nearest CH3OH component",
+  "source": "Splatalogue CDMS 5(1,5)-4(1,4) E vt=0"
+ },
+ "YeBpicMethGHz": {
+  "value": "241.767",
+  "meaning": "its rest frequency (GHz)",
+  "source": "splat_ch3oh_frozen_a5.json"
+ },
+ "YeBpicMethDv": {
+  "value": "$+$8.3",
+  "meaning": "star-frame offset of the beta Pic crossing from it (km/s)",
+  "source": "ch3oh_a5.py"
+ },
+ "YeCalNCrossBlk": {
+  "value": "3",
+  "meaning": "blocks holding a crossing on the delivered calibration",
+  "source": "calib_flags_a5.py"
+ },
+ "YeCalNCrossBlkOut": {
+  "value": "2",
+  "meaning": "of them outside the 52-block plan (the archival-tail blocks)",
+  "source": "calib_flags_a5.py"
+ },
+ "YeCalNBestBlk": {
+  "value": "8",
+  "meaning": "blocks setting a system's best limit on the delivered calibration",
+  "source": "calib_flags_a5.py"
+ },
+ "YeCalNBestSys": {
+  "value": "9",
+  "meaning": "systems whose best limit is on the delivered calibration",
+  "source": "calib_flags_a5.py"
+ },
+ "YeCalNBestSysPlan": {
+  "value": "6",
+  "meaning": "of them with the block inside the 52-block plan",
+  "source": "calib_flags_a5.py"
+ },
+ "YeCalNBestSysOut": {
+  "value": "3",
+  "meaning": "of them outside it",
+  "source": "calib_flags_a5.py"
+ },
+ "YeCalNOlderBlk": {
+  "value": "16",
+  "meaning": "blocks whose products come from an older extractor (all on the delivered calibration)",
+  "source": "calib_flags_a5.py"
+ },
+ "YeBeamAgreePct": {
+  "value": "7",
+  "meaning": "agreement of the Gaussian and CASA blocked-aperture beams at the furthest-off-axis searched window (0.83 lambda/D, 12 m), per cent -- one value for every mention",
+  "source": "beam_agree_a5.py"
+ },
+ "YeBeamGaussWorst": {
+  "value": "0.222",
+  "meaning": "Gaussian response there",
+  "source": "beam_agree_a5.py"
+ },
+ "YeBeamCasaWorst": {
+  "value": "0.208",
+  "meaning": "blocked-aperture response there",
+  "source": "beam_agree_a5.py"
+ },
+ "YeKappaA": {
+  "value": "2.992",
+  "meaning": "Class A class factor kappa, three decimals",
+  "source": "sens_r11.json p90"
+ },
+ "YeRhoOneA": {
+  "value": "0.9145",
+  "meaning": "rho_1 (Class A, N=1) to four figures, so kappa x rho_1 reproduces the printed factor",
+  "source": "inject_r29.json rho A1"
+ },
+ "YeRhoNWinAOne": {
+  "value": "11",
+  "meaning": "windows injected with their own response, class/mode A1",
+  "source": "inject_r29.json groups"
+ },
+ "YeRhoNToneAOne": {
+  "value": "6,317",
+  "meaning": "carriers in those windows, A1",
+  "source": "inject_r29.json groups"
+ },
+ "YeRhoNWinATwo": {
+  "value": "12",
+  "meaning": "windows injected with their own response, class/mode A2",
+  "source": "inject_r29.json groups"
+ },
+ "YeRhoNToneATwo": {
+  "value": "6,396",
+  "meaning": "carriers in those windows, A2",
+  "source": "inject_r29.json groups"
+ },
+ "YeRhoNWinAFour": {
+  "value": "1",
+  "meaning": "windows injected with their own response, class/mode A4",
+  "source": "inject_r29.json groups"
+ },
+ "YeRhoNToneAFour": {
+  "value": "507",
+  "meaning": "carriers in those windows, A4",
+  "source": "inject_r29.json groups"
+ },
+ "YeRhoNWinBOne": {
+  "value": "9",
+  "meaning": "windows injected with their own response, class/mode B1",
+  "source": "inject_r29.json groups"
+ },
+ "YeRhoNToneBOne": {
+  "value": "4,212",
+  "meaning": "carriers in those windows, B1",
+  "source": "inject_r29.json groups"
+ },
+ "YeRhoNWinBTwo": {
+  "value": "2",
+  "meaning": "windows injected with their own response, class/mode B2",
+  "source": "inject_r29.json groups"
+ },
+ "YeRhoNToneBTwo": {
+  "value": "936",
+  "meaning": "carriers in those windows, B2",
+  "source": "inject_r29.json groups"
+ },
+ "YeRhoNWinA": {
+  "value": "24",
+  "meaning": "Class A windows for rho (= \\IjNWinA)",
+  "source": "inject_r29.json"
+ },
+ "YeRhoNWinB": {
+  "value": "11",
+  "meaning": "Class B windows for rho",
+  "source": "inject_r29.json"
+ },
+ "YeDagNSys": {
+  "value": "7",
+  "meaning": "systems whose best window was injected (dagger)",
+  "source": "daggers_a5.py"
+ },
+ "YeDagUseClass": {
+  "value": "the class factor",
+  "meaning": "what the daggered limits use",
+  "source": "daggers_a5.py (p90_mult_adopted = kappa x rho)"
+ },
+ "YeDispNSys": {
+  "value": "51",
+  "meaning": "bounded systems inside the injected configurations to which the x0.81-1.12 dispersion applies (45 + 6 daggered)",
+  "source": "daggers_a5.py"
+ },
+ "YeDagOwnMed": {
+  "value": "1.3",
+  "meaning": "median (1e15 W) if the daggered systems used their own injected point",
+  "source": "daggers_a5.py"
+ },
+ "YeDagOwnNFifteen": {
+  "value": "25",
+  "meaning": "systems reaching 1e15 W in that case",
+  "source": "daggers_a5.py"
+ },
+ "YeSuppNRecur": {
+  "value": "13",
+  "meaning": "supported attributed crossings that recur at the predicted cell",
+  "source": "linesupport_r18.json"
+ },
+ "YeSuppNTrans": {
+  "value": "10",
+  "meaning": "... with a second transition of the same species (all also recur)",
+  "source": "linesupport_r18.json"
+ },
+ "YeSuppNGas": {
+  "value": "6",
+  "meaning": "... with catalogued gas on the sightline",
+  "source": "linesupport_r18.json"
+ },
+ "YeSuppNGasOnly": {
+  "value": "3",
+  "meaning": "... with catalogued gas as their only support",
+  "source": "linesupport_r18.json"
+ },
+ "YeNCrossAll": {
+  "value": "75",
+  "meaning": "crossings in every searched set",
+  "source": "crossings_a5.py"
+ },
+ "YeLedgerRows": {
+  "value": "53",
+  "meaning": "rows of the deposited crossing ledger (census + archival tail)",
+  "source": "deposit threshold_crossings.csv"
+ }
+}

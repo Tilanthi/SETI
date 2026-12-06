@@ -1,0 +1,229 @@
+{
+ "generated_by": "t1_kin_r39.py",
+ "round": 3914,
+ "macros": {
+  "QaKinNStar": {
+   "value": "28",
+   "meaning": "star unattributed cells compared"
+  },
+  "QaKinNCtrlSame": {
+   "value": "18",
+   "meaning": "control unattributed groups in the same windows"
+  },
+  "QaKinNCtrlAll": {
+   "value": "128",
+   "meaning": "control unattributed groups in all windows"
+  },
+  "QaKinMinP": {
+   "value": "0.06",
+   "meaning": "smallest KS P over the 20 comparisons"
+  },
+  "QaKinNTests": {
+   "value": "20",
+   "meaning": "comparisons made"
+  },
+  "QaKinDriftP": {
+   "value": "0.11",
+   "meaning": "KS P, dfrac, star vs all control cells"
+  },
+  "QaKinChanP": {
+   "value": "0.85",
+   "meaning": "KS P, cfrac, star vs all control cells"
+  },
+  "QaKinCenP": {
+   "value": "0.98",
+   "meaning": "KS P, cen, star vs all control cells"
+  },
+  "QaKinHaP": {
+   "value": "0.64",
+   "meaning": "KS P, ha, star vs all control cells"
+  },
+  "QaKinElP": {
+   "value": "0.15",
+   "meaning": "KS P, el, star vs all control cells"
+  },
+  "QaKinListText": {
+   "value": "drift over its ceiling 0.37, 0.11, 0.55, 0.06; position in the window 0.87, 0.85, 0.68, 0.81; distance from the window centre 0.61, 0.98, 0.55, 0.82; $T$ 0.85, 0.67, 0.68, 0.77; hour angle 0.64, 0.74; elevation 0.15, 0.09",
+   "meaning": "every two-sample probability, by property (caption of the kinematics figure)"
+  }
+ },
+ "gated_out": [
+  "tau_Cet_B6_EB_X193f__A002_Xb9cc97_X193f_spw20",
+  "tau_Cet_B6_EB_X1734__A002_Xb9cc97_X1734_spw20",
+  "HD_10647_B6_EB_X26f7__A002_Xb3d48f_X26f7_spw25",
+  "_g_Lup_B6_EB_X5b37__A002_Xb2f730_X5b37_spw25"
+ ],
+ "star_cell_windows_without_product": [],
+ "tests": {
+  "same windows": {
+   "dfrac": {
+    "n_star": 28,
+    "n_ctrl": 18,
+    "ks": 0.37038572209142157,
+    "ad": 0.14894785442725014,
+    "med_star": -0.18765073205468336,
+    "med_ctrl": -0.08552084231278367
+   },
+   "cfrac": {
+    "n_star": 28,
+    "n_ctrl": 18,
+    "ks": 0.8658294467644815,
+    "ad": 0.25,
+    "med_star": 0.4689572830989652,
+    "med_ctrl": 0.6208822312700037
+   },
+   "cen": {
+    "n_star": 28,
+    "n_ctrl": 18,
+    "ks": 0.6074052526963518,
+    "ad": 0.25,
+    "med_star": 0.4473335102149111,
+    "med_ctrl": 0.48369891867598724
+   },
+   "T": {
+    "n_star": 28,
+    "n_ctrl": 18,
+    "ks": 0.8488422924447185,
+    "ad": 0.25,
+    "med_star": 5.136419500000001,
+    "med_ctrl": 5.1438015
+   }
+  },
+  "all windows": {
+   "dfrac": {
+    "n_star": 28,
+    "n_ctrl": 128,
+    "ks": 0.10990803842413066,
+    "ad": 0.07986585353711466,
+    "med_star": -0.18765073205468336,
+    "med_ctrl": -0.031157346271883025
+   },
+   "cfrac": {
+    "n_star": 28,
+    "n_ctrl": 128,
+    "ks": 0.8491512103331061,
+    "ad": 0.25,
+    "med_star": 0.4689572830989652,
+    "med_ctrl": 0.4923835634899577
+   },
+   "cen": {
+    "n_star": 28,
+    "n_ctrl": 128,
+    "ks": 0.9816151184742554,
+    "ad": 0.25,
+    "med_star": 0.4473335102149111,
+    "med_ctrl": 0.44992897663177767
+   },
+   "T": {
+    "n_star": 28,
+    "n_ctrl": 128,
+    "ks": 0.6707329068310113,
+    "ad": 0.25,
+    "med_star": 5.136419500000001,
+    "med_ctrl": 5.1588265
+   },
+   "ha": {
+    "n_star": 28,
+    "n_ctrl": 128,
+    "ks": 0.6436642477180009,
+    "ad": 0.25,
+    "med_star": 0.4729716429729393,
+    "med_ctrl": 0.28865583037793385
+   },
+   "el": {
+    "n_star": 28,
+    "n_ctrl": 128,
+    "ks": 0.14883935494665232,
+    "ad": 0.15710702961811915,
+    "med_star": 57.89461224981598,
+    "med_ctrl": 50.275172286186645
+   }
+  },
+  "7 m, same windows": {
+   "dfrac": {
+    "n_star": 21,
+    "n_ctrl": 14,
+    "ks": 0.5549584259965928,
+    "ad": 0.25,
+    "med_star": -0.1921537877299976,
+    "med_ctrl": -0.30511323566532345
+   },
+   "cfrac": {
+    "n_star": 21,
+    "n_ctrl": 14,
+    "ks": 0.6771686392442904,
+    "ad": 0.25,
+    "med_star": 0.47598832581586625,
+    "med_ctrl": 0.6234259240361655
+   },
+   "cen": {
+    "n_star": 21,
+    "n_ctrl": 14,
+    "ks": 0.5549584259965928,
+    "ad": 0.22770949215503267,
+    "med_star": 0.42000530644733347,
+    "med_ctrl": 0.5208883302496352
+   },
+   "T": {
+    "n_star": 21,
+    "n_ctrl": 14,
+    "ks": 0.6771686392442904,
+    "ad": 0.25,
+    "med_star": 5.169473,
+    "med_ctrl": 5.1925575
+   }
+  },
+  "7 m, all windows": {
+   "dfrac": {
+    "n_star": 21,
+    "n_ctrl": 93,
+    "ks": 0.06385358594729983,
+    "ad": 0.1037764531786923,
+    "med_star": -0.1921537877299976,
+    "med_ctrl": -0.0740003875370581
+   },
+   "cfrac": {
+    "n_star": 21,
+    "n_ctrl": 93,
+    "ks": 0.805085441285622,
+    "ad": 0.25,
+    "med_star": 0.47598832581586625,
+    "med_ctrl": 0.48792783231626424
+   },
+   "cen": {
+    "n_star": 21,
+    "n_ctrl": 93,
+    "ks": 0.8211348345758458,
+    "ad": 0.25,
+    "med_star": 0.42000530644733347,
+    "med_ctrl": 0.45768108251525597
+   },
+   "T": {
+    "n_star": 21,
+    "n_ctrl": 93,
+    "ks": 0.7745939605488793,
+    "ad": 0.25,
+    "med_star": 5.169473,
+    "med_ctrl": 5.160942
+   },
+   "ha": {
+    "n_star": 21,
+    "n_ctrl": 93,
+    "ks": 0.7424719024509678,
+    "ad": 0.25,
+    "med_star": 0.5118580075462376,
+    "med_ctrl": 0.5505040893380908
+   },
+   "el": {
+    "n_star": 21,
+    "n_ctrl": 93,
+    "ks": 0.08913770185618998,
+    "ad": 0.05150055226005179,
+    "med_star": 56.96832367077924,
+    "med_ctrl": 47.96207868034801
+   }
+  }
+ },
+ "min_ks": 0.06385358594729983,
+ "n_tests": 20
+}

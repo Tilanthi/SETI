@@ -1,0 +1,787 @@
+{
+ "generated_by": "t1_lv_r39.py",
+ "round": 3911,
+ "seed": 3911,
+ "n_sim": 200000,
+ "macros": {
+  "QaLvFiveLrgObs": {
+   "value": "22",
+   "meaning": "level 5.00, all, largest: found"
+  },
+  "QaLvFiveLrgExp": {
+   "value": "16.0",
+   "meaning": "level 5.00, all, largest: expected"
+  },
+  "QaLvFiveLrgP": {
+   "value": "0.094",
+   "meaning": "level 5.00, all, largest: P"
+  },
+  "QaLvFiveCellObs": {
+   "value": "28",
+   "meaning": "level 5.00, all, cell: found"
+  },
+  "QaLvFiveCellExp": {
+   "value": "16.5",
+   "meaning": "level 5.00, all, cell: expected"
+  },
+  "QaLvFiveCellP": {
+   "value": "0.0076",
+   "meaning": "level 5.00, all, cell: P"
+  },
+  "QaLvFiveWkObs": {
+   "value": "6",
+   "meaning": "level 5.00, all, weaker: found"
+  },
+  "QaLvFiveWkExp": {
+   "value": "1.4",
+   "meaning": "level 5.00, all, weaker: expected"
+  },
+  "QaLvFiveWkP": {
+   "value": "0.0033",
+   "meaning": "level 5.00, all, weaker: P"
+  },
+  "QaLvFiveSevLrgObs": {
+   "value": "16",
+   "meaning": "level 5.00, 7m, largest: found"
+  },
+  "QaLvFiveSevLrgExp": {
+   "value": "10.8",
+   "meaning": "level 5.00, 7m, largest: expected"
+  },
+  "QaLvFiveSevLrgP": {
+   "value": "0.087",
+   "meaning": "level 5.00, 7m, largest: P"
+  },
+  "QaLvFiveSevCellObs": {
+   "value": "21",
+   "meaning": "level 5.00, 7m, cell: found"
+  },
+  "QaLvFiveSevCellExp": {
+   "value": "11.3",
+   "meaning": "level 5.00, 7m, cell: expected"
+  },
+  "QaLvFiveSevCellP": {
+   "value": "0.0079",
+   "meaning": "level 5.00, 7m, cell: P"
+  },
+  "QaLvFiveSevWkObs": {
+   "value": "5",
+   "meaning": "level 5.00, 7m, weaker: found"
+  },
+  "QaLvFiveSevWkExp": {
+   "value": "1.1",
+   "meaning": "level 5.00, 7m, weaker: expected"
+  },
+  "QaLvFiveSevWkP": {
+   "value": "0.0064",
+   "meaning": "level 5.00, 7m, weaker: P"
+  },
+  "QaLvFiveTwlLrgObs": {
+   "value": "6",
+   "meaning": "level 5.00, 12m, largest: found"
+  },
+  "QaLvFiveTwlLrgExp": {
+   "value": "5.2",
+   "meaning": "level 5.00, 12m, largest: expected"
+  },
+  "QaLvFiveTwlLrgP": {
+   "value": "0.42",
+   "meaning": "level 5.00, 12m, largest: P"
+  },
+  "QaLvFiveTwlCellObs": {
+   "value": "7",
+   "meaning": "level 5.00, 12m, cell: found"
+  },
+  "QaLvFiveTwlCellExp": {
+   "value": "5.2",
+   "meaning": "level 5.00, 12m, cell: expected"
+  },
+  "QaLvFiveTwlCellP": {
+   "value": "0.27",
+   "meaning": "level 5.00, 12m, cell: P"
+  },
+  "QaLvFiveTwlWkObs": {
+   "value": "1",
+   "meaning": "level 5.00, 12m, weaker: found"
+  },
+  "QaLvFiveTwlWkExp": {
+   "value": "0.4",
+   "meaning": "level 5.00, 12m, weaker: expected"
+  },
+  "QaLvFiveTwlWkP": {
+   "value": "0.32",
+   "meaning": "level 5.00, 12m, weaker: P"
+  },
+  "QaLvFiveQLrgObs": {
+   "value": "8",
+   "meaning": "level 5.25, all, largest: found"
+  },
+  "QaLvFiveQLrgExp": {
+   "value": "5.2",
+   "meaning": "level 5.25, all, largest: expected"
+  },
+  "QaLvFiveQLrgP": {
+   "value": "0.16",
+   "meaning": "level 5.25, all, largest: P"
+  },
+  "QaLvFiveQCellObs": {
+   "value": "8",
+   "meaning": "level 5.25, all, cell: found"
+  },
+  "QaLvFiveQCellExp": {
+   "value": "5.2",
+   "meaning": "level 5.25, all, cell: expected"
+  },
+  "QaLvFiveQCellP": {
+   "value": "0.16",
+   "meaning": "level 5.25, all, cell: P"
+  },
+  "QaLvFiveQWkObs": {
+   "value": "0",
+   "meaning": "level 5.25, all, weaker: found"
+  },
+  "QaLvFiveQWkExp": {
+   "value": "0.4",
+   "meaning": "level 5.25, all, weaker: expected"
+  },
+  "QaLvFiveQWkP": {
+   "value": "1.00",
+   "meaning": "level 5.25, all, weaker: P"
+  },
+  "QaLvFiveQSevLrgObs": {
+   "value": "5",
+   "meaning": "level 5.25, 7m, largest: found"
+  },
+  "QaLvFiveQSevLrgExp": {
+   "value": "3.6",
+   "meaning": "level 5.25, 7m, largest: expected"
+  },
+  "QaLvFiveQSevLrgP": {
+   "value": "0.30",
+   "meaning": "level 5.25, 7m, largest: P"
+  },
+  "QaLvFiveQSevCellObs": {
+   "value": "5",
+   "meaning": "level 5.25, 7m, cell: found"
+  },
+  "QaLvFiveQSevCellExp": {
+   "value": "3.6",
+   "meaning": "level 5.25, 7m, cell: expected"
+  },
+  "QaLvFiveQSevCellP": {
+   "value": "0.30",
+   "meaning": "level 5.25, 7m, cell: P"
+  },
+  "QaLvFiveQSevWkObs": {
+   "value": "0",
+   "meaning": "level 5.25, 7m, weaker: found"
+  },
+  "QaLvFiveQSevWkExp": {
+   "value": "0.3",
+   "meaning": "level 5.25, 7m, weaker: expected"
+  },
+  "QaLvFiveQSevWkP": {
+   "value": "1.00",
+   "meaning": "level 5.25, 7m, weaker: P"
+  },
+  "QaLvFiveQTwlLrgObs": {
+   "value": "3",
+   "meaning": "level 5.25, 12m, largest: found"
+  },
+  "QaLvFiveQTwlLrgExp": {
+   "value": "1.6",
+   "meaning": "level 5.25, 12m, largest: expected"
+  },
+  "QaLvFiveQTwlLrgP": {
+   "value": "0.22",
+   "meaning": "level 5.25, 12m, largest: P"
+  },
+  "QaLvFiveQTwlCellObs": {
+   "value": "3",
+   "meaning": "level 5.25, 12m, cell: found"
+  },
+  "QaLvFiveQTwlCellExp": {
+   "value": "1.6",
+   "meaning": "level 5.25, 12m, cell: expected"
+  },
+  "QaLvFiveQTwlCellP": {
+   "value": "0.22",
+   "meaning": "level 5.25, 12m, cell: P"
+  },
+  "QaLvFiveQTwlWkObs": {
+   "value": "0",
+   "meaning": "level 5.25, 12m, weaker: found"
+  },
+  "QaLvFiveQTwlWkExp": {
+   "value": "0.1",
+   "meaning": "level 5.25, 12m, weaker: expected"
+  },
+  "QaLvFiveQTwlWkP": {
+   "value": "1.00",
+   "meaning": "level 5.25, 12m, weaker: P"
+  },
+  "QaLvFiveHLrgObs": {
+   "value": "3",
+   "meaning": "level 5.50, all, largest: found"
+  },
+  "QaLvFiveHLrgExp": {
+   "value": "1.7",
+   "meaning": "level 5.50, all, largest: expected"
+  },
+  "QaLvFiveHLrgP": {
+   "value": "0.25",
+   "meaning": "level 5.50, all, largest: P"
+  },
+  "QaLvFiveHCellObs": {
+   "value": "3",
+   "meaning": "level 5.50, all, cell: found"
+  },
+  "QaLvFiveHCellExp": {
+   "value": "1.7",
+   "meaning": "level 5.50, all, cell: expected"
+  },
+  "QaLvFiveHCellP": {
+   "value": "0.25",
+   "meaning": "level 5.50, all, cell: P"
+  },
+  "QaLvFiveHWkObs": {
+   "value": "0",
+   "meaning": "level 5.50, all, weaker: found"
+  },
+  "QaLvFiveHWkExp": {
+   "value": "0.3",
+   "meaning": "level 5.50, all, weaker: expected"
+  },
+  "QaLvFiveHWkP": {
+   "value": "1.00",
+   "meaning": "level 5.50, all, weaker: P"
+  },
+  "QaLvFiveHSevLrgObs": {
+   "value": "2",
+   "meaning": "level 5.50, 7m, largest: found"
+  },
+  "QaLvFiveHSevLrgExp": {
+   "value": "1.3",
+   "meaning": "level 5.50, 7m, largest: expected"
+  },
+  "QaLvFiveHSevLrgP": {
+   "value": "0.36",
+   "meaning": "level 5.50, 7m, largest: P"
+  },
+  "QaLvFiveHSevCellObs": {
+   "value": "2",
+   "meaning": "level 5.50, 7m, cell: found"
+  },
+  "QaLvFiveHSevCellExp": {
+   "value": "1.3",
+   "meaning": "level 5.50, 7m, cell: expected"
+  },
+  "QaLvFiveHSevCellP": {
+   "value": "0.36",
+   "meaning": "level 5.50, 7m, cell: P"
+  },
+  "QaLvFiveHSevWkObs": {
+   "value": "0",
+   "meaning": "level 5.50, 7m, weaker: found"
+  },
+  "QaLvFiveHSevWkExp": {
+   "value": "0.3",
+   "meaning": "level 5.50, 7m, weaker: expected"
+  },
+  "QaLvFiveHSevWkP": {
+   "value": "1.00",
+   "meaning": "level 5.50, 7m, weaker: P"
+  },
+  "QaLvFiveHTwlLrgObs": {
+   "value": "1",
+   "meaning": "level 5.50, 12m, largest: found"
+  },
+  "QaLvFiveHTwlLrgExp": {
+   "value": "0.5",
+   "meaning": "level 5.50, 12m, largest: expected"
+  },
+  "QaLvFiveHTwlLrgP": {
+   "value": "0.37",
+   "meaning": "level 5.50, 12m, largest: P"
+  },
+  "QaLvFiveHTwlCellObs": {
+   "value": "1",
+   "meaning": "level 5.50, 12m, cell: found"
+  },
+  "QaLvFiveHTwlCellExp": {
+   "value": "0.5",
+   "meaning": "level 5.50, 12m, cell: expected"
+  },
+  "QaLvFiveHTwlCellP": {
+   "value": "0.37",
+   "meaning": "level 5.50, 12m, cell: P"
+  },
+  "QaLvFiveHTwlWkObs": {
+   "value": "0",
+   "meaning": "level 5.50, 12m, weaker: found"
+  },
+  "QaLvFiveHTwlWkExp": {
+   "value": "0.0",
+   "meaning": "level 5.50, 12m, weaker: expected"
+  },
+  "QaLvFiveHTwlWkP": {
+   "value": "1.00",
+   "meaning": "level 5.50, 12m, weaker: P"
+  },
+  "QaLvSixLrgObs": {
+   "value": "0",
+   "meaning": "level 6.00, all, largest: found"
+  },
+  "QaLvSixLrgExp": {
+   "value": "0.3",
+   "meaning": "level 6.00, all, largest: expected"
+  },
+  "QaLvSixLrgP": {
+   "value": "1.00",
+   "meaning": "level 6.00, all, largest: P"
+  },
+  "QaLvSixCellObs": {
+   "value": "0",
+   "meaning": "level 6.00, all, cell: found"
+  },
+  "QaLvSixCellExp": {
+   "value": "0.3",
+   "meaning": "level 6.00, all, cell: expected"
+  },
+  "QaLvSixCellP": {
+   "value": "1.00",
+   "meaning": "level 6.00, all, cell: P"
+  },
+  "QaLvSixWkObs": {
+   "value": "0",
+   "meaning": "level 6.00, all, weaker: found"
+  },
+  "QaLvSixWkExp": {
+   "value": "0.2",
+   "meaning": "level 6.00, all, weaker: expected"
+  },
+  "QaLvSixWkP": {
+   "value": "1.00",
+   "meaning": "level 6.00, all, weaker: P"
+  },
+  "QaLvSixSevLrgObs": {
+   "value": "0",
+   "meaning": "level 6.00, 7m, largest: found"
+  },
+  "QaLvSixSevLrgExp": {
+   "value": "0.3",
+   "meaning": "level 6.00, 7m, largest: expected"
+  },
+  "QaLvSixSevLrgP": {
+   "value": "1.00",
+   "meaning": "level 6.00, 7m, largest: P"
+  },
+  "QaLvSixSevCellObs": {
+   "value": "0",
+   "meaning": "level 6.00, 7m, cell: found"
+  },
+  "QaLvSixSevCellExp": {
+   "value": "0.3",
+   "meaning": "level 6.00, 7m, cell: expected"
+  },
+  "QaLvSixSevCellP": {
+   "value": "1.00",
+   "meaning": "level 6.00, 7m, cell: P"
+  },
+  "QaLvSixSevWkObs": {
+   "value": "0",
+   "meaning": "level 6.00, 7m, weaker: found"
+  },
+  "QaLvSixSevWkExp": {
+   "value": "0.2",
+   "meaning": "level 6.00, 7m, weaker: expected"
+  },
+  "QaLvSixSevWkP": {
+   "value": "1.00",
+   "meaning": "level 6.00, 7m, weaker: P"
+  },
+  "QaLvSixTwlLrgObs": {
+   "value": "0",
+   "meaning": "level 6.00, 12m, largest: found"
+  },
+  "QaLvSixTwlLrgExp": {
+   "value": "0.0",
+   "meaning": "level 6.00, 12m, largest: expected"
+  },
+  "QaLvSixTwlLrgP": {
+   "value": "1.00",
+   "meaning": "level 6.00, 12m, largest: P"
+  },
+  "QaLvSixTwlCellObs": {
+   "value": "0",
+   "meaning": "level 6.00, 12m, cell: found"
+  },
+  "QaLvSixTwlCellExp": {
+   "value": "0.0",
+   "meaning": "level 6.00, 12m, cell: expected"
+  },
+  "QaLvSixTwlCellP": {
+   "value": "1.00",
+   "meaning": "level 6.00, 12m, cell: P"
+  },
+  "QaLvSixTwlWkObs": {
+   "value": "0",
+   "meaning": "level 6.00, 12m, weaker: found"
+  },
+  "QaLvSixTwlWkExp": {
+   "value": "0.0",
+   "meaning": "level 6.00, 12m, weaker: expected"
+  },
+  "QaLvSixTwlWkP": {
+   "value": "1.00",
+   "meaning": "level 6.00, 12m, weaker: P"
+  },
+  "QaLvSixCellExpLo": {
+   "value": "0.1",
+   "meaning": "level 6, every cell: expected, 90 per cent range low"
+  },
+  "QaLvSixCellExpHi": {
+   "value": "0.6",
+   "meaning": "... high"
+  },
+  "QaLvSixCellPgeOne": {
+   "value": "0.26",
+   "meaning": "level 6, every cell: chance of one or more"
+  }
+ },
+ "basis": {
+  "mode": "a",
+  "use": [
+   "as published",
+   "re-extracted"
+  ],
+  "windows": {
+   "as published": 1287,
+   "limit divided by response": 89,
+   "excluded (response < 0.5)": 263,
+   "re-extracted": 24
+  }
+ },
+ "n_windows": {
+  "class_a": 300,
+  "with_profiles": 295
+ },
+ "levels": {
+  "5.00": {
+   "level": 5.0,
+   "e_trig": 27.169921875,
+   "largest": {
+    "obs": 22,
+    "exp": 15.971407581357699,
+    "p": 0.0944011069025146
+   },
+   "cell": {
+    "obs": 28,
+    "exp": 16.493906078953852,
+    "p": 0.007558716103606784,
+    "exp_lo90": 14.973302849650317,
+    "exp_hi90": 18.080095262494197,
+    "p_ge1": 0.9999998959201891
+   },
+   "weaker": {
+    "obs": 6,
+    "exp": 1.397095895028529,
+    "exp_lo90": 0.9252328372611117,
+    "exp_hi90": 1.919062833034067,
+    "p": 0.003295,
+    "p_poisson": 0.004529406907949755,
+    "p_realised": 0.003295,
+    "n_win": 40,
+    "n_L": 18,
+    "nsim": 200000
+   },
+   "arrays": {
+    "7m": {
+     "largest": {
+      "obs": 16,
+      "exp": 10.780506745596021,
+      "p": 0.086808537684071
+     },
+     "cell": {
+      "obs": 21,
+      "exp": 11.324647370596022,
+      "p": 0.00788297493642703
+     },
+     "weaker": {
+      "obs": 5,
+      "exp": 1.1134834498872601,
+      "exp_lo90": 0.6246650585622068,
+      "exp_hi90": 1.6489438036916324,
+      "p": 0.00644,
+      "p_poisson": 0.00841791082089719,
+      "p_realised": 0.00644,
+      "n_win": 24,
+      "n_L": 8,
+      "nsim": 200000
+     }
+    },
+    "12m": {
+     "largest": {
+      "obs": 6,
+      "exp": 5.190900835761691,
+      "p": 0.417687707329768
+     },
+     "cell": {
+      "obs": 7,
+      "exp": 5.190900835761691,
+      "p": 0.26937667502399415
+     },
+     "weaker": {
+      "obs": 1,
+      "exp": 0.368071736733944,
+      "exp_lo90": 0.247839380366881,
+      "exp_hi90": 0.5341434690622731,
+      "p": 0.316195,
+      "p_poisson": 0.3053023153849198,
+      "p_realised": 0.316195,
+      "n_win": 16,
+      "n_L": 10,
+      "nsim": 200000
+     }
+    }
+   }
+  },
+  "5.25": {
+   "level": 5.25,
+   "e_trig": 10.03515625,
+   "largest": {
+    "obs": 8,
+    "exp": 5.2250762743982015,
+    "p": 0.1612297192182138
+   },
+   "cell": {
+    "obs": 8,
+    "exp": 5.2250762743982015,
+    "p": 0.1612297192182138,
+    "exp_lo90": 4.643950184366784,
+    "exp_hi90": 5.8484018271630305,
+    "p_ge1": 0.9942916933882219
+   },
+   "weaker": {
+    "obs": 0,
+    "exp": 0.43676267155313026,
+    "exp_lo90": 0.25712654026141074,
+    "exp_hi90": 0.655979764882597,
+    "p": 1.0,
+    "p_poisson": 1.0,
+    "p_realised": 1.0,
+    "n_win": 24,
+    "n_L": 16,
+    "nsim": 200000
+   },
+   "arrays": {
+    "7m": {
+     "largest": {
+      "obs": 5,
+      "exp": 3.6170426996870555,
+      "p": 0.2979548193315155
+     },
+     "cell": {
+      "obs": 5,
+      "exp": 3.6170426996870555,
+      "p": 0.2979548193315155
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.328635601963585,
+      "exp_lo90": 0.1565703901726498,
+      "exp_hi90": 0.5410594954570553,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 12,
+      "n_L": 7,
+      "nsim": 200000
+     }
+    },
+    "12m": {
+     "largest": {
+      "obs": 3,
+      "exp": 1.608033574711145,
+      "p": 0.21972341783550972
+     },
+     "cell": {
+      "obs": 3,
+      "exp": 1.608033574711145,
+      "p": 0.21972341783550972
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.10821758397072176,
+      "exp_lo90": 0.065873548577321,
+      "exp_hi90": 0.16950494566646124,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 12,
+      "n_L": 9,
+      "nsim": 200000
+     }
+    }
+   }
+  },
+  "5.50": {
+   "level": 5.5,
+   "e_trig": 4.001953125,
+   "largest": {
+    "obs": 3,
+    "exp": 1.7377077942313228,
+    "p": 0.2540544920851144
+   },
+   "cell": {
+    "obs": 3,
+    "exp": 1.7377077942313228,
+    "p": 0.2540544920851144,
+    "exp_lo90": 1.4291433969371758,
+    "exp_hi90": 2.127730966203799,
+    "p_ge1": 0.8204995543280683
+   },
+   "weaker": {
+    "obs": 0,
+    "exp": 0.2943351018678048,
+    "exp_lo90": 0.14777637998978768,
+    "exp_hi90": 0.48890172910275853,
+    "p": 1.0,
+    "p_poisson": 1.0,
+    "p_realised": 1.0,
+    "n_win": 18,
+    "n_L": 15,
+    "nsim": 200000
+   },
+   "arrays": {
+    "7m": {
+     "largest": {
+      "obs": 2,
+      "exp": 1.2735954261753863,
+      "p": 0.3621135867749668
+     },
+     "cell": {
+      "obs": 2,
+      "exp": 1.2735954261753863,
+      "p": 0.3621135867749668
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.2588798622961641,
+      "exp_lo90": 0.11396027040265035,
+      "exp_hi90": 0.4529053851560008,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 8,
+      "n_L": 6,
+      "nsim": 200000
+     }
+    },
+    "12m": {
+     "largest": {
+      "obs": 1,
+      "exp": 0.4641123680559376,
+      "p": 0.3701369251102741
+     },
+     "cell": {
+      "obs": 1,
+      "exp": 0.4641123680559376,
+      "p": 0.3701369251102741
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.03550923673806173,
+      "exp_lo90": 0.01837718596960712,
+      "exp_hi90": 0.05844748582023614,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 10,
+      "n_L": 9,
+      "nsim": 200000
+     }
+    }
+   }
+  },
+  "6.00": {
+   "level": 6.0,
+   "e_trig": 1.3828125,
+   "largest": {
+    "obs": 0,
+    "exp": 0.3109363034925334,
+    "p": 1.0
+   },
+   "cell": {
+    "obs": 0,
+    "exp": 0.3109363034925334,
+    "p": 1.0,
+    "exp_lo90": 0.11293021830310088,
+    "exp_hi90": 0.6230688151012259,
+    "p_ge1": 0.2584493121901488
+   },
+   "weaker": {
+    "obs": 0,
+    "exp": 0.19056322522116775,
+    "exp_lo90": 0.0773508977099511,
+    "exp_hi90": 0.35990762815704586,
+    "p": 1.0,
+    "p_poisson": 1.0,
+    "p_realised": 1.0,
+    "n_win": 10,
+    "n_L": 10,
+    "nsim": 200000
+   },
+   "arrays": {
+    "7m": {
+     "largest": {
+      "obs": 0,
+      "exp": 0.27539359254148943,
+      "p": 1.0
+     },
+     "cell": {
+      "obs": 0,
+      "exp": 0.27539359254148943,
+      "p": 1.0
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.1872019628684756,
+      "exp_lo90": 0.07355330993445906,
+      "exp_hi90": 0.35748898514396654,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 3,
+      "n_L": 3,
+      "nsim": 200000
+     }
+    },
+    "12m": {
+     "largest": {
+      "obs": 0,
+      "exp": 0.035542710951043825,
+      "p": 1.0
+     },
+     "cell": {
+      "obs": 0,
+      "exp": 0.035542710951043825,
+      "p": 1.0
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.003318647969628879,
+      "exp_lo90": 3.134591848465159e-05,
+      "exp_hi90": 0.008420653302523106,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 7,
+      "n_L": 7,
+      "nsim": 200000
+     }
+    }
+   }
+  }
+ }
+}

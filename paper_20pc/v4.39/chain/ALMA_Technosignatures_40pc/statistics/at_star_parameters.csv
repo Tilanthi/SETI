@@ -1,0 +1,12 @@
+parameter,value,meaning
+seed_comparison,3915,"seed of the near-trigger ratio intervals (+2, +3, +4 for all, 7 m, 12 m) and of the stellar-rate readings (+11; +13 with the 7 m factor near the phase centre)"
+n_boot_ratio,20000,block resamplings of the near-trigger ratio
+trigger,5,"the trigger, T"
+factor_7m_phase_centre,1.23,near-trigger star-to-control ratio measured at non-star positions near the phase centre of 7 m fields
+seed_weaker,3910,"seed of the weaker-cell simulations (+1 all crossing windows, +2 without the two line-primary windows with weaker cells, +3 unattributed-primary windows, +5 7 m, +6 12 m)"
+weaker_n_sim,1000000,simulations per weaker-cell reading
+weaker_chunk,20000,simulations drawn at a time (fixes the order of the draws)
+weaker_adjacent_channels,3,channels next to a line-primary largest cell in which a noise exceedance would merge with it
+repeat_star_quoted,HD14055,the star whose own repeat windows the article quotes (archive name)
+level_seed,3911,"seed of the weaker-cell simulations at the trigger levels (+10 per level; +1 7 m, +2 12 m)"
+level_n_sim,200000,simulations per weaker-cell reading at the trigger levels

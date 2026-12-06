@@ -6,6 +6,29 @@ Bump the **minor** number (1.00 → 1.01) for content edits/additions within
 the same broad draft stage; bump the **major** number (1.x → 2.00) once
 Paper II's actual results/discussion/conclusions sections are added.
 
+## v4.39 (2026-12-06)
+
+**Two referee reports on v4.38 (ChatGPT major, Claude minor) + extra instructions; new science added; a processing
+defect found and corrected.** 26 pp. Record build make_v437 RC 0 + gate_v437 ALL CHECKS PASS; reproduce.py 242/242.
+- **Extractor sign defect (found while adding new data):** the deposited extractor read each star's spectrum at the point
+  reflected through the phase centre. Corrected (sign-corrected pipeline deposited with an off-centre self-test);
+  windows re-extracted where disk allowed (ε Eri, LP 736-15, HIP 10679, 51 Eri, Lupus star), the rest used as extracted
+  (response ≥ 0.9), divided by the response (0.5–0.9) or excluded (< 0.5). The Lupus star's four crossings are not at
+  the star (gone at the true position; a 2016 block shows nothing).
+- **Results on the corrected basis:** 40 crossings at the stars (18 near lines, 22 unattributed) vs 16.0 expected
+  (P 0.094); every cell 28 vs 16.5; smallest of eight readings 0.0016 → Bonferroni 0.013; surplus just above the trigger,
+  mostly 7 m; a measured phase-centre excess (1.23×) reduces it (P 0.041) but does not remove it. Weaker-cell expectation
+  conditioned on the crossing windows (C1) and realised-count null (G4).
+- **Sensitivity:** 44 systems with limits (42 in medians): EIRP90 median 1.2e15 W; NEW clean-threshold upper limits
+  (nothing unexplained reaches T = 6): median 1.4e15 W; deepest ε Eri 3.8e13 W.
+- **New science:** transmitter prevalence < 14 % at 1e15 W (95 %); CWTFM; Wright haystack fraction; 36 stars compared
+  with centimetre limits; Earth Transit Zone / habitable-zone systems; first mm limits on α Cen A and B (coarse), Sirius A,
+  Vega, Fomalhaut (Hipparcos/orbit astrometry); archive refresh (nothing newer; repeat coverage per data set); 50 h
+  dedicated-programme forecast incl. the Wideband Sensitivity Upgrade.
+- **Referee items:** G1–G6, C1–C12 and extra A1–A6, B1–B4, C1x–C4x, D1–D7 (B: polarisation, jackknife, baseline-ratio
+  size test, phase-centre controls; ρ dropped as non-discriminating; LO1/image-sideband test; parallax windows; TRAPPIST-1 b
+  curvature 1.4 % loss; Mauersberger 16 stars; Enriquez/Price refs).
+
 ## v4.38 (2026-12-04)
 
 **Two referee reports on v4.37 (both major) and the author's merged plan (A1–A17, readability Part B).** 17 pp.

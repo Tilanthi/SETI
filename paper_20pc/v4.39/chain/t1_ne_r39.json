@@ -1,0 +1,77 @@
+{
+ "generated_by": "t1_ne_r39.py",
+ "round": 3913,
+ "macros": {
+  "QaNeffSevMed": {
+   "value": "50",
+   "meaning": "N_eff (annulus / synthesised beam), 7m windows: median"
+  },
+  "QaNeffSevLo": {
+   "value": "34",
+   "meaning": "7m: smallest"
+  },
+  "QaNeffSevHi": {
+   "value": "132",
+   "meaning": "7m: largest"
+  },
+  "QaNeffTwlMed": {
+   "value": "2341",
+   "meaning": "N_eff (annulus / synthesised beam), 12m windows: median"
+  },
+  "QaNeffTwlLo": {
+   "value": "489",
+   "meaning": "12m: smallest"
+  },
+  "QaNeffTwlHi": {
+   "value": "52134",
+   "meaning": "12m: largest"
+  },
+  "QaLeadExpEmp": {
+   "value": "0.39",
+   "meaning": "field leaders expected, exchangeability count (rankpairs_r28 route), D-SIGN windows"
+  },
+  "QaLeadPEmp": {
+   "value": "0.32",
+   "meaning": "P(>= 1 leader), exchangeability count, D-SIGN windows"
+  },
+  "QaLeadExpNeff": {
+   "value": "1.97",
+   "meaning": "field leaders expected with N_eff independent positions"
+  },
+  "QaLeadPNeff": {
+   "value": "0.86",
+   "meaning": "P(>= 1 leader) with N_eff"
+  },
+  "QaLeadExpIndep": {
+   "value": "0.23",
+   "meaning": "the same if the 512 positions were independent"
+  }
+ },
+ "n_eff": {
+  "7m": {
+   "n": 179,
+   "median": 49.80612057840844,
+   "lo": 34.25843793173565,
+   "hi": 132.46361586767085,
+   "p10": 41.00923745926477,
+   "p90": 100.41699836820435,
+   "e_eff": 1.9564576653054402,
+   "e_emp": 0.24155690774974928
+  },
+  "12m": {
+   "n": 121,
+   "median": 2341.107647043048,
+   "lo": 489.47562838248257,
+   "hi": 52133.725768986355,
+   "p10": 857.479099266745,
+   "p90": 5894.07072638517,
+   "e_eff": 0.010673844819666663,
+   "e_emp": 0.15003619732620077
+  }
+ },
+ "e_lead_empirical": 0.39159310507595074,
+ "e_lead_neff": 1.9671315101251061,
+ "p_lead_neff": 0.8601425389140929,
+ "e_lead_indep512": 0.23322347338217458,
+ "n_windows": 300
+}

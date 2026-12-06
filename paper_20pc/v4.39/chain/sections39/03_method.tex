@@ -1,0 +1,558 @@
+% sections39/03_method.tex -- v4.39 (round 39, writer W1). 3 Method. D1 definitions first (sec:definitions);
+% 3.1 search (C3 parallax, A4 N_eff, mosaic weighting); 3.2 sensitivity (G1 definition of the 90 per cent recovery
+% power; the upper limit at the clean threshold, T4 N1 = sec:cleanlimit; A5 curvature); 3.3 vetting (line check;
+% chance incl. the weaker-cell formula and algorithm, G4 + C1 from T1; visibility test C2/B3 from T2; repeat test
+% with the trigger-level bound, C1x; interference with LO1, C4; radar coarse-only, C4d); six assumptions (D4).
+% Every number must be a macro from numbers/*.tex (nohand gate).
+\section{Method}\label{sec:method}
+
+We stack each star's visibilities along trial drifts, calibrate the trigger with injected carriers, and test every
+crossing against line catalogues, chance, its visibility response and a
+repeat observation.
+
+\phantomsection\label{sec:definitions}%
+Some terms are used in one sense throughout. A \emph{cell} is one
+element of the channel$\times$drift grid at one sky position: the stacked
+signal-to-noise ratio for one start frequency and one trial drift. Cells
+above the trigger in neighbouring channels, at whatever drift, form one
+\emph{group}, and every count in this paper counts groups. In each
+spectral window, the largest group at the star is that window's
+\emph{crossing} (the \emph{primary} of Table~\ref{tab:sixcells}), so a
+window holds at most one. Any other group above the trigger in the same
+window is a \emph{weaker cell}. A crossing or weaker cell is
+\emph{attributed} if it lies close to a catalogued molecular line in the
+star's frame and \emph{unattributed} otherwise. An \emph{epoch} is an
+observing session separated from another by more than \EpSep{} day.
+
+\subsection{How the search works}\label{sec:search}
+
+For each star we add the visibilities along every allowed drift and keep any group that stands out
+from the same sum at empty positions in its field
+(Fig.~\ref{fig:schematic}).
+
+We extract a spectrum at the star's position, never from an image. For
+every integration and channel we phase the visibilities to that position
+and average them in total intensity. This gives the dirty-map value at the
+star: an amplitude, not a deconvolved flux density. A median along
+frequency in each integration removes the continuum, and every delivered
+channel is searched.
+
+The phase rotation must use the sign convention of ALMA's visibilities. In
+\XcDNWinNotPub{} windows, those of stars lying away from their phase centre,
+the stored spectra were extracted with the opposite sign convention, which
+samples the point reflected through the phase centre. For each of these windows we
+computed the response $R$ that a point source at the star gives at the
+reflected point: the dirty beam of the block, with natural weights, at
+twice the star's offset from the phase centre, from the baseline tracks of
+all its antennas over its scans on the field (no flags applied) and at the
+window's centre frequency. Such a beam is real, and $R$ is positive in
+every window we keep. A carrier on throughout the block sees this time
+average; across a window's band $R$ changes by at most
+\XfRespEdgePctMax{} per cent (for a Gaussian main lobe), and a carrier on for
+only part of the block would see the beam of those integrations alone. We re-extracted \XcDNWinReext{} of them, in \XcDNBlkReext{}
+blocks, at the star itself. Of the rest, \XcDNWinScaled{} windows with
+$\XbwRExcl\le R<\XbwRKeep$ keep their spectra, with every power divided by
+$R$, and their crossings are not counted; the \XcDNWinExcl{} windows with
+$R<\XbwRExcl$, in \XcDNBlkExcl{} blocks, are left out of every limit, count
+and comparison, at the star and at the controls alike. The other
+\XcDNWinPub{} windows have $R\ge\XbwRKeep$ and are used as extracted. The
+control positions of every window are placed around the point actually
+read, so each window's comparison with chance remains a fair test. As a
+result \XdPsNNoRead{} systems have no window read close enough to the star to
+give a limit; Table~\ref{tab:persys} names them. The data record \citep{SIdeposit} lists
+$R$ for every window.
+
+The position is propagated for proper motion to the median time of each
+block, and in most windows for parallax too. In \QeNWinNoPx{} windows
+(\QeNWinNoPxA{} of them fine-channel) the extraction used the star's
+barycentric position and so left out the annual parallax. For most of them the shift is a small fraction of the
+synthesised beam. It costs more than one per cent of the amplitude in
+\QeNWinPxGtOne{} windows (\QeNWinPxGtOneA{} fine-channel) and at most
+\PxaLossMaxPct{} per cent, and we divide each window's power by the
+amplitude it keeps (Table~\ref{tab:budget}). The largest loss in any
+system's best window, \QeBestPxBigPct{} per cent toward \QeBestPxBigName,
+enters no limit, because that system has none (\S\ref{sec:newepochs}). In the best windows of the systems with a limit the largest loss is \XdPsPxMaxPct{} per cent (\XdPsPxMaxName). No unattributed crossing or weaker cell lies in these
+windows; the only crossing in them is a carbon monoxide line toward
+$\beta$~Pic.
+
+A carrier from an accelerating transmitter drifts in frequency, so over a
+long observation its power spreads across many channels. We therefore
+\emph{de-drift} the data: for each trial drift rate we shift every
+integration's spectrum along that drift and add the integrations;
+Fig.~\ref{fig:event} shows a crossing before and after this shift. The
+search statistic at sky position $\mathbf{x}$ is the largest stacked
+signal-to-noise ratio among the cells,
+\begin{equation}
+T(\mathbf{x})=\max_{\dot\nu,\;\nu}\;
+\frac{\sum_{t} I\!\left(\mathbf{x},t,\nu+\dot\nu t\right)
+       \big/\sigma^{2}(t,\nu+\dot\nu t)}
+     {\left[\sum_{t}1\big/\sigma^{2}(t,\nu+\dot\nu t)\right]^{1/2}},
+\label{eq:stat}
+\end{equation}
+where $I$ is the spectrum in integration $t$ and channel $\nu$, $\dot\nu$
+the trial drift and $\sigma$ the noise; $T_\star$ is its value at the star.
+Time runs from the first integration, so a track is labelled by the
+frequency a carrier would have at the start of the block.
+
+We do not assume a distribution for $T$. We measure it instead at
+\NCtrl{} \emph{control positions} in every window, placed by a fixed random
+seed in an annulus around the star and read from the same visibilities
+through the same stack. The noise $\sigma$ of each integration and channel
+is the scatter across these positions. The positions are not all
+independent: the annulus spans about \QaNeffSevMed{} synthesised beams in
+a typical 7\,m window (\QaNeffSevLo--\QaNeffSevHi) but more than two
+thousand in a typical 12\,m window, so in 7\,m data each beam is sampled
+about ten times.
+
+In a mosaic, every pointing in which the star's primary-beam response
+reaches \BgFieldMinResp{} adds to the spectrum, weighted by the square of
+that response. The control positions are read in every pointing with the
+star's own weights, so their noise matches the star's. This pointing
+threshold is separate from the response cut of \S\ref{sec:stars}, which
+each window must pass. In practice no mosaic window enters the comparison
+with chance, because every one of them lies among the windows read too far
+from the star (\S\ref{sec:search}). A block can also record a single
+pointing as several field entries, one per group of scans. We read every
+entry that sees the star; reading only the entry whose centre lies nearest
+the star, which uses part of the block's time, is one of the alternative
+counts of Table~\ref{tab:chance} (\emph{nearest field}).
+
+The trigger is $T_\star\ge\StageNullTrig$, and the same grouping applies
+at the star and at the control positions. A weaker cell always lies away
+from its window's crossing, since one beside it would have joined its
+group. The trigger carries no tail probability of its own, because a
+window holds between \TuCellsLo{} and $\TuCellsHi$ cells; the control
+positions supply the chance rate instead (\S\ref{sec:vetting}).
+
+We set the drift range by an acceleration $a$, since $\dot\nu=\nu a/c$
+means the same physics in every band. The ceiling is about
+\AccelCeilMed\,m\,s$^{-2}$, roughly the acceleration of a transmitter
+orbiting a solar-type star at a few hundredths of an au, and
+\AccelCeilMax\,m\,s$^{-2}$ toward \AccelWideStar, the largest orbital
+acceleration of TRAPPIST-1\,b. Neighbouring trial tracks part by half a
+channel over the block, so no carrier ends more than \YbGridEndChan{} of a
+channel from the nearest trial. Each trial is a straight track
+(assumption~\ref{cav:drift}).
+
+The search runs on the sky frequencies ALMA delivered; the line check and
+the repeat test work in the star's frame, using radial velocities from
+SIMBAD \citep{SIMBAD2000}, zero where none is listed (as for the Lupus
+star), and that of \citet{Matra2017} for $\beta$~Pic.
+
+% Fig. N2 (S4 fig_n2_r38.py, round 3842 -> figures/search_schematic_r38.pdf). Coordinator R7: panels (a)+(e) only,
+% single column (the 61 Vir de-drift panels stay in Fig. 5). INTEGRATOR: check the panel letters after S4's change.
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/search_schematic_r38.pdf}
+\caption{How a crossing is found and judged. \emph{(a)}~We read the star
+(orange) and the \NCtrl{} control positions around it from the same
+visibilities. \emph{(b)}~What survives
+each test: \XcDCross{} crossings in the main sample, \XcDCrossUnattr{} of
+them not attributed to a catalogued line (\QaDLrgExp{}
+expected by chance). The next bar counts the \XbcDRepTestedMain{} unattributed
+crossings of the main sample with a separated session at their frequency;
+with the \CeNTailCrossWord{} toward HD~14055 from the blocks searched last,
+\S\ref{sec:repeat} tests \XbcDRepTested. None is found again at a fixed
+stellar-frame frequency. The visibility and interference tests run
+alongside. Figure~\ref{fig:event} shows the de-drifting of one crossing.}
+\label{fig:schematic}
+\end{figure}
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/event_crossings.pdf}
+\caption{\textbf{The unattributed crossing that leads its field, toward \EvAStar.} \emph{(a)}~The dynamic spectrum
+at the star, observed \EvADate, against the offset from the crossing's frequency as observed (\RqFreqSx\,GHz in the
+star's frame), with the best-fitting trial drift dashed: \EvADrift\,Hz\,s$^{-1}$ in the observatory frame, the frame
+of this panel (\LrFlDriftStar{} in the star's frame); \EvANInt{} integrations binned into \EvANBin{}, in units of
+each bin's noise. \emph{(b)}~The same rows shifted by that drift. \emph{(c)}~The de-drifted spectrum at the star
+(orange) and at the \RcNRetCtrl{} control positions whose spectra were kept (grey), the trigger dashed.
+\emph{(d)}~The same statistic at each of the \NCtrl{} control positions: the star (solid) against the highest
+control (dotted).}
+\label{fig:event}
+\end{figure*}
+
+\subsection{How sensitivity is measured}\label{sec:sensitivity}
+
+We measure sensitivity by experiment: we add synthetic carriers to the calibrated visibilities, run
+the unchanged pipeline, and find the power at which nine in ten are
+recovered (Fig.~\ref{fig:recovery}).
+
+We injected \YbInjNTrial{} carriers into \SensNInj{} carrier-search
+windows of blocks chosen at random, balanced by band and array, each with a
+random sub-channel phase and a random constant drift; any loss between
+trial drifts is therefore already in the result. A carrier counts as
+recovered if the statistic at the star reaches the trigger within
+\YbRecTolChanWord{} channels of its injected start frequency, at any trial
+drift. Noise alone meets that rule in a fraction $\YbDynNull$ of trials.
+
+This is a local test. It asks only whether the carrier's own part of the
+spectrum crosses the trigger. It does not ask whether the carrier would
+have become its window's crossing, which a stronger feature elsewhere in
+the window could have taken, nor whether it would have passed the vetting
+of \S\ref{sec:vetting}.
+
+The power at which nine carriers in ten are recovered in this sense, in a
+single epoch, is \emph{the 90\,per cent recovery power},
+$\mathrm{EIRP}_{90}$: the sensitivity of the trigger. It comes from a
+recovery curve pooled over the injected windows, so it describes the
+calibration rather than giving a detection probability for any one
+system. At the pooled
+power, single injected windows recover between \YbRecWinLo{} and
+\YbRecWinHi{} per cent of their carriers (Fig.~\ref{fig:recovery}). For a
+window with noise $\sigma$ in a channel of width $\Delta\nu$, at distance
+$d$,
+\begin{equation}
+\mathrm{EIRP}_{90}=\frac{\kappa\,\rho_N}{A\,\eta_{\rm px}\,\eta_{\rm smear}\,\eta_{\rm dec}}\;
+4\pi d^{2}\,\StageNullTrig\,\sigma\,\Delta\nu ,
+\label{eq:eirp}
+\end{equation}
+where $P_{\rm trig}=4\pi d^{2}\,\StageNullTrig\,\sigma\,\Delta\nu$ is the
+power that just reaches the trigger and $\sigma$ is the noise of the
+de-drifted spectrum at the star in one channel, in flux units.
+Table~\ref{tab:budget} lists the factors. The largest is the \emph{class
+factor} $\kappa$, the multiple of $P_{\rm trig}$ at which nine injected
+carriers in ten were recovered: part of a carrier's flux falls outside its
+peak channel, and that channel must clear the trigger by a margin among
+the many cells of a window.
+
+Of the \XdPsNLim{} systems with a limit, only \XdPsNInj{} had their
+best window injected and \XdPsNTransfer{} take $\kappa$ from similar
+windows; for the remaining \XdPsNExtrap{} the calibration is extrapolated
+(each marked in Table~\ref{tab:persys}; assumption~\ref{cav:transfer}). Each system's
+$\mathrm{EIRP}_{90}$ is therefore an estimate, and the median over systems
+is a median of estimates. The spread of single injected windows about
+$\kappa$ is the uncertainty of one window's power.
+
+The other factors correct for what the injections could not reproduce.
+The \emph{channel response} $\rho_N$ is the 90\,per cent recovery power
+with the window's own channel response (with any online averaging of $N$
+channels) divided by that with the simple three-channel profile injected;
+below one, it lowers the power. The primary-beam response $A$ corrects for
+the star's offset from the pointing centre. Carriers were injected out to
+\OffInjMaxArcsec\,arcsec from the pointing centre, close to the offset of
+the Lupus star, which lies farther from its pointing centre than any other
+star in the windows we use. The deepest block of $\epsilon$~Eri lies
+\XcEpsEriOffset\,arcsec off centre, beyond that offset. It was
+re-extracted at the star, and its limit, \XcDEpsEriW\,W, leans on the
+Gaussian beam model where the response is below \OffAcut, so the beam
+shape and the pointing error weigh more on it than on other limits
+(\emph{beam} in Table~\ref{tab:persys}).
+
+Injected carriers suffer no atmospheric phase noise; a real one would. We
+estimate the loss, $\eta_{\rm dec}=\exp(-\sigma_\phi^2/2)$, from the phase
+scatter ALMA records on each block's phase calibrator
+\citep[Eq.~3]{Richards2022}. Check sources, second quasars calibrated
+exactly like the target, kept between \YcCkRatioLo{} and \YcCkRatioHi{}
+times the predicted coherence, so the correction is an estimate that can
+err either way (assumption~\ref{cav:decor}); Tables~\ref{tab:budget}
+and~\ref{tab:persys} give its size.
+
+Every trial track is straight, but a transmitter on an orbiting planet
+follows a curve. Over one block the curve departs from the best straight
+track by less than a quarter of a channel for all but one of the
+\QeAfNPlanetA{} known planets of the \QeAfNHostA{} carrier-search systems
+that host them. The exception is TRAPPIST-1\,b, where the departure reaches
+\QeAfMaxChan{} of a channel. Injecting curved tracks into the TRAPPIST-1
+windows raises the power needed for nine recoveries in ten by only
+\QeAfLossPct{} per cent (\QeAfLossLoPct--\QeAfLossHiPct), and we apply no
+correction.
+
+\phantomsection\label{sec:cleanlimit}%
+\emph{From sensitivity to an upper limit.} The 90\,per cent recovery power
+says how loud a carrier must be to trip the trigger; it does not by itself
+say that no such carrier was there, because the trigger also fires on
+noise. The data allow a stronger statement. No unattributed crossing or
+weaker cell anywhere in the main sample reaches $T=\QgCleanT$; the
+largest, toward 61~Vir, is \QgTmaxUnatt. This holds also in the windows
+whose powers are divided by the response $R$, where the largest unattributed
+crossing is \XfScaledTMaxUn. A carrier strong enough to give
+$T\ge\QgCleanT$ would therefore have produced an unattributed group above
+anything we found, and there is none. We call the power at which
+nine injected carriers in ten reach $T\ge\QgCleanT$ the \emph{upper limit}
+for a window: a continuous carrier of that power, outside the line mask and
+within the band and drifts searched, would have been found with
+90\,per cent probability while ALMA observed. A system's upper limit is that
+of its best window and applies to that window's band and epoch; its other
+windows may be shallower. Like the 90\,per cent recovery power it comes
+from the pooled calibration, so one window's own chance of finding such a
+carrier may be somewhat higher or lower. We read it from the same
+injections, re-scored at the higher threshold; it is \QgKcleanRatio{}
+times the 90\,per cent recovery power (Table~\ref{tab:budget}).
+
+We chose the threshold after seeing the data, as the round number just
+above the largest unattributed value, the usual way to set a limit at the
+strongest event observed. Chance events at that level are not rare:
+over the windows compared with chance, the control positions predict
+\QaLvSixCellExp{} unattributed groups with $T\ge\QgCleanT$
+(Table~\ref{tab:levels}). The limit does not depend on that number, only on
+our having seen none.
+
+% Fig. N3 (S4 fig_n3_r38.py, round 3843 -> figures/recovery_curve_r38.pdf).
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/recovery_curve_r38.pdf}
+\caption{The fraction of injected carriers that reach the trigger in a
+single epoch, against their power in units of the 90\,per cent recovery
+power. Line, pooled over the \SensNInj{} injected windows: \YbRecHalf{} per
+cent at half that power, half at \YbPowFifty{} of it, and \YbRecOneHalf{} per
+cent at one and a half times it. Band, the spread of single windows; bar,
+each window's own recovery at the pooled 90\,per cent recovery power, from
+\YbRecWinLo{} to \YbRecWinHi{} per cent (assumption~\ref{cav:transfer}).}
+\label{fig:recovery}
+\end{figure}
+
+\begin{table*}
+\centering
+\footnotesize
+\caption{What sets the 90\,per cent recovery power (Eq.~\ref{eq:eirp}) and
+the upper limit, one line per term. Applied factors enter each window's
+power; uncertainties are not applied and give its range. The second column
+gives each term's effect on the power, as a factor or a percentage: $A$ and
+the $\eta$ terms of Eq.~\ref{eq:eirp} are the fractions of the amplitude
+kept, so they raise the power by $1/A$ and $1/\eta$.}
+\label{tab:budget}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.6\textwidth}@{}}
+\hline
+Term & Effect on the power & Basis \\
+\hline
+\emph{Applied factors} & & \\
+Class factor $\kappa$ & $\times\YeKappaA$ $\simeq\RpRespFac\times\RpMarginNinety$ &
+Peak-channel share $\times$ margin for nine in ten; \YbInjNTrial{} carriers in \SensNInj{} windows, transferred to \SensNTransfer{} similar windows \\
+Coarse windows & $\times\IjFacBNOne$ ($\times\IjFacBNTwo$) &
+Their own factor without (with) two-channel averaging; \SensNToneCoarse{} carriers in \SensNInjCoarse{} windows \\
+Channel response $\rho_N$ & $\times\YeRhoOneA$, $\times\FfRhoTwoA$, $\times\FfRhoFourA$ &
+Own channel response over the injected profile, for $N$ = one, two, four channels averaged \\
+Drift between trials & $\times\YbDynRatio\pm\YbDynRatioSig$ &
+Already inside $\kappa$; paired carriers on and between trial drifts \\
+Primary beam $A$ & up to $\times\NmBeamFacWorst$ &
+Gaussian, \RingPbCoef\,$\lambda/D$; within \YeBeamAgreePct{} per cent of the \textsc{casa} beam \citep{CASA2022} \\
+Decorrelation $\eta_{\rm dec}$ & median $+\XdPsDecMedPct$, up to $+\XdPsDecMaxPct$ per cent over the systems of the summaries &
+Calibrator phase scatter, measured in \YcNBlkMeas{} of \YcNBlkCat{} blocks; check sources $\times\YcCkRatioLo$--$\times\YcCkRatioHi$ below \YcCkFreqGHz\,GHz \\
+Parallax $\eta_{\rm px}$ & amplitude lost: up to \PxaLossMaxPct{} per cent &
+Of the \QeNWinNoPx{} windows extracted without parallax, \QeNWinPxLoss{} (\PxaNWinARet{} fine-channel) lose some amplitude and \QeNWinPxGtOne{} more than one per cent; applied as a factor \\
+Smearing $\eta_{\rm smear}$ & up to $\times\SmcFacWorst$ &
+Carrier drift within one integration \\
+\hline
+\emph{Uncertainties (not applied)} & & \\
+Calibration interval & $\times\SensFacLo$--$\times\SensFacHi$ &
+Of $\kappa$, all windows together: sampling error, flux scale \citep{ALMAPropGuide}, distance and visibility scale ($\pm\BudComb$ per cent); published continuum flux densities of AU~Mic reproduced to \PxJanRatio\,$\pm$\,\PxJanRatioErr, $\epsilon$~Eri \citep{Burton2022} to \PxEpsRatio\,$\pm$\,\PxEpsRatioErr \\
+Window to window & $\times\SensIndivFacLo$--$\times\SensIndivFacHi$ &
+Of one window: spread of injected windows; \XdPsNDisp{} systems, none measured for the \XdPsNExtrap{} extrapolated \\
+Pointing & up to $\pm\PtUncMaxPct$ per cent &
+Beam slope at the star $\times$ the \PtSigmaOff\,arcsec pointing accuracy \citep{ALMAHandbook} \\
+Orbital motion & up to \OmSysMovedMaxPct{} per cent &
+Of a system's limit, in multiple systems \\
+Curved drift & $+\QeAfLossPct$ per cent &
+TRAPPIST-1\,b only, the one known planet whose track bends by more than a quarter-channel in a block; curved tracks injected (\S\ref{sec:sensitivity}) \\
+\hline
+\emph{Upper limit} & & \\
+Clean threshold & $\times\QgKcleanRatio$ ($\times\QgKcleanRatioLo$--$\times\QgKcleanRatioHi$) &
+The same injected carriers read at $T\ge\QgCleanT$ instead of the trigger (\S\ref{sec:cleanlimit}) \\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsection{How crossings are vetted}\label{sec:vetting}
+
+A catalogued line, a count no larger than chance or a negative
+visibility response each argues against a carrier; only a return at the
+predicted frequency in a separate session could confirm one.
+
+\emph{Line check.} We compare each crossing with every transition of
+\FrNSpec{} species (hydrogen recombination lines, CO, $^{13}$CO,
+$\mathrm{C^{18}O}$, CN, CS, SO, SiO, HCN, HCO$^+$, H$_2$CO and
+[C\,\textsc{i}]) with an upper-level energy below \McEuMax\,K, from one
+Splatalogue query \citep{Splatalogue2007} of the CDMS and JPL catalogues
+\citep{Pickett1998,CDMS2005}. A crossing within
+$\pm\MaskHalfKms$\,km\,s$^{-1}$ of a listed transition in the star's frame
+is attributed; any other is unattributed. The window allows for gas
+orbiting beyond \EcKepRAu\,au and for errors in, or the absence of, a
+catalogued radial velocity. An attribution records a coincidence in
+frequency and identifies nothing by itself. This mask is the rule, applied identically at star and
+controls. An offset from a transition is
+$\Delta v=c(\nu-\nu_{\rm line})/\nu_{\rm line}$, with $\nu$ the crossing's
+frequency in the star's frame: positive means the crossing lies above the
+line in frequency, the opposite sign to a radio velocity. The mask removes
+\MkMaskAGHz\,GHz of the searched range, where the survey constrains
+nothing.
+
+\emph{Full-catalogue matches.} A match in the full CDMS/JPL catalogue counts
+only as a possible identification, and on its own it identifies nothing:
+with every species whose transitions have an upper-level energy below
+\ZbEuMax\,K and an Einstein coefficient above $10^{\ZbAijCut}$\,s$^{-1}$,
+every unattributed crossing we checked (toward 61~Vir and HD~14055, and the
+six weaker cells) has a catalogued transition within
+\ZbNearMax\,km\,s$^{-1}$. We call a species \emph{common} if it is a main
+isotopologue of at most six atoms with a published interstellar
+detection; even then, most of them have a transition within the mask's
+half-width.
+
+\emph{Comparison with chance.} For each window the expected number of
+unattributed crossings is the fraction of its control positions that reach
+the trigger, $p_w$, times the share $u_w$ of those the line check would not
+attribute; where a window has few control crossings, that share is pulled
+toward its average over all windows. Each window and control position counts once,
+by its largest group, and we compare observed and expected counts by
+resampling whole blocks. Other ways of counting, applied the same way at
+star and controls, are in Table~\ref{tab:chance}
+(assumption~\ref{cav:counting}).
+
+A weaker cell can appear only in
+a window that already holds a crossing, so we predict them over the
+\XcDCross{} star windows that do. In \XcDCrossAttr{} of these the crossing
+is attributed to a line, which the control positions never see; any
+unattributed group above the trigger there is noise the window would hold
+anyway. Its chance is the window's control trigger rate $p_w$, less the
+fraction $f_w$ of channels at and beside the line (a group there would
+have merged with it), times the share $u_w$ of control crossings the line check leaves
+unattributed (as in the adopted count), plus the extra groups that come with a control crossing.
+In a window whose crossing is unattributed, only those extra groups count.
+So
+\begin{equation}
+\bar N_{\rm weak}=\sum_{w\,\in\,\rm line} p_w\,(1-f_w)\left(u_w + x\right) + N_{\rm U}\,x ,
+\end{equation}
+where $N_{\rm U}$ is the number of windows with an unattributed
+crossing and $x$ is the number of unattributed weaker groups per control
+crossing (\QaCondCtrlK{} weaker groups in \QaCondCtrlN{} control
+crossings). Because this prediction is conditioned on the star windows that
+hold a crossing, lines included, the every-cell expectation of
+Table~\ref{tab:chance}, made in the same way at star and controls over all
+windows, is not the sum of the adopted and weaker-cell expectations.
+
+To find how often chance reaches the observed number, each of \QaNSim{}
+simulations does the following, holding the star windows fixed.
+\begin{enumerate}[leftmargin=*,itemsep=0pt,topsep=2pt]
+\item Draw the blocks with replacement, keeping the control crossings of a
+block together, and for each block one of a stored set of re-estimated
+trigger rates and unattributed shares of its windows, each drawn to allow
+for the finite number of control positions behind it.
+\item In each line window, place a noise group with probability
+$p_w(1-f_w)$; it is a weaker cell if it is unattributed, with probability
+$u_w$.
+\item Give each such line window, and each window with an unattributed
+crossing, the number of weaker cells of a control crossing picked at
+random from the drawn blocks.
+\item Add the counts; $P$ is the fraction of simulations whose total
+reaches the observed number.
+\end{enumerate}
+The comparison is thus made with whole numbers, and the crossings of one
+block stay together.
+
+\emph{Visibility test.} This asks whether a crossing's response lies at
+the star. We average the visibilities phased to the star along the crossing's own drift:
+in each baseline and integration we take the channel the drift track
+occupies, average the two polarisations, subtract a continuum measured in
+nearby channels on either side, and average the real parts with equal
+weight. The real part divided by its standard error, Re/$\sigma$, is the
+same sum as $T_\star$ (Eq.~\ref{eq:stat}) with different weights, a local
+continuum and a noise taken from the visibilities themselves. A crossing
+gives a \emph{positive visibility response} if the real part reaches
+$4\sigma$, the imaginary part stays below $3\sigma$, and the real part
+beats every control position and frequency (in a 7\,m window that means
+about \QaNeffSevMed{} independent beams). The test fixes the position rather
+than fitting one, so it confirms that the response lies at the star.
+
+It cannot tell a compact source from an extended one: a source of any size
+lowers Re/$\sigma$ and $T_\star$ by nearly the same factor. Injected
+Gaussian sources one synthesised beam wide give a median ratio
+$(\mathrm{Re}/\sigma)/T_\star$ of \QdRhoGaussOneMed, against
+\QdRhoPointMed{} for point sources. To judge size we instead split the
+baselines at their median length and compare the real part on the long
+baselines with that on the short ones. Injected point sources give a median
+ratio of \QdRPointMed, with a fifth percentile of \QdRPointPfive. Gaussian
+sources half a beam wide give \QdRGaussHalfMed,
+with \QdRGaussHalfFracBelow{} per cent below that fifth percentile; one
+beam wide, \QdRGaussOneMed{} and \QdRGaussOneFracBelow{} per cent; two
+beams wide, \QdRGaussTwoMed{} and \QdRGaussTwoFracBelow{} per cent. The
+split thus picks out a source a beam or more across, but not reliably one
+of half a beam. We also measure each crossing in each polarisation
+alone, in each half of its block and with each antenna left out in turn,
+and compare with injected point sources of the same strength.
+
+\emph{Repeat test.}\phantomsection\label{sec:repeatmethod} A real
+transmitter or line should be there again. A repeat counts only from a
+different epoch. We read the crossing's frequency (that of its track at
+the first integration), held fixed in the star's frame, at every
+integration of the repeat block. Over the separated
+blocks read, whose channels are at least \ZaTrkChanwMinKHz\,kHz wide and
+which last at most \ZaTrkDurMaxHours\,h, this track moves by at most
+\YaTrkSpanMax{} of a channel. The test therefore looks for a line-like
+emitter at rest in the star's frame; it says nothing about a carrier that
+has drifted elsewhere.
+
+The repeat blocks of a crossing combine by inverse variance into one
+reading, $T_{\rm rep}$, in units of the repeat noise $\sigma_{\rm rep}$.
+Any emitter still present is bounded to an amplitude
+$(T_{\rm rep}+\StageNullTrig)\,\sigma_{\rm rep}$; we call this a
+\emph{trigger-level bound}. With nothing present, $T_{\rm rep}$ scatters
+about zero with a standard deviation of \YaNullSd, so an emitter at the
+bound would have read \XbcRepMarginSig{} times that scatter above what we
+measured, a one-sided chance of order $10^{\XbcRepMarginTailExp}$. We state
+the bound in two ways. The main one compares it with the amplitude that
+would just have triggered the discovery, \StageNullTrig{} times the
+discovery noise: a bound below that amplitude excludes, at the repeat, any
+stationary emitter strong enough to have triggered the discovery. The second
+compares it with the measured discovery peak $S$, as the fraction
+$(T_{\rm rep}+\StageNullTrig)/T_{\rm pers}$ with
+$T_{\rm pers}=S/\sigma_{\rm rep}$; because $S$ is a noisy amplitude
+selected for reaching the trigger, this is a ratio to the measured peak,
+not to a true one. A separate \emph{depth test} injects stationary tones
+into the stored repeat spectra at the amplitude that would only just have
+triggered the discovery; a crossing is \emph{too shallow to test} where
+fewer than nine in ten are recovered.
+
+The \emph{pair test} asks whether one drift track within the searched
+range could join two crossings of the same star. It can rule a pair out;
+it cannot show that two crossings are one carrier.
+
+\emph{Interference.} An interferometer rejects most interference through
+its rapidly changing geometric phase. With no interference flags kept, we
+test only how the crossings are distributed. We look for crossings near
+telluric lines; at image-sideband frequencies, using the first
+local-oscillator frequency and sideband of every block with a crossing,
+read from the archive's copy of the block's receiver table; at a common
+intermediate frequency in different blocks; and at the same sky frequency
+toward different stars (\S\ref{sec:interference}). The
+\RadarLo--\RadarHi\,GHz cloud-radar band \citep{CloudSat2002,EarthCARE2023}
+lies below every fine-channel window, which start at \QeFineLoGHz\,GHz, so
+that check applies to the coarse windows only. These tests describe the
+population; they clear no single crossing.
+
+\phantomsection\label{sec:caveats}%
+\medskip
+\newlength{\cavboxw}%
+\setlength{\cavboxw}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}%
+\noindent\fbox{\begin{minipage}{\cavboxw}
+\small\textbf{Assumptions and caveats}, cited by number in later sections.
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item\label{cav:mask} The line mask was completed after the crossings had
+been examined (SO was added after a crossing on one of its lines); every
+comparison with chance is conditional on it.
+\item\label{cav:controls} The control positions are a fair model of the
+background at the star, except perhaps near the phase centre. In the
+7\,m blocks we tested (\QdBfourNblk{} of them), positions within one synthesised beam
+of the phase centre peak just below the trigger \QdBfourCenRatio{} times as
+often as the control annulus (\QdBfourCenLo--\QdBfourCenHi), and most stars
+sit there; in 7\,m windows the annulus also covers only some
+\QaNeffSevMed{} independent beams.
+\item\label{cav:counting} The counting rule and the choice of which
+field entries of a block are read (all that see the star, or only the
+nearest) were not registered in advance; Fig.~\ref{fig:forest} gives every way of counting we tried.
+\item\label{cav:drift} A drift constant through each block and a carrier
+on throughout. Known planets bend a track by less than a quarter of a
+channel in a block, except TRAPPIST-1\,b (\S\ref{sec:sensitivity}). If the
+emitting integrations contribute a fraction $f$ of the total
+inverse-variance weight on the correct track, the expected stacked
+amplitude falls by $f$; for $f$ of one tenth a carrier needs ten times its
+continuous power to give the same expected statistic. The recovery of
+intermittent carriers was not calibrated.
+\item\label{cav:decor} The decorrelation correction is an estimate, can err
+either way, and is untested above \YcCkFreqGHz\,GHz.
+\item\label{cav:transfer} Every power and upper limit reads a recovery
+curve pooled over the injected windows (\S\ref{sec:sensitivity}). Most are
+transferred from injected windows; for \XdPsNExtrap{} system the
+calibration is extrapolated.
+\end{enumerate}
+\end{minipage}\unskip}%
+\medskip
