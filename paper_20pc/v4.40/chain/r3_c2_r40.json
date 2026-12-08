@@ -1,0 +1,213 @@
+{
+ "generated_by": "r3_c2_r40.py",
+ "round": 4032,
+ "macros": {
+  "VcBrCross": {
+   "value": "2",
+   "meaning": "bright stars: crossings, one per window (all unattributed)"
+  },
+  "VcBrCrossWord": {
+   "value": "two",
+   "meaning": "... in words"
+  },
+  "VcBrWeak": {
+   "value": "63",
+   "meaning": "bright stars: weaker groups at the star in those windows"
+  },
+  "VcBrGroups": {
+   "value": "65",
+   "meaning": "bright stars: all groups at the star above the trigger"
+  },
+  "VcBrFieldWeak": {
+   "value": "62",
+   "meaning": "weaker groups in the window where most control positions cross too"
+  },
+  "VcLedgerRows": {
+   "value": "78",
+   "meaning": "crossings in the deposited ledger (crossings_by_data_set.csv)"
+  },
+  "VcLedgerMainNotStar": {
+   "value": "9",
+   "meaning": "main-sample crossings in the ledger not read at the star"
+  },
+  "VcTabOneSum": {
+   "value": "73",
+   "meaning": "sum of the crossings column of Table 1 (one crossing per window)"
+  },
+  "VcTabOneSumOld": {
+   "value": "136",
+   "meaning": "the same sum with the bright-star groups (as printed in v4.39)"
+  },
+  "VcHdLastA": {
+   "value": "Xd526",
+   "meaning": "HD 14055 crossing searched last: block 1 (short id)"
+  },
+  "VcHdLastB": {
+   "value": "X25c5e",
+   "meaning": "... block 2"
+  },
+  "VcHdRefA": {
+   "value": "X1663b",
+   "meaning": "HD 14055 crossing not exported: block 1 (short id)"
+  },
+  "VcHdRefB": {
+   "value": "X17039",
+   "meaning": "... block 2"
+  },
+  "VcVegaBestEb": {
+   "value": "X761",
+   "meaning": "Vega best fine window: block (short id)"
+  },
+  "VcVegaBestTmax": {
+   "value": "4.45",
+   "meaning": "Vega best fine window: largest statistic at the star"
+  },
+  "VcVegaBestCtrlMax": {
+   "value": "5.74",
+   "meaning": "... largest at the control positions"
+  },
+  "VcVegaUL": {
+   "value": "8.4\\times10^{14}",
+   "meaning": "Vega upper limit (W) from its best fine window, at T >= 6"
+  },
+  "VcVegaXEb": {
+   "value": "Xddd",
+   "meaning": "block whose fine window holds the T = 5.67 crossing (short id)"
+  },
+  "VcVegaFineN": {
+   "value": "12",
+   "meaning": "Vega fine windows"
+  },
+  "VcVegaFineMaxT": {
+   "value": "5.67",
+   "meaning": "largest statistic at Vega in any fine window"
+  }
+ },
+ "bright": {
+  "windows_with_groups": [
+   {
+    "star": "Vega",
+    "eb": "A002_Xb6d0c2_Xddd",
+    "f_lo": 229.62870336312463,
+    "f_hi": 231.46903539437463,
+    "cls": "A",
+    "T_star": 5.667535781860352,
+    "T_ctrl_max": 6.110917091369629,
+    "n_ctrl_ge5": 40,
+    "groups": 2
+   },
+   {
+    "star": "Vega",
+    "eb": "A002_Xb825df_X5c1f",
+    "f_lo": 216.95962551248482,
+    "f_hi": 215.24087551248482,
+    "cls": "B",
+    "T_star": 10.551751136779785,
+    "T_ctrl_max": 16.37156105041504,
+    "n_ctrl_ge5": 510,
+    "groups": 63
+   }
+  ],
+  "crossings": 2,
+  "weaker_groups": 63,
+  "groups": 65
+ },
+ "field_major": [
+  "A002_Xb825df_X5c1f"
+ ],
+ "field_5pc": [
+  "A002_Xb6d0c2_Xddd",
+  "A002_Xb825df_X5c1f"
+ ],
+ "hd14055": [
+  {
+   "block": "A002_X1190de8_Xd526",
+   "data_set": "searched last",
+   "nu_topo_GHz": 344.467647,
+   "T": 5.0061,
+   "attributed": false
+  },
+  {
+   "block": "A002_X11adad7_X25c5e",
+   "data_set": "searched last",
+   "nu_topo_GHz": 345.456382,
+   "T": 5.4477,
+   "attributed": false
+  },
+  {
+   "block": "A002_X117d38c_X1663b",
+   "data_set": "not exported (refresh)",
+   "nu_topo_GHz": 331.10457411215344,
+   "T": null,
+   "R": 0.991930843002902,
+   "attributed": false
+  },
+  {
+   "block": "A002_X117d38c_X17039",
+   "data_set": "not exported (refresh)",
+   "nu_topo_GHz": 344.9744484329926,
+   "T": null,
+   "R": 0.9811547066516529,
+   "attributed": false
+  }
+ ],
+ "ledger": {
+  "rows": 78,
+  "by_set": {
+   "main sample": 54,
+   "searched last": 2,
+   "reserved": 6,
+   "later archival": 10,
+   "control beyond 40 pc": 6
+  },
+  "main_at_star": 45,
+  "main_at_star_unattributed": 24,
+  "main_not_at_star": 9,
+  "table1_sum_old": 136,
+  "table1_sum_new": 73,
+  "reconcile_new": "73 = 78 (ledger) - 9 (main sample, not read at the star) + 2 (bright-star crossings) + 2 (refresh)"
+ },
+ "table1_crossings_old": {
+  "main": 45,
+  "reserved": 6,
+  "later": 10,
+  "last": 2,
+  "control": 6,
+  "bright": 65,
+  "refresh": 2
+ },
+ "table1_crossings_new": {
+  "main": 45,
+  "reserved": 6,
+  "later": 10,
+  "last": 2,
+  "control": 6,
+  "bright": 2,
+  "refresh": 2
+ },
+ "vega": {
+  "best_eb": "A002_Xb83979_X761",
+  "best_band": [
+   229.62540511880923,
+   231.46573715005923
+  ],
+  "best_T_star_max": 4.445477485656738,
+  "groups_ge5_at_star": 0,
+  "groups_ge6_at_star": 0,
+  "best_eirp90": 717477798982703.6,
+  "best_ul": 837664289238175.5,
+  "ul_over_eirp90": 1.167512486694197,
+  "best_ctrl_ge5": 37,
+  "best_T_ctrl_max": 5.741413593292236,
+  "x567_eb": "A002_Xb6d0c2_Xddd",
+  "x567_band": [
+   229.62870336312463,
+   231.46903539437463
+  ],
+  "x567_groups": 2,
+  "x567_same_as_best": false,
+  "n_fine": 12,
+  "n_fine_with_group": 1,
+  "fine_max_T": 5.667535781860352
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "generated_by": "r3_fu_r40.py",
+ "round": 4037,
+ "macros": {
+  "VcVegaTmax": {
+   "value": "10.55",
+   "meaning": "Vega: largest statistic at the star (Table 11)"
+  },
+  "VcVegaTmaxEb": {
+   "value": "X5c1f",
+   "meaning": "... block holding it (short id)"
+  },
+  "VcVegaTmaxLo": {
+   "value": "215.2",
+   "meaning": "... its window, lower edge (GHz)"
+  },
+  "VcVegaTmaxHi": {
+   "value": "217.0",
+   "meaning": "... upper edge (GHz)"
+  },
+  "VcVegaTmaxCtrl": {
+   "value": "510",
+   "meaning": "... control positions of that window reaching the trigger"
+  },
+  "VcVegaTmaxNCtrl": {
+   "value": "512",
+   "meaning": "... control positions read"
+  },
+  "VcVegaTmaxCtrlMax": {
+   "value": "16.37",
+   "meaning": "... largest statistic at those control positions"
+  },
+  "VcBlkScopeInRefresh": {
+   "value": "627",
+   "meaning": "original-scope blocks the refresh query returns"
+  },
+  "VcBlkProcOutScope": {
+   "value": "5",
+   "meaning": "blocks processed although the original query did not expose them; the refresh returns them"
+  },
+  "VcBlkScopeGone": {
+   "value": "29",
+   "meaning": "original-scope blocks the archive no longer lists as raw data of their observing unit (none searched)"
+  },
+  "VcBlkGoneInNever": {
+   "value": "29",
+   "meaning": "unlisted scope blocks that are among the blocks never searched"
+  },
+  "VcBlkScopeGoneNOus": {
+   "value": "19",
+   "meaning": "... in this many observing units (member OUS)"
+  },
+  "VcInjNBest": {
+   "value": "41",
+   "meaning": "best-window campaigns of 4000 carriers: the best window of every system that had a limit before the per-window injections"
+  },
+  "VcInjNStill": {
+   "value": "33",
+   "meaning": "... of which still the best window"
+  },
+  "VcInjNReRank": {
+   "value": "8",
+   "meaning": "systems whose best window changed with the per-window limits"
+  },
+  "VcInjNDropped": {
+   "value": "0",
+   "meaning": "systems with a campaign that now have no limit (best windows read only away from the star)"
+  },
+  "VcInjNDroppedWord": {
+   "value": "no",
+   "meaning": "... in words"
+  },
+  "VcInjNNew": {
+   "value": "3",
+   "meaning": "systems newly given a limit by the re-extractions (their windows had 1500 carriers)"
+  },
+  "VcInjNNewWord": {
+   "value": "three",
+   "meaning": "... in words"
+  }
+ },
+ "vega": {
+  "eb": "A002_Xb825df_X5c1f",
+  "f_lo": 215.24087551248482,
+  "f_hi": 216.95962551248482,
+  "cls": "B",
+  "array": "7m",
+  "T_star": 10.551751136779785,
+  "T_ctrl_max": 16.37156105041504,
+  "n_ctrl": 512,
+  "n_ctrl_ge5": 510,
+  "groups": 63
+ },
+ "blocks": {
+  "scope": 656,
+  "returned": 627,
+  "not_returned": [
+   "A002_X105a705_X155c9",
+   "A002_X1060df2_X444",
+   "A002_X106b646_X842",
+   "A002_X1083d3b_X2669",
+   "A002_X10b22d7_X42cc",
+   "A002_X118e69f_X10e12",
+   "A002_X11e10bc_X23333",
+   "A002_X5caed2_X1c9",
+   "A002_X5e5753_X1be",
+   "A002_X7b3156_X3b4",
+   "A002_X7b3156_X5e3",
+   "A002_X7b3156_X812",
+   "A002_X7b3156_Xa41",
+   "A002_X826a79_Xfc1",
+   "A002_X899169_X1517",
+   "A002_Xb903d6_X8089",
+   "A002_Xba839d_X1db1",
+   "A002_Xbd27fa_X1ed5",
+   "A002_Xbde844_X5bb9",
+   "A002_Xc7a409_X6056",
+   "A002_Xc89480_Xa193",
+   "A002_Xc8d560_Xd7da",
+   "A002_Xc94c38_X226d",
+   "A002_Xc99ad7_X66c1",
+   "A002_Xd12f5c_X43e7",
+   "A002_Xd2b681_X132d5",
+   "A002_Xd37ad3_X5d04",
+   "A002_Xdaef5a_X158b7",
+   "A002_Xdb6217_X4f0"
+  ],
+  "processed_outside": [
+   "A002_X107fa96_X1300f",
+   "A002_X11d9ce7_X5257",
+   "A002_X99c183_X4f1e",
+   "A002_Xbb9cd7_X40d5",
+   "A002_Xbf792a_X26ec"
+  ],
+  "n_mous_not_returned": 19
+ },
+ "campaigns": {
+  "n": 41,
+  "n_other": 364,
+  "still_best": 33,
+  "reranked": 8,
+  "dropped": [],
+  "total": 710000
+ }
+}

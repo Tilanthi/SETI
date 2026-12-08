@@ -6,6 +6,33 @@ Bump the **minor** number (1.00 → 1.01) for content edits/additions within
 the same broad draft stage; bump the **major** number (1.x → 2.00) once
 Paper II's actual results/discussion/conclusions sections are added.
 
+## v4.40 (2026-12-08)
+
+**Two referee reports on v4.39 (ChatGPT major, Claude minor-to-moderate) + the remaining v4.39 work items.** 29 pp.
+Record build make RC 0 + gate ALL CHECKS PASS; reproduce.py 252/252.
+- **Per-window upper limits (G1, G6):** 710,000 carriers injected into the stored spectra of every Class A window and
+  scored with the survey's grouping and line mask at T ≥ 6; each system's limit is measured in its own best window (dyn/vis
+  calibration 1.01). 44 systems with limits (42 in summaries): median UL 1.4e15 W, 19 ≤ 1e15 W, 39 ≤ 1e16 W; deepest
+  ε Eri 4.2e13 W. Coarse windows likewise (α Cen A/B UL 1.5/1.6e13 W; Proxima 7.8e13; Barnard 2.8e14; Wolf 359 2.9e14).
+- **Prevalence (G3):** explicit uniform-frequency model, repeat epochs combined: < 15 % at 1e15 W, 8.0 % at 1e16 W
+  (floor 6.9 %).
+- **Surplus (G4, G5, C1):** phase-centre scaling applied to all eight counts with the ratio resampled: smallest P × 8 =
+  0.12; with the above-trigger ratio from star-free fields, 0.18 — not significant. New direct test: 45 star-free 7 m
+  fields show the phase-centre excess above the trigger too (1.58, 95 % 0.93–2.43).
+- **Re-extraction at the true star position:** 123 windows in 29 blocks (both arrays validated; injected sources
+  recovered); remaining sign-affected windows excluded (no division by a modelled response; G7/C14). Two new unattributed
+  crossings at the stars (HR 1010, AU Mic). Early-cycle frames checked (AU Mic X319 barycentric); fallback division and
+  flag elsewhere (C4).
+- **Systematics (C3):** continuum vs published fluxes for 8 stars, median 0.99 (no rescaling); α Cen Band 6 shortfall
+  traced to antenna phase errors in the delivered calibration (self-calibration recovers 0.95); decorrelation row in the
+  error budget.
+- Frame and acceleration (G8: TOPO, observer ≤ 0.037 m s^-2, TRAPPIST-1 b not fully covered); G2, G9 wording; C2 counts
+  (bright stars 2 crossings + 63 groups; HD 14055 four crossings; ledger); Vega UL 9.4e14 W; C5–C13; data record with
+  injection records, seeds, rules, mask; validation statement updated. DOI: to be inserted when the Zenodo record is
+  released (not invented).
+- Not done: 88 queued blocks (58 with left-out windows, 24 bright-star incl. Fomalhaut/β Leo/MCC 124 fine, 6 early) —
+  time, disk and hyd-astra host limits; α Cen Band 9 self-calibration.
+
 ## v4.39 (2026-12-06)
 
 **Two referee reports on v4.38 (ChatGPT major, Claude minor) + extra instructions; new science added; a processing

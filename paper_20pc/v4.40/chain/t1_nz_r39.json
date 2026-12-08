@@ -1,0 +1,297 @@
+{
+ "generated_by": "t1_nz_r39.py",
+ "round": 3912,
+ "macros": {
+  "QaNzNWin": {
+   "value": "24",
+   "meaning": "windows with an unattributed crossing or weaker cell"
+  },
+  "QaNzBroadRate": {
+   "value": "2",
+   "meaning": "of them with the star's 4<=T<5 rate above its controls at 95 per cent"
+  },
+  "QaNzBroadSd": {
+   "value": "4",
+   "meaning": "of them with the star's s.d. of T above its controls at 95 per cent"
+  },
+  "QaNzBroadEither": {
+   "value": "4",
+   "meaning": "either"
+  },
+  "QaNzBroadExp": {
+   "value": "1.2",
+   "meaning": "expected by chance at 95 per cent (each test)"
+  },
+  "QaNzSdExp": {
+   "value": "1.2",
+   "meaning": "windows expected by chance to pass the s.d. test (star s.d. above its controls at 95 per cent)"
+  },
+  "QaNzRateExp": {
+   "value": "1.2",
+   "meaning": "windows expected by chance to pass the rate test (4<=T<5 rate above its controls at 95 per cent)"
+  },
+  "QaNzCritPct": {
+   "value": "95",
+   "meaning": "the one-sided level of both window tests (per cent)"
+  },
+  "QaNzRateRatio": {
+   "value": "1.15",
+   "meaning": "pooled star-to-control 4<=T<5 rate ratio in these windows"
+  },
+  "QaNzSdRatio": {
+   "value": "1.012",
+   "meaning": "median star-to-control s.d. ratio in these windows"
+  },
+  "QaNzSevNWin": {
+   "value": "17",
+   "meaning": "7m: windows"
+  },
+  "QaNzSevBroadRate": {
+   "value": "2",
+   "meaning": "7m: rate-broadened at 95 per cent"
+  },
+  "QaNzSevBroadSd": {
+   "value": "4",
+   "meaning": "7m: s.d.-broadened at 95 per cent"
+  },
+  "QaNzSevRateRatio": {
+   "value": "1.23",
+   "meaning": "7m: pooled 4<=T<5 rate ratio"
+  },
+  "QaNzTwlNWin": {
+   "value": "7",
+   "meaning": "12m: windows"
+  },
+  "QaNzTwlBroadRate": {
+   "value": "0",
+   "meaning": "12m: rate-broadened at 95 per cent"
+  },
+  "QaNzTwlBroadSd": {
+   "value": "0",
+   "meaning": "12m: s.d.-broadened at 95 per cent"
+  },
+  "QaNzTwlRateRatio": {
+   "value": "0.96",
+   "meaning": "12m: pooled 4<=T<5 rate ratio"
+  },
+  "QaCondStarK": {
+   "value": "4",
+   "meaning": "unattributed-crossing windows with an unattributed weaker group"
+  },
+  "QaCondStarN": {
+   "value": "24",
+   "meaning": "unattributed-crossing windows (stored + read again at the star)"
+  },
+  "QaCondStarNReread": {
+   "value": "2",
+   "meaning": "... of them read again at the star"
+  },
+  "QaCondCtrlK": {
+   "value": "4",
+   "meaning": "control exceedances with an unattributed weaker group"
+  },
+  "QaCondCtrlN": {
+   "value": "232",
+   "meaning": "control exceedances"
+  },
+  "QaCondP": {
+   "value": "0.0033",
+   "meaning": "Fisher one-sided P, star share higher"
+  },
+  "QaCondExp": {
+   "value": "0.4",
+   "meaning": "windows expected to hold a second unattributed group at the control share (r39-I, Table 5 row)"
+  },
+  "QaCondSevP": {
+   "value": "0.0048",
+   "meaning": "7 m only"
+  }
+ },
+ "q95": {
+  "7m": {
+   "r": 2.8685562675514023,
+   "s": 3.1138563578192606
+  },
+  "12m": {
+   "r": 2.7529125390870828,
+   "s": 3.021260319529609
+  }
+ },
+ "loo_false_positive": {
+  "7m": [
+   0.050149700598802395,
+   0.050149700598802395
+  ],
+  "12m": [
+   0.05088495575221239,
+   0.05088495575221239
+  ]
+ },
+ "summary": {
+  "selected": {
+   "n": 24,
+   "broad_rate": 2,
+   "broad_sd": 4,
+   "broad_either": 4,
+   "p_rate": 0.33918273439119817,
+   "p_sd": 0.029782496908445998,
+   "pooled_rate_ratio": 1.1489456607905368,
+   "median_rate_ratio": 1.07842551031953,
+   "median_sd_ratio": 1.011536667248632
+  },
+  "selected_7m": {
+   "n": 17,
+   "broad_rate": 2,
+   "broad_sd": 4,
+   "broad_either": 4,
+   "p_rate": 0.2077719964268216,
+   "p_sd": 0.008800604947685557,
+   "pooled_rate_ratio": 1.2268621099204748,
+   "median_rate_ratio": 1.1495619047619048,
+   "median_sd_ratio": 1.0150862651933532
+  },
+  "selected_12m": {
+   "n": 7,
+   "broad_rate": 0,
+   "broad_sd": 0,
+   "broad_either": 0,
+   "p_rate": 1.0,
+   "p_sd": 1.0,
+   "pooled_rate_ratio": 0.9618669032053953,
+   "median_rate_ratio": 1.05451878007236,
+   "median_sd_ratio": 1.0005805198899393
+  },
+  "weaker_windows": {
+   "n": 6,
+   "broad_rate": 1,
+   "broad_sd": 1,
+   "broad_either": 1,
+   "p_rate": 0.264908109375,
+   "p_sd": 0.264908109375,
+   "pooled_rate_ratio": 1.2705391878760053,
+   "median_rate_ratio": 0.9669918306711853,
+   "median_sd_ratio": 1.0033364500798418
+  },
+  "all_windows": {
+   "n": 280,
+   "broad_rate": 26,
+   "broad_sd": 20,
+   "broad_either": 39,
+   "p_rate": 0.0019884519797589797,
+   "p_sd": 0.07130136974256278,
+   "pooled_rate_ratio": 1.1245984622573657,
+   "median_rate_ratio": 1.066006413884173,
+   "median_sd_ratio": 1.0040627975657825
+  },
+  "all_7m": {
+   "n": 167,
+   "broad_rate": 15,
+   "broad_sd": 17,
+   "broad_either": 27,
+   "p_rate": 0.020950324735619613,
+   "p_sd": 0.004447706316935705,
+   "pooled_rate_ratio": 1.1439969023592507,
+   "median_rate_ratio": 1.0909090909090908,
+   "median_sd_ratio": 1.006634920907596
+  },
+  "all_12m": {
+   "n": 113,
+   "broad_rate": 11,
+   "broad_sd": 3,
+   "broad_either": 12,
+   "p_rate": 0.026299371273521034,
+   "p_sd": 0.9256097697482514,
+   "pooled_rate_ratio": 1.0988888727756683,
+   "median_rate_ratio": 0.9142857142857144,
+   "median_sd_ratio": 1.0005805198899393
+  }
+ },
+ "cond": {
+  "star_n": 24,
+  "star_k": 4,
+  "ctrl_n": 232,
+  "ctrl_k": 4,
+  "p": 0.003272812503953282,
+  "star_any2": 4,
+  "ctrl_any2": 19,
+  "p_any2": 0.1547909001897747,
+  "star_n_7m": 17,
+  "star_k_7m": 4,
+  "ctrl_n_7m": 143,
+  "ctrl_k_7m": 4,
+  "p_7m": 0.004803300527628309,
+  "star_n_12m": 7,
+  "star_k_12m": 0,
+  "ctrl_n_12m": 89,
+  "ctrl_k_12m": 0,
+  "p_12m": 1.0
+ },
+ "weaker_windows": [
+  [
+   "61 Vir",
+   "_X82f",
+   "7m",
+   "U",
+   1,
+   2.24,
+   1.038,
+   true,
+   true
+  ],
+  [
+   "HD 10647",
+   "Xaf70",
+   "7m",
+   "U",
+   1,
+   0.88,
+   0.963,
+   false,
+   false
+  ],
+  [
+   "bet Pic",
+   "X32f1",
+   "12m",
+   "L",
+   1,
+   1.05,
+   1.01,
+   false,
+   false
+  ],
+  [
+   "HD161868",
+   "10ca8",
+   "7m",
+   "L",
+   1,
+   0.82,
+   0.985,
+   false,
+   false
+  ],
+  [
+   "HD14055",
+   "_Xd46",
+   "7m",
+   "U",
+   1,
+   1.64,
+   1.022,
+   false,
+   false
+  ],
+  [
+   "HD14055",
+   "X3835",
+   "7m",
+   "U",
+   1,
+   0.8,
+   0.997,
+   false,
+   false
+  ]
+ ]
+}

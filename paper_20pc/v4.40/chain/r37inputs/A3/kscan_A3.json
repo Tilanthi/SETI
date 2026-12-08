@@ -1,0 +1,69 @@
+{
+ "_doc": "r37-A3: robustness of the headline summaries to the decorrelation metric.\nEvery system's adopted correction (1+o) = exp(sigma^2/2) is re-evaluated with\nsigma -> k*sigma, i.e. (1+o)^(k^2), on its v4.36 best window (eps Eri imputed\nas in epseri_A3.json; old-format QA0 blocks measured).  k=0 is 'no correction'.\nk range motivated by the check sources (sigma_eff/sigma_QA0 0.56-1.71 below\n600 GHz excluding the 4 lowest-sigma blocks dominated by non-phase losses).\nusage: kscan_A3.py <chain> <recompute_A3.json> <out json>",
+ "scan": [
+  {
+   "k": 0,
+   "median57": 1245100000000000.0,
+   "n_1e15_57": 25,
+   "median51": 1132000000000000.0,
+   "n_1e15_51": 25,
+   "deepest": 37211000000000.0
+  },
+  {
+   "k": 0.5,
+   "median57": 1262050699331249.2,
+   "n_1e15_57": 25,
+   "median51": 1136967210115691.5,
+   "n_1e15_51": 25,
+   "deepest": 37406256107929.14
+  },
+  {
+   "k": 0.75,
+   "median57": 1283563954798202.2,
+   "n_1e15_57": 25,
+   "median51": 1143206884713655.2,
+   "n_1e15_51": 25,
+   "deepest": 37651767661459.56
+  },
+  {
+   "k": 1.0,
+   "median57": 1296900000000000.2,
+   "n_1e15_57": 25,
+   "median51": 1152000000000000.0,
+   "n_1e15_51": 25,
+   "deepest": 37998193331858.305
+  },
+  {
+   "k": 1.25,
+   "median57": 1312280870334927.2,
+   "n_1e15_57": 25,
+   "median51": 1163404886210363.0,
+   "n_1e15_51": 25,
+   "deepest": 38448285369550.7
+  },
+  {
+   "k": 1.5,
+   "median57": 1331327650076998.0,
+   "n_1e15_57": 24,
+   "median51": 1177497637326423.2,
+   "n_1e15_51": 24,
+   "deepest": 39005644345010.02
+  },
+  {
+   "k": 1.71,
+   "median57": 1350271585497677.0,
+   "n_1e15_57": 23,
+   "median51": 1191481447049232.0,
+   "n_1e15_51": 23,
+   "deepest": 39559984124882.57
+  },
+  {
+   "k": 2.0,
+   "median57": 1484676699598532.2,
+   "n_1e15_57": 22,
+   "median51": 1254902806831750.5,
+   "n_1e15_51": 22,
+   "deepest": 40461107711666.76
+  }
+ ]
+}

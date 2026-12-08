@@ -1,0 +1,17 @@
+# r40 SLOT R2 BEGIN  (r40-R2, referee G1+G6+G3: per-window injection-recovery at T>=6 in the stored dynamic spectra of every Class A window; per-window/per-system upper limits with each window's own calibration, re-ranked best windows, prevalence with repeat epochs combined at a common stellar-frame frequency; frozen hand-off r40inputs/R2/ made on hyd-astra by referee_r40/code/R2/run_all.sh)
+python3 r2_r40.py                  > /dev/null   # -> survey_numbers_round4020.tex (\Vb), tab_r2_persys_r40.tex (Table 3 rows), figures/r2_limits_r40.pdf (Fig. 7 a,b).  V1-V5 + figs_r38 F0-F4, drives 1-5.  Reads \AreciboW from the macro layer and r39inputs/T4/literature_T4.json.
+# r40 SLOT R2 END
+# drives_v437.sh lines:
+r29drive r2_r40_1 "^FAILED: .*V1" python3 r2_r40.py --drive 1
+r29drive r2_r40_2 "^FAILED: .*V2" python3 r2_r40.py --drive 2
+r29drive r2_r40_3 "^FAILED: .*V3" python3 r2_r40.py --drive 3
+r29drive r2_r40_4 "^FAILED: .*V4" python3 r2_r40.py --drive 4
+r29drive r2_r40_5 "^FAILED: .*V5" python3 r2_r40.py --drive 5
+# main .tex: \input{numbers/survey_numbers_round4020}
+# Fig. 7: \includegraphics[width=\textwidth]{figures/r2_limits_r40.pdf} replaces figures/t4_limits_r39.pdf
+# Table 3: tab_r2_persys_r40.tex rows give, per system, the best window by the new limit (nu, channel, array), its
+#   multiple kappa_w of P_trig at T>=6 (window's own injections, x c_vis), the upper limit and its 5-95 per cent range;
+#   flags rr (best window re-ranked), re (re-extracted), pos (position-conditional).  Integrator merges with
+#   persys_v439 columns (t, Rep., notes) or replaces the EIRP90/UL columns.
+# FINAL RERUN after R1: on hyd-astra  DEP_SRC=<chain>/ALMA_Technosignatures_40pc bash /data/work/astra-pa/SETI/r40/R2/code/run_all.sh 6
+#   then copy /data/work/astra-pa/SETI/r40/R2/handoff/* (via the container) into chain/r40inputs/R2/ and rerun r2_r40.py.

@@ -1,0 +1,95 @@
+% sections40/07_backmatter.tex -- v4.40 (writer W2). Acknowledgements (+ projects of R1's phase-centre test fields:
+% integrator), Gen-AI disclosure (kept), Testing and validation (G10: the tests actually done), Software, Author
+% contributions, Funding, Competing interests, Data availability (injection records, seeds, rules; no DOI invented).
+\section*{Acknowledgements}
+This paper makes use of the following \WaNProjAll{} ALMA projects, each cited as ADS/JAO.ALMA\# followed by its
+project code: \AlmaProjectCodesText, for the bright-star and refresh data, \XfProjNewText, and, for the 7\,m fields without a star of the phase-centre
+test, \WaPcProjText. The \NEB{} execution blocks of the main sample were observed between
+\PrEbDateFirst{} and \PrEbDateLast. We thank the principal investigators and teams who proposed and obtained them.
+ALMA is a partnership of ESO (representing its member states), NSF (USA) and NINS (Japan), together with NRC
+(Canada), NSTC and ASIAA (Taiwan), and KASI (Republic of Korea), in cooperation with the Republic of Chile. The
+Joint ALMA Observatory is operated by ESO, AUI/NRAO and NAOJ. This work has made use of data from the European Space
+Agency (ESA) missions {\it Gaia} \citep{GaiaDR3}, processed by the {\it Gaia} Data Processing and Analysis Consortium
+(DPAC), and {\it Hipparcos} \citep{vanLeeuwen2007}. We used the open data archive of Breakthrough Listen to find
+which of our stars it has observed \citep{Price2020}. This research has made use of the SIMBAD database \citep{SIMBAD2000} (CDS, Strasbourg, France); of the NASA
+Exoplanet Archive \citep{NEA2013}, which is operated by the California Institute of Technology under contract with
+the National Aeronautics and Space Administration under the Exoplanet Exploration Program; and of the Splatalogue
+spectral-line database \citep{Splatalogue2007}. We are grateful for the computational facilities of the TAURUS
+computer facility at OpenHub Research, Thailand
+(\href{https://openhubresearch.org/}{https://\allowbreak openhubresearch.org/}), on which this study was carried
+out.
+
+\emph{Use of generative artificial intelligence.} Large language model assistance (Anthropic Claude) was used in
+preparing this manuscript. The data analysis used the Python framework ASTRA
+\citep[][\href{https://arxiv.org/abs/2610.36144}{https://\allowbreak arxiv.org/\allowbreak abs/\allowbreak 2610.36144}]{White2026ASTRA},
+which assisted with the archival retrieval and calibration scripts, the search and vetting pipeline, the statistical
+tests, and the generators that produce every number; we checked their output as described below. The
+scientific content, analysis and conclusions were designed, executed and verified by the authors. All errors and
+omissions are the responsibility of the authors.
+
+\emph{Testing and validation.} Each number in the text is inserted by the program that computes it. Each
+system's upper limit comes from carriers injected into the stored spectrum of its own best window and found by the
+unchanged search, grouping and line mask (\S\ref{sec:cleanlimit}); we checked those injections against injections
+into the calibrated visibilities of \VbValNWin{} windows. The repeat test was calibrated by injection as well
+(\S\ref{sec:repeatmethod}). Because an injection and its recovery share one phase convention, we checked separately
+that each spectrum is read at the star: a point source written into the visibilities by CASA at a star's position is
+recovered at its full flux density by the extraction we use, and images of stars of known position put them where
+the spectra are read. A block read again from the raw data reproduces its stored products when read at the stored
+position. We compared the continuum at the star with published flux densities, and traced the one large
+shortfall, in a Band~6 block of $\alpha$~Cen~A, to its delivered calibration by self-calibrating that block. The
+noise near the phase centre was tested with positions that are not stars, in the same blocks and, above the
+trigger, in \VaPcNFields{} 7\,m fields with no star, selected by rules fixed before those data were read. One program in the data record
+recomputes the deposited quantities from the record's own inputs (Data availability).
+
+\emph{Software.} The pipeline depends on \textsc{casa}~6.7.0 \citep{CASA2022}, \textsc{python}~3 with
+\textsc{astropy} \citep{Astropy2022}, \textsc{numpy} \citep{Harris2020} and \textsc{scipy} \citep{Virtanen2020},
+and the ALMA Science Archive and SIMBAD TAP interfaces through \textsc{astroquery} \citep{Ginsburg2019}. All are
+free and open-source, at the releases cited.
+
+\emph{Author contributions.} G.J.W.\ conceived the survey, defined the target sample and the selection criteria,
+and wrote the manuscript. R.D.\ built and operated the archival retrieval, calibration and search pipeline,
+implemented the control-position statistic and the injection campaigns, and produced the per-window catalogue and
+its regeneration scripts. Both authors designed the vetting procedure, chose the masked species, carried out the
+statistical tests of \S\ref{sec:chance}, and agreed the dispositions of the crossings.
+%% Authors to confirm this division before submission.
+
+\emph{Funding.} This work received no dedicated funding. It used public archival data, and no observing time was
+awarded for it.
+%% Authors to replace this if any grant supported the work.
+
+\emph{Competing interests.} The authors declare no competing interests. VBRL Holdings is a privately held company
+through which R.D.\ conducts independent research, named here solely as his affiliation. It had no role in the
+design of the survey, the selection of targets, the analysis, the decision to publish or the content of this paper,
+and provided no funding for the work.
+%% Authors to confirm this wording, which is accurate only if the company's involvement was indeed nil.
+
+\section*{Data availability}
+Every observation used here is public in the ALMA Science Archive under the project codes listed in the
+Acknowledgements, and can be retrieved by its execution-block identifier \citep{Chen2022}. The astrometry is
+Gaia~DR3, except for the bright stars of \S\ref{sec:brightdata}, which use Hipparcos and published orbits; the planet
+counts come from the NASA Exoplanet Archive, and the line list from one Splatalogue query of the CDMS and JPL
+catalogues made on \McQueryDate. The archive refresh used the archive's own observation table as it stood on
+\XaQueryDate.
+
+The data and software are deposited in a Zenodo record frozen for this paper \citep{SIdeposit}. Its DOI will be added when the
+record is released; until then the journal can provide it. The record holds the data behind every table and figure: the per-window catalogue of all
+\NWindows{} windows; each block's own first-integration time; the injection records of every window (\VbNInjTot{} carriers, each with
+its power, drift, sub-channel phase, start channel, random seed and whether it was recovered), the fitted recovery
+curve and upper limit of every window, the rules that choose each system's best window, and the line mask; the
+crossing ledger, which lists all \VcLedgerRows{} crossings found in the five searched data sets, with the data set
+each belongs to and whether its spectrum was read at the star (those of the main sample read at the star are the
+\XcDCross{} of Table~\ref{tab:datasets}; the \VcLedgerMainNotStar{} other main-sample crossings were not read at the
+star); the bright-star and refresh crossings, in their own files; the
+repeat readings, on the stationary track and along the discovery drift, with the injected stationary tones; the
+phase-scatter value of every block, whether measured or imputed, and the check-source measurements; the ledgers of
+both coincidence tests; and the resampling inputs and seeds. It also holds the upper limit of every system at the clean threshold, the
+prevalence curve, the comparison with centimetre-wave limits, the Earth-transit and habitable-zone list, the
+local-oscillator settings of every block with a crossing, the response at the star of every window's
+extraction point and how each window was treated, and the bright-star and refresh data with their own
+crossings and limits. The dynamic spectra at the star and at
+\RcNRetCtrl{} control positions around each of \DaNSpecCross{} crossings form a second, separate
+file of the record (\DaSpecFileMB\,MB). One program, \texttt{code/reproduce.py}, rebuilds from the record's own per-window inputs
+\RepTargets. It checks each quantity against the value
+deposited with it; \RepNPrinted{} of them are printed here, and the record flags which. It does not rebuild any table or figure. The record also holds the search pipeline and the programs that drew the figures, as they ran. The calibrated visibilities,
+of order a terabyte, were not kept, so the search can be run again from the archive with the same code but cannot
+be repeated exactly.
