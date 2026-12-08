@@ -4,9 +4,9 @@ This folder holds the latest build of the paper and its data record.
 
 | file | what it is |
 |---|---|
-| `technosignatures_40pc_v4.39.pdf` | the compiled manuscript, 26 pages |
+| `technosignatures_40pc_v4.40.pdf` | the compiled manuscript, 29 pages |
 | `ALMA_Technosignatures_40pc.zip` | the machine-readable data record, intended for deposit with a DOI |
 
-Both are byte-identical to the copies in `paper_20pc/v4.39/` (build in `paper_20pc/v4.39/chain/`, source
-`chain/technosignatures_40pc_v4.39.tex` + `chain/sections39/`). The previous round's response (v4.36 → v4.37) is
+Both are byte-identical to the copies in `paper_20pc/v4.40/` (build in `paper_20pc/v4.40/chain/`, source
+`chain/technosignatures_40pc_v4.40.tex` + `chain/sections40/`). The previous round's response (v4.36 → v4.37) is
 `paper_20pc/v4.37/RESPONSE_TO_REFEREES_v4.37.md`. The deposit's DOI will be added on acceptance.
