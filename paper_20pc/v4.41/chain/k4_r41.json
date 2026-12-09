@@ -1,0 +1,1712 @@
+{
+ "generated_by": "k4_r41.py",
+ "round": 4140,
+ "macros": {
+  "KdFqMed": {
+   "value": "2.4\\times10^{15}",
+   "meaning": "upper limit at a random searched frequency: frequency-weighted median over the searched bands of the 42 systems, best window at each frequency (W)"
+  },
+  "KdFqLo": {
+   "value": "3.8\\times10^{14}",
+   "meaning": "16th percentile of the same (W)"
+  },
+  "KdFqHi": {
+   "value": "3.2\\times10^{16}",
+   "meaning": "84th percentile of the same (W)"
+  },
+  "KdFqCombMed": {
+   "value": "2.3\\times10^{15}",
+   "meaning": "the same median with overlapping windows combined as in the population bound (W)"
+  },
+  "KdFqCombLo": {
+   "value": "3.3\\times10^{14}",
+   "meaning": "16th percentile, windows combined (W)"
+  },
+  "KdFqCombHi": {
+   "value": "3.0\\times10^{16}",
+   "meaning": "84th percentile, windows combined (W)"
+  },
+  "KdFqSysMed": {
+   "value": "1.6\\times10^{15}",
+   "meaning": "median over systems of each system's own frequency median (W)"
+  },
+  "KdFqRatio": {
+   "value": "1.7",
+   "meaning": "typical (frequency-median) limit over the headline best-window median"
+  },
+  "KdFqPctFifteen": {
+   "value": "35",
+   "meaning": "per cent of the searched band (summed over systems) with a limit at or below 1e15 W"
+  },
+  "KdFqPctSixteen": {
+   "value": "71",
+   "meaning": "the same at 1e16 W (per cent)"
+  },
+  "KdFqPctNone": {
+   "value": "0",
+   "meaning": "per cent of the searched band where no window reaches 90 per cent recovery"
+  },
+  "KdFqGHzFifteen": {
+   "value": "45",
+   "meaning": "system-GHz (searched band summed over systems) at or below 1e15 W"
+  },
+  "KdFqPctOwn": {
+   "value": "33",
+   "meaning": "per cent of the searched band at or below the system's own quoted limit"
+  },
+  "KdFqHeadMed": {
+   "value": "1.4\\times10^{15}",
+   "meaning": "headline: median of the systems' best-window limits (W; check vs \\VbMed)"
+  },
+  "KdBandMed": {
+   "value": "1.8",
+   "meaning": "median searched band per system, star frame, unmasked (GHz; check vs 1.8)"
+  },
+  "KdBandLo": {
+   "value": "0.79",
+   "meaning": "smallest searched band of a system (GHz)"
+  },
+  "KdBandHi": {
+   "value": "18.2",
+   "meaning": "largest searched band of a system (GHz)"
+  },
+  "KdBandSum": {
+   "value": "128.7",
+   "meaning": "searched bands summed over the 42 systems (GHz, star frame, unmasked)"
+  },
+  "KdBandUnionUsed": {
+   "value": "38.7",
+   "meaning": "observed-frame union of the windows used for the 42 systems' limits (GHz)"
+  },
+  "KdBandUnionAll": {
+   "value": "47.7",
+   "meaning": "observed-frame union of every Class A window of the hand-off (GHz; check vs \\DnuA)"
+  },
+  "KdEeUL": {
+   "value": "4.2\\times10^{13}",
+   "meaning": "eps Eri limit (W; = hand-off)"
+  },
+  "KdEeNPoint": {
+   "value": "6",
+   "meaning": "pointings of the eps Eri block that see the star (all used)"
+  },
+  "KdEeOffLo": {
+   "value": "17.4",
+   "meaning": "smallest star-pointing offset (arcsec)"
+  },
+  "KdEeOffHi": {
+   "value": "18.0",
+   "meaning": "largest star-pointing offset (arcsec)"
+  },
+  "KdEeFwhm": {
+   "value": "25.3",
+   "meaning": "documented primary-beam FWHM at the window (1.13 lambda/D; arcsec)"
+  },
+  "KdEeOffBeam": {
+   "value": "0.69",
+   "meaning": "offset of the nearest pointing in units of that FWHM"
+  },
+  "KdEeResp": {
+   "value": "0.27",
+   "meaning": "primary-beam response applied to the eps Eri limit (mosaic, documented Gaussian)"
+  },
+  "KdEeRespNull": {
+   "value": "0.33",
+   "meaning": "the response under the 1.22 lambda/D Gaussian of the extraction (reference pointing)"
+  },
+  "KdEeWideTen": {
+   "value": "3.3\\times10^{13}",
+   "meaning": "eps Eri limit if the beam FWHM were 10 per cent wider (W)"
+  },
+  "KdEeNarrowTen": {
+   "value": "5.7\\times10^{13}",
+   "meaning": "eps Eri limit if the beam FWHM were 10 per cent narrower (W)"
+  },
+  "KdEeWideFive": {
+   "value": "3.7\\times10^{13}",
+   "meaning": "the same, 5 per cent wider (W)"
+  },
+  "KdEeNarrowFive": {
+   "value": "4.8\\times10^{13}",
+   "meaning": "the same, 5 per cent narrower (W)"
+  },
+  "KdEeWideTenPct": {
+   "value": "21",
+   "meaning": "per cent deeper if 10 per cent wider"
+  },
+  "KdEeNarrowTenPct": {
+   "value": "37",
+   "meaning": "per cent shallower if 10 per cent narrower"
+  },
+  "KdEeAiry": {
+   "value": "4.3\\times10^{13}",
+   "meaning": "eps Eri limit under the blocked-aperture response instead of the Gaussian (W)"
+  },
+  "KdEeAiryPct": {
+   "value": "+3",
+   "meaning": "its change (per cent)"
+  },
+  "KdEePtgOnePct": {
+   "value": "0.1",
+   "meaning": "largest change from a 1 arcsec common pointing error (per cent; the ring of pointings cancels it to first order)"
+  },
+  "KdEePtgTwoPct": {
+   "value": "1",
+   "meaning": "the same for 2 arcsec (per cent)"
+  },
+  "KdEePtgTwoSinglePct": {
+   "value": "37",
+   "meaning": "a 2 arcsec error away from a single pointing at this offset (per cent; for comparison)"
+  },
+  "KdAcSep": {
+   "value": "4.2",
+   "meaning": "alpha Cen A-B separation at the epoch of the Band 3 limit block (arcsec)"
+  },
+  "KdAcSyn": {
+   "value": "1.3",
+   "meaning": "synthesised beam FWHM of that block (1.22 lambda/B_max; arcsec)"
+  },
+  "KdAcSepBeams": {
+   "value": "3.3",
+   "meaning": "separation in synthesised beams"
+  },
+  "KdAcPbFwhm": {
+   "value": "69",
+   "meaning": "primary-beam FWHM of that block (arcsec)"
+  },
+  "KdAcOffA": {
+   "value": "3.2",
+   "meaning": "alpha Cen A offset from the pointing centre (arcsec)"
+  },
+  "KdAcOffB": {
+   "value": "6.5",
+   "meaning": "alpha Cen B offset from the pointing centre (arcsec)"
+  },
+  "KdAcLeakPct": {
+   "value": "1.4",
+   "meaning": "fraction of one star's signal that appears in the other's spectrum (dirty beam at the separation; per cent)"
+  },
+  "KdAcLeakMaxPct": {
+   "value": "3",
+   "meaning": "largest dirty-beam sidelobe at that separation, any position angle (per cent)"
+  },
+  "KdAcDate": {
+   "value": "2014~July",
+   "meaning": "month of the Band 3 limit block (from its MJD)"
+  },
+  "KdAcPeakA": {
+   "value": "3.3",
+   "meaning": "continuum peak fitted at alpha Cen A in that block (mJy)"
+  },
+  "KdAcPeakB": {
+   "value": "1.5",
+   "meaning": "continuum peak fitted at alpha Cen B (mJy)"
+  },
+  "KdSkyGain": {
+   "value": "1.7\\times10^{-9}",
+   "meaning": "sky fraction 1/G = Omega_A/4pi with the benchmark gain (aperture efficiency 0.7) = the published value"
+  },
+  "KdSkyOmegaA": {
+   "value": "2.1\\times10^{-8}",
+   "meaning": "antenna (beam) solid angle 4 pi / G = lambda^2 / A_e (sr)"
+  },
+  "KdSkyMain": {
+   "value": "1.4\\times10^{-9}",
+   "meaning": "sky fraction inside the half-power main beam, Omega = 1.133 theta^2, theta = 1.13 lambda/D"
+  },
+  "KdSkyMainOmega": {
+   "value": "1.7\\times10^{-8}",
+   "meaning": "that main-beam solid angle (sr)"
+  },
+  "KdSkyTheta": {
+   "value": "25",
+   "meaning": "half-power width of the benchmark dish at 230 GHz (arcsec)"
+  },
+  "KdSkyIdeal": {
+   "value": "1.2\\times10^{-9}",
+   "meaning": "sky fraction 1/G for a uniformly illuminated aperture (efficiency 1)"
+  },
+  "KdSkyUnif": {
+   "value": "1.1\\times10^{-9}",
+   "meaning": "main-beam fraction for theta = 1.02 lambda/D (uniform illumination)"
+  },
+  "KdCalNDel": {
+   "value": "4",
+   "meaning": "best windows on the calibration as stored (not re-applied with final flags)"
+  },
+  "KdCalNSelf": {
+   "value": "0",
+   "meaning": "best windows self-calibrated"
+  },
+  "KdCalNEarly": {
+   "value": "3",
+   "meaning": "best windows from blocks observed before 2015 (alpha Cen Band 6 era)"
+  },
+  "KdCalNContDet": {
+   "value": "3",
+   "meaning": "best windows whose own block detects the star (S/N >= 5) and has a published flux density"
+  },
+  "KdCalContLo": {
+   "value": "0.77",
+   "meaning": "lowest continuum ratio (ours / published) among them"
+  },
+  "KdCalContHi": {
+   "value": "1.21",
+   "meaning": "highest such ratio"
+  },
+  "KdCalNLeFifteenDel": {
+   "value": "4",
+   "meaning": "of the systems at or below 1e15 W, best window on the stored calibration"
+  },
+  "KdFpRecTwo": {
+   "value": "0",
+   "meaning": "carriers at 2 x trigger power recovered at T >= 6 within 2 channels (of \\KdFpNTwo)"
+  },
+  "KdFpNTwo": {
+   "value": "6",
+   "meaning": "carriers injected at 2 x trigger power"
+  },
+  "KdFpRecFour": {
+   "value": "6",
+   "meaning": "carriers at 4 x trigger power recovered at T >= 6 within 2 channels (of \\KdFpNFour)"
+  },
+  "KdFpNFour": {
+   "value": "6",
+   "meaning": "carriers injected at 4 x trigger power"
+  },
+  "KdFpRecSix": {
+   "value": "6",
+   "meaning": "carriers at 6 x trigger power recovered at T >= 6 within 2 channels (of \\KdFpNSix)"
+  },
+  "KdFpNSix": {
+   "value": "6",
+   "meaning": "carriers injected at 6 x trigger power"
+  },
+  "KdFpOff": {
+   "value": "15",
+   "meaning": "offset of the injected position from the pointing centre (arcsec)"
+  },
+  "KdFpOffBeams": {
+   "value": "1.8",
+   "meaning": "the same in synthesised beams"
+  },
+  "KdFpFlipMax": {
+   "value": "4.0",
+   "meaning": "largest T at the injected frequencies when read at the reflected point"
+  },
+  "KdFpDriftErr": {
+   "value": "2.3",
+   "meaning": "largest drift error of the recovered carriers (drift-trial steps)"
+  },
+  "KdFpDriftStep": {
+   "value": "67",
+   "meaning": "drift-trial step of that window (Hz s^-1)"
+  },
+  "KdFpChanKHz": {
+   "value": "488",
+   "meaning": "channel width of the test window (kHz)"
+  }
+ },
+ "U": {
+  "n_bins": 128678,
+  "total_B_GHz": 128.678,
+  "n_systems": 42,
+  "best": {
+   "p16": 376214016012597.4,
+   "p50": 2373381351566680.0,
+   "p84": 3.165784106511821e+16,
+   "p05": 132177406191484.11,
+   "p95": 7.421773152445453e+16,
+   "frac_le_1e15": 0.34740204230715427,
+   "frac_le_1e16": 0.7071371951693374,
+   "frac_inf": 0.0
+  },
+  "comb": {
+   "p16": 333113308754486.6,
+   "p50": 2252330477246408.0,
+   "p84": 2.9680448480079932e+16,
+   "frac_le_1e15": 0.3479149504965884,
+   "frac_le_1e16": 0.7079998134879311
+  },
+  "median_of_system_medians_best": 1584091882883600.5,
+  "median_of_system_medians_comb": 1584091882883605.5,
+  "headline_median": 1400450229326936.5,
+  "ratio_typical_over_headline": 1.6947273825699176,
+  "frac_band_le_own_ul": 0.3333670091235488,
+  "GHz_le_1e15": 44.703,
+  "GHz_le_1e16": 90.993,
+  "per_system": {
+   "eps Eri": {
+    "nb": 2252,
+    "B_GHz": 2.2520000000000002,
+    "ul_sys": 41985773829062.29,
+    "n_windows": 2,
+    "best_med": 42411915074003.21,
+    "best_p16": 41136629777547.234,
+    "best_p84": 161349821840062.75,
+    "comb_med": 42411915073985.15,
+    "best_min": 39867200169563.016,
+    "frac_le_ulsys": 0.41207815275310833,
+    "frac_le_1e15": 1.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "tau Cet": {
+    "nb": 1764,
+    "B_GHz": 1.764,
+    "ul_sys": 93937863443659.73,
+    "n_windows": 6,
+    "best_med": 91728227897316.12,
+    "best_p16": 87387439155679.67,
+    "best_p84": 94269468818473.16,
+    "comb_med": 79412897441053.53,
+    "best_min": 82465795346350.2,
+    "frac_le_ulsys": 0.8055555555555556,
+    "frac_le_1e15": 1.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "HD 69830": {
+    "nb": 3322,
+    "B_GHz": 3.322,
+    "ul_sys": 110838002177249.78,
+    "n_windows": 22,
+    "best_med": 132366392291725.88,
+    "best_p16": 119980880186159.73,
+    "best_p84": 138432740113296.33,
+    "comb_med": 121392174519502.88,
+    "best_min": 108370504794261.19,
+    "frac_le_ulsys": 0.018663455749548464,
+    "frac_le_1e15": 1.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "AU Mic": {
+    "nb": 3334,
+    "B_GHz": 3.334,
+    "ul_sys": 140019319479642.56,
+    "n_windows": 7,
+    "best_med": 134557506841468.14,
+    "best_p16": 125043756283594.52,
+    "best_p84": 151440072277435.0,
+    "comb_med": 123520187161841.66,
+    "best_min": 115605596649030.66,
+    "frac_le_ulsys": 0.644871025794841,
+    "frac_le_1e15": 1.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "61 Vir": {
+    "nb": 1518,
+    "B_GHz": 1.518,
+    "ul_sys": 154674794926142.06,
+    "n_windows": 5,
+    "best_med": 154245373564616.88,
+    "best_p16": 151669876373561.38,
+    "best_p84": 159896091282305.8,
+    "comb_med": 154245373564617.1,
+    "best_min": 146880220403329.78,
+    "frac_le_ulsys": 0.5599472990777339,
+    "frac_le_1e15": 0.9242424242424242,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "bet Pic": {
+    "nb": 3796,
+    "B_GHz": 3.7960000000000003,
+    "ul_sys": 195399686901362.28,
+    "n_windows": 15,
+    "best_med": 5599728192074777.0,
+    "best_p16": 307615310654586.2,
+    "best_p84": 7637185669798579.0,
+    "comb_med": 5191318125113430.0,
+    "best_min": 190709752395054.97,
+    "frac_le_ulsys": 0.05690200210748156,
+    "frac_le_1e15": 0.3422023182297155,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "GL 3379 Gaia DR3 3316364602541746048": {
+    "nb": 1764,
+    "B_GHz": 1.764,
+    "ul_sys": 237313290290962.12,
+    "n_windows": 6,
+    "best_med": 237438642466515.47,
+    "best_p16": 231532940752462.75,
+    "best_p84": 242708199462173.38,
+    "comb_med": 196046071178097.16,
+    "best_min": 219163723858600.78,
+    "frac_le_ulsys": 0.4931972789115646,
+    "frac_le_1e15": 1.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "HD 38858 Gaia DR3 3023711269067191296": {
+    "nb": 1764,
+    "B_GHz": 1.764,
+    "ul_sys": 240523989401425.44,
+    "n_windows": 4,
+    "best_med": 231614903023835.2,
+    "best_p16": 224294174326871.7,
+    "best_p84": 239537018596378.6,
+    "comb_med": 231486759134479.97,
+    "best_min": 217271826041253.62,
+    "frac_le_ulsys": 0.8469387755102041,
+    "frac_le_1e15": 0.9348072562358276,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "HD 207129 Gaia DR3 6564091190988411520": {
+    "nb": 1763,
+    "B_GHz": 1.7630000000000001,
+    "ul_sys": 260255388261999.8,
+    "n_windows": 4,
+    "best_med": 255905588525295.4,
+    "best_p16": 248523499855506.0,
+    "best_p84": 264036881206255.1,
+    "comb_med": 255905588525296.47,
+    "best_min": 237298224739338.5,
+    "frac_le_ulsys": 0.7146908678389109,
+    "frac_le_1e15": 0.9347702779353375,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "HD 139664": {
+    "nb": 1648,
+    "B_GHz": 1.6480000000000001,
+    "ul_sys": 357071991495774.7,
+    "n_windows": 2,
+    "best_med": 353000964158925.0,
+    "best_p16": 341375697548958.44,
+    "best_p84": 363349273140351.1,
+    "comb_med": 333959858546783.4,
+    "best_min": 328903252678505.94,
+    "frac_le_ulsys": 0.6213592233009708,
+    "frac_le_1e15": 1.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "HD202628": {
+    "nb": 1764,
+    "B_GHz": 1.764,
+    "ul_sys": 385791887651526.0,
+    "n_windows": 5,
+    "best_med": 556092576510729.9,
+    "best_p16": 383433669763218.8,
+    "best_p84": 590069216796697.9,
+    "comb_med": 556092576510733.1,
+    "best_min": 372955818233602.06,
+    "frac_le_ulsys": 0.2171201814058957,
+    "frac_le_1e15": 0.9348072562358276,
+    "frac_le_1e16": 0.985827664399093,
+    "frac_inf": 0.0
+   },
+   "HD53143 Gaia DR3 5479222240596469632": {
+    "nb": 1764,
+    "B_GHz": 1.764,
+    "ul_sys": 397190548033664.44,
+    "n_windows": 6,
+    "best_med": 385767269800556.9,
+    "best_p16": 373436281254339.8,
+    "best_p84": 399292822862188.56,
+    "comb_med": 385767269800559.25,
+    "best_min": 362931820386531.25,
+    "frac_le_ulsys": 0.8140589569160998,
+    "frac_le_1e15": 0.935374149659864,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "GJ14 Gaia DR3 383426372059603712": {
+    "nb": 3000,
+    "B_GHz": 3.0,
+    "ul_sys": 401348154125953.0,
+    "n_windows": 4,
+    "best_med": 402127168593137.7,
+    "best_p16": 387190319957926.0,
+    "best_p84": 414849868675664.44,
+    "comb_med": 371810716248420.5,
+    "best_min": 366232289826506.94,
+    "frac_le_ulsys": 0.4603333333333333,
+    "frac_le_1e15": 1.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "HN Lib": {
+    "nb": 1765,
+    "B_GHz": 1.7650000000000001,
+    "ul_sys": 405559135828846.7,
+    "n_windows": 5,
+    "best_med": 406126325577887.75,
+    "best_p16": 397637945838120.4,
+    "best_p84": 413290680535280.06,
+    "comb_med": 330115789904944.4,
+    "best_min": 378021259645260.7,
+    "frac_le_ulsys": 0.46912181303116146,
+    "frac_le_1e15": 1.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "HD 10647": {
+    "nb": 5384,
+    "B_GHz": 5.384,
+    "ul_sys": 429719012496936.7,
+    "n_windows": 13,
+    "best_med": 466208685046113.4,
+    "best_p16": 420667122252652.94,
+    "best_p84": 542698950087328.75,
+    "comb_med": 421574111052343.5,
+    "best_min": 396565306329168.25,
+    "frac_le_ulsys": 0.23959881129271918,
+    "frac_le_1e15": 0.9726968796433878,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "eta Crv": {
+    "nb": 4954,
+    "B_GHz": 4.954,
+    "ul_sys": 602102987170762.2,
+    "n_windows": 6,
+    "best_med": 662601597326205.4,
+    "best_p16": 597104997125119.2,
+    "best_p84": 768473585742974.8,
+    "comb_med": 659819523328402.5,
+    "best_min": 561326441825118.44,
+    "frac_le_ulsys": 0.18934194590230116,
+    "frac_le_1e15": 0.9689140088817118,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "GJ 849": {
+    "nb": 1764,
+    "B_GHz": 1.764,
+    "ul_sys": 715870382970877.4,
+    "n_windows": 6,
+    "best_med": 717268952948506.8,
+    "best_p16": 700294591704464.4,
+    "best_p84": 728384398630072.4,
+    "comb_med": 623667612816180.9,
+    "best_min": 668210395588771.4,
+    "frac_le_ulsys": 0.4642857142857143,
+    "frac_le_1e15": 0.9994331065759637,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "hd92945": {
+    "nb": 3237,
+    "B_GHz": 3.237,
+    "ul_sys": 878840975408309.0,
+    "n_windows": 6,
+    "best_med": 883266239407795.9,
+    "best_p16": 866714707176531.2,
+    "best_p84": 932797007915426.8,
+    "comb_med": 823136427723903.1,
+    "best_min": 851329811221091.6,
+    "frac_le_ulsys": 0.41396354649366696,
+    "frac_le_1e15": 0.9181340747605807,
+    "frac_le_1e16": 0.9314179796107507,
+    "frac_inf": 0.0
+   },
+   "HD 285968": {
+    "nb": 1764,
+    "B_GHz": 1.764,
+    "ul_sys": 958488001650246.1,
+    "n_windows": 4,
+    "best_med": 957995446136561.4,
+    "best_p16": 934989678173708.0,
+    "best_p84": 978595695349705.8,
+    "comb_med": 843425684801949.0,
+    "best_min": 880966135575663.6,
+    "frac_le_ulsys": 0.5102040816326531,
+    "frac_le_1e15": 0.9784580498866213,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "HD161868": {
+    "nb": 6418,
+    "B_GHz": 6.418,
+    "ul_sys": 1098793754043315.2,
+    "n_windows": 24,
+    "best_med": 1.432846883998382e+16,
+    "best_p16": 1083948391535360.4,
+    "best_p84": 1.5966688420952286e+16,
+    "comb_med": 1.144437699139619e+16,
+    "best_min": 987765058368586.0,
+    "frac_le_ulsys": 0.22935493923340605,
+    "frac_le_1e15": 0.009037083203490184,
+    "frac_le_1e16": 0.49376752882517916,
+    "frac_inf": 0.0
+   },
+   "HIP 490": {
+    "nb": 786,
+    "B_GHz": 0.786,
+    "ul_sys": 1391561460507808.2,
+    "n_windows": 1,
+    "best_med": 1391822330937772.0,
+    "best_p16": 1376367675867595.8,
+    "best_p84": 1406067853821702.8,
+    "comb_med": 1391822330937777.0,
+    "best_min": 1348932883503811.5,
+    "frac_le_ulsys": 0.4961832061068702,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "HR 1010 Gaia DR3 4722135642226902656": {
+    "nb": 2478,
+    "B_GHz": 2.478,
+    "ul_sys": 1409338998146064.8,
+    "n_windows": 13,
+    "best_med": 1369718065242819.8,
+    "best_p16": 1334742498957201.8,
+    "best_p84": 1893744011639393.0,
+    "comb_med": 1151533497461809.0,
+    "best_min": 1295683284319383.8,
+    "frac_le_ulsys": 0.6380145278450363,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "hd107146": {
+    "nb": 3239,
+    "B_GHz": 3.239,
+    "ul_sys": 1557139763465635.8,
+    "n_windows": 8,
+    "best_med": 1602859873782422.2,
+    "best_p16": 1502278965626833.2,
+    "best_p84": 1661704413305333.5,
+    "comb_med": 1602859873782427.0,
+    "best_min": 1470072787644787.0,
+    "frac_le_ulsys": 0.34516826180920035,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 0.9283729546156221,
+    "frac_inf": 0.0
+   },
+   "HD110411": {
+    "nb": 4338,
+    "B_GHz": 4.338,
+    "ul_sys": 1746402573139118.0,
+    "n_windows": 6,
+    "best_med": 2.7312727500938456e+16,
+    "best_p16": 1985142002292281.0,
+    "best_p84": 2.9862848872770116e+16,
+    "comb_med": 2.731272750093853e+16,
+    "best_min": 1599194662772626.2,
+    "frac_le_ulsys": 0.10304287690179806,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 0.34647302904564314,
+    "frac_inf": 0.0
+   },
+   "HD170773": {
+    "nb": 6430,
+    "B_GHz": 6.43,
+    "ul_sys": 1758246964938388.0,
+    "n_windows": 8,
+    "best_med": 8628578278268523.0,
+    "best_p16": 1732406664015331.8,
+    "best_p84": 9684827252875792.0,
+    "comb_med": 8628577196065244.0,
+    "best_min": 1573193377752260.0,
+    "frac_le_ulsys": 0.2328149300155521,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 0.9244167962674961,
+    "frac_inf": 0.0
+   },
+   "kap CrB": {
+    "nb": 1649,
+    "B_GHz": 1.649,
+    "ul_sys": 1785356594919270.0,
+    "n_windows": 1,
+    "best_med": 1565323891984778.5,
+    "best_p16": 1485054091593609.0,
+    "best_p84": 1880234530476767.5,
+    "comb_med": 1565323891984784.2,
+    "best_min": 1436584568009735.2,
+    "frac_le_ulsys": 0.8041237113402062,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "HD61005": {
+    "nb": 18178,
+    "B_GHz": 18.178,
+    "ul_sys": 1988207977018763.5,
+    "n_windows": 15,
+    "best_med": 7.064987479766382e+16,
+    "best_p16": 3035609114954357.5,
+    "best_p84": 7.767857140512654e+16,
+    "comb_med": 7.064987479766395e+16,
+    "best_min": 1916635004637150.0,
+    "frac_le_ulsys": 0.02249972494223787,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 0.2401804378919573,
+    "frac_inf": 0.0
+   },
+   "j1256-1257": {
+    "nb": 1403,
+    "B_GHz": 1.403,
+    "ul_sys": 2002970956967129.2,
+    "n_windows": 2,
+    "best_med": 1988747963069756.5,
+    "best_p16": 1953938423829916.5,
+    "best_p84": 2051659159985544.8,
+    "comb_med": 1751343382251161.8,
+    "best_min": 1926749673112367.8,
+    "frac_le_ulsys": 0.6115466856735566,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "L 836-122": {
+    "nb": 1402,
+    "B_GHz": 1.4020000000000001,
+    "ul_sys": 2282472757208088.0,
+    "n_windows": 1,
+    "best_med": 2260711010669244.5,
+    "best_p16": 2230125452031693.5,
+    "best_p84": 2376366889712276.0,
+    "comb_med": 2260711010669252.0,
+    "best_min": 2149685884595710.2,
+    "frac_le_ulsys": 0.6590584878744651,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "51 Eri": {
+    "nb": 1648,
+    "B_GHz": 1.6480000000000001,
+    "ul_sys": 2575612443493749.0,
+    "n_windows": 1,
+    "best_med": 2510673228247506.5,
+    "best_p16": 2322717092806134.5,
+    "best_p84": 2651170752541456.5,
+    "comb_med": 2510673228247509.5,
+    "best_min": 2250089139071293.8,
+    "frac_le_ulsys": 0.7803398058252428,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "HD14055": {
+    "nb": 6248,
+    "B_GHz": 6.248,
+    "ul_sys": 2595323927212571.5,
+    "n_windows": 38,
+    "best_med": 1.1066823542209356e+16,
+    "best_p16": 2570666114202368.5,
+    "best_p84": 1.2261295906810568e+16,
+    "comb_med": 1.0646134062574156e+16,
+    "best_min": 2389211058518228.5,
+    "frac_le_ulsys": 0.2303137003841229,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 0.4796734955185659,
+    "frac_inf": 0.0
+   },
+   "HD 23484 Gaia DR3 4856592239127350400": {
+    "nb": 1763,
+    "B_GHz": 1.7630000000000001,
+    "ul_sys": 2753075041581900.5,
+    "n_windows": 4,
+    "best_med": 2654160696776751.5,
+    "best_p16": 2480402525675047.5,
+    "best_p84": 2812483698938596.5,
+    "comb_med": 2225001534206115.2,
+    "best_min": 2348528466516493.5,
+    "frac_le_ulsys": 0.7799205899035735,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "CP-72 2713": {
+    "nb": 5009,
+    "B_GHz": 5.009,
+    "ul_sys": 2872024619723580.0,
+    "n_windows": 6,
+    "best_med": 3180649782495463.5,
+    "best_p16": 2877258093098955.5,
+    "best_p84": 1.920004101365541e+16,
+    "comb_med": 3092996976170074.5,
+    "best_min": 2677820182460401.5,
+    "frac_le_ulsys": 0.14733479736474347,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 0.6075064883210222,
+    "frac_inf": 0.0
+   },
+   "CD-57 1054": {
+    "nb": 1402,
+    "B_GHz": 1.4020000000000001,
+    "ul_sys": 3077695231463380.0,
+    "n_windows": 1,
+    "best_med": 3032331392313459.0,
+    "best_p16": 2989293608569177.5,
+    "best_p84": 3195275288544445.5,
+    "comb_med": 3032331392313477.0,
+    "best_min": 2899916761398612.0,
+    "frac_le_ulsys": 0.717546362339515,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "TYC 2211-1309-1": {
+    "nb": 1402,
+    "B_GHz": 1.4020000000000001,
+    "ul_sys": 3190978837491882.0,
+    "n_windows": 1,
+    "best_med": 3160634433456496.5,
+    "best_p16": 3117961999342673.5,
+    "best_p84": 3297874793356247.0,
+    "comb_med": 3160634433456510.0,
+    "best_min": 3022383327522962.5,
+    "frac_le_ulsys": 0.6790299572039943,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "UCAC2 20312880": {
+    "nb": 1403,
+    "B_GHz": 1.403,
+    "ul_sys": 3835554346749186.5,
+    "n_windows": 1,
+    "best_med": 3773038675601849.5,
+    "best_p16": 3716951946837658.0,
+    "best_p84": 3995802497508013.0,
+    "comb_med": 3773038675601861.0,
+    "best_min": 3595016081547228.5,
+    "frac_le_ulsys": 0.714183891660727,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 1.0,
+    "frac_inf": 0.0
+   },
+   "HD 45184": {
+    "nb": 1649,
+    "B_GHz": 1.649,
+    "ul_sys": 6665541529177503.0,
+    "n_windows": 7,
+    "best_med": 6483557408660581.0,
+    "best_p16": 6335906827800918.0,
+    "best_p84": 6740174248226011.0,
+    "comb_med": 5381837199022837.0,
+    "best_min": 6076949424206010.0,
+    "frac_le_ulsys": 0.7410551849605822,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 0.9945421467556095,
+    "frac_inf": 0.0
+   },
+   "HD 48370": {
+    "nb": 2559,
+    "B_GHz": 2.559,
+    "ul_sys": 9367764225679618.0,
+    "n_windows": 4,
+    "best_med": 1.6426417657710168e+16,
+    "best_p16": 1.3798000528352296e+16,
+    "best_p84": 1.261200703233078e+17,
+    "comb_med": 1.6426417657710214e+16,
+    "best_min": 8585084909679569.0,
+    "frac_le_ulsys": 0.08167252833137945,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 0.15044939429464635,
+    "frac_inf": 0.0
+   },
+   "HD 31392": {
+    "nb": 1650,
+    "B_GHz": 1.6500000000000001,
+    "ul_sys": 9661934757331214.0,
+    "n_windows": 9,
+    "best_med": 9452602861154600.0,
+    "best_p16": 9228024936189510.0,
+    "best_p84": 9781152925257360.0,
+    "comb_med": 7276976817931997.0,
+    "best_min": 8932599997545837.0,
+    "frac_le_ulsys": 0.7206060606060606,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 0.9266666666666666,
+    "frac_inf": 0.0
+   },
+   "HD 89452": {
+    "nb": 1649,
+    "B_GHz": 1.649,
+    "ul_sys": 1.8456064190035036e+16,
+    "n_windows": 8,
+    "best_med": 1.7906526023698804e+16,
+    "best_p16": 1.7524842341193836e+16,
+    "best_p84": 1.854435623067554e+16,
+    "comb_med": 1.352089414172948e+16,
+    "best_min": 1.7005846731143182e+16,
+    "frac_le_ulsys": 0.7938144329896907,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 0.0,
+    "frac_inf": 0.0
+   },
+   "ALMA J153702653-33192492": {
+    "nb": 6004,
+    "B_GHz": 6.0040000000000004,
+    "ul_sys": 2.5494683235073212e+16,
+    "n_windows": 25,
+    "best_med": 3.546278653938251e+16,
+    "best_p16": 3.2039673537182776e+16,
+    "best_p84": 4.01367278551177e+16,
+    "comb_med": 3.0300441005360104e+16,
+    "best_min": 2.3120410723465436e+16,
+    "frac_le_ulsys": 0.04830113257828115,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 0.0,
+    "frac_inf": 0.0
+   },
+   "HD377": {
+    "nb": 1650,
+    "B_GHz": 1.6500000000000001,
+    "ul_sys": 3.240939839412676e+16,
+    "n_windows": 2,
+    "best_med": 3.1647217734933384e+16,
+    "best_p16": 3.0913890837846444e+16,
+    "best_p84": 3.2665947532508204e+16,
+    "comb_med": 3.0980523816006024e+16,
+    "best_min": 2.9952083063202264e+16,
+    "frac_le_ulsys": 0.7684848484848484,
+    "frac_le_1e15": 0.0,
+    "frac_le_1e16": 0.0,
+    "frac_inf": 0.0
+   }
+  },
+  "B_median_GHz": 1.764,
+  "B_p16_GHz": 1.5908000000000002,
+  "B_p84_GHz": 4.9782,
+  "B_min_GHz": 0.786,
+  "B_max_GHz": 18.178,
+  "obs_union_used_GHz": 38.721080000000185,
+  "obs_union_classA_GHz": 47.74043000000026,
+  "published": {
+   "DnuA": "47.7",
+   "VbBMedGHz": "1.8"
+  }
+ },
+ "E": {
+  "window": "eps Eri|A002_Xe539c7_X12189|229.112260",
+  "ul_W": 41985773829062.29,
+  "n_pointings": 6,
+  "offset_ref_arcsec": 17.354786313347528,
+  "offset_min_arcsec": 17.354786313347528,
+  "offset_max_arcsec": 18.019312362530297,
+  "fwhm_doc_arcsec": 25.319918610915966,
+  "fwhm_applied_arcsec": 27.336549296741136,
+  "coef_doc": 1.13,
+  "A_null_ref": 0.32710570827389013,
+  "eta_mosaic": 0.8274485390167309,
+  "A_eff": 0.27066314041526335,
+  "offset_in_lambda_over_D": 0.7745249436002537,
+  "variants_W": {
+   "m10": 57392157170949.71,
+   "m5": 48487470951481.4,
+   "p5": 37092389995039.266,
+   "p10": 33314406219511.527,
+   "airy": 43446128860722.97,
+   "null122": 34741067214344.48
+  },
+  "ratio": {
+   "m10": 1.36694294130702,
+   "m5": 1.1548547645897782,
+   "p5": 0.8834513839391034,
+   "p10": 0.7934689105682626,
+   "airy": 1.0347821392456944,
+   "null122": 0.8274485390167308
+  },
+  "pointing_common_ratio": {
+   "1.0": {
+    "max": 0.9986360374592478,
+    "min": 0.9985210245597428,
+    "med": 0.9985451876520978,
+    "absmax": 0.001478975440257213
+   },
+   "2.0": {
+    "max": 0.9945353605745108,
+    "min": 0.9942667088500717,
+    "med": 0.9943199570046859,
+    "absmax": 0.005733291149928266
+   }
+  },
+  "pointing_single_ratio": {
+   "1.0": 1.1669983218633466,
+   "2.0": 1.373715794858512
+  },
+  "geometry": {
+   "fields": [
+    {
+     "field": 0,
+     "ra_rad": 0.9289892567198297,
+     "dec_rad": -0.16498937723855076,
+     "offset_arcsec": 17.98072352260344,
+     "pb_resp": 0.30133474135414573,
+     "on_source_s": 495.9360000000001,
+     "dx_arcsec": -0.0013263835473606488,
+     "dy_arcsec": 17.980723645586504,
+     "sep_check_arcsec": 17.980723694508153
+    },
+    {
+     "field": 1,
+     "ra_rad": 0.9290629805712068,
+     "dec_rad": -0.16503422211920152,
+     "offset_arcsec": 17.354717090404282,
+     "pb_resp": 0.32710862426762866,
+     "on_source_s": 495.9360000000001,
+     "dx_arcsec": 14.998587165663142,
+     "dy_arcsec": 8.730803026982743,
+     "sep_check_arcsec": 17.354669068062524
+    },
+    {
+     "field": 2,
+     "ra_rad": 0.9290629816028131,
+     "dec_rad": -0.16511906460198866,
+     "offset_arcsec": 17.374163047819703,
+     "pb_resp": 0.3262900347237561,
+     "on_source_s": 495.9360000000001,
+     "dx_arcsec": 14.998797057091775,
+     "dy_arcsec": -8.769215246630377,
+     "sep_check_arcsec": 17.374206433721213
+    },
+    {
+     "field": 3,
+     "ra_rad": 0.9289892566983721,
+     "dec_rad": -0.16516391034600122,
+     "offset_arcsec": 18.019314121327735,
+     "pb_resp": 0.2997855218730737,
+     "on_source_s": 495.9360000000001,
+     "dx_arcsec": -0.0013307493304948387,
+     "dy_arcsec": -18.019313946388273,
+     "sep_check_arcsec": 18.019313995527042
+    },
+    {
+     "field": 4,
+     "ra_rad": 0.9289155318049667,
+     "dec_rad": -0.16511906458431688,
+     "offset_arcsec": 17.376452095554605,
+     "pb_resp": 0.32619375049896154,
+     "on_source_s": 495.9360000000001,
+     "dx_arcsec": -15.001456310437364,
+     "dy_arcsec": -8.769211601563953,
+     "sep_check_arcsec": 17.376500325064445
+    },
+    {
+     "field": 5,
+     "ra_rad": 0.9289155328574366,
+     "dec_rad": -0.16503422210153845,
+     "offset_arcsec": 17.35700870837533,
+     "pb_resp": 0.32701209824705935,
+     "on_source_s": 495.9360000000001,
+     "dx_arcsec": -15.001242174075067,
+     "dy_arcsec": 8.730806670251516,
+     "sep_check_arcsec": 17.356965514702065
+    }
+   ],
+   "star_l": -14.998587152078812,
+   "star_m": -8.73089384631396
+  }
+ },
+ "A": {
+  "eb": "A002_X85dcf7_X69d",
+  "mjd": 56841.051073,
+  "sep_arcsec": 4.205284006407224,
+  "syn_fwhm_arcsec": 1.291209704000975,
+  "img_beam_arcsec": 0.916593819463633,
+  "sep_over_syn": 3.256855949406688,
+  "dirty_fwhm_along_sep": 1.28,
+  "beam_at_sep": -0.014012741828257019,
+  "ring_abs_max": 0.03255795698419147,
+  "pb_fwhm_arcsec": 69.47073216058085,
+  "pb_off_A": 3.2117860033508867,
+  "pb_off_B": 6.508035818306422,
+  "pb_A": 0.9940913442969145,
+  "pb_B": 0.9759614310162326,
+  "peak_A_mJy": 3.2601799078941283,
+  "peak_B_mJy": 1.5200679158472623,
+  "snr_A": 41.94141220457418,
+  "snr_B": 16.914585166553803,
+  "leak_A_into_B_mJy": 0.045684059362991164,
+  "rms_combined_mJy": 0.22349465871229768,
+  "best": {
+   "alpha Cen A": "A002_X85dcf7_X69d",
+   "alpha Cen B": "A002_X85dcf7_X69d"
+  },
+  "date": "2014-07-03"
+ },
+ "S": {
+  "D": 12.0,
+  "nu": 230000000000.0,
+  "eta": 0.7,
+  "G": 585564235.7909331,
+  "frac_gain": 1.7077545705114322e-09,
+  "Omega_A_sr": 2.146027685141243e-08,
+  "frac_ideal": 1.1954281993580025e-09,
+  "theta_fwhm_arcsec": 25.317172314490275,
+  "frac_mainbeam": 1.3584219328178022e-09,
+  "Omega_mb_sr": 1.707043345846262e-08,
+  "frac_102": 1.1068229140133464e-09,
+  "published": "1.7\\times10^{-9}"
+ },
+ "C": {
+  "n": 42,
+  "n_alma_gain_tables": 42,
+  "delivered": [
+   "61 Vir",
+   "HD 207129 Gaia DR3 6564091190988411520",
+   "HD 10647",
+   "eta Crv"
+  ],
+  "n_delivered": 4,
+  "recalibrated": [
+   "eps Eri",
+   "tau Cet",
+   "HD 69830",
+   "AU Mic",
+   "bet Pic",
+   "GL 3379 Gaia DR3 3316364602541746048",
+   "HD 38858 Gaia DR3 3023711269067191296",
+   "HD 139664",
+   "HD202628",
+   "HD53143 Gaia DR3 5479222240596469632",
+   "GJ14 Gaia DR3 383426372059603712",
+   "HN Lib",
+   "GJ 849",
+   "hd92945",
+   "HD 285968",
+   "HD161868",
+   "HIP 490",
+   "HR 1010 Gaia DR3 4722135642226902656",
+   "hd107146",
+   "HD110411",
+   "HD170773",
+   "kap CrB",
+   "HD61005",
+   "j1256-1257",
+   "L 836-122",
+   "51 Eri",
+   "HD14055",
+   "HD 23484 Gaia DR3 4856592239127350400",
+   "CP-72 2713",
+   "CD-57 1054",
+   "TYC 2211-1309-1",
+   "UCAC2 20312880",
+   "HD 45184",
+   "HD 48370",
+   "HD 31392",
+   "HD 89452",
+   "ALMA J153702653-33192492",
+   "HD377"
+  ],
+  "early_pre2015": [
+   "AU Mic",
+   "HIP 490",
+   "HD61005"
+  ],
+  "project_cycle": {
+   "eps Eri": "2019.1",
+   "tau Cet": "2016.1",
+   "HD 69830": "2024.1",
+   "AU Mic": "2012.1",
+   "61 Vir": "2013.1",
+   "bet Pic": "2018.1",
+   "GL 3379 Gaia DR3 3316364602541746048": "2018.1",
+   "HD 38858 Gaia DR3 3023711269067191296": "2015.1",
+   "HD 207129 Gaia DR3 6564091190988411520": "2015.1",
+   "HD 139664": "2015.1",
+   "HD202628": "2018.1",
+   "HD53143 Gaia DR3 5479222240596469632": "2018.1",
+   "GJ14 Gaia DR3 383426372059603712": "2017.1",
+   "HN Lib": "2018.1",
+   "HD 10647": "2015.1",
+   "eta Crv": "2023.1",
+   "GJ 849": "2018.1",
+   "hd92945": "2016.1",
+   "HD 285968": "2018.1",
+   "HD161868": "2017.1",
+   "HIP 490": "2012.1",
+   "HR 1010 Gaia DR3 4722135642226902656": "2017.1",
+   "hd107146": "2016.1",
+   "HD110411": "2019.1",
+   "HD170773": "2017.1",
+   "kap CrB": "2019.1",
+   "HD61005": "2012.1",
+   "j1256-1257": "2018.1",
+   "L 836-122": "2017.1",
+   "51 Eri": "2016.1",
+   "HD14055": "2017.1",
+   "HD 23484 Gaia DR3 4856592239127350400": "2022.1",
+   "CP-72 2713": "2022.1",
+   "CD-57 1054": "2017.1",
+   "TYC 2211-1309-1": "2017.1",
+   "UCAC2 20312880": "2017.1",
+   "HD 45184": "2024.1",
+   "HD 48370": "2016.2",
+   "HD 31392": "2024.1",
+   "HD 89452": "2024.1",
+   "ALMA J153702653-33192492": "2021.2",
+   "HD377": "2024.1"
+  },
+  "same_block_continuum": {
+   "AU Mic": [
+    {
+     "key": "AUMic",
+     "c_mJy": 0.7570752955423407,
+     "err_mJy": 0.020327444946161694,
+     "snr": 37.243996849948154
+    }
+   ],
+   "61 Vir": [
+    {
+     "key": "61Vir",
+     "c_mJy": 0.3831829625474554,
+     "err_mJy": 0.030158827052365583,
+     "snr": 12.705499517011205
+    },
+    {
+     "key": "cal_61Vir",
+     "c_mJy": 0.3831829625474554,
+     "err_mJy": 0.030158827052365583,
+     "snr": 12.705499517011205
+    }
+   ],
+   "HD 207129 Gaia DR3 6564091190988411520": [
+    {
+     "key": "cal_HD207129",
+     "c_mJy": 0.05472909049024866,
+     "err_mJy": 0.03743427154252476,
+     "snr": 1.4620049552207062
+    }
+   ],
+   "HD 10647": [
+    {
+     "key": "cal_HD10647",
+     "c_mJy": 0.08719815087375812,
+     "err_mJy": 0.08643328930995556,
+     "snr": 1.0088491548789693
+    }
+   ],
+   "eta Crv": [
+    {
+     "key": "etaCrv",
+     "c_mJy": 0.210249136560486,
+     "err_mJy": 0.02561029217524674,
+     "snr": 8.209556342496525
+    },
+    {
+     "key": "cal_etaCrv",
+     "c_mJy": 0.21030105794764029,
+     "err_mJy": 0.028741312444851376,
+     "snr": 7.317030436628962
+    }
+   ]
+  },
+  "same_block_continuum_detected": {
+   "AU Mic": {
+    "ratio": 1.209808431297903,
+    "snr": 37.243996849948154,
+    "ref": "Daley et al. 2019"
+   },
+   "61 Vir": {
+    "ratio": 1.0245533757953351,
+    "snr": 12.705499517011205,
+    "ref": "Marino et al. 2017b"
+   },
+   "eta Crv": {
+    "ratio": 0.7734644670131808,
+    "snr": 7.317030436628962,
+    "ref": "Marino et al. 2017a"
+   }
+  },
+  "le15_systems": [
+   "eps Eri",
+   "tau Cet",
+   "HD 69830",
+   "AU Mic",
+   "61 Vir",
+   "bet Pic",
+   "GL 3379 Gaia DR3 3316364602541746048",
+   "HD 38858 Gaia DR3 3023711269067191296",
+   "HD 207129 Gaia DR3 6564091190988411520",
+   "HD 139664",
+   "HD202628",
+   "HD53143 Gaia DR3 5479222240596469632",
+   "GJ14 Gaia DR3 383426372059603712",
+   "HN Lib",
+   "HD 10647",
+   "eta Crv",
+   "GJ 849",
+   "hd92945",
+   "HD 285968"
+  ],
+  "le15_delivered": [
+   "61 Vir",
+   "HD 207129 Gaia DR3 6564091190988411520",
+   "HD 10647",
+   "eta Crv"
+  ],
+  "le15_early": [
+   "AU Mic"
+  ],
+  "note": "every best block carries ALMA's own gain solutions: \"recalibrated\" re-applies the delivered calibration tables with ALMA's final flags (reflag_calib_one_eb.py: gaincal/bandpass/setjy are skipped, flagdata/applycal/split replayed); the alpha Cen Band 6 block went through the same route (pipeline_final_restored); none was self-calibrated"
+ },
+ "V": {
+  "eb": "A002_Xf4073d_X2e99",
+  "spw": 0,
+  "field": "NGC 924 (no star; 7 m)",
+  "array": "7m",
+  "l_arcsec": 12.000199039138861,
+  "m_arcsec": -8.999867648947664,
+  "l_flip_arcsec": 12.000199039138861,
+  "m_flip_arcsec": -8.999867648947664,
+  "names0": [
+   "star",
+   "star"
+  ],
+  "syn_arcsec": 8.467138177945069,
+  "pb_fwhm_arcsec": 47.450528547165796,
+  "chanw_Hz": 488281.25,
+  "n_int": 297,
+  "n_drift_trials": 83,
+  "drift_step_Hz_s": 67.15336503422824,
+  "drift_max_Hz_s": 2725.5102425281575,
+  "s_min_vis_Jy": 0.034375,
+  "base": {
+   "star_peak_snr": 4.551534652709961
+  },
+  "result_inj": {
+   "star_peak_snr": 10.721359252929688,
+   "n_hits": 57,
+   "hits": [
+    228.02844143463813,
+    228.02795315338813,
+    228.02746487213813,
+    227.99523830963813,
+    227.99475002838813,
+    227.99426174713813,
+    227.99377346588813,
+    227.99328518463813,
+    227.99279690338813,
+    227.99230862213813,
+    227.99182034088813,
+    227.92297268463813,
+    227.92248440338813,
+    227.92199612213813,
+    227.92150784088813,
+    227.74816799713813,
+    227.74767971588813,
+    227.74719143463813,
+    227.74670315338813,
+    227.74621487213813,
+    227.74572659088813,
+    227.71203518463813,
+    227.71154690338813,
+    227.71105862213813,
+    227.71057034088813,
+    226.72814846588813,
+    226.72766018463813,
+    226.72717190338813,
+    226.72668362213813,
+    226.65832424713813,
+    226.65783596588813,
+    226.65734768463813,
+    226.65685940338813,
+    226.65637112213813,
+    226.65588284088813,
+    226.51721096588813,
+    226.51672268463813,
+    226.51623440338813,
+    226.51574612213813,
+    226.51525784088813,
+    226.48107815338813,
+    226.48058987213813,
+    226.48010159088813,
+    226.41271877838813,
+    226.41223049713813,
+    226.41174221588813,
+    226.41125393463813,
+    226.41076565338813,
+    226.41027737213813,
+    226.40978909088813
+   ]
+  },
+  "result_flip": {
+   "star_peak_snr": 4.313769340515137,
+   "n_hits": 0
+  },
+  "offset_arcsec": 15.000079822371747,
+  "offset_syn_beams": 1.7715643121832447,
+  "tones": [
+   {
+    "nu0_GHz": 228.02778206359528,
+    "amp_over_trig": 4.0,
+    "drift_inj": -1766.8078332321747,
+    "sub": 0.35039189573578167,
+    "T_at_P": 7.187741279602051,
+    "chan_err": 0,
+    "drift_found": -1919.669921875,
+    "drift_err_steps": 2.27631316114853,
+    "T_base": 2.330034017562866,
+    "T_at_flip": 2.1823925971984863,
+    "T_expected_centred": 10.0,
+    "T_ratio": 0.7187741279602051
+   },
+   {
+    "nu0_GHz": 227.9926292395453,
+    "amp_over_trig": 6.0,
+    "drift_inj": 970.6242010792594,
+    "sub": 0.3433755501353143,
+    "T_at_P": 10.721359252929688,
+    "chan_err": 0,
+    "drift_found": 967.9248046875,
+    "drift_err_steps": 0.04019748512056656,
+    "T_base": 2.2227585315704346,
+    "T_at_flip": 3.442584991455078,
+    "T_expected_centred": 15.0,
+    "T_ratio": 0.7147572835286459
+   },
+   {
+    "nu0_GHz": 227.9223950185306,
+    "amp_over_trig": 4.0,
+    "drift_inj": -960.5947531288793,
+    "sub": 0.18306018820814451,
+    "T_at_P": 9.095635414123535,
+    "chan_err": 0,
+    "drift_found": -1046.6761474609375,
+    "drift_err_steps": 1.2818627076719422,
+    "T_base": 2.8357255458831787,
+    "T_at_flip": 3.147226572036743,
+    "T_expected_centred": 10.0,
+    "T_ratio": 0.9095635414123535
+   },
+   {
+    "nu0_GHz": 227.85204447829233,
+    "amp_over_trig": 2.0,
+    "drift_inj": 1495.490427957995,
+    "sub": 0.26096659620541285,
+    "T_at_P": 4.55992317199707,
+    "chan_err": 1,
+    "drift_found": 1102.2315673828125,
+    "drift_err_steps": 5.856130372241771,
+    "T_base": 2.985413074493408,
+    "T_at_flip": 2.1085119247436523,
+    "T_expected_centred": 5.0,
+    "T_ratio": 0.911984634399414
+   },
+   {
+    "nu0_GHz": 227.74692989096366,
+    "amp_over_trig": 6.0,
+    "drift_inj": 69.9293864137444,
+    "sub": -0.4643585546740334,
+    "T_at_P": 10.053963661193848,
+    "chan_err": 1,
+    "drift_found": -39.375640869140625,
+    "drift_err_steps": 1.6276924801485668,
+    "T_base": 1.947588324546814,
+    "T_at_flip": 2.2341370582580566,
+    "T_expected_centred": 15.0,
+    "T_ratio": 0.6702642440795898
+   },
+   {
+    "nu0_GHz": 227.71148610913653,
+    "amp_over_trig": 4.0,
+    "drift_inj": -2071.86913150701,
+    "sub": 0.12450662727117245,
+    "T_at_P": 8.569463729858398,
+    "chan_err": 0,
+    "drift_found": -2053.9765625,
+    "drift_err_steps": 0.26644337179365674,
+    "T_base": 2.1906795501708984,
+    "T_at_flip": 1.690148949623108,
+    "T_expected_centred": 10.0,
+    "T_ratio": 0.8569463729858399
+   },
+   {
+    "nu0_GHz": 226.7273356480167,
+    "amp_over_trig": 6.0,
+    "drift_inj": -1173.0143677705794,
+    "sub": -0.33534899930751527,
+    "T_at_P": 8.984397888183594,
+    "chan_err": 0,
+    "drift_found": -1046.6761474609375,
+    "drift_err_steps": 1.8813386379855568,
+    "T_base": 2.0968141555786133,
+    "T_at_flip": 2.441908836364746,
+    "T_expected_centred": 15.0,
+    "T_ratio": 0.5989598592122396
+   },
+   {
+    "nu0_GHz": 226.69225856793582,
+    "amp_over_trig": 2.0,
+    "drift_inj": -420.15161092937205,
+    "sub": -0.49748899367667,
+    "T_at_P": 2.94852614402771,
+    "chan_err": 1,
+    "drift_found": -509.4491882324219,
+    "drift_err_steps": 1.329755809817343,
+    "T_base": 2.439518928527832,
+    "T_at_flip": 3.7570061683654785,
+    "T_expected_centred": 5.0,
+    "T_ratio": 0.589705228805542
+   },
+   {
+    "nu0_GHz": 226.65671666878174,
+    "amp_over_trig": 6.0,
+    "drift_inj": 417.94450139069477,
+    "sub": 0.2923204738874974,
+    "T_at_P": 10.131988525390625,
+    "chan_err": 0,
+    "drift_found": 430.6979064941406,
+    "drift_err_steps": 0.18991460959470033,
+    "T_base": 2.3100061416625977,
+    "T_at_flip": 2.6572155952453613,
+    "T_expected_centred": 15.0,
+    "T_ratio": 0.6754659016927084
+   },
+   {
+    "nu0_GHz": 226.55139731544293,
+    "amp_over_trig": 2.0,
+    "drift_inj": -559.7978600479391,
+    "sub": -0.013643888254342706,
+    "T_at_P": 1.9863215684890747,
+    "chan_err": 0,
+    "drift_found": -576.6025390625,
+    "drift_err_steps": 0.25024329020586644,
+    "T_base": 1.172736644744873,
+    "T_at_flip": 2.255559206008911,
+    "T_expected_centred": 5.0,
+    "T_ratio": 0.39726431369781495
+   },
+   {
+    "nu0_GHz": 226.5160755191915,
+    "amp_over_trig": 6.0,
+    "drift_inj": -944.399304384878,
+    "sub": 0.3253948346785793,
+    "T_at_P": 9.532143592834473,
+    "chan_err": 0,
+    "drift_found": -979.5227661132812,
+    "drift_err_steps": 0.523033532429846,
+    "T_base": 1.8698718547821045,
+    "T_at_flip": 3.9774134159088135,
+    "T_expected_centred": 15.0,
+    "T_ratio": 0.6354762395222981
+   },
+   {
+    "nu0_GHz": 226.4810566566175,
+    "amp_over_trig": 4.0,
+    "drift_inj": -611.9740407256863,
+    "sub": 0.04402538621752894,
+    "T_at_P": 6.956020355224609,
+    "chan_err": 0,
+    "drift_found": -576.6025390625,
+    "drift_err_steps": 0.5267271661689238,
+    "T_base": 2.4393224716186523,
+    "T_at_flip": 2.5937235355377197,
+    "T_expected_centred": 10.0,
+    "T_ratio": 0.6956020355224609
+   },
+   {
+    "nu0_GHz": 226.4457911852822,
+    "amp_over_trig": 2.0,
+    "drift_inj": 532.9608600514534,
+    "sub": 0.2677106809508102,
+    "T_at_P": 4.093011856079102,
+    "chan_err": 1,
+    "drift_found": 162.08445739746094,
+    "drift_err_steps": 5.5228267781511144,
+    "T_base": 2.6231608390808105,
+    "T_at_flip": 2.479771375656128,
+    "T_expected_centred": 5.0,
+    "T_ratio": 0.8186023712158204
+   },
+   {
+    "nu0_GHz": 226.4109877976091,
+    "amp_over_trig": 6.0,
+    "drift_inj": -1725.1361194420322,
+    "sub": -0.4549513645610047,
+    "T_at_P": 10.054841041564941,
+    "chan_err": 0,
+    "drift_found": -1651.056396484375,
+    "drift_err_steps": 1.1031423804287177,
+    "T_base": 3.319074869155884,
+    "T_at_flip": 2.182898998260498,
+    "T_expected_centred": 15.0,
+    "T_ratio": 0.6703227361043295
+   },
+   {
+    "nu0_GHz": 226.37560284165224,
+    "amp_over_trig": 2.0,
+    "drift_inj": 1276.2503444611243,
+    "sub": 0.013438435050544095,
+    "T_at_P": 4.711665153503418,
+    "chan_err": 1,
+    "drift_found": 1169.3848876953125,
+    "drift_err_steps": 1.5913641365751696,
+    "T_base": 2.69374680519104,
+    "T_at_flip": 1.6794342994689941,
+    "T_expected_centred": 5.0,
+    "T_ratio": 0.9423330307006836
+   },
+   {
+    "nu0_GHz": 226.34038466289206,
+    "amp_over_trig": 4.0,
+    "drift_inj": 2004.8820792317465,
+    "sub": 0.14026853593338517,
+    "T_at_P": 6.619716167449951,
+    "chan_err": 0,
+    "drift_found": 1975.225341796875,
+    "drift_err_steps": 0.44162697460887307,
+    "T_base": 3.2566440105438232,
+    "T_at_flip": 2.8635523319244385,
+    "T_expected_centred": 10.0,
+    "T_ratio": 0.6619716167449952
+   },
+   {
+    "nu0_GHz": 226.30539248303657,
+    "amp_over_trig": 4.0,
+    "drift_inj": 2107.012827751025,
+    "sub": -0.19574711999631866,
+    "T_at_P": 6.460615158081055,
+    "chan_err": 0,
+    "drift_found": 2176.685302734375,
+    "drift_err_steps": 1.0375127880462571,
+    "T_base": 1.901106834411621,
+    "T_at_flip": 3.41571044921875,
+    "T_expected_centred": 10.0,
+    "T_ratio": 0.6460615158081054
+   },
+   {
+    "nu0_GHz": 226.23495134864712,
+    "amp_over_trig": 2.0,
+    "drift_inj": -1828.9708599535825,
+    "sub": 0.06769610955464533,
+    "T_at_P": 3.0134499073028564,
+    "chan_err": 1,
+    "drift_found": -1986.8232421875,
+    "drift_err_steps": 2.350625052869052,
+    "T_base": 2.6104040145874023,
+    "T_at_flip": 1.4089524745941162,
+    "T_expected_centred": 5.0,
+    "T_ratio": 0.6026899814605713
+   }
+  ],
+  "T_ratio_median": 0.6728943188985189,
+  "rec_2": [
+   0,
+   6
+  ],
+  "rec5_2": [
+   0,
+   6
+  ],
+  "rec_4": [
+   6,
+   6
+  ],
+  "rec5_4": [
+   6,
+   6
+  ],
+  "rec_6": [
+   6,
+   6
+  ],
+  "rec5_6": [
+   6,
+   6
+  ]
+ }
+}

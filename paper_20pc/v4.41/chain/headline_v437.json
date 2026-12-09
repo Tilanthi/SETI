@@ -1,0 +1,164 @@
+{
+ "_note": "r37-B0: Part D headline set. macro = the v4.36 macro carrying the value (to be confirmed/replaced by the integrator after A1-A5); regions = where Part D/B4/B5 require the fact; twins = other macros that MUST carry the same value (empty until declared). null macro = not yet assigned (gate fails unless --allow-unset). | r39-I: the D-SIGN headline set (restatements recorded in referee_r39/I.md). | r40-I restatements (v4.40): systems_bounded QgNSys -> VbNSys (per-window limits, twin XdPsNLim); upper_limit_median QgCleanSysMed -> VbULMed; upper_limit_count QgCleanNfifteen -> VbNLeFifteen (results, conclusions; count_1e15W merged into it); arecibo_multiple XbwAroMedMultD -> WbAroULMult (results, conclusions); median_eirp90 dropped (the trigger-level median is no longer a headline: G1 per-window upper limit); crossings_lines abstract -> no longer in the abstract; family_bonferroni abstract/conclusions -> results only, and NEW family_bonferroni_scaled VcPcBonf (abstract, results, conclusions; R3 C1); stellar_rate_everycell_P dropped (G4/G5: no rate-scaling claim in the conclusions); NEW systems_with_limit WbNSysLim, prevalence_1e15 VbFFifteen, cm_compared VcCmCompared (abstract, conclusions) | r40-I pass 2a (F1, review M2): the abstract carries no P value -> family_bonferroni_scaled abstract dropped; family_bonferroni (face value 0.013) back in the conclusions (C6)",
+ "headlines": [
+  {
+   "id": "crossings_total",
+   "macro": "XcDCross",
+   "regions": [
+    "abstract",
+    "results",
+    "conclusions"
+   ],
+   "note": " | r39-I RESTATED (decision D-SIGN, ruling 03:40Z): CsNCross -> XcDCross, regions ['abstract', 'results', 'conclusions']"
+  },
+  {
+   "id": "crossings_lines",
+   "macro": "XcDCrossAttr",
+   "regions": [
+    "results",
+    "conclusions"
+   ],
+   "note": " | r39-I RESTATED (decision D-SIGN, ruling 03:40Z): MkNCoinc -> XcDCrossAttr, regions ['abstract', 'results', 'conclusions']"
+  },
+  {
+   "id": "crossings_unattr",
+   "macro": "XcDCrossUnattr",
+   "twins": [
+    "QaDLrgObs"
+   ],
+   "regions": [
+    "abstract",
+    "results",
+    "conclusions"
+   ],
+   "note": " | r39-I RESTATED (decision D-SIGN, ruling 03:40Z): CeObs -> XcDCrossUnattr, regions ['abstract', 'results', 'conclusions']"
+  },
+  {
+   "id": "chance_expected",
+   "macro": "QaDLrgExp",
+   "regions": [
+    "abstract",
+    "results",
+    "conclusions"
+   ],
+   "note": " | r39-I RESTATED (decision D-SIGN, ruling 03:40Z): CeExp -> QaDLrgExp, regions ['abstract', 'results', 'conclusions']"
+  },
+  {
+   "id": "chance_P",
+   "macro": "QaDLrgP",
+   "regions": [
+    "results",
+    "conclusions"
+   ],
+   "note": " | r39-I RESTATED (decision D-SIGN, ruling 03:40Z): CeProbNull -> QaDLrgP, regions ['abstract', 'results', 'conclusions'] | r39-I round 2 (F1, ruling R6: two P values in the abstract): results and conclusions"
+  },
+  {
+   "id": "everycell_P",
+   "macro": "QaDCellP",
+   "regions": [
+    "results"
+   ],
+   "note": "A7: 0.023 (0.07 after rule choice) must be in the main Results AND the abstract; the after-rule-choice macro to be added by A4 | r37-I/A24: macro = \\YdCellP (the name the v4.37 prose uses; yd_r37 D9 asserts = \\AcProbCell); after rule choice = \\YdGridBonf | r39-I RESTATED (decision D-SIGN, ruling 03:40Z): YdCellP -> QaDCellP, regions ['results']"
+  },
+  {
+   "id": "systems_bounded",
+   "macro": "VbNSys",
+   "twins": [
+    "XdPsNLim"
+   ],
+   "regions": [
+    "abstract",
+    "results",
+    "conclusions"
+   ],
+   "note": " | r37-I: Part D asks that the 57 MATCH wherever it is printed, not that every region print it; the v4.37 abstract states the systems searched (\\\\NSysClassA) and the Conclusions do not restate the 57, so the required region is Results (H1 twins/values still enforce agreement) | r39-I RESTATED (decision D-SIGN, ruling 03:40Z): NSysALimSum -> QgNSys, regions ['abstract', 'results', 'conclusions']"
+  },
+  {
+   "id": "systems_with_limit",
+   "macro": "WbNSysLim",
+   "regions": [
+    "abstract",
+    "conclusions"
+   ]
+  },
+  {
+   "id": "arecibo_multiple",
+   "macro": "WbAroULMult",
+   "regions": [
+    "results",
+    "conclusions"
+   ],
+   "note": " | r39-I RESTATED (decision D-SIGN, ruling 03:40Z): AroMedMult -> XbwAroMedMultD, regions ['abstract', 'results', 'conclusions'] | r39-I round 2: the conclusions quote the upper-limit multiple (\\XbwAroCleanMultD) | r39-I round 4 (F3): regions without the abstract"
+  },
+  {
+   "id": "upper_limit_count",
+   "macro": "VbNLeFifteen",
+   "regions": [
+    "results",
+    "conclusions"
+   ],
+   "note": "r39-I (PLAN N1): systems with an upper limit at or below 1e15 W"
+  },
+  {
+   "id": "systems_no_repeat",
+   "macro": "XeNoRepLim",
+   "regions": [
+    "conclusions"
+   ],
+   "note": "21 = ZcNoRepNoSep (20, no separated sessions) + the shared-frequency case; confirm with A1 | r39-I RESTATED (decision D-SIGN, ruling 03:40Z): ZcNoRepSys -> ZcNoRepSys, regions ['abstract', 'conclusions'] | r39-I round 3 (F2, ruling S4): ZcNoRepSys -> XeNoRepLim (systems with a limit lacking a repeat read at the star), regions [abstract, conclusions] | r41-I pass 2c: no longer in the abstract (review E2); stated in Sec. 2.2, 5 and the conclusions"
+  },
+  {
+   "id": "vir61_fraction",
+   "macro": "ZwSxAbsMJy",
+   "regions": [
+    "results"
+   ],
+   "note": "A1: the 61 Vir stationary-emitter bound / fraction on the stellar-frame track | r37-I/A1: \\YaSxFive (61 Vir 0.05 S, stationary track) | r38-I RESTATED (A10/G5): the bound is printed absolutely first, \\ZwSxAbsMJy (a10_r38 asserts its fraction = \\YaSxFive); the v4.38 Conclusions no longer restate the 61 Vir bound (61 Vir \"examined and consistent with chance\", A13), so the required region is Results | r39-I RESTATED (decision D-SIGN, ruling 03:40Z): ZwSxAbsMJy -> ZwSxAbsMJy, regions ['results']"
+  },
+  {
+   "id": "family_bonferroni",
+   "macro": "QaDFamBonf",
+   "regions": [
+    "results",
+    "conclusions"
+   ],
+   "note": "r39-I (G2/C12 + coordinator 04:00Z): the family-of-eight Bonferroni bound on the D-SIGN window set, reported as is"
+  },
+  {
+   "id": "family_bonferroni_scaled",
+   "macro": "KbSfBonf",
+   "regions": [
+    "results",
+    "conclusions"
+   ],
+   "note": " | r41-I RESTATED (PLAN C6): star-free phase-centre factor is the primary scaling, VcPcBonf -> KbSfBonf"
+  },
+  {
+   "id": "upper_limit_median",
+   "macro": "VbULMed",
+   "regions": [
+    "abstract",
+    "results",
+    "conclusions"
+   ],
+   "note": "r39-I (PLAN N1): the clean-threshold upper limit, median over the headline systems"
+  },
+  {
+   "id": "prevalence_1e15",
+   "macro": "VbFFifteen",
+   "regions": [
+    "abstract",
+    "conclusions"
+   ]
+  },
+  {
+   "id": "cm_compared",
+   "macro": "VcCmCompared",
+   "regions": [
+    "abstract",
+    "conclusions"
+   ]
+  }
+ ],
+ "_note_r41_weakcell": "r41-I pass 2c: weakcell_P (\\\\QaP) retired from the headline set -- review E2 / F2: the text attaches no probability to the secondary peaks (picked out after the surplus was seen); the count stays (Table tab:levels prints \\\\QaP)"
+}

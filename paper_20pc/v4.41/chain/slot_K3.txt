@@ -1,0 +1,56 @@
+slot_K3.txt -- r41 WP K3 (limits, population, forecast), branch k3 off i40 93f26a2.  Prefix \Kc, round 4130.
+
+(a) MAKE / DRIVES
+  Frozen compute step (already run; do NOT put in make -- ~1 min at 12 procs, output committed):
+      python3 k3_boot_r41.py 12      -> r41inputs/K3/boot_m6.csv.gz, r41inputs/K3/boot_meta.json
+  Make (after c4_r40.py [r2c4/], t4_clean_r39.py, t4_forecast_r39.py, r3_misc_r40.py; reads r2c4/*, r40inputs/R2/*,
+  r40inputs/R2/frozen/window_channels.csv.gz, unmask_r26.json, per_target_results_v3.99.csv, t4_forecast_r39.json,
+  t4_clean_r39.json, ALMA_Technosignatures_40pc/catalogues/window_sign_response.csv; imports respint_r20, r40_limits):
+      python3 k3_r41.py              -> numbers/survey_numbers_round4130.tex, k3_r41.json, k3_best_window_status_r41.csv
+      (~1.5 min; checks P1, K1-K6 must PASS)
+  Drives (each must FAIL with 'FAILED: <name>' and exit 1; they write only *_driveN files -- delete after):
+      python3 k3_r41.py --drive 1    # K1 nominal prevalence reproduction perturbed
+      python3 k3_r41.py --drive 2    # K3 max <= combined completeness
+      python3 k3_r41.py --drive 3    # K5 forecast factor chain
+  Deposit: k3_boot_r41.py, k3_r41.py, r41inputs/K3/*, k3_r41.json, k3_best_window_status_r41.csv (Table 4 companion:
+  calibration status of every best window).
+
+(b) OLD MACRO -> NEW MACRO (values in results/K3/macros_K3.json)
+  Forecast (section 5.3, conclusions) -- recomputed with 2 s integrations, smearing at the drift ceiling and the
+  threshold raised for the larger search grid:
+    \QgFcNowMedSix  -> \KcFcNowMed        (4.9e13 -> 5.1e13 W)
+    \QgFcWsuMedSix  -> \KcFcWsuMed        (8.2e12 -> 1.0e13 W)
+    \QgFcWsuNAreSix -> \KcFcWsuNAre       (41 -> 36)
+    \VcFcGain       -> \KcFcGain          (171 -> 140)
+    \VcFcChanWsu    -> \KcFcChanWsu       (6.01 -> 5.10; bare noise factor kept as \KcFcChanWsuBare 6.01)
+    \VcFcRest       -> \KcFcRest          (2.15 -> 2.09)
+    \VcFcMatched    -> \KcFcMatched       (13 -> 10)
+    \VcFcDist, \VcFcChanNow, \VcFcInt, \VcFcDsMed, \VcFcDfMed -> \KcFcDist, \KcFcChanNow, \KcFcInt, \KcFcDsMed,
+      \KcFcDfMed (same values: 13.4, 1.19, 0.83, 21.7, 5.9) -- switch so the chain is one generator's
+    new: \KcFcTint (2 s), \KcFcAccel 3.60, \KcFcDriftHz 2760, \KcFcSweep 0.41, \KcFcEtaCeil 0.99, \KcFcEtaCeilUnsm,
+      \KcFcSweepAlt 1.2, \KcFcEtaCeilAlt 0.93, \KcFcWsuMedAlt, \KcFcCellsWsu 1.2e9, \KcFcCellsSurvey 1.3e5,
+      \KcFcThrWsu 7.4, \KcFcThrNow 6.2, \KcFcThrCost 1.21, \KcFcSevenMed
+    retire (no longer printed): \QgFcGainSurvey, \VcFcGainGm (if unreferenced)
+  Coverage (section 5.1 "at 1e15 W the covered range falls to 16.4 GHz"):
+    \XeCovUnionAtRef (16.4, trigger basis, r39 window set) -> \KcCovULFifteen 16.3 (T>=6 upper limits, primary)
+      and \KcCovTrFifteen 16.3 (trigger-level 90 per cent recovery power, Fig. 3c basis); 1e16: \KcCovULSixteen 20.5,
+      \KcCovTrSixteen 20.6.  \XeCovNMaxFull (34) / \XeCovNSys (44) unchanged (= \KcCovNSys 44).
+  Prevalence (section 5.1, abstract, conclusions): \VbFFifteen 15, \VbFSixteen 8.0, \VbFloor 6.9,
+    \VbFFifteenDecLo/Hi 12/17, \VbFSixteenDecLo/Hi 7.6/8.6 are CONFIRMED (= \KcPrNomFifteen, \KcPrNomSixteen,
+    \KcPrFloor, \KcDecFLo/Hi, \KcDecFSixLo/Hi) -- keep them.  NEW lower bracket: \KcPrMaxFifteen 15 (14.7),
+    \KcPrMaxSixteen 8.1, \KcPrNOverlap 35, \KcPrMaxDecLoFifteen 12, \KcPrMaxDecHiFifteen 17.
+  Decorrelation row with re-selection (section 4.1 "median limit runs from 8.5e14 to 2.3e15 W ... 23 to 16"):
+    CONFIRMED: \KcDecMedLo 8.5e14, \KcDecMedHi 2.3e15, \KcDecNFifteenLo 23, \KcDecNFifteenHi 16;
+    \KcDecNResel 2 (AU Mic, HD 10647 re-select; median and counts unchanged).
+  Coherence status (3.7): \KcCalNDelivered 4 (61 Vir, HD 207129, HD 10647, eta Crv = Table 4 "cal"), \KcCalNMeas 18, \KcCalNImp 24, \KcCalNuMax 355, \KcCalNAboveSixHundred 0,
+    \KcCalNBandSix 31, \KcCalNReext 7, \KcCalNEarly 4, \KcCalNImpFifteen 16, \KcCalDeepSys / \KcCalDeepBasis.
+  Best-window selection (3.3): \KcBs* (bias median 0.1 %, max 1.0 % HD 89452; 0 systems > 5 % -> no fresh
+    injections; survey median 1.38e15-1.42e15 over resamples; counts 19 and 39 in every 5-95 % range).
+  Systems vs stars (3.2): \KcPopNSysOneStar 42, \KcPopNMultiObs 4, \KcPopNMultiUsed 0.
+
+(c) FILES THAT CHANGE
+  New: k3_boot_r41.py, k3_r41.py, r41inputs/K3/{boot_m6.csv.gz, boot_meta.json}, numbers/survey_numbers_round4130.tex,
+  k3_r41.json, k3_best_window_status_r41.csv, slot_K3.txt.  No existing generator, table or figure is modified:
+  the writers/integrator switch the macros above in sections41 (05_discussion forecast paragraph, conclusions,
+  04_results 4.1, 05_discussion 5.1 coverage and prevalence paragraphs, abstract qualifier).
+  Fig. 3c stays on the trigger basis (caption already says so); the two bases differ by < 0.1 GHz at 1e15 W.

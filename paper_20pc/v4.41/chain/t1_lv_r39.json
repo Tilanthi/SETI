@@ -1,0 +1,1206 @@
+{
+ "generated_by": "t1_lv_r39.py",
+ "round": 3911,
+ "seed": 3911,
+ "n_sim": 200000,
+ "macros": {
+  "QaLvFiveLrgObs": {
+   "value": "24",
+   "meaning": "level 5.00, all, largest: found"
+  },
+  "QaLvFiveLrgExp": {
+   "value": "18.1",
+   "meaning": "level 5.00, all, largest: expected"
+  },
+  "QaLvFiveLrgP": {
+   "value": "0.11",
+   "meaning": "level 5.00, all, largest: P"
+  },
+  "QaLvFiveCellObs": {
+   "value": "31",
+   "meaning": "level 5.00, all, cell: found"
+  },
+  "QaLvFiveCellExp": {
+   "value": "18.6",
+   "meaning": "level 5.00, all, cell: expected"
+  },
+  "QaLvFiveCellP": {
+   "value": "0.0067",
+   "meaning": "level 5.00, all, cell: P"
+  },
+  "QaLvFiveWkObs": {
+   "value": "7",
+   "meaning": "level 5.00, all, weaker: found"
+  },
+  "QaLvFiveWkExp": {
+   "value": "1.7",
+   "meaning": "level 5.00, all, weaker: expected"
+  },
+  "QaLvFiveWkP": {
+   "value": "0.0021",
+   "meaning": "level 5.00, all, weaker: P"
+  },
+  "QaLvFiveSevLrgObs": {
+   "value": "17",
+   "meaning": "level 5.00, 7m, largest: found"
+  },
+  "QaLvFiveSevLrgExp": {
+   "value": "12.6",
+   "meaning": "level 5.00, 7m, largest: expected"
+  },
+  "QaLvFiveSevLrgP": {
+   "value": "0.14",
+   "meaning": "level 5.00, 7m, largest: P"
+  },
+  "QaLvFiveSevCellObs": {
+   "value": "23",
+   "meaning": "level 5.00, 7m, cell: found"
+  },
+  "QaLvFiveSevCellExp": {
+   "value": "13.1",
+   "meaning": "level 5.00, 7m, cell: expected"
+  },
+  "QaLvFiveSevCellP": {
+   "value": "0.010",
+   "meaning": "level 5.00, 7m, cell: P"
+  },
+  "QaLvFiveSevWkObs": {
+   "value": "6",
+   "meaning": "level 5.00, 7m, weaker: found"
+  },
+  "QaLvFiveSevWkExp": {
+   "value": "1.4",
+   "meaning": "level 5.00, 7m, weaker: expected"
+  },
+  "QaLvFiveSevWkP": {
+   "value": "0.0029",
+   "meaning": "level 5.00, 7m, weaker: P"
+  },
+  "QaLvFiveTwlLrgObs": {
+   "value": "7",
+   "meaning": "level 5.00, 12m, largest: found"
+  },
+  "QaLvFiveTwlLrgExp": {
+   "value": "5.5",
+   "meaning": "level 5.00, 12m, largest: expected"
+  },
+  "QaLvFiveTwlLrgP": {
+   "value": "0.32",
+   "meaning": "level 5.00, 12m, largest: P"
+  },
+  "QaLvFiveTwlCellObs": {
+   "value": "8",
+   "meaning": "level 5.00, 12m, cell: found"
+  },
+  "QaLvFiveTwlCellExp": {
+   "value": "5.5",
+   "meaning": "level 5.00, 12m, cell: expected"
+  },
+  "QaLvFiveTwlCellP": {
+   "value": "0.19",
+   "meaning": "level 5.00, 12m, cell: P"
+  },
+  "QaLvFiveTwlWkObs": {
+   "value": "1",
+   "meaning": "level 5.00, 12m, weaker: found"
+  },
+  "QaLvFiveTwlWkExp": {
+   "value": "0.4",
+   "meaning": "level 5.00, 12m, weaker: expected"
+  },
+  "QaLvFiveTwlWkP": {
+   "value": "0.33",
+   "meaning": "level 5.00, 12m, weaker: P"
+  },
+  "QaLvFiveQLrgObs": {
+   "value": "9",
+   "meaning": "level 5.25, all, largest: found"
+  },
+  "QaLvFiveQLrgExp": {
+   "value": "5.1",
+   "meaning": "level 5.25, all, largest: expected"
+  },
+  "QaLvFiveQLrgP": {
+   "value": "0.080",
+   "meaning": "level 5.25, all, largest: P"
+  },
+  "QaLvFiveQCellObs": {
+   "value": "9",
+   "meaning": "level 5.25, all, cell: found"
+  },
+  "QaLvFiveQCellExp": {
+   "value": "5.1",
+   "meaning": "level 5.25, all, cell: expected"
+  },
+  "QaLvFiveQCellP": {
+   "value": "0.080",
+   "meaning": "level 5.25, all, cell: P"
+  },
+  "QaLvFiveQWkObs": {
+   "value": "0",
+   "meaning": "level 5.25, all, weaker: found"
+  },
+  "QaLvFiveQWkExp": {
+   "value": "0.5",
+   "meaning": "level 5.25, all, weaker: expected"
+  },
+  "QaLvFiveQWkP": {
+   "value": "1.00",
+   "meaning": "level 5.25, all, weaker: P"
+  },
+  "QaLvFiveQSevLrgObs": {
+   "value": "5",
+   "meaning": "level 5.25, 7m, largest: found"
+  },
+  "QaLvFiveQSevLrgExp": {
+   "value": "3.6",
+   "meaning": "level 5.25, 7m, largest: expected"
+  },
+  "QaLvFiveQSevLrgP": {
+   "value": "0.29",
+   "meaning": "level 5.25, 7m, largest: P"
+  },
+  "QaLvFiveQSevCellObs": {
+   "value": "5",
+   "meaning": "level 5.25, 7m, cell: found"
+  },
+  "QaLvFiveQSevCellExp": {
+   "value": "3.6",
+   "meaning": "level 5.25, 7m, cell: expected"
+  },
+  "QaLvFiveQSevCellP": {
+   "value": "0.29",
+   "meaning": "level 5.25, 7m, cell: P"
+  },
+  "QaLvFiveQSevWkObs": {
+   "value": "0",
+   "meaning": "level 5.25, 7m, weaker: found"
+  },
+  "QaLvFiveQSevWkExp": {
+   "value": "0.4",
+   "meaning": "level 5.25, 7m, weaker: expected"
+  },
+  "QaLvFiveQSevWkP": {
+   "value": "1.00",
+   "meaning": "level 5.25, 7m, weaker: P"
+  },
+  "QaLvFiveQTwlLrgObs": {
+   "value": "4",
+   "meaning": "level 5.25, 12m, largest: found"
+  },
+  "QaLvFiveQTwlLrgExp": {
+   "value": "1.5",
+   "meaning": "level 5.25, 12m, largest: expected"
+  },
+  "QaLvFiveQTwlLrgP": {
+   "value": "0.071",
+   "meaning": "level 5.25, 12m, largest: P"
+  },
+  "QaLvFiveQTwlCellObs": {
+   "value": "4",
+   "meaning": "level 5.25, 12m, cell: found"
+  },
+  "QaLvFiveQTwlCellExp": {
+   "value": "1.5",
+   "meaning": "level 5.25, 12m, cell: expected"
+  },
+  "QaLvFiveQTwlCellP": {
+   "value": "0.071",
+   "meaning": "level 5.25, 12m, cell: P"
+  },
+  "QaLvFiveQTwlWkObs": {
+   "value": "0",
+   "meaning": "level 5.25, 12m, weaker: found"
+  },
+  "QaLvFiveQTwlWkExp": {
+   "value": "0.1",
+   "meaning": "level 5.25, 12m, weaker: expected"
+  },
+  "QaLvFiveQTwlWkP": {
+   "value": "1.00",
+   "meaning": "level 5.25, 12m, weaker: P"
+  },
+  "QaLvFiveHLrgObs": {
+   "value": "3",
+   "meaning": "level 5.50, all, largest: found"
+  },
+  "QaLvFiveHLrgExp": {
+   "value": "1.1",
+   "meaning": "level 5.50, all, largest: expected"
+  },
+  "QaLvFiveHLrgP": {
+   "value": "0.099",
+   "meaning": "level 5.50, all, largest: P"
+  },
+  "QaLvFiveHCellObs": {
+   "value": "3",
+   "meaning": "level 5.50, all, cell: found"
+  },
+  "QaLvFiveHCellExp": {
+   "value": "1.1",
+   "meaning": "level 5.50, all, cell: expected"
+  },
+  "QaLvFiveHCellP": {
+   "value": "0.099",
+   "meaning": "level 5.50, all, cell: P"
+  },
+  "QaLvFiveHWkObs": {
+   "value": "0",
+   "meaning": "level 5.50, all, weaker: found"
+  },
+  "QaLvFiveHWkExp": {
+   "value": "0.2",
+   "meaning": "level 5.50, all, weaker: expected"
+  },
+  "QaLvFiveHWkP": {
+   "value": "1.00",
+   "meaning": "level 5.50, all, weaker: P"
+  },
+  "QaLvFiveHSevLrgObs": {
+   "value": "2",
+   "meaning": "level 5.50, 7m, largest: found"
+  },
+  "QaLvFiveHSevLrgExp": {
+   "value": "0.8",
+   "meaning": "level 5.50, 7m, largest: expected"
+  },
+  "QaLvFiveHSevLrgP": {
+   "value": "0.18",
+   "meaning": "level 5.50, 7m, largest: P"
+  },
+  "QaLvFiveHSevCellObs": {
+   "value": "2",
+   "meaning": "level 5.50, 7m, cell: found"
+  },
+  "QaLvFiveHSevCellExp": {
+   "value": "0.8",
+   "meaning": "level 5.50, 7m, cell: expected"
+  },
+  "QaLvFiveHSevCellP": {
+   "value": "0.18",
+   "meaning": "level 5.50, 7m, cell: P"
+  },
+  "QaLvFiveHSevWkObs": {
+   "value": "0",
+   "meaning": "level 5.50, 7m, weaker: found"
+  },
+  "QaLvFiveHSevWkExp": {
+   "value": "0.1",
+   "meaning": "level 5.50, 7m, weaker: expected"
+  },
+  "QaLvFiveHSevWkP": {
+   "value": "1.00",
+   "meaning": "level 5.50, 7m, weaker: P"
+  },
+  "QaLvFiveHTwlLrgObs": {
+   "value": "1",
+   "meaning": "level 5.50, 12m, largest: found"
+  },
+  "QaLvFiveHTwlLrgExp": {
+   "value": "0.3",
+   "meaning": "level 5.50, 12m, largest: expected"
+  },
+  "QaLvFiveHTwlLrgP": {
+   "value": "0.26",
+   "meaning": "level 5.50, 12m, largest: P"
+  },
+  "QaLvFiveHTwlCellObs": {
+   "value": "1",
+   "meaning": "level 5.50, 12m, cell: found"
+  },
+  "QaLvFiveHTwlCellExp": {
+   "value": "0.3",
+   "meaning": "level 5.50, 12m, cell: expected"
+  },
+  "QaLvFiveHTwlCellP": {
+   "value": "0.26",
+   "meaning": "level 5.50, 12m, cell: P"
+  },
+  "QaLvFiveHTwlWkObs": {
+   "value": "0",
+   "meaning": "level 5.50, 12m, weaker: found"
+  },
+  "QaLvFiveHTwlWkExp": {
+   "value": "0.0",
+   "meaning": "level 5.50, 12m, weaker: expected"
+  },
+  "QaLvFiveHTwlWkP": {
+   "value": "1.00",
+   "meaning": "level 5.50, 12m, weaker: P"
+  },
+  "QaLvSixLrgObs": {
+   "value": "0",
+   "meaning": "level 6.00, all, largest: found"
+  },
+  "QaLvSixLrgExpUp": {
+   "value": "0.6",
+   "meaning": "level 6.00, all, largest: expected, one-sided 95 per cent upper bound (all control crossings on lines)"
+  },
+  "QaLvSixLrgP": {
+   "value": "1.00",
+   "meaning": "level 6.00, all, largest: P"
+  },
+  "QaLvSixCellObs": {
+   "value": "0",
+   "meaning": "level 6.00, all, cell: found"
+  },
+  "QaLvSixCellExpUp": {
+   "value": "0.6",
+   "meaning": "level 6.00, all, cell: expected, one-sided 95 per cent upper bound (all control crossings on lines)"
+  },
+  "QaLvSixCellP": {
+   "value": "1.00",
+   "meaning": "level 6.00, all, cell: P"
+  },
+  "QaLvSixWkObs": {
+   "value": "0",
+   "meaning": "level 6.00, all, weaker: found"
+  },
+  "QaLvSixWkExpUp": {
+   "value": "0.4",
+   "meaning": "level 6.00, all, weaker: expected, one-sided 95 per cent upper bound (all control crossings on lines)"
+  },
+  "QaLvSixWkP": {
+   "value": "1.00",
+   "meaning": "level 6.00, all, weaker: P"
+  },
+  "QaLvSixSevLrgObs": {
+   "value": "0",
+   "meaning": "level 6.00, 7m, largest: found"
+  },
+  "QaLvSixSevLrgExpUp": {
+   "value": "0.6",
+   "meaning": "level 6.00, 7m, largest: expected, one-sided 95 per cent upper bound (all control crossings on lines)"
+  },
+  "QaLvSixSevLrgP": {
+   "value": "1.00",
+   "meaning": "level 6.00, 7m, largest: P"
+  },
+  "QaLvSixSevCellObs": {
+   "value": "0",
+   "meaning": "level 6.00, 7m, cell: found"
+  },
+  "QaLvSixSevCellExpUp": {
+   "value": "0.6",
+   "meaning": "level 6.00, 7m, cell: expected, one-sided 95 per cent upper bound (all control crossings on lines)"
+  },
+  "QaLvSixSevCellP": {
+   "value": "1.00",
+   "meaning": "level 6.00, 7m, cell: P"
+  },
+  "QaLvSixSevWkObs": {
+   "value": "0",
+   "meaning": "level 6.00, 7m, weaker: found"
+  },
+  "QaLvSixSevWkExpUp": {
+   "value": "0.4",
+   "meaning": "level 6.00, 7m, weaker: expected, one-sided 95 per cent upper bound (all control crossings on lines)"
+  },
+  "QaLvSixSevWkP": {
+   "value": "1.00",
+   "meaning": "level 6.00, 7m, weaker: P"
+  },
+  "QaLvSixTwlLrgObs": {
+   "value": "0",
+   "meaning": "level 6.00, 12m, largest: found"
+  },
+  "QaLvSixTwlLrgExpUp": {
+   "value": "0.1",
+   "meaning": "level 6.00, 12m, largest: expected, one-sided 95 per cent upper bound (all control crossings on lines)"
+  },
+  "QaLvSixTwlLrgP": {
+   "value": "1.00",
+   "meaning": "level 6.00, 12m, largest: P"
+  },
+  "QaLvSixTwlCellObs": {
+   "value": "0",
+   "meaning": "level 6.00, 12m, cell: found"
+  },
+  "QaLvSixTwlCellExpUp": {
+   "value": "0.1",
+   "meaning": "level 6.00, 12m, cell: expected, one-sided 95 per cent upper bound (all control crossings on lines)"
+  },
+  "QaLvSixTwlCellP": {
+   "value": "1.00",
+   "meaning": "level 6.00, 12m, cell: P"
+  },
+  "QaLvSixTwlWkObs": {
+   "value": "0",
+   "meaning": "level 6.00, 12m, weaker: found"
+  },
+  "QaLvSixTwlWkExpUp": {
+   "value": "0.1",
+   "meaning": "level 6.00, 12m, weaker: expected, one-sided 95 per cent upper bound (all control crossings on lines)"
+  },
+  "QaLvSixTwlWkP": {
+   "value": "1.00",
+   "meaning": "level 6.00, 12m, weaker: P"
+  },
+  "QaLvShareFiveN": {
+   "value": "232",
+   "meaning": "level 5.00: recorded control exceedances (retained control spectra of the windows compared)"
+  },
+  "QaLvShareFiveInMask": {
+   "value": "73",
+   "meaning": "level 5.00: of them inside the line mask"
+  },
+  "QaLvShareFivePct": {
+   "value": "31",
+   "meaning": "level 5.00: per cent inside the line mask"
+  },
+  "QaLvShareFiveQN": {
+   "value": "77",
+   "meaning": "level 5.25: recorded control exceedances (retained control spectra of the windows compared)"
+  },
+  "QaLvShareFiveQInMask": {
+   "value": "36",
+   "meaning": "level 5.25: of them inside the line mask"
+  },
+  "QaLvShareFiveQPct": {
+   "value": "47",
+   "meaning": "level 5.25: per cent inside the line mask"
+  },
+  "QaLvShareFiveHN": {
+   "value": "25",
+   "meaning": "level 5.50: recorded control exceedances (retained control spectra of the windows compared)"
+  },
+  "QaLvShareFiveHInMask": {
+   "value": "17",
+   "meaning": "level 5.50: of them inside the line mask"
+  },
+  "QaLvShareFiveHPct": {
+   "value": "68",
+   "meaning": "level 5.50: per cent inside the line mask"
+  },
+  "QaLvShareSixN": {
+   "value": "9",
+   "meaning": "level 6.00: recorded control exceedances (retained control spectra of the windows compared)"
+  },
+  "QaLvShareSixInMask": {
+   "value": "9",
+   "meaning": "level 6.00: of them inside the line mask"
+  },
+  "QaLvShareSixPct": {
+   "value": "100",
+   "meaning": "level 6.00: per cent inside the line mask"
+  },
+  "QaLvShareSixUnattUp": {
+   "value": "0.28",
+   "meaning": "level 6.00: one-sided 95 per cent bound on the unattributed share (none of the recorded exceedances outside the mask)"
+  },
+  "QaLvTrigShareFiveQLrgExp": {
+   "value": "6.1",
+   "meaning": "level 5.25, all, largest: expected with the attributed share held at its trigger value (as printed before)"
+  },
+  "QaLvTrigShareFiveQCellExp": {
+   "value": "6.1",
+   "meaning": "level 5.25, all, cell: expected with the attributed share held at its trigger value (as printed before)"
+  },
+  "QaLvTrigShareFiveQWkExp": {
+   "value": "0.6",
+   "meaning": "level 5.25, all, weaker: expected with the attributed share held at its trigger value (as printed before)"
+  },
+  "QaLvTrigShareFiveHLrgExp": {
+   "value": "2.2",
+   "meaning": "level 5.50, all, largest: expected with the attributed share held at its trigger value (as printed before)"
+  },
+  "QaLvTrigShareFiveHCellExp": {
+   "value": "2.2",
+   "meaning": "level 5.50, all, cell: expected with the attributed share held at its trigger value (as printed before)"
+  },
+  "QaLvTrigShareFiveHWkExp": {
+   "value": "0.4",
+   "meaning": "level 5.50, all, weaker: expected with the attributed share held at its trigger value (as printed before)"
+  },
+  "QaLvTrigShareSixLrgExp": {
+   "value": "0.6",
+   "meaning": "level 6.00, all, largest: expected with the attributed share held at its trigger value (as printed before)"
+  },
+  "QaLvTrigShareSixCellExp": {
+   "value": "0.6",
+   "meaning": "level 6.00, all, cell: expected with the attributed share held at its trigger value (as printed before)"
+  },
+  "QaLvTrigShareSixWkExp": {
+   "value": "0.3",
+   "meaning": "level 6.00, all, weaker: expected with the attributed share held at its trigger value (as printed before)"
+  }
+ },
+ "basis": {
+  "mode": "a",
+  "use": [
+   "as published",
+   "re-extracted"
+  ],
+  "windows": {
+   "as published": 1268,
+   "re-extracted": 123,
+   "excluded (response < 0.5)": 216,
+   "excluded (not re-extracted)": 56
+  }
+ },
+ "n_windows": {
+  "class_a": 334,
+  "with_profiles": 329
+ },
+ "levels_trigger_share": {
+  "5.00": {
+   "level": 5.0,
+   "e_trig": 30.333984375,
+   "largest": {
+    "obs": 24,
+    "exp": 18.110623438236452,
+    "p": 0.11260159147247306
+   },
+   "cell": {
+    "obs": 31,
+    "exp": 18.6336231688399,
+    "p": 0.006700788696521945,
+    "exp_lo90": 17.038080434895452,
+    "exp_hi90": 20.296474177303278,
+    "p_ge1": 0.9999999871977618
+   },
+   "weaker": {
+    "obs": 7,
+    "exp": 1.7338527719382797,
+    "exp_lo90": 1.2302596719644505,
+    "exp_hi90": 2.283749066621998,
+    "p": 0.00212,
+    "p_poisson": 0.0029987756697008082,
+    "p_realised": 0.00212,
+    "n_win": 45,
+    "n_L": 21,
+    "nsim": 200000
+   },
+   "arrays": {
+    "7m": {
+     "largest": {
+      "obs": 17,
+      "exp": 12.607942751824393,
+      "p": 0.1432446819314477
+     },
+     "cell": {
+      "obs": 23,
+      "exp": 13.14350874832789,
+      "p": 0.010324505733395354
+     },
+     "weaker": {
+      "obs": 6,
+      "exp": 1.3841913872761769,
+      "exp_lo90": 0.8865609470112773,
+      "exp_hi90": 1.9250985056173957,
+      "p": 0.00292,
+      "p_poisson": 0.004482425910930588,
+      "p_realised": 0.00292,
+      "n_win": 28,
+      "n_L": 11,
+      "nsim": 200000
+     }
+    },
+    "12m": {
+     "largest": {
+      "obs": 7,
+      "exp": 5.502680686412053,
+      "p": 0.31615269435478544
+     },
+     "cell": {
+      "obs": 8,
+      "exp": 5.502680686412053,
+      "p": 0.1946132903877081
+     },
+     "weaker": {
+      "obs": 1,
+      "exp": 0.393059754423882,
+      "exp_lo90": 0.2595517003406902,
+      "exp_hi90": 0.5854649945703883,
+      "p": 0.334745,
+      "p_poisson": 0.3217441700132242,
+      "p_realised": 0.334745,
+      "n_win": 17,
+      "n_L": 10,
+      "nsim": 200000
+     }
+    }
+   }
+  },
+  "5.25": {
+   "level": 5.25,
+   "e_trig": 11.5625,
+   "largest": {
+    "obs": 9,
+    "exp": 6.142404338973255,
+    "p": 0.17103855237398252
+   },
+   "cell": {
+    "obs": 9,
+    "exp": 6.142404338973255,
+    "p": 0.17103855237398252,
+    "exp_lo90": 5.461915649666072,
+    "exp_hi90": 6.864410695789281,
+    "p_ge1": 0.9976565708637275
+   },
+   "weaker": {
+    "obs": 0,
+    "exp": 0.5569276416624238,
+    "exp_lo90": 0.34912105977241786,
+    "exp_hi90": 0.8040268924074542,
+    "p": 1.0,
+    "p_poisson": 1.0,
+    "p_realised": 1.0,
+    "n_win": 27,
+    "n_L": 18,
+    "nsim": 200000
+   },
+   "arrays": {
+    "7m": {
+     "largest": {
+      "obs": 5,
+      "exp": 4.43667404364736,
+      "p": 0.45377262006300634
+     },
+     "cell": {
+      "obs": 5,
+      "exp": 4.43667404364736,
+      "p": 0.45377262006300634
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.4402850536164773,
+      "exp_lo90": 0.24061514109676588,
+      "exp_hi90": 0.6796134033135434,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 14,
+      "n_L": 9,
+      "nsim": 200000
+     }
+    },
+    "12m": {
+     "largest": {
+      "obs": 4,
+      "exp": 1.7057302953258946,
+      "p": 0.09561390391097249
+     },
+     "cell": {
+      "obs": 4,
+      "exp": 1.7057302953258946,
+      "p": 0.09561390391097249
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.11630907864559617,
+      "exp_lo90": 0.06946446849930148,
+      "exp_hi90": 0.18958980021297966,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 13,
+      "n_L": 9,
+      "nsim": 200000
+     }
+    }
+   }
+  },
+  "5.50": {
+   "level": 5.5,
+   "e_trig": 4.953125,
+   "largest": {
+    "obs": 3,
+    "exp": 2.23553726489702,
+    "p": 0.3854509907292556
+   },
+   "cell": {
+    "obs": 3,
+    "exp": 2.23553726489702,
+    "p": 0.3854509907292556,
+    "exp_lo90": 1.8172533219557125,
+    "exp_hi90": 2.719830552608376,
+    "p_ge1": 0.8889797359164583
+   },
+   "weaker": {
+    "obs": 0,
+    "exp": 0.38765684875732476,
+    "exp_lo90": 0.2170905921951519,
+    "exp_hi90": 0.6036658084834237,
+    "p": 1.0,
+    "p_poisson": 1.0,
+    "p_realised": 1.0,
+    "n_win": 20,
+    "n_L": 17,
+    "nsim": 200000
+   },
+   "arrays": {
+    "7m": {
+     "largest": {
+      "obs": 2,
+      "exp": 1.7431793702504543,
+      "p": 0.5143489725468435
+     },
+     "cell": {
+      "obs": 2,
+      "exp": 1.7431793702504543,
+      "p": 0.5143489725468435
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.34973863839862374,
+      "exp_lo90": 0.18032298728252322,
+      "exp_hi90": 0.5645955901739688,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 10,
+      "n_L": 8,
+      "nsim": 200000
+     }
+    },
+    "12m": {
+     "largest": {
+      "obs": 1,
+      "exp": 0.492357894646568,
+      "p": 0.38739133536337683
+     },
+     "cell": {
+      "obs": 1,
+      "exp": 0.492357894646568,
+      "p": 0.38739133536337683
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.03812370231975869,
+      "exp_lo90": 0.019633052749808578,
+      "exp_hi90": 0.06455308519297286,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 10,
+      "n_L": 9,
+      "nsim": 200000
+     }
+    }
+   }
+  },
+  "6.00": {
+   "level": 6.0,
+   "e_trig": 1.97265625,
+   "largest": {
+    "obs": 0,
+    "exp": 0.5679034461293405,
+    "p": 1.0
+   },
+   "cell": {
+    "obs": 0,
+    "exp": 0.5679034461293405,
+    "p": 1.0,
+    "exp_lo90": 0.26097228816087575,
+    "exp_hi90": 0.9540978340924552,
+    "p_ge1": 0.4196262068507576
+   },
+   "weaker": {
+    "obs": 0,
+    "exp": 0.25856566287287597,
+    "exp_lo90": 0.12408830104302596,
+    "exp_hi90": 0.44154554909406124,
+    "p": 1.0,
+    "p_poisson": 1.0,
+    "p_realised": 1.0,
+    "n_win": 12,
+    "n_L": 12,
+    "nsim": 200000
+   },
+   "arrays": {
+    "7m": {
+     "largest": {
+      "obs": 0,
+      "exp": 0.5302213572534626,
+      "p": 1.0
+     },
+     "cell": {
+      "obs": 0,
+      "exp": 0.5302213572534626,
+      "p": 1.0
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.25489112907589045,
+      "exp_lo90": 0.12075383584785829,
+      "exp_hi90": 0.4376090908038141,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 5,
+      "n_L": 5,
+      "nsim": 200000
+     }
+    },
+    "12m": {
+     "largest": {
+      "obs": 0,
+      "exp": 0.037682088875877665,
+      "p": 1.0
+     },
+     "cell": {
+      "obs": 0,
+      "exp": 0.037682088875877665,
+      "p": 1.0
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.0036909918585251813,
+      "exp_lo90": 0.00012603053112695027,
+      "exp_hi90": 0.008979135966402272,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 7,
+      "n_L": 7,
+      "nsim": 200000
+     }
+    }
+   }
+  }
+ },
+ "share_at_level": {
+  "5.00": {
+   "n_exc_recorded": 232,
+   "n_exc_in_mask": 73,
+   "pooled_share": 0.3146551724137931,
+   "telluric_only": 9,
+   "telluric_factor": 0.9433962264150944,
+   "prior_strength": 0.29512092266663853,
+   "attr_blocks": 106
+  },
+  "5.25": {
+   "n_exc_recorded": 77,
+   "n_exc_in_mask": 36,
+   "pooled_share": 0.4675324675324675,
+   "telluric_only": 1,
+   "telluric_factor": 0.975609756097561,
+   "prior_strength": 0.34673685045253166,
+   "attr_blocks": 49
+  },
+  "5.50": {
+   "n_exc_recorded": 25,
+   "n_exc_in_mask": 17,
+   "pooled_share": 0.68,
+   "telluric_only": 0,
+   "telluric_factor": 1.0,
+   "prior_strength": 0.01,
+   "attr_blocks": 17
+  }
+ },
+ "levels": {
+  "5.00": {
+   "level": 5.0,
+   "e_trig": 30.333984375,
+   "largest": {
+    "obs": 24,
+    "exp": 18.110623438236452,
+    "p": 0.11260159147247306
+   },
+   "cell": {
+    "obs": 31,
+    "exp": 18.6336231688399,
+    "p": 0.006700788696521945,
+    "exp_lo90": 17.038080434895452,
+    "exp_hi90": 20.296474177303278,
+    "p_ge1": 0.9999999871977618
+   },
+   "weaker": {
+    "obs": 7,
+    "exp": 1.7338527719382797,
+    "exp_lo90": 1.2302596719644505,
+    "exp_hi90": 2.283749066621998,
+    "p": 0.00212,
+    "p_poisson": 0.0029987756697008082,
+    "p_realised": 0.00212,
+    "n_win": 45,
+    "n_L": 21,
+    "nsim": 200000
+   },
+   "arrays": {
+    "7m": {
+     "largest": {
+      "obs": 17,
+      "exp": 12.607942751824393,
+      "p": 0.1432446819314477
+     },
+     "cell": {
+      "obs": 23,
+      "exp": 13.14350874832789,
+      "p": 0.010324505733395354
+     },
+     "weaker": {
+      "obs": 6,
+      "exp": 1.3841913872761769,
+      "exp_lo90": 0.8865609470112773,
+      "exp_hi90": 1.9250985056173957,
+      "p": 0.00292,
+      "p_poisson": 0.004482425910930588,
+      "p_realised": 0.00292,
+      "n_win": 28,
+      "n_L": 11,
+      "nsim": 200000
+     }
+    },
+    "12m": {
+     "largest": {
+      "obs": 7,
+      "exp": 5.502680686412053,
+      "p": 0.31615269435478544
+     },
+     "cell": {
+      "obs": 8,
+      "exp": 5.502680686412053,
+      "p": 0.1946132903877081
+     },
+     "weaker": {
+      "obs": 1,
+      "exp": 0.393059754423882,
+      "exp_lo90": 0.2595517003406902,
+      "exp_hi90": 0.5854649945703883,
+      "p": 0.334745,
+      "p_poisson": 0.3217441700132242,
+      "p_realised": 0.334745,
+      "n_win": 17,
+      "n_L": 10,
+      "nsim": 200000
+     }
+    }
+   }
+  },
+  "5.25": {
+   "level": 5.25,
+   "e_trig": 11.5625,
+   "largest": {
+    "obs": 9,
+    "exp": 5.078795303226766,
+    "p": 0.07975784637767622
+   },
+   "cell": {
+    "obs": 9,
+    "exp": 5.078795303226766,
+    "p": 0.07975784637767622,
+    "exp_lo90": 4.461347087566264,
+    "exp_hi90": 5.822120390759901,
+    "p_ge1": 0.9935227687315575
+   },
+   "weaker": {
+    "obs": 0,
+    "exp": 0.49849791651420244,
+    "exp_lo90": 0.2691712375391517,
+    "exp_hi90": 0.7502846424333348,
+    "p": 1.0,
+    "p_poisson": 1.0,
+    "p_realised": 1.0,
+    "n_win": 27,
+    "n_L": 18,
+    "nsim": 200000
+   },
+   "arrays": {
+    "7m": {
+     "largest": {
+      "obs": 5,
+      "exp": 3.5701334437317414,
+      "p": 0.2940029459687569
+     },
+     "cell": {
+      "obs": 5,
+      "exp": 3.5701334437317414,
+      "p": 0.2940029459687569
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.38376953454173296,
+      "exp_lo90": 0.167849278754767,
+      "exp_hi90": 0.6167434658937765,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 14,
+      "n_L": 9,
+      "nsim": 200000
+     }
+    },
+    "12m": {
+     "largest": {
+      "obs": 4,
+      "exp": 1.5086618594950187,
+      "p": 0.0711967677181214
+     },
+     "cell": {
+      "obs": 4,
+      "exp": 1.5086618594950187,
+      "p": 0.0711967677181214
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.11483119607369308,
+      "exp_lo90": 0.05453320895268437,
+      "exp_hi90": 0.21693868659337423,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 13,
+      "n_L": 9,
+      "nsim": 200000
+     }
+    }
+   }
+  },
+  "5.50": {
+   "level": 5.5,
+   "e_trig": 4.953125,
+   "largest": {
+    "obs": 3,
+    "exp": 1.0502113255287049,
+    "p": 0.09888322894329854
+   },
+   "cell": {
+    "obs": 3,
+    "exp": 1.0502113255287049,
+    "p": 0.09888322894329854,
+    "exp_lo90": 0.7814490556250673,
+    "exp_hi90": 1.4380355413882746,
+    "p_ge1": 0.6537387377784354
+   },
+   "weaker": {
+    "obs": 0,
+    "exp": 0.1506857870109391,
+    "exp_lo90": 0.005017538767645617,
+    "exp_hi90": 0.3570100456675746,
+    "p": 1.0,
+    "p_poisson": 1.0,
+    "p_realised": 1.0,
+    "n_win": 20,
+    "n_L": 17,
+    "nsim": 200000
+   },
+   "arrays": {
+    "7m": {
+     "largest": {
+      "obs": 2,
+      "exp": 0.7559527024562407,
+      "p": 0.18389347184084126
+     },
+     "cell": {
+      "obs": 2,
+      "exp": 0.7559527024562407,
+      "p": 0.18389347184084126
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.13496849796706342,
+      "exp_lo90": 0.0,
+      "exp_hi90": 0.3394304815375633,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 10,
+      "n_L": 8,
+      "nsim": 200000
+     }
+    },
+    "12m": {
+     "largest": {
+      "obs": 1,
+      "exp": 0.294258623072466,
+      "p": 0.2591657238513532
+     },
+     "cell": {
+      "obs": 1,
+      "exp": 0.294258623072466,
+      "p": 0.2591657238513532
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.0155098337698935,
+      "exp_lo90": 4.5586476095661e-13,
+      "exp_hi90": 0.03512640598471987,
+      "p": 1.0,
+      "p_poisson": 1.0,
+      "p_realised": 1.0,
+      "n_win": 10,
+      "n_L": 9,
+      "nsim": 200000
+     }
+    }
+   }
+  },
+  "6.00": {
+   "level": 6.0,
+   "bound": true,
+   "n_exc_recorded": 9,
+   "u_bound": 0.2831288355631135,
+   "arrays": {
+    "7m": {
+     "largest": {
+      "obs": 0,
+      "exp": 0.534313806402323,
+      "p": 1.0,
+      "bound": true
+     },
+     "cell": {
+      "obs": 0,
+      "exp": 0.534313806402323,
+      "p": 1.0,
+      "bound": true
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.3347861496061092,
+      "p": 1.0,
+      "bound": true,
+      "n_win": 5
+     },
+     "e_trig": 1.87890625,
+     "x": 0.0
+    },
+    "12m": {
+     "largest": {
+      "obs": 0,
+      "exp": 0.026543328334041886,
+      "p": 1.0,
+      "bound": true
+     },
+     "cell": {
+      "obs": 0,
+      "exp": 0.026543328334041886,
+      "p": 1.0,
+      "bound": true
+     },
+     "weaker": {
+      "obs": 0,
+      "exp": 0.008840265265751927,
+      "p": 1.0,
+      "bound": true,
+      "n_win": 7
+     },
+     "e_trig": 0.09375,
+     "x": 0.0
+    }
+   },
+   "largest": {
+    "obs": 0,
+    "exp": 0.5608571347363648,
+    "p": 1.0,
+    "bound": true
+   },
+   "cell": {
+    "obs": 0,
+    "exp": 0.5608571347363648,
+    "p": 1.0,
+    "bound": true
+   },
+   "weaker": {
+    "obs": 0,
+    "exp": 0.3436264148718611,
+    "p": 1.0,
+    "bound": true,
+    "n_win": 12
+   },
+   "e_trig": 1.97265625,
+   "x": 0.0
+  }
+ }
+}

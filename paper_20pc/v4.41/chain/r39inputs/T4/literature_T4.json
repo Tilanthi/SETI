@@ -1,0 +1,59 @@
+{
+ "frozen": "2026-12-04",
+ "note": "Published values read by the r39 T4 generators (t4_prev_r39, t4_context_r39, t4_forecast_r39). One owner each; every entry carries its source and the sentence it comes from.",
+ "price2020": {
+  "reference": "Price D. C., et al., 2020, AJ, 159, 86 (arXiv:1906.07750)",
+  "eirp_min_W_at_50pc": {"GBT_L": 2.1e12, "GBT_S": 2.1e12, "Parkes_10cm": 9.1e12},
+  "quote": "The EIRPmin for our GBT observations is 2.1 x 10^12 W, and 9.1 x 10^12 W for Parkes observations at the 50 pc maximum distance of the Isaacson et al. (2017) sample.",
+  "snr_threshold": 10,
+  "bands_GHz": {"GBT_L": [1.10, 1.90], "GBT_S": [1.80, 2.80], "Parkes_10cm": [2.60, 3.45]},
+  "n_stars": {"GBT_L": 882, "GBT_S": 1005, "Parkes_10cm": 189, "distinct": 1327},
+  "prevalence": {"GBT_L": [0.0045, 2.1e12], "GBT_S": [0.0037, 2.1e12], "Parkes_10cm": [0.020, 9.1e12]},
+  "prevalence_quote": "we place a limit with 95% confidence that fewer than 0.45% of stars have narrowband transmitters above EIRPmin of 2.1 x 10^12 W. For S-band, this limit is 0.37% of stars (EIRPmin 2.1 x 10^12 W), and 2.0% based on the Parkes 10-cm data (EIRPmin 9.1 x 10^12 W).",
+  "tfm_vs_enriquez": 6.95,
+  "tfm_quote": "the TFM for this work is 6.95x smaller than for Enriquez et al. (2017)",
+  "sample": "Isaacson et al. (2017) target list (J/PASP/129/E4501) plus stars within 5 pc below -15 deg (their Table 2); data in the Breakthrough Listen open archive"
+ },
+ "enriquez2017": {
+  "reference": "Enriquez J. E., et al., 2017, ApJ, 849, 104 (arXiv:1709.03491)",
+  "cwtfm": 0.85, "eirp_W": 5.2e12, "n_stars": 692, "band_GHz": [1.1, 1.9],
+  "cwtfm_definition": "CWTFM = zeta_AO EIRP / (N_stars nu_rel), nu_rel = Delta nu_tot / nu_mid; zeta_AO such that CWTFM = 1 when EIRP = L_AO = 1e13 W, nu_rel = 1/2, N_stars = 1000 (Eq. 11)",
+  "eirp_basis": "EIRP at the most distant target (50 pc), Table 3"
+ },
+ "wright2018": {
+  "reference": "Wright J. T., Kanodia S., Lubar E., 2018, AJ, 156, 260 (arXiv:1809.07252)",
+  "code": "shbhuk/SETI_haystack v1.0 (Zenodo 10.5281/zenodo.1489138), Code/haystack_fraction_calculator.py and Haystack_boundaries.txt",
+  "boundaries": {"eirp_min_W": 1e13, "d_max_lyr": 32600, "omega_max_sr": 12.566370614359172, "nu_min_Hz": 10e6, "nu_max_Hz": 115e9, "bw_t_max_Hz": 20e6, "rep_period_max_yr": 1, "polarisation": [0, 1]},
+  "bl_fraction": 3.8e-19, "all_searches_fraction": 6.0e-18,
+  "quote": "For our haystack, we somewhat arbitrarily choose a range of frequencies from near the ionospheric cutoff to the upper frequency range of the current instrumentation at the Green Bank Telescope, from 10 MHz up to 115 GHz."
+ },
+ "kaltenegger2021": {
+  "reference": "Kaltenegger L., Faherty J. K., 2021, Nature, 594, 505",
+  "catalogue": "VizieR J/other/Nat/594.505/table1 (2,034 stars within 100 pc that can see, could see or will see the Earth transit between -5000 and +5000 yr; Gaia EDR3 source ids), via the CfA VizieR mirror 2026-12-04"
+ },
+ "heller2016": {
+  "reference": "Heller R., Pudritz R. E., 2016, Astrobiology, 16, 259",
+  "etz_half_width_deg": 0.264,
+  "definition": "the Earth Transit Zone: the band of ecliptic latitude within which an observer sees the Earth transit the Sun, |beta| <= R_sun / 1 au = 0.264 deg"
+ },
+ "kopparapu2014": {
+  "reference": "Kopparapu R. K., Ramirez R. M., SchottelKotte J., Kasting J. F., Domagal-Goldman S., Eymet V., 2014, ApJ, 787, L29",
+  "coefficients_1Mearth": {
+   "recent_venus": [1.776, 2.136e-4, 2.533e-8, -1.332e-11, -3.097e-15],
+   "runaway_greenhouse": [1.107, 1.332e-4, 1.580e-8, -8.308e-12, -1.931e-15],
+   "maximum_greenhouse": [0.356, 6.171e-5, 1.698e-9, -3.198e-12, -5.575e-16],
+   "early_mars": [0.320, 5.547e-5, 1.526e-9, -2.874e-12, -5.011e-16]
+  },
+  "form": "S_eff = S_eff_sun + a T + b T^2 + c T^3 + d T^4, T = Teff - 5780 K, valid 2600-7200 K; conservative HZ = runaway to maximum greenhouse, optimistic = recent Venus to early Mars"
+ },
+ "wsu": {
+  "reference": "Carpenter J., Brogan C., Iono D., Mroczkowski T., 2023, ALMA Memo 621, The ALMA2030 Wideband Sensitivity Upgrade (arXiv:2211.00195)",
+  "native_resolution_kHz": 13.5,
+  "bandwidth_per_pol_GHz_initial": 16,
+  "bandwidth_per_pol_GHz_goal": 32,
+  "low_res_bandwidth_gain": 2.1,
+  "quote": "The WSU correlator can provide a native 13.5 kHz spectral resolution (see Appendix A.3) over 16 GHz of receiver bandwidth at full polarization",
+  "current_blc_full_res_per_spw": "BLC: 4 spectral windows of 1.875 GHz each at 3840 channels (488 kHz) in dual polarisation, 7.5 GHz total -- the configuration of most of this survey's fine windows"
+ },
+ "arecibo": {"eirp_W": 2.0e13, "source": "r31inputs/20261105/arecibo_eirp.json (Sheikh et al. 2025)"}
+}

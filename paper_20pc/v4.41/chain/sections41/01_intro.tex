@@ -1,0 +1,155 @@
+% sections41/01_intro.tex -- v4.41 (writer H3; F2 (E2): terms box takes group/secondary peak/epoch (the second glossary of Sec. 3 removed), citation list in date order, Fig. 1 caption says trigger sensitivity). Opening: why the archive; the four questions (numbered; the
+% Conclusions answer them in the same order); what we did and found, in one paragraph (R3 sec. 5); history (Morrison
+% 2023 dropped: MWAX correlator paper, C.md); why narrowband millimetre carriers at all (R3-3.7: atmospheric windows,
+% drift ceiling, debris-disc hosts; G3.9 beam physics); what we look for; scope; channel-width comparison (Fig. 1);
+% section map; a box of six terms (R3 sec. 5). F1: "what we look for" moved to Sec. 3, channel-width comparison to Sec. 5.2 (E_ed 1a); drift and beam sentences rewritten (E_ed 4, runner-up). Every number is a macro (nohand gate).
+\section{Introduction}\label{sec:intro}
+
+The ALMA archive holds thousands of hours of observations made for other
+purposes, mostly of dusty discs and forming planets, and many of those
+fields contain a nearby star. If any of these stars hosted a transmitter
+beamed our way at the frequencies and times ALMA happened to look, the
+data could have recorded it. That makes the archive a free, if
+haphazard, search for technosignatures at wavelengths that have hardly
+been explored. In this paper we ask four questions of it.
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=3pt]
+\item Did ALMA, while observing these stars for other
+purposes, record a narrowband carrier from any of them, drifting in
+frequency as a transmitter on a moving planet would?
+\item If not, how powerful would a continuous transmitter
+aimed at us have had to be for us to find it, star by star?
+\item What, then, can we say about how many of these
+systems could host such a transmitter?
+\item How do these millimetre-wave limits compare with
+centimetre-wave searches of the same stars, and how much further would a
+dedicated ALMA programme reach?
+\end{enumerate}
+
+In brief, we read the spectrum at each star's position in public ALMA
+observations that cover stars within 40\,pc, searched it for a
+tone whose frequency slides slowly, and compared everything we found
+with empty positions in the same field and with catalogues of molecular
+lines. Nothing looks like a carrier. We then added synthetic carriers
+to each system's own data to find how strong a real one would have had
+to be. In the most sensitive observation of the median system, a
+continuous transmitter aimed at us would have needed about
+$\VbULMed$\,W, some \WbAroULMult{} times the Arecibo planetary radar.
+
+Searches for \emph{technosignatures}, detectable imprints of technology
+\citep{Sheikh2020,SETIreview2025}, began with the proposals of
+\citet{CocconiMorrison1959} and \citet{Drake1960}. Since then they have
+examined many thousands of stars, from Project Phoenix to today's
+targeted, commensal and machine-learning surveys
+\citep{Tarter2001,Backus2002,Zhang2020,Czech2021,LOFARdualsite2023,Ma2023,Choza2024,Tremblay2024,GLOBULAR2025,SRT2025,AnomalyParkesGBT2025,FAST3IATLAS2025}.
+Almost all of this work is at centimetre wavelengths. Breakthrough Listen
+has searched the nearby stars of its target list for drifting carriers
+\citep{Enriquez2017,Price2020}, and other programmes have targeted stars
+with known planets \citep[e.g.][]{Margot2023}. Even so, all searches
+together cover only \HaystackFrac{} of the space of transmitter
+properties defined by \citet{Wright2018}. The millimetre band is almost
+untouched. \citet{Steffes1994} observed \SbPriorNStarA{} stars and
+\citet{Mauersberger1996} \QeMauNStars{} stars and the Galactic Centre,
+each in no more than \SbPriorBandMHz\,MHz around one line at
+\SbPriorFreqGHz\,GHz and with no allowance for drift; \QeMauOverlap{}
+were among the latter and are also in our sample. ALMA itself has been
+searched only in Band~3, toward distant stars in calibrator fields
+\citep{Mason2025}.
+
+Why look for narrowband carriers at millimetre wavelengths at all? A
+carrier far narrower than any natural line puts a transmitter's power
+where the noise is least, which is why centimetre searches look for one,
+and nothing ties it to centimetre wavelengths. At millimetre
+wavelengths a dish of a given size has far more gain, and interstellar
+dispersion and scintillation are negligible. A transmitter on an
+Earth-like planet would have to radiate through that planet's
+atmosphere, where oxygen and water vapour absorb strongly in parts of
+this range, so it would most likely use the transparent windows between
+those lines: the same windows in which ALMA's receiver bands sit
+\citep{ALMAHandbook}. Our own planet already radiates at these
+wavelengths, through the radars that profile its clouds from orbit
+\citep{CloudSat2002,EarthCARE2023}. The drift we allow for is also
+natural for a transmitter on a planet: we search drifts up to those of a
+planet orbiting a few hundredths of an au from a Sun-like star, while
+the Earth's own spin and orbit produce at most \VcAccObs\,m\,s$^{-2}$,
+\VcAccObsPct\,per cent of that. The price is that system temperatures
+are higher than at centimetre wavelengths. At these wavelengths a modest
+dish gives a high equivalent isotropic radiated power (EIRP), but a
+narrow beam, which must point at the Earth while ALMA watches. Because we know nothing about any such
+transmitter, we state every limit as an EIRP, which needs no model of it.
+
+The stars are those ALMA happened to observe, and many host debris
+discs, because dusty discs are bright at these wavelengths and so were
+the targets. A disc says nothing about technology, and many of these
+stars are young; we do not claim they are favoured hosts. What the
+archive offers is depth toward individual nearby stars, a limit for each,
+at almost no cost.
+
+The search covers \NSysClassA{} systems within 40\,pc, with carriers
+sought from \SurvFreqLoA{} to \SurvFreqHiA\,GHz, higher in frequency and
+nearer than any earlier work; Fig.~\ref{fig:context} places it among
+earlier searches. Coarser channels,
+which can show only excess emission in one channel, take it down to
+\SurvFreqLo\,GHz. We pay particular attention to stars from which the
+Earth could be seen to transit the Sun \citep{Kaltenegger2021} and to
+those with planets in the habitable zone. We also searched the nearest
+Sun-like stars, $\alpha$~Centauri~A and B, and the bright A~stars
+Sirius, Vega and Fomalhaut, which Gaia does not measure, using orbits and
+Hipparcos positions instead. Neither earlier
+single-dish millimetre search could have seen $\alpha$~Centauri, which
+never rises at their northern sites. ALMA observed $\alpha$~Centauri~A
+and B only with coarse channels, so there we can limit excess emission in
+one channel but not a drifting carrier.
+
+Section~\ref{sec:sample} describes the stars and the data, and
+Section~\ref{sec:method} how we searched them, measured our sensitivity
+and judged each peak. Section~\ref{sec:results} answers the first two
+questions: what the search found, including a small surplus of peaks
+near the trigger, and why none of it is a carrier, then the upper limits,
+star by star. Section~\ref{sec:discussion} takes up the third and fourth
+questions in turn and then asks what limits these answers, and
+Section~\ref{sec:conclusions} gives our answers in turn. The box below defines the few terms we use throughout.
+
+\phantomsection\label{sec:terms}%
+\medskip
+\newlength{\termboxw}%
+\setlength{\termboxw}{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}%
+\noindent\fbox{\begin{minipage}{\termboxw}
+\small\textbf{Terms}
+\begin{description}[leftmargin=0pt,itemsep=1pt,topsep=2pt,font=\normalfont\itshape]
+\item[Window] One spectral window of one continuous ALMA observation (a
+\emph{block}), read at one star. Blocks more than \EpSep{} day apart
+are separate \emph{epochs}.
+\item[Trigger] $T=\StageNullTrig$, where $T$ is the signal-to-noise
+ratio of the spectrum added along a trial drift (Eq.~\ref{eq:stat}).
+\item[Group] Neighbouring channels above the trigger at one position,
+at any trial drift. Every count in this paper counts groups.
+\item[Crossing] The strongest group at the star in one window; any other
+group there is a \emph{secondary peak}.
+\item[Line mask] Frequencies within $\pm\MaskHalfKms$\,km\,s$^{-1}$ of a
+catalogued molecular line in the star's frame, where nothing is
+constrained.
+\item[Unattributed] Outside the line mask; a crossing inside it is
+\emph{attributed}.
+\item[Upper limit] The EIRP of a carrier found at $T\ge\QgCleanT$ in
+nine of ten injections into a window, averaged over frequency and drift.
+\end{description}
+\end{minipage}\unskip}%
+\medskip
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/eirp_context_a.pdf}\\
+{\footnotesize (a)}\\[4pt]
+\includegraphics[width=\columnwidth]{figures/eirp_context_b.pdf}\\
+{\footnotesize (b)}
+\caption{This survey among published technosignature searches.
+(a)~Minimum detectable EIRP against distance. For this survey each
+star's deepest window is shown, from the carrier search (blue) or the
+coarse windows (grey); filled symbols mark the bare
+$\LtCommonSnr\sigma$ threshold, open symbols the trigger sensitivity;
+our upper limits (\S\ref{sec:res-sens}) lie about \VbThrRatio{} times
+higher. Large symbols are other searches rescaled to the same threshold, joined
+to their published values. (b)~Channel width against frequency (filled,
+carrier search; open, coarse windows).}
+\label{fig:context}
+\end{figure}

@@ -1,0 +1,564 @@
+{
+ "generated_by": "r3_c1_r40.py",
+ "round": 4030,
+ "macros": {
+  "VcPcLrgExp": {
+   "value": "21.2",
+   "meaning": "largest | whole beam | with SO, 7 m scaled by the resampled phase-centre ratio: expected"
+  },
+  "VcPcLrgP": {
+   "value": "0.31",
+   "meaning": "... P (ratio drawn afresh in every simulation)"
+  },
+  "VcPcLrgNoSOExp": {
+   "value": "21.5",
+   "meaning": "largest | whole beam | without SO, 7 m scaled by the resampled phase-centre ratio: expected"
+  },
+  "VcPcLrgNoSOP": {
+   "value": "0.15",
+   "meaning": "... P (ratio drawn afresh in every simulation)"
+  },
+  "VcPcNarExp": {
+   "value": "20.8",
+   "meaning": "largest | nearest field | with SO, 7 m scaled by the resampled phase-centre ratio: expected"
+  },
+  "VcPcNarP": {
+   "value": "0.35",
+   "meaning": "... P (ratio drawn afresh in every simulation)"
+  },
+  "VcPcNarNoSOExp": {
+   "value": "21.1",
+   "meaning": "largest | nearest field | without SO, 7 m scaled by the resampled phase-centre ratio: expected"
+  },
+  "VcPcNarNoSOP": {
+   "value": "0.18",
+   "meaning": "... P (ratio drawn afresh in every simulation)"
+  },
+  "VcPcWinExp": {
+   "value": "21.4",
+   "meaning": "any cell | whole beam | with SO, 7 m scaled by the resampled phase-centre ratio: expected"
+  },
+  "VcPcWinP": {
+   "value": "0.15",
+   "meaning": "... P (ratio drawn afresh in every simulation)"
+  },
+  "VcPcCellExp": {
+   "value": "21.8",
+   "meaning": "every cell | whole beam | with SO, 7 m scaled by the resampled phase-centre ratio: expected"
+  },
+  "VcPcCellP": {
+   "value": "0.044",
+   "meaning": "... P (ratio drawn afresh in every simulation)"
+  },
+  "VcPcWinNoSOExp": {
+   "value": "21.7",
+   "meaning": "any cell | whole beam | without SO, 7 m scaled by the resampled phase-centre ratio: expected"
+  },
+  "VcPcWinNoSOP": {
+   "value": "0.085",
+   "meaning": "... P (ratio drawn afresh in every simulation)"
+  },
+  "VcPcCellNoSOExp": {
+   "value": "22.1",
+   "meaning": "every cell | whole beam | without SO, 7 m scaled by the resampled phase-centre ratio: expected"
+  },
+  "VcPcCellNoSOP": {
+   "value": "0.015",
+   "meaning": "... P (ratio drawn afresh in every simulation)"
+  },
+  "VcPcMinP": {
+   "value": "0.015",
+   "meaning": "family of eight, phase-centre scaled: smallest P (every cell | whole beam | without SO)"
+  },
+  "VcPcMinPThree": {
+   "value": "0.0147",
+   "meaning": "the same smallest P to three figures (so that x 8 is visible)"
+  },
+  "VcPcBonfThree": {
+   "value": "0.118",
+   "meaning": "smallest P x 8 to three figures"
+  },
+  "VcPcBonf": {
+   "value": "0.12",
+   "meaning": "family of eight, phase-centre scaled: smallest P x 8"
+  },
+  "VcPcFixBonf": {
+   "value": "0.11",
+   "meaning": "... with the ratio fixed at its point value"
+  },
+  "VcPcTwlBonf": {
+   "value": "0.12",
+   "meaning": "... with the 12 m ratio also resampled"
+  },
+  "VcUnBonf": {
+   "value": "0.012",
+   "meaning": "family of eight, unscaled: smallest P x 8 (= \\QaDFamBonf)"
+  },
+  "VcPcRatio": {
+   "value": "1.23",
+   "meaning": "the 7 m phase-centre ratio (point)"
+  },
+  "VcPcRatioLo": {
+   "value": "1.16",
+   "meaning": "... 2.5 per cent point of the distribution drawn"
+  },
+  "VcPcRatioHi": {
+   "value": "1.30",
+   "meaning": "... 97.5 per cent point"
+  },
+  "VcAtRatio": {
+   "value": "1.58",
+   "meaning": "phase-centre ratio measured above the trigger (R1)"
+  },
+  "VcAtRatioLo": {
+   "value": "0.93",
+   "meaning": "... 2.5 per cent"
+  },
+  "VcAtRatioHi": {
+   "value": "2.43",
+   "meaning": "... 97.5 per cent"
+  },
+  "VcAtMinP": {
+   "value": "0.18",
+   "meaning": "family of eight scaled by the above-trigger ratio: smallest P"
+  },
+  "VcAtBonf": {
+   "value": "1.00",
+   "meaning": "... x 8"
+  },
+  "VcAtMinPThree": {
+   "value": "0.181",
+   "meaning": "... smallest P to three figures"
+  },
+  "VcAtBonfThree": {
+   "value": "1",
+   "meaning": "... x 8 to three figures"
+  },
+  "VcAtNBlk": {
+   "value": "31",
+   "meaning": "blocks of the above-trigger test (primary)"
+  }
+ },
+ "unscaled": {
+  "largest | whole beam | with SO": {
+   "obs": 24,
+   "exp": 18.110623438236452,
+   "p": 0.11260159147247306
+  },
+  "largest | whole beam | without SO": {
+   "obs": 27,
+   "exp": 18.378744172961493,
+   "p": 0.03927459441324043
+  },
+  "largest | nearest field | with SO": {
+   "obs": 23,
+   "exp": 17.758144762656464,
+   "p": 0.13932517857668572
+  },
+  "largest | nearest field | without SO": {
+   "obs": 26,
+   "exp": 18.022456422504572,
+   "p": 0.05036384670294557
+  },
+  "any cell | whole beam | with SO": {
+   "obs": 27,
+   "exp": 18.241373370887313,
+   "p": 0.036458998491898924
+  },
+  "every cell | whole beam | with SO": {
+   "obs": 31,
+   "exp": 18.6336231688399,
+   "p": 0.006705027426769396
+  },
+  "any cell | whole beam | without SO": {
+   "obs": 29,
+   "exp": 18.509494105612355,
+   "p": 0.016977664284213632
+  },
+  "every cell | whole beam | without SO": {
+   "obs": 34,
+   "exp": 18.90174390356494,
+   "p": 0.0015256035173514294
+  }
+ },
+ "fixed_point": {
+  "largest | whole beam | with SO": {
+   "obs": 24,
+   "exp": 21.212354105310954,
+   "p": 0.3068234720810701,
+   "se": 0.0006098412984037102
+  },
+  "largest | whole beam | without SO": {
+   "obs": 27,
+   "exp": 21.51025244447165,
+   "p": 0.15074717137076712,
+   "se": 0.0004883213719808081
+  },
+  "largest | nearest field | with SO": {
+   "obs": 23,
+   "exp": 20.820199179966508,
+   "p": 0.3510181985533822,
+   "se": 0.0003426233513230189
+  },
+  "largest | nearest field | without SO": {
+   "obs": 26,
+   "exp": 21.113596784953913,
+   "p": 0.17823338234836006,
+   "se": 0.00018393273968058378
+  },
+  "any cell | whole beam | with SO": {
+   "obs": 27,
+   "exp": 21.363854822822468,
+   "p": 0.14315905293506415,
+   "se": 0.00040622096757902406
+  },
+  "every cell | whole beam | with SO": {
+   "obs": 31,
+   "exp": 21.81835697535701,
+   "p": 0.042724275680248544,
+   "se": 0.00016638600138190967
+  },
+  "any cell | whole beam | without SO": {
+   "obs": 29,
+   "exp": 21.661753161983164,
+   "p": 0.08347203915872788,
+   "se": 0.0003246209685179176
+  },
+  "every cell | whole beam | without SO": {
+   "obs": 34,
+   "exp": 22.116255314517705,
+   "p": 0.014129886111968658,
+   "se": 7.74172492476313e-05
+  }
+ },
+ "resampled": {
+  "largest | whole beam | with SO": {
+   "obs": 24,
+   "exp": 21.2354997623465,
+   "p": 0.30911192236877766,
+   "se": 0.0005990789854569082
+  },
+  "largest | whole beam | without SO": {
+   "obs": 27,
+   "exp": 21.533587464375174,
+   "p": 0.1529482898929898,
+   "se": 0.0004939226719035368
+  },
+  "largest | nearest field | with SO": {
+   "obs": 23,
+   "exp": 20.842940852964965,
+   "p": 0.35318421540174555,
+   "se": 0.0003317157924322962
+  },
+  "largest | nearest field | without SO": {
+   "obs": 26,
+   "exp": 21.13652137302514,
+   "p": 0.18047819774328494,
+   "se": 0.00017418155346516755
+  },
+  "any cell | whole beam | with SO": {
+   "obs": 27,
+   "exp": 21.387151984640486,
+   "p": 0.14531315260326885,
+   "se": 0.00040450275028738604
+  },
+  "every cell | whole beam | with SO": {
+   "obs": 31,
+   "exp": 21.842108651522448,
+   "p": 0.04395993097386668,
+   "se": 0.00016943487118871664
+  },
+  "any cell | whole beam | without SO": {
+   "obs": 29,
+   "exp": 21.68523968666916,
+   "p": 0.08523316910530444,
+   "se": 0.00033092428442600685
+  },
+  "every cell | whole beam | without SO": {
+   "obs": 34,
+   "exp": 22.140196353551122,
+   "p": 0.014737908595016015,
+   "se": 8.160468376783768e-05
+  }
+ },
+ "resampled_12m_too": {
+  "largest | whole beam | with SO": {
+   "obs": 24,
+   "exp": 21.232961493319465,
+   "p": 0.309277549532655,
+   "se": 0.0005932453845602634
+  },
+  "largest | whole beam | without SO": {
+   "obs": 27,
+   "exp": 21.530973097906468,
+   "p": 0.15344419414118582,
+   "se": 0.0004924317835210387
+  },
+  "largest | nearest field | with SO": {
+   "obs": 23,
+   "exp": 20.841765991539813,
+   "p": 0.3533249735039044,
+   "se": 0.00033375012472352747
+  },
+  "largest | nearest field | without SO": {
+   "obs": 26,
+   "exp": 21.135310074977607,
+   "p": 0.18096273277361455,
+   "se": 0.00016684050244468506
+  },
+  "any cell | whole beam | with SO": {
+   "obs": 27,
+   "exp": 21.384591471843144,
+   "p": 0.14577879590707432,
+   "se": 0.00040168186798121715
+  },
+  "every cell | whole beam | with SO": {
+   "obs": 31,
+   "exp": 21.839481407414187,
+   "p": 0.04433539920410504,
+   "se": 0.00016904034478374875
+  },
+  "any cell | whole beam | without SO": {
+   "obs": 29,
+   "exp": 21.682603076430148,
+   "p": 0.08573089939600159,
+   "se": 0.0003309210870689468
+  },
+  "every cell | whole beam | without SO": {
+   "obs": 34,
+   "exp": 22.13749301200119,
+   "p": 0.01495927284001282,
+   "se": 8.201939258308631e-05
+  }
+ },
+ "summary": {
+  "unscaled": {
+   "min_reading": "every cell | whole beam | without SO",
+   "min_p": 0.0015256035173514294,
+   "bonferroni": 0.012204828138811435
+  },
+  "fixed_point": {
+   "min_reading": "every cell | whole beam | without SO",
+   "min_p": 0.014129886111968658,
+   "bonferroni": 0.11303908889574926
+  },
+  "resampled": {
+   "min_reading": "every cell | whole beam | without SO",
+   "min_p": 0.014737908595016015,
+   "bonferroni": 0.11790326876012812
+  },
+  "resampled_12m_too": {
+   "min_reading": "every cell | whole beam | without SO",
+   "min_p": 0.01495927284001282,
+   "bonferroni": 0.11967418272010256
+  }
+ },
+ "pc7": {
+  "point": 1.23,
+  "draws_mean": 1.2318237695205618,
+  "lo95": 1.1612971053098915,
+  "hi95": 1.3004356838927884,
+  "n_blocks": 7,
+  "blocks": [
+   "A002_Xc079b5_X82f",
+   "A002_Xf8f6a9_X10359",
+   "A002_Xfe62c1_X398",
+   "A002_Xff294f_Xaf70",
+   "A002_Xff45a6_X10ca8",
+   "A002_Xfff3d8_Xd46",
+   "A002_Xfffde1_X3835"
+  ]
+ },
+ "r12": {
+  "point": 1.0366919044845662,
+  "lo95": 0.9148730423327587,
+  "hi95": 1.1589443347956137
+ },
+ "above_trigger": {
+  "ratio": 1.5778616352201258,
+  "lo95": 0.9309090909090909,
+  "hi95": 2.4262175585587396,
+  "n_blocks": 31,
+  "family": {
+   "largest | whole beam | with SO": {
+    "obs": 24,
+    "exp": 25.82746963815499,
+    "p": 0.6028968657748254,
+    "se": 0.0007201230741014924
+   },
+   "largest | whole beam | without SO": {
+    "obs": 27,
+    "exp": 26.16312588205009,
+    "p": 0.45344737409173747,
+    "se": 0.0010058003280396333
+   },
+   "largest | nearest field | with SO": {
+    "obs": 23,
+    "exp": 25.382899826574416,
+    "p": 0.6361490715266865,
+    "se": 0.000465701483914929
+   },
+   "largest | nearest field | without SO": {
+    "obs": 26,
+    "exp": 25.712995994630035,
+    "p": 0.4839294529315856,
+    "se": 0.00044278360609590933
+   },
+   "any cell | whole beam | with SO": {
+    "obs": 27,
+    "exp": 26.009179568298464,
+    "p": 0.44461102798377855,
+    "se": 0.0007620571039343007
+   },
+   "every cell | whole beam | with SO": {
+    "obs": 31,
+    "exp": 26.55430935872889,
+    "p": 0.27791511567439126,
+    "se": 0.0006607096953437945
+   },
+   "any cell | whole beam | without SO": {
+    "obs": 29,
+    "exp": 26.344835812193562,
+    "p": 0.3591885704275268,
+    "se": 0.0009649949099401137
+   },
+   "every cell | whole beam | without SO": {
+    "obs": 34,
+    "exp": 26.889965602623988,
+    "p": 0.18116465666854925,
+    "se": 0.000720217245942001
+   }
+  },
+  "summary": {
+   "min_reading": "every cell | whole beam | without SO",
+   "min_p": 0.18116465666854925,
+   "bonferroni": 1.0
+  },
+  "source": "pc_test.json"
+ },
+ "star_free": {
+  "ratio": 1.2546624708151457,
+  "lo95": 1.1788827231087022,
+  "hi95": 1.3370093269729917,
+  "lo68": 1.21536658227769,
+  "hi68": 1.2958842885185464,
+  "n_blocks": 31,
+  "n_windows": 35,
+  "family": {
+   "largest | whole beam | with SO": {
+    "obs": 24,
+    "exp": 21.54026828327662,
+    "p": 0.33247664562269325,
+    "se": 0.0006056891657934083
+   },
+   "largest | whole beam | without SO": {
+    "obs": 27,
+    "exp": 21.840849405176897,
+    "p": 0.16942792708283036,
+    "se": 0.0005066649415424924
+   },
+   "largest | nearest field | with SO": {
+    "obs": 23,
+    "exp": 21.14346415878751,
+    "p": 0.3773744369212644,
+    "se": 0.0003425446918725954
+   },
+   "largest | nearest field | without SO": {
+    "obs": 26,
+    "exp": 21.43946183797041,
+    "p": 0.1985424693732991,
+    "se": 0.00019579634800930592
+   },
+   "any cell | whole beam | with SO": {
+    "obs": 27,
+    "exp": 21.693915432238594,
+    "p": 0.16134886171712043,
+    "se": 0.0004223690785691757
+   },
+   "every cell | whole beam | with SO": {
+    "obs": 31,
+    "exp": 22.154856879124512,
+    "p": 0.05098870237488333,
+    "se": 0.0001840520003253201
+   },
+   "any cell | whole beam | without SO": {
+    "obs": 29,
+    "exp": 21.99449655413887,
+    "p": 0.09652102103695713,
+    "se": 0.00034746410634106607
+   },
+   "every cell | whole beam | without SO": {
+    "obs": 34,
+    "exp": 22.45543800102479,
+    "p": 0.017689662806838452,
+    "se": 8.935885384598492e-05
+   }
+  },
+  "summary": {
+   "min_reading": "every cell | whole beam | without SO",
+   "min_p": 0.017689662806838452,
+   "bonferroni": 0.14151730245470762
+  },
+  "fixed_point": {
+   "largest | whole beam | with SO": {
+    "obs": 24,
+    "exp": 21.52329712546685,
+    "p": 0.33060555228192934,
+    "se": 0.0006327986985724626
+   },
+   "largest | whole beam | without SO": {
+    "obs": 27,
+    "exp": 21.823739400277546,
+    "p": 0.16728733296929862,
+    "se": 0.0005257208462868172
+   },
+   "largest | nearest field | with SO": {
+    "obs": 23,
+    "exp": 21.127730279860753,
+    "p": 0.3757950592835505,
+    "se": 0.00035309840525316597
+   },
+   "largest | nearest field | without SO": {
+    "obs": 26,
+    "exp": 21.42360140882859,
+    "p": 0.19644667690710899,
+    "se": 0.00019607916607772378
+   },
+   "any cell | whole beam | with SO": {
+    "obs": 27,
+    "exp": 21.676833186134015,
+    "p": 0.1591989785716325,
+    "se": 0.0004382603346599965
+   },
+   "every cell | whole beam | with SO": {
+    "obs": 31,
+    "exp": 22.13744136813551,
+    "p": 0.049575594558133235,
+    "se": 0.00018843427489474083
+   },
+   "any cell | whole beam | without SO": {
+    "obs": 29,
+    "exp": 21.97727546094471,
+    "p": 0.09466074640960985,
+    "se": 0.00035845594951930653
+   },
+   "every cell | whole beam | without SO": {
+    "obs": 34,
+    "exp": 22.437883642946204,
+    "p": 0.016950458738235225,
+    "se": 9.100050283412017e-05
+   }
+  },
+  "summary_fixed": {
+   "min_reading": "every cell | whole beam | without SO",
+   "min_p": 0.016950458738235225,
+   "bonferroni": 0.1356036699058818
+  },
+  "above_trigger_frac_below": {
+   "pc7": 0.1676,
+   "star_free": 0.1892,
+   "one": 0.0448,
+   "n_draws": 5000
+  }
+ }
+}

@@ -1,0 +1,446 @@
+{
+ "definition": {
+  "census": "stack_v412.py: CEN = stack rows whose norm(skey) is a star_name of per_target_results_v3.99.csv (\\SyStkNGroup)",
+  "at_star_record": "dsign_cov_r39.py (r39-I/E1): census group counted at the star when every CAT window matched by star, channel width and frequency overlap is as published OR re-extracted (window_lo); the stack itself read the STORED products",
+  "at_star_new": "every window the stack reads is read at the star: as published (stored product) or re-extracted (product swapped to the re-read product); all other windows removed BEFORE grouping; groups rebuilt (groups3.build)",
+  "survive": "pass_z & pass_ctrl & pass_clause (stack2.py: Z>=6 at a common channel, star above all 8 stacked controls, epoch-dominance <=0.60 and jackknife >=0.5 at the peak)"
+ },
+ "record": {
+  "n_rows": 364,
+  "n_census": 316,
+  "n_census_at_star_dsigncov": 227,
+  "n_census_not": 89,
+  "gain_med_census": 1.500924836665524,
+  "gain_med_census_at_star_dsigncov": 1.53417518602835,
+  "survivors": [
+   {
+    "skey": "bet Pic",
+    "band": "B3",
+    "N": 8,
+    "chanw_Hz": 244140.625,
+    "z_star": 58.245,
+    "nu_sf_GHz": 115.2699,
+    "nearest_line": "CO(1-0)",
+    "dv_kms": -3.39,
+    "attributed": true,
+    "census": true
+   },
+   {
+    "skey": "bet Pic",
+    "band": "B6",
+    "N": 2,
+    "chanw_Hz": 15258.7890625,
+    "z_star": 12.087,
+    "nu_sf_GHz": 230.5353,
+    "nearest_line": "CO(2-1)",
+    "dv_kms": -3.55,
+    "attributed": true,
+    "census": true
+   }
+  ],
+  "deepest_census": [
+   {
+    "skey": "Proxima Cen",
+    "band": "B6",
+    "N": 66,
+    "chanw_Hz": 15625000.0,
+    "sf_lo_GHz": 223.0168,
+    "sf_hi_GHz": 224.9699,
+    "d_pc": 1.3016,
+    "sigma_stack_meas_mjy": 0.28402124340480933,
+    "eirp_stack_W": 4497733507070.246,
+    "gain_real_vs_best": 3.1881222016561943
+   },
+   {
+    "skey": "Proxima Cen",
+    "band": "B6",
+    "N": 66,
+    "chanw_Hz": 15625000.0,
+    "sf_lo_GHz": 225.0168,
+    "sf_hi_GHz": 226.9699,
+    "d_pc": 1.3016,
+    "sigma_stack_meas_mjy": 0.32988248363535705,
+    "eirp_stack_W": 5223987763223.678,
+    "gain_real_vs_best": 3.514084772224768
+   },
+   {
+    "skey": "Proxima Cen",
+    "band": "B6",
+    "N": 66,
+    "chanw_Hz": 15625000.0,
+    "sf_lo_GHz": 239.0164,
+    "sf_hi_GHz": 240.9694,
+    "d_pc": 1.3016,
+    "sigma_stack_meas_mjy": 0.37727620253533706,
+    "eirp_stack_W": 5974510206424.483,
+    "gain_real_vs_best": 3.3164839800777983
+   },
+   {
+    "skey": "Proxima Cen",
+    "band": "B6",
+    "N": 66,
+    "chanw_Hz": 15625000.0,
+    "sf_lo_GHz": 241.0163,
+    "sf_hi_GHz": 242.9694,
+    "d_pc": 1.3016,
+    "sigma_stack_meas_mjy": 0.4857516709785962,
+    "eirp_stack_W": 7692317449515.112,
+    "gain_real_vs_best": 2.446713772581646
+   },
+   {
+    "skey": "bet Pic",
+    "band": "B6",
+    "N": 2,
+    "chanw_Hz": 15258.7890625,
+    "sf_lo_GHz": 230.5063,
+    "sf_hi_GHz": 230.5649,
+    "d_pc": 19.6345,
+    "sigma_stack_meas_mjy": 4.5840792074192,
+    "eirp_stack_W": 16132215344328.865,
+    "gain_real_vs_best": 1.3839659408671758
+   }
+  ],
+  "proxima": [
+   {
+    "N": 66,
+    "sf_lo_GHz": 239.0164,
+    "eirp_stack_W": 5974510206424.483
+   },
+   {
+    "N": 66,
+    "sf_lo_GHz": 241.0163,
+    "eirp_stack_W": 7692317449515.112
+   },
+   {
+    "N": 66,
+    "sf_lo_GHz": 223.0168,
+    "eirp_stack_W": 4497733507070.246
+   },
+   {
+    "N": 66,
+    "sf_lo_GHz": 225.0168,
+    "eirp_stack_W": 5223987763223.678
+   }
+  ]
+ },
+ "atstar": {
+  "n_windows_kept": 1223,
+  "n_groups_built": 216,
+  "n_rows": 216,
+  "n_rows_err": 0,
+  "n_census": 216,
+  "n_noncensus": 0,
+  "gain_med_census": 1.4803500973653536,
+  "gain_p90_census": 2.5138138383674873,
+  "gain_med_all": 1.4803500973653536,
+  "n_epoch_comb_census": 1223,
+  "hours_census": 871.8186054235034,
+  "survivors": [
+   {
+    "skey": "ALMA J153702653-33192492",
+    "band": "B6",
+    "N": 5,
+    "chanw_Hz": 244140.625,
+    "z_star": 24.744,
+    "nu_sf_GHz": 230.5399,
+    "nearest_line": "CO(2-1)",
+    "dv_kms": 2.48,
+    "attributed": true,
+    "census": true
+   },
+   {
+    "skey": "bet Pic",
+    "band": "B3",
+    "N": 5,
+    "chanw_Hz": 244140.625,
+    "z_star": 46.892,
+    "nu_sf_GHz": 115.2699,
+    "nearest_line": "CO(1-0)",
+    "dv_kms": -3.39,
+    "attributed": true,
+    "census": true
+   },
+   {
+    "skey": "bet Pic",
+    "band": "B6",
+    "N": 2,
+    "chanw_Hz": 244140.625,
+    "z_star": 13.979,
+    "nu_sf_GHz": 230.535,
+    "nearest_line": "CO(2-1)",
+    "dv_kms": -3.9,
+    "attributed": true,
+    "census": true
+   },
+   {
+    "skey": "bet Pic",
+    "band": "B6",
+    "N": 2,
+    "chanw_Hz": 15258.7890625,
+    "z_star": 12.087,
+    "nu_sf_GHz": 230.5353,
+    "nearest_line": "CO(2-1)",
+    "dv_kms": -3.55,
+    "attributed": true,
+    "census": true
+   }
+  ],
+  "deepest_census": [
+   {
+    "skey": "Proxima Cen",
+    "band": "B6",
+    "N": 25,
+    "chanw_Hz": 15625000.0,
+    "sf_lo_GHz": 223.008,
+    "sf_hi_GHz": 224.9768,
+    "d_pc": 1.3016,
+    "sigma_stack_meas_mjy": 0.37158519426396347,
+    "eirp_stack_W": 5884387938511.275,
+    "gain_real_vs_best": 3.817140896000632
+   },
+   {
+    "skey": "Proxima Cen",
+    "band": "B6",
+    "N": 25,
+    "chanw_Hz": 15625000.0,
+    "sf_lo_GHz": 225.008,
+    "sf_hi_GHz": 226.9768,
+    "d_pc": 1.3016,
+    "sigma_stack_meas_mjy": 0.4013246738645432,
+    "eirp_stack_W": 6355339520438.243,
+    "gain_real_vs_best": 2.9070451959060564
+   },
+   {
+    "skey": "Proxima Cen",
+    "band": "B6",
+    "N": 25,
+    "chanw_Hz": 15625000.0,
+    "sf_lo_GHz": 241.008,
+    "sf_hi_GHz": 242.9768,
+    "d_pc": 1.3016,
+    "sigma_stack_meas_mjy": 0.5818663923924172,
+    "eirp_stack_W": 9214381073500.87,
+    "gain_real_vs_best": 2.1768224606419544
+   },
+   {
+    "skey": "Proxima Cen",
+    "band": "B6",
+    "N": 25,
+    "chanw_Hz": 15625000.0,
+    "sf_lo_GHz": 239.008,
+    "sf_hi_GHz": 240.9768,
+    "d_pc": 1.3016,
+    "sigma_stack_meas_mjy": 0.6168265630067216,
+    "eirp_stack_W": 9768007023799.018,
+    "gain_real_vs_best": 2.028496431272201
+   },
+   {
+    "skey": "bet Pic",
+    "band": "B6",
+    "N": 2,
+    "chanw_Hz": 15258.7890625,
+    "sf_lo_GHz": 230.5063,
+    "sf_hi_GHz": 230.5649,
+    "d_pc": 19.6345,
+    "sigma_stack_meas_mjy": 4.5840792074192,
+    "eirp_stack_W": 16132215344328.865,
+    "gain_real_vs_best": 1.3839659408671758
+   },
+   {
+    "skey": "tau Cet",
+    "band": "B6",
+    "N": 6,
+    "chanw_Hz": 488281.25,
+    "sf_lo_GHz": 229.547,
+    "sf_hi_GHz": 231.5455,
+    "d_pc": 3.6522,
+    "sigma_stack_meas_mjy": 5.274532548662393,
+    "eirp_stack_W": 20551199785829.977,
+    "gain_real_vs_best": 1.9227916695875455
+   },
+   {
+    "skey": "HD 69830",
+    "band": "B7",
+    "N": 6,
+    "chanw_Hz": 244140.625,
+    "sf_lo_GHz": 335.3374,
+    "sf_hi_GHz": 335.4538,
+    "d_pc": 12.5692,
+    "sigma_stack_meas_mjy": 0.9489171487161923,
+    "eirp_stack_W": 21896102265753.766,
+    "gain_real_vs_best": 2.271843131653677
+   },
+   {
+    "skey": "tau Cet",
+    "band": "B6",
+    "N": 2,
+    "chanw_Hz": 7812500.0,
+    "sf_lo_GHz": 225.0103,
+    "sf_hi_GHz": 226.9244,
+    "d_pc": 3.6522,
+    "sigma_stack_meas_mjy": 0.38706927376622685,
+    "eirp_stack_W": 24130253523658.76,
+    "gain_real_vs_best": 0.9853878882487779
+   }
+  ],
+  "deepest_all": [
+   {
+    "skey": "Proxima Cen",
+    "band": "B6",
+    "N": 25,
+    "chanw_Hz": 15625000.0,
+    "sf_lo_GHz": 223.008,
+    "sf_hi_GHz": 224.9768,
+    "d_pc": 1.3016,
+    "sigma_stack_meas_mjy": 0.37158519426396347,
+    "eirp_stack_W": 5884387938511.275,
+    "gain_real_vs_best": 3.817140896000632
+   },
+   {
+    "skey": "Proxima Cen",
+    "band": "B6",
+    "N": 25,
+    "chanw_Hz": 15625000.0,
+    "sf_lo_GHz": 225.008,
+    "sf_hi_GHz": 226.9768,
+    "d_pc": 1.3016,
+    "sigma_stack_meas_mjy": 0.4013246738645432,
+    "eirp_stack_W": 6355339520438.243,
+    "gain_real_vs_best": 2.9070451959060564
+   },
+   {
+    "skey": "Proxima Cen",
+    "band": "B6",
+    "N": 25,
+    "chanw_Hz": 15625000.0,
+    "sf_lo_GHz": 241.008,
+    "sf_hi_GHz": 242.9768,
+    "d_pc": 1.3016,
+    "sigma_stack_meas_mjy": 0.5818663923924172,
+    "eirp_stack_W": 9214381073500.87,
+    "gain_real_vs_best": 2.1768224606419544
+   }
+  ],
+  "proxima": [
+   {
+    "N": 25,
+    "sf_lo_GHz": 241.008,
+    "eirp_stack_W": 9214381073500.87,
+    "gain": 2.1768224606419544
+   },
+   {
+    "N": 25,
+    "sf_lo_GHz": 223.008,
+    "eirp_stack_W": 5884387938511.275,
+    "gain": 3.817140896000632
+   },
+   {
+    "N": 25,
+    "sf_lo_GHz": 225.008,
+    "eirp_stack_W": 6355339520438.243,
+    "gain": 2.9070451959060564
+   },
+   {
+    "N": 25,
+    "sf_lo_GHz": 239.008,
+    "eirp_stack_W": 9768007023799.018,
+    "gain": 2.028496431272201
+   }
+  ]
+ },
+ "change_counts": {
+  "same windows": 63,
+  "fewer windows": 144,
+  "gone": 148,
+  "same blocks, re-read products": 8,
+  "regrouped (windows from outside the record group)": 1
+ },
+ "change_counts_census": {
+  "same windows": 63,
+  "fewer windows": 144,
+  "gone": 100,
+  "same blocks, re-read products": 8,
+  "regrouped (windows from outside the record group)": 1
+ },
+ "proxima_census_blocks": {
+  "n": 25,
+  "basis": {
+   "A002_X106a1f1_X6a0c": [
+    "as published"
+   ],
+   "A002_X106b646_X1295": [
+    "as published"
+   ],
+   "A002_X106b646_X19c5": [
+    "as published"
+   ],
+   "A002_X106ccd1_X1a38": [
+    "as published"
+   ],
+   "A002_X106ccd1_Xbe52": [
+    "as published"
+   ],
+   "A002_X106ccd1_Xc4a6": [
+    "as published"
+   ],
+   "A002_X106f040_X13932": [
+    "as published"
+   ],
+   "A002_X106f040_X148f3": [
+    "as published"
+   ],
+   "A002_X106f040_X26c7": [
+    "as published"
+   ],
+   "A002_X106f040_X2b06": [
+    "as published"
+   ],
+   "A002_X106f040_X2e59": [
+    "as published"
+   ],
+   "A002_X107376c_X12b9": [
+    "as published"
+   ],
+   "A002_X1074d99_X167": [
+    "as published"
+   ],
+   "A002_X1074d99_X74e": [
+    "as published"
+   ],
+   "A002_X1076174_X11cc": [
+    "as published"
+   ],
+   "A002_X107649f_X868f": [
+    "as published"
+   ],
+   "A002_X107649f_X8f30": [
+    "as published"
+   ],
+   "A002_X1077d5b_X9976": [
+    "as published"
+   ],
+   "A002_X1077d5b_Xa63d": [
+    "as published"
+   ],
+   "A002_Xbcef34_X2720": [
+    "as published"
+   ],
+   "A002_Xdb7ab7_X140ee": [
+    "as published"
+   ],
+   "A002_Xdb7ab7_X8bda": [
+    "as published"
+   ],
+   "A002_Xdbc154_X138c": [
+    "as published"
+   ],
+   "A002_Xdc0d09_X1938": [
+    "as published"
+   ],
+   "A002_Xdc21b9_X252f": [
+    "as published"
+   ]
+  },
+  "all_as_published": true
+ }
+}

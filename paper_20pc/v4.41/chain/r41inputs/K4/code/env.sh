@@ -1,0 +1,2 @@
+export HOME=/data/work/astra-pa/SETI/r41/K4/home CASASITECONFIG=/data/work/astra-pa/SETI/r41/K4/home/.casa/config.py PYTHONDONTWRITEBYTECODE=1 TMPDIR=/data/work/astra-pa/SETI/r41/K4/tmp OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MPLCONFIGDIR=/data/work/astra-pa/SETI/r41/K4/tmp/mpl PATH=/data/work/astra-pa/SETI/r39/T5/shim:$PATH
+PY=/data/work/astra-pa/SETI/r39/T5/casavenv/bin/python

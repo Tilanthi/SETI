@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+r"""f2_r41.py -- r41-F2 (round 4187, prefix \He): print-precision versions of values the text quotes too precisely,
+and one count for the merged 'Refresh data' row of Table 1 (review E2).
+
+Every value is read from the file that already defines it (no number typed here):
+  \HeRhoOne, \HeRhoTwo, \HeRhoFour   rho_N to two decimals (inject_r29.json 'rho' A1/A2/A4; = \YeRhoOneA, \FfRhoTwoA,
+                                     \FfRhoFourA rounded)
+  \HeRhoTwoLo/Hi, \HeRhoFourLo/Hi    their 68 per cent intervals (inject_r29.json 'rho_ci68'), so Table 2's note can
+                                     say that rho_2 and rho_4 agree within their uncertainties
+  \HeKappa                           the class factor kappa to two decimals (\YeKappaA)
+  \HeNullSd                          the null scatter of T_rep to two decimals (\YaNullSd)
+  \HeLeadExpWord                     field leaders expected by chance (\QaLeadExpNeff), nearest whole number, in words
+  \HeRefNBlk                         blocks of the refresh data = the Lupus block (r39inputs/T6/recur_T6.json lupus.eb)
+                                     + the earlier-searched blocks whose crossings are read at the star (R >= 0.9;
+                                     r39inputs/I/r4_refresh_R.json, the rule of i39_extra_r39.py)
+Checks (each fails the run): F2a each rounded value equals the printed source macro rounded; F2b the rho intervals
+contain their point values; F2c the refresh block count = 1 + distinct blocks of the \XfRefNKeep kept crossings and the
+kept crossings number \XfRefNKeep.
+Drive (must FAIL): --drive 1 perturbs rho_4 by 0.01 before F2a; --drive 2 drops one kept refresh crossing before F2c.
+usage: run in the chain directory after f1_r41.py (needs numbers/ of rounds 3710, 3750, 3775, 3913, 3986):
+       python3 f2_r41.py [--drive N]
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+HERE = os.getcwd()
+OUT = 'numbers/survey_numbers_round4187.tex'
+DRIVE = int(sys.argv[sys.argv.index('--drive') + 1]) if '--drive' in sys.argv else 0
+FAIL = []
+WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+
+
+def tv(name):
+    pat = re.compile(r'\\(?:re)?newcommand\{\\%s\}\{([^}]*)\}' % name)
+    val = None
+    for f in sorted(glob.glob(os.path.join(HERE, 'numbers/survey_numbers*.tex'))):
+        if '_drive' in f:
+            continue
+        m = pat.search(open(f, errors='ignore').read())
+        if m:
+            val = m.group(1)
+    if val is None:
+        sys.exit('FAILED: \\%s not defined in numbers/' % name)
+    return val
+
+
+def ck(lab, ok, det=''):
+    print('  %-6s %s  %s' % ('PASS' if ok else 'FAIL', lab, det))
+    if not ok:
+        FAIL.append(lab.split()[0])
+
+
+INJ = json.load(open(os.path.join(HERE, 'inject_r29.json')))
+rho, ci = dict(INJ['rho']), INJ['rho_ci68']
+if DRIVE == 1:
+    rho['A4'] += 0.01
+two = lambda x: '%.2f' % x  # noqa: E731
+ok = (two(rho['A1']) == two(float(tv('YeRhoOneA'))) and two(rho['A2']) == two(float(tv('FfRhoTwoA')))
+      and two(rho['A4']) == two(float(tv('FfRhoFourA'))))
+ck('F2a rho_N at two decimals = the printed three/four-figure macros rounded', ok,
+   '%s %s %s' % (two(rho['A1']), two(rho['A2']), two(rho['A4'])))
+ck('F2b the 68 per cent intervals contain rho_2 and rho_4',
+   all(ci[k][0] <= INJ['rho'][k] <= ci[k][1] for k in ('A2', 'A4')))
+kap, nsd, lead = float(tv('YeKappaA')), float(tv('YaNullSd')), float(tv('QaLeadExpNeff'))
+
+R4 = json.load(open(os.path.join(HERE, 'r39inputs', 'I', 'r4_refresh_R.json')))
+keep = [x for x in R4 if x['R'] >= 0.9]
+if DRIVE == 2:
+    keep = keep[1:]
+lup = json.load(open(os.path.join(HERE, 'r39inputs', 'T6', 'recur_T6.json')))['lupus']['eb']
+blocks = {lup} | {x['eb'] for x in keep}
+ck('F2c refresh data: the Lupus block + the blocks of the kept crossings; kept crossings = \\XfRefNKeep',
+   len(keep) == int(tv('XfRefNKeep')) and lup not in {x['eb'] for x in keep}, '%d blocks' % len(blocks))
+if FAIL:
+    sys.exit('FAILED: %s' % ', '.join(FAIL))
+
+M = [('HeRhoOne', two(rho['A1']), 'rho_1, two decimals (Table 2)'),
+     ('HeRhoTwo', two(rho['A2']), 'rho_2, two decimals'),
+     ('HeRhoFour', two(rho['A4']), 'rho_4, two decimals'),
+     ('HeRhoTwoLo', two(ci['A2'][0]), 'rho_2, 68 per cent interval, low'),
+     ('HeRhoTwoHi', two(ci['A2'][1]), 'rho_2, 68 per cent interval, high'),
+     ('HeRhoFourLo', two(ci['A4'][0]), 'rho_4, 68 per cent interval, low'),
+     ('HeRhoFourHi', two(ci['A4'][1]), 'rho_4, 68 per cent interval, high'),
+     ('HeKappa', two(kap), 'class factor kappa, two decimals'),
+     ('HeNullSd', two(nsd), 'null standard deviation of T_rep, two decimals'),
+     ('HeLeadExpWord', WORDS[int(round(lead))], 'field leaders expected by chance, nearest whole number, in words'),
+     ('HeRefNBlk', '%d' % len(blocks), 'blocks of the refresh data (Lupus block + blocks of the kept refresh crossings)')]
+with open(os.path.join(HERE, OUT), 'w') as fh:
+    fh.write('% GENERATED by f2_r41.py (round 4187) -- do not hand-edit.\n')
+    for k, v, c in M:
+        fh.write('\\providecommand{\\%s}{}\\renewcommand{\\%s}{%s}%% %s\n' % (k, k, v, c))
+print('f2_r41: F2a-F2c PASS; %s' % ', '.join('%s=%s' % (k, v) for k, v, _ in M))

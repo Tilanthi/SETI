@@ -1,0 +1,50 @@
+% sections41/07_backmatter.tex -- v4.41 (writer H2; H3: the ALMA data statement required unaltered by ALMA policy,
+% every project as an ADS/JAO.ALMA# tag from h3_r41.py (\HeAlmaDataTags), set in small type after a short paragraph;
+% Gaia credit sentence with the mission paper (C.md (a)); no provenance statements about how numbers enter the text).
+\section*{Acknowledgements}
+We thank the principal investigators and teams whose ALMA observations made this work possible, and OpenHub
+Research, Thailand, for the TAURUS computing facility on which the work was carried out. This work has made use of
+data from the European Space Agency (ESA) mission {\it Gaia} (\url{https://www.cosmos.esa.int/gaia};
+\citealt{GaiaMission2016,GaiaDR3,GaiaDR4}), processed by the {\it Gaia} Data Processing and Analysis Consortium
+(DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}); funding for the DPAC has been provided by national
+institutions, in particular the institutions participating in the {\it Gaia} Multilateral Agreement. It has also made
+use of the ESA {\it Hipparcos} mission \citep{vanLeeuwen2007}, the SIMBAD database \citep{SIMBAD2000}, the NASA
+Exoplanet Archive \citep{NEA2013}, the Splatalogue line database \citep{Splatalogue2007} and the Breakthrough Listen
+open data archive \citep{Price2020}, with \textsc{casa} \citep{CASA2022}, \textsc{astropy} \citep{Astropy2022},
+\textsc{numpy} \citep{Harris2020}, \textsc{scipy} \citep{Virtanen2020} and \textsc{astroquery} \citep{Ginsburg2019}.
+
+\par\smallskip
+{\fontsize{6}{7}\selectfont\raggedright\emph{ALMA data.} This paper makes use of the following ALMA data: \HeAlmaDataTags. ALMA is a
+partnership of ESO (representing its member states), NSF (USA) and NINS (Japan), together with NRC (Canada), NSTC
+and ASIAA (Taiwan), and KASI (Republic of Korea), in cooperation with the Republic of Chile. The Joint ALMA
+Observatory is operated by ESO, AUI/NRAO and NAOJ.\par}
+
+\emph{Use of generative artificial intelligence.} We used large language models (Anthropic Claude) to help prepare the
+manuscript and, through the ASTRA framework \citep{White2026ASTRA}, to write the scripts for archive retrieval,
+calibration, the search and the statistical tests. For validation, we tested the results with injected carriers and
+point sources, by reproducing stored products from the raw data, by comparing the continuum at the stars with
+published flux densities, and by recomputing the deposited quantities from the record's own inputs. The authors
+designed the analysis, checked its output and are responsible for the content.
+
+\emph{Author contributions.} G.J.W.\ conceived the survey, defined the sample and wrote the manuscript. R.D.\ designed
+and ran the retrieval, calibration and search pipeline and the injection campaigns, whose scripts were written with
+the assistance of large language models and checked by the authors. Both authors designed the vetting and
+the statistical tests and agreed the treatment of every crossing.
+%% Authors to confirm this division before submission.
+
+\emph{Funding.} This work received no dedicated funding and used only public archival data.
+%% Authors to replace this if any grant supported the work.
+
+\emph{Competing interests.} The authors declare no competing interests. VBRL Holdings is named only as R.D.'s
+affiliation; it had no role in the work and did not fund it.
+%% Authors to confirm this wording, which is accurate only if the company's involvement was indeed nil.
+
+\section*{Data availability}
+All observations used here are public in the ALMA Science Archive and can be retrieved by their execution-block
+identifiers \citep{Chen2022}. The data and software behind every table and figure, including the per-window catalogue,
+the injection records with their seeds, the crossing ledger, the repeat readings and the search pipeline, are in a
+Zenodo record \citep{SIdeposit} that will be made public on acceptance; until then the editor and referees can obtain
+a private access link through the journal. One program in the record, \texttt{code/reproduce.py}, recomputes the
+\RepNQty{} quantities it lists, with \RepNProg{} programs, from the record's own inputs, and compares each with
+the value printed here. The calibrated visibilities, of order a terabyte, were not kept, so
+the search can be run again from the archive with the same code but not repeated exactly.

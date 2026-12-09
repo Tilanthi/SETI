@@ -1,0 +1,20 @@
+# r40 SLOT R2b BEGIN  (r40-R2 follow-up, review E_review1: per-window injection-recovery for the COARSE-window limits the paper quotes -- coarse-only systems of the main sample and the bright stars of the separate data set; frozen hand-off r40inputs/R2/coarse_*.csv,json made on hyd-astra by referee_r40/code/R2 (r2b_jobs.py, rb_launch.sh, r2b_fit.py; run_all.sh COARSE=1))
+python3 r2b_r40.py                 > /dev/null   # -> survey_numbers_round4021.tex (\VbCo...), tab_r2b_coarse_r40.tex (one row per coarse-only star / bright star).  K1-K4, drives 1-4.  MUST FOLLOW r2_r40.py (same hand-off directory)
+# r40 SLOT R2b END
+# drives_v437.sh lines:
+r29drive r2b_r40_1 "^FAILED: .*K1" python3 r2b_r40.py --drive 1
+r29drive r2b_r40_2 "^FAILED: .*K2" python3 r2b_r40.py --drive 2
+r29drive r2b_r40_3 "^FAILED: .*K3" python3 r2b_r40.py --drive 3
+r29drive r2b_r40_4 "^FAILED: .*K4" python3 r2b_r40.py --drive 4
+# main .tex: \input{numbers/survey_numbers_round4021}
+# Replacements the writers/integrator make (old macro -> new per-window macro; the trigger power replaces the
+# class-factor EIRP_90 where the text quotes a 90 per cent recovery power, the upper limit where it quotes a limit):
+#   \QhACenAEirp -> \VbCoACenATrig (and \VbCoACenBTrig); Sirius A / Vega / Fomalhaut in tab_bright_r39 -> \VbCoSiriusTrig,
+#   \VbCoVegaTrig, \VbCoFomTrig (limits \VbCo...UL); \ZaBarnDLo/\ZaBarnDHi -> \VbCoBarnTrigLo/\VbCoBarnTrigHi;
+#   \ZaWolfDLo/\ZaWolfDHi -> \VbCoWolfTrigLo/\VbCoWolfTrigHi; \PxEirpCensB -> \VbCoProxTrig; tab_etzhz coarse rows
+#   (Proxima, Luyten's Star, Wolf 359, Wolf 28, TRAPPIST-1) -> \VbCo{Prox,Luyten,Wolf,WolfTwoEight,Trap}Trig;
+#   tab_multiband coarse stars: r40inputs/R2/coarse_system_limits.csv (eirp90_W = per-window trigger power).
+#   Text (results/R2/text_R2b.md): "Coarse windows were not part of the per-window injections" is no longer true.
+# FINAL RERUN (after R1's final reext_windows_r40.csv, on hyd-astra, one command, ~1-2 h at 2 processes):
+#   cd /data/work/astra-pa/SETI/r40/R2 && FINAL=1 setsid nohup bash code/run_all.sh 2 > logs/final.log 2>&1 &
+#   then copy handoff/* into chain/r40inputs/R2/ and run r2_r40.py, r2b_r40.py.

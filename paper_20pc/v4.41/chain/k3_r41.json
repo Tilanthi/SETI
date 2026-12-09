@@ -1,0 +1,1945 @@
+{
+ "generated_by": "k3_r41.py",
+ "round": 4130,
+ "macros": {
+  "KcPopNSysOneStar": {
+   "value": "42",
+   "meaning": "summary systems whose limit windows are all read at one star (= all of them)"
+  },
+  "KcPopNMultiObs": {
+   "value": "4",
+   "meaning": "catalogue systems with windows toward two of their stars"
+  },
+  "KcPopNMultiUsed": {
+   "value": "0",
+   "meaning": "... of which with a window used for a carrier-search limit"
+  },
+  "KcBsNBoot": {
+   "value": "300",
+   "meaning": "bootstrap resamples of every window's injections (best-window selection test)"
+  },
+  "KcBsNSysMulti": {
+   "value": "35",
+   "meaning": "summary systems with more than one window (where selection can matter)"
+  },
+  "KcBsBiasMedPct": {
+   "value": "0.1",
+   "meaning": "median downward shift of a system limit from selecting the minimum (per cent; bootstrap median of the minimum vs the limit)"
+  },
+  "KcBsBiasMaxPct": {
+   "value": "1.0",
+   "meaning": "largest such shift over the summary systems (per cent)"
+  },
+  "KcBsBiasMaxSys": {
+   "value": "HD~89452",
+   "meaning": "... its system"
+  },
+  "KcBsSelBiasMaxPct": {
+   "value": "0.8",
+   "meaning": "largest selection-only shift (bootstrap minimum vs the selected window's own bootstrap; per cent)"
+  },
+  "KcBsNBiasFive": {
+   "value": "0",
+   "meaning": "systems with a selection shift above 5 per cent (fresh injections would be needed)"
+  },
+  "KcBsNChangeTwenty": {
+   "value": "3",
+   "meaning": "systems whose selected window changes in at least 20 per cent of resamples"
+  },
+  "KcBsChangeMaxPct": {
+   "value": "47",
+   "meaning": "largest fraction of resamples in which a system's selected window changes (per cent)"
+  },
+  "KcBsChangeMaxSys": {
+   "value": "HD~89452",
+   "meaning": "... its system"
+  },
+  "KcBsNChangeAny": {
+   "value": "15",
+   "meaning": "systems whose selected window changes in any resample"
+  },
+  "KcBsMedLo": {
+   "value": "1.38\\times10^{15}",
+   "meaning": "survey median upper limit, 5th percentile over resamples (W)"
+  },
+  "KcBsMedHi": {
+   "value": "1.42\\times10^{15}",
+   "meaning": "survey median upper limit, 95th percentile over resamples (W)"
+  },
+  "KcBsNFifteenLo": {
+   "value": "19",
+   "meaning": "systems at or below 1e15 W, 5th percentile over resamples"
+  },
+  "KcBsNFifteenHi": {
+   "value": "19",
+   "meaning": "systems at or below 1e15 W, 95th percentile over resamples"
+  },
+  "KcBsNSixteenLo": {
+   "value": "39",
+   "meaning": "systems at or below 1e16 W, 5th percentile over resamples"
+  },
+  "KcBsNSixteenHi": {
+   "value": "39",
+   "meaning": "systems at or below 1e16 W, 95th percentile over resamples"
+  },
+  "KcBsHalfMedPct": {
+   "value": "2",
+   "meaning": "median half-width of a system limit's 5--95 per cent range, selection included (per cent)"
+  },
+  "KcBsHalfSelMedPct": {
+   "value": "2",
+   "meaning": "the same for the selected window alone, no re-selection (per cent)"
+  },
+  "KcBsHalfMaxPct": {
+   "value": "3",
+   "meaning": "largest such half-width (per cent)"
+  },
+  "KcPrNomFifteen": {
+   "value": "15",
+   "meaning": "f95 at 1e15 W, windows combined at each frequency (nominal; per cent)"
+  },
+  "KcPrNomSixteen": {
+   "value": "8.0",
+   "meaning": "f95 at 1e16 W, nominal (per cent)"
+  },
+  "KcPrMaxFifteen": {
+   "value": "15",
+   "meaning": "f95 at 1e15 W, lower bracket: best single window at each frequency (per cent)"
+  },
+  "KcPrMaxSixteen": {
+   "value": "8.1",
+   "meaning": "f95 at 1e16 W, lower bracket (per cent)"
+  },
+  "KcPrFloor": {
+   "value": "6.9",
+   "meaning": "f95 floor with every system certain to be found (per cent; both treatments)"
+  },
+  "KcPrNOverlap": {
+   "value": "35",
+   "meaning": "summary systems with two or more windows covering a common unmasked frequency (only these differ)"
+  },
+  "KcPrNSys": {
+   "value": "42",
+   "meaning": "systems in the prevalence bound"
+  },
+  "KcPrMaxDecLoFifteen": {
+   "value": "12",
+   "meaning": "lower bracket at 1e15 W, favourable end of the decorrelation row (per cent)"
+  },
+  "KcPrMaxDecHiFifteen": {
+   "value": "17",
+   "meaning": "lower bracket at 1e15 W, adverse end of the decorrelation row (per cent)"
+  },
+  "KcCalNMeas": {
+   "value": "18",
+   "meaning": "best windows (summary systems) with decorrelation measured in their block"
+  },
+  "KcCalNImp": {
+   "value": "24",
+   "meaning": "best windows with decorrelation estimated (imputed)"
+  },
+  "KcCalNuMax": {
+   "value": "355",
+   "meaning": "highest frequency of any best window (GHz)"
+  },
+  "KcCalNAboveSixHundred": {
+   "value": "0",
+   "meaning": "best windows above 600 GHz"
+  },
+  "KcCalNBandSix": {
+   "value": "31",
+   "meaning": "best windows in Band 6"
+  },
+  "KcCalNDelivered": {
+   "value": "4",
+   "meaning": "best windows whose block keeps the calibration ALMA delivered (others recalibrated with the final flags); none self-calibrated"
+  },
+  "KcCalNReext": {
+   "value": "7",
+   "meaning": "best windows re-extracted at the star (delivered calibration applied)"
+  },
+  "KcCalNEarly": {
+   "value": "4",
+   "meaning": "best windows carrying the early-cycle position factor"
+  },
+  "KcCalNImpFifteen": {
+   "value": "16",
+   "meaning": "systems limited at or below 1e15 W whose best window has estimated decorrelation"
+  },
+  "KcCalDeepSys": {
+   "value": "$\\epsilon$~Eri",
+   "meaning": "deepest system"
+  },
+  "KcCalDeepBasis": {
+   "value": "estimated",
+   "meaning": "its decorrelation basis"
+  },
+  "KcDecNResel": {
+   "value": "2",
+   "meaning": "systems whose best window changes under the adverse decorrelation factors"
+  },
+  "KcDecMedHi": {
+   "value": "2.3\\times10^{15}",
+   "meaning": "median upper limit at the adverse end, best window re-selected (W)"
+  },
+  "KcDecMedLo": {
+   "value": "8.5\\times10^{14}",
+   "meaning": "median upper limit at the favourable end (W)"
+  },
+  "KcDecNFifteenHi": {
+   "value": "16",
+   "meaning": "systems at or below 1e15 W, adverse end, re-selected"
+  },
+  "KcDecNFifteenLo": {
+   "value": "23",
+   "meaning": "systems at or below 1e15 W, favourable end"
+  },
+  "KcDecFLo": {
+   "value": "12",
+   "meaning": "f95 at 1e15 W, favourable end (per cent)"
+  },
+  "KcDecFHi": {
+   "value": "17",
+   "meaning": "f95 at 1e15 W, adverse end (per cent)"
+  },
+  "KcDecFSixLo": {
+   "value": "7.6",
+   "meaning": "f95 at 1e16 W, favourable end (per cent)"
+  },
+  "KcDecFSixHi": {
+   "value": "8.6",
+   "meaning": "f95 at 1e16 W, adverse end (per cent)"
+  },
+  "KcCovULFifteen": {
+   "value": "16.3",
+   "meaning": "GHz in which some system has a T >= 6 upper limit at or below 1e15 W"
+  },
+  "KcCovULSixteen": {
+   "value": "20.5",
+   "meaning": "the same at 1e16 W (GHz)"
+  },
+  "KcCovULNSysFifteen": {
+   "value": "19",
+   "meaning": "systems with some window limited at or below 1e15 W (T >= 6)"
+  },
+  "KcCovULNMaxFifteen": {
+   "value": "15",
+   "meaning": "most systems limited at or below 1e15 W at one frequency (T >= 6)"
+  },
+  "KcCovTrFifteen": {
+   "value": "16.3",
+   "meaning": "GHz in which some system's trigger-level 90 per cent recovery power is at or below 1e15 W"
+  },
+  "KcCovTrSixteen": {
+   "value": "20.6",
+   "meaning": "the same at 1e16 W (GHz)"
+  },
+  "KcCovNSys": {
+   "value": "44",
+   "meaning": "systems in the coverage count (windows used for a limit)"
+  },
+  "KcFcTint": {
+   "value": "2",
+   "meaning": "adopted integration (dump) time of the forecast programme (s)"
+  },
+  "KcFcAccel": {
+   "value": "3.60",
+   "meaning": "drift ceiling as an acceleration (m s^-2)"
+  },
+  "KcFcDriftHz": {
+   "value": "2760",
+   "meaning": "drift ceiling at 230 GHz (Hz s^-1)"
+  },
+  "KcFcSweep": {
+   "value": "0.41",
+   "meaning": "sweep in one integration at the ceiling, 13.5 kHz channels (channels)"
+  },
+  "KcFcEtaCeil": {
+   "value": "0.99",
+   "meaning": "amplitude kept at the ceiling, 13.5 kHz channels, 2 s"
+  },
+  "KcFcEtaCeilUnsm": {
+   "value": "0.98",
+   "meaning": "the same for an unsmoothed (uniform lag window) channel response"
+  },
+  "KcFcWsuMedUnsm": {
+   "value": "1.0\\times10^{13}",
+   "meaning": "forecast median with the unsmoothed response (W)"
+  },
+  "KcFcWsuMedAlt": {
+   "value": "1.1\\times10^{13}",
+   "meaning": "forecast median with 6 s integrations (W)"
+  },
+  "KcFcSweepAlt": {
+   "value": "1.2",
+   "meaning": "sweep in a 6 s integration at the ceiling (channels)"
+  },
+  "KcFcEtaCeilAlt": {
+   "value": "0.93",
+   "meaning": "amplitude kept at the ceiling, 6 s integrations"
+  },
+  "KcFcCellsWsu": {
+   "value": "1.2\\times10^{9}",
+   "meaning": "search cells per star and visit, 13.5 kHz channels over 16 GHz"
+  },
+  "KcFcCellsSurvey": {
+   "value": "1.3\\times10^{5}",
+   "meaning": "median search cells of the survey best windows"
+  },
+  "KcFcThrWsu": {
+   "value": "7.4",
+   "meaning": "threshold with the survey best window's false-alarm probability, 13.5 kHz grid"
+  },
+  "KcFcThrNow": {
+   "value": "6.2",
+   "meaning": "the same for 488 kHz channels over 7.5 GHz"
+  },
+  "KcFcThrCost": {
+   "value": "1.21",
+   "meaning": "power cost of the raised threshold, 13.5 kHz grid"
+  },
+  "KcFcNowMed": {
+   "value": "5.1\\times10^{13}",
+   "meaning": "forecast median single-epoch upper limit, Band 6, 488 kHz channels (W)"
+  },
+  "KcFcWsuMed": {
+   "value": "1.0\\times10^{13}",
+   "meaning": "forecast median, Band 6, 13.5 kHz channels, smearing and threshold included (W)"
+  },
+  "KcFcWsuNAre": {
+   "value": "36",
+   "meaning": "forecast systems below the Arecibo radar EIRP (2e13 W), 13.5 kHz"
+  },
+  "KcFcGain": {
+   "value": "140",
+   "meaning": "forecast gain over the survey median upper limit"
+  },
+  "KcFcDist": {
+   "value": "13.4",
+   "meaning": "distance factor (unchanged)"
+  },
+  "KcFcChanNow": {
+   "value": "1.19",
+   "meaning": "step 1 (unchanged)"
+  },
+  "KcFcInt": {
+   "value": "0.83",
+   "meaning": "step 2 (unchanged)"
+  },
+  "KcFcRest": {
+   "value": "2.09",
+   "meaning": "step 3: forecast noise without losses, now with the 488 kHz threshold and smearing"
+  },
+  "KcFcChanWsu": {
+   "value": "5.10",
+   "meaning": "step 5: 488 kHz vs 13.5 kHz channels, with smearing and the larger grid"
+  },
+  "KcFcChanWsuBare": {
+   "value": "6.01",
+   "meaning": "the channel factor from noise alone, sqrt(488.28/13.5)"
+  },
+  "KcFcMatched": {
+   "value": "10",
+   "meaning": "gain at matched distance"
+  },
+  "KcFcDsMed": {
+   "value": "21.7",
+   "meaning": "survey: root median squared distance (pc)"
+  },
+  "KcFcDfMed": {
+   "value": "5.9",
+   "meaning": "forecast targets: median distance (pc)"
+  },
+  "KcFcSevenMed": {
+   "value": "1.9\\times10^{13}",
+   "meaning": "forecast median, Band 7, 13.5 kHz (W)"
+  },
+  "KcQualNom": {
+   "value": "15",
+   "meaning": "nominal f95 at 1e15 W (per cent)"
+  },
+  "KcQualLo": {
+   "value": "12",
+   "meaning": "f95 at 1e15 W, favourable decorrelation (per cent)"
+  },
+  "KcQualHi": {
+   "value": "17",
+   "meaning": "f95 at 1e15 W, adverse decorrelation (per cent)"
+  },
+  "KcQualBracket": {
+   "value": "15",
+   "meaning": "f95 at 1e15 W, lower bracket (best single window per frequency)"
+  }
+ },
+ "P": {
+  "n_systems": 42,
+  "n_one_star": 42,
+  "multi_star_catalogue_systems": {
+   "G 272-61A": {
+    "G 272-61B": [
+     "excluded (response < 0.5)"
+    ],
+    "G 272-61A": [
+     "re-extracted"
+    ]
+   },
+   "NAME AT Mic AB Gaia DR3 6792436799475128960": {
+    "V AT Mic B": [
+     "excluded (response < 0.5)"
+    ],
+    "AT Mic AB": [
+     "excluded (response < 0.5)"
+    ]
+   },
+   "V star TX PsA": {
+    "V star TX PsA": [
+     "excluded (response < 0.5)"
+    ],
+    "V star WW PsA": [
+     "excluded (response < 0.5)"
+    ]
+   },
+   "GJ 2006A": {
+    "GJ 2006B": [
+     "excluded (response < 0.5)"
+    ],
+    "GJ 2006A": [
+     "excluded (response < 0.5)"
+    ]
+   }
+  },
+  "multi_star_systems_with_used_fine_window": [],
+  "stars_of": {
+   "eps Eri": [
+    "epsilon Eri"
+   ],
+   "tau Cet": [
+    "tau Cet"
+   ],
+   "GL 3379 Gaia DR3 3316364602541746048": [
+    "GJ 3379"
+   ],
+   "HN Lib": [
+    "HN Lib"
+   ],
+   "61 Vir": [
+    "61 Vir"
+   ],
+   "GJ 849": [
+    "GJ 849"
+   ],
+   "HD 285968": [
+    "HD 285968"
+   ],
+   "AU Mic": [
+    "AU Mic"
+   ],
+   "HR 1010 Gaia DR3 4722135642226902656": [
+    "HR 1010"
+   ],
+   "HD 69830": [
+    "HD 69830"
+   ],
+   "GJ14 Gaia DR3 383426372059603712": [
+    "GJ 14"
+   ],
+   "LHS 1140": [
+    "LHS 1140"
+   ],
+   "HD 38858 Gaia DR3 3023711269067191296": [
+    "HD 38858"
+   ],
+   "HD 207129 Gaia DR3 6564091190988411520": [
+    "HD 207129"
+   ],
+   "HD 23484 Gaia DR3 4856592239127350400": [
+    "HD 23484"
+   ],
+   "HD 10647": [
+    "HD 10647"
+   ],
+   "HD 139664": [
+    "HD 139664"
+   ],
+   "eta Crv": [
+    "eta Crv"
+   ],
+   "HD53143 Gaia DR3 5479222240596469632": [
+    "HD 53143"
+   ],
+   "bet Pic": [
+    "beta Pic"
+   ],
+   "j1256-1257": [
+    "LP 736-15"
+   ],
+   "hd92945": [
+    "HD 92945"
+   ],
+   "HD 45184": [
+    "HD 45184"
+   ],
+   "HD202628": [
+    "HD 202628"
+   ],
+   "HD 31392": [
+    "HD 31392"
+   ],
+   "CD-57 1054": [
+    "CD-57 1054"
+   ],
+   "hd107146": [
+    "HD 107146"
+   ],
+   "L 836-122": [
+    "L 836-122"
+   ],
+   "HD161868": [
+    "HD 161868"
+   ],
+   "51 Eri": [
+    "51 Eri"
+   ],
+   "kap CrB": [
+    "kappa CrB"
+   ],
+   "UCAC2 20312880": [
+    "UCAC2 20312880"
+   ],
+   "ALMA J153702653-33192492": [
+    "Gaia DR3 6015967739554000768"
+   ],
+   "TYC 2211-1309-1": [
+    "TYC 2211-1309-1"
+   ],
+   "HD14055": [
+    "HD 14055"
+   ],
+   "HD 48370": [
+    "HD 48370"
+   ],
+   "HD 89452": [
+    "HD 89452"
+   ],
+   "HD61005": [
+    "HD 61005"
+   ],
+   "CP-72 2713": [
+    "CP-72 2713"
+   ],
+   "HD170773": [
+    "HD 170773"
+   ],
+   "Barta 161 12": [
+    "Barta 161 12"
+   ],
+   "HD377": [
+    "HD 377"
+   ],
+   "HIP 490": [
+    "HIP 490"
+   ],
+   "HD110411": [
+    "HD 110411"
+   ]
+  }
+ },
+ "B": {
+  "per_system": {
+   "eps Eri": {
+    "n_windows": 2,
+    "ul": 41985773829062.29,
+    "best_key": "eps Eri|A002_Xe539c7_X12189|229.112260",
+    "med_min": 41903540723138.67,
+    "bias": -0.001958594505329758,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9801135235451042,
+    "hi": 1.0200786836915854,
+    "mean_min": 41950708390968.484,
+    "bc_ul": 42020839267156.09,
+    "n_alt": 0,
+    "half_sel_only": 0.019982580073240604
+   },
+   "tau Cet": {
+    "n_windows": 6,
+    "ul": 93937863443659.73,
+    "best_key": "tau Cet|A002_Xba4d35_Xb3a3|229.628380",
+    "med_min": 93764432204100.66,
+    "bias": -0.0018462335974150923,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9786943684373581,
+    "hi": 1.016659423493066,
+    "mean_min": 93761988642534.64,
+    "bc_ul": 94113738244784.83,
+    "n_alt": 0,
+    "half_sel_only": 0.018982527527853933
+   },
+   "HD 69830": {
+    "n_windows": 22,
+    "ul": 110838002177249.78,
+    "best_key": "HD 69830|A002_X12209f7_X16edb|335.329380",
+    "med_min": 110578160961842.16,
+    "bias": -0.0023443332638934944,
+    "bias_sel_only": -0.0009520371790819881,
+    "p_change": 0.04,
+    "lo": 0.9751668600798127,
+    "hi": 1.0276016925616296,
+    "mean_min": 110710229024414.14,
+    "bc_ul": 110965775330085.42,
+    "n_alt": 1,
+    "half_sel_only": 0.026467822546053222
+   },
+   "AU Mic": {
+    "n_windows": 7,
+    "ul": 140019319479642.56,
+    "best_key": "AU Mic|A002_X7d80c7_X15c6|229.702047",
+    "med_min": 139323415593080.16,
+    "bias": -0.004970056197591943,
+    "bias_sel_only": -0.0038589069288818,
+    "p_change": 0.31,
+    "lo": 0.9736015817667439,
+    "hi": 1.0121474185129262,
+    "mean_min": 139178933016297.28,
+    "bc_ul": 140859705942987.84,
+    "n_alt": 1,
+    "half_sel_only": 0.017148848496296294
+   },
+   "61 Vir": {
+    "n_windows": 5,
+    "ul": 154674794926142.06,
+    "best_key": "61 Vir|A002_X9db5ce_X224b|344.932017",
+    "med_min": 154467133249927.38,
+    "bias": -0.0013425695913406033,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9826403153158525,
+    "hi": 1.0163820317304995,
+    "mean_min": 154512346656817.9,
+    "bc_ul": 154837243195466.22,
+    "n_alt": 0,
+    "half_sel_only": 0.016870858207323487
+   },
+   "bet Pic": {
+    "n_windows": 15,
+    "ul": 195399686901362.28,
+    "best_key": "bet Pic|A002_Xd9668b_X3a90|241.553115",
+    "med_min": 194987162466029.5,
+    "bias": -0.002111182683424806,
+    "bias_sel_only": -0.002295642192860159,
+    "p_change": 0.15333333333333332,
+    "lo": 0.9709273202577353,
+    "hi": 1.0244099730864713,
+    "mean_min": 195043494141633.62,
+    "bc_ul": 195755879661090.94,
+    "n_alt": 1,
+    "half_sel_only": 0.028518109553397446
+   },
+   "GL 3379 Gaia DR3 3316364602541746048": {
+    "n_windows": 6,
+    "ul": 237313290290962.12,
+    "best_key": "GL 3379 Gaia DR3 3316364602541746048|A002_Xdaef5a_X6873|229.038450",
+    "med_min": 237411438400112.47,
+    "bias": 0.0004135803310045816,
+    "bias_sel_only": -7.086948989720732e-05,
+    "p_change": 0.01,
+    "lo": 0.9838764448703375,
+    "hi": 1.0167162604768658,
+    "mean_min": 237320887901561.72,
+    "bc_ul": 237305692680362.53,
+    "n_alt": 1,
+    "half_sel_only": 0.016419907803264085
+   },
+   "HD 38858 Gaia DR3 3023711269067191296": {
+    "n_windows": 4,
+    "ul": 240523989401425.44,
+    "best_key": "HD 38858 Gaia DR3 3023711269067191296|A002_Xb0ebd1_X1855|229.637305",
+    "med_min": 240081876789476.8,
+    "bias": -0.0018381227296656588,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9782997818062614,
+    "hi": 1.019734957046106,
+    "mean_min": 240348823567097.66,
+    "bc_ul": 240699155235753.22,
+    "n_alt": 0,
+    "half_sel_only": 0.02071758761992231
+   },
+   "HD 207129 Gaia DR3 6564091190988411520": {
+    "n_windows": 4,
+    "ul": 260255388261999.8,
+    "best_key": "HD 207129 Gaia DR3 6564091190988411520|A002_Xb28642_Xcff3|229.708703",
+    "med_min": 260281429274044.56,
+    "bias": 0.00010005945397972837,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9846433435575898,
+    "hi": 1.0163731456460077,
+    "mean_min": 260259793517508.47,
+    "bc_ul": 260250983006491.16,
+    "n_alt": 0,
+    "half_sel_only": 0.015864901044208974
+   },
+   "HD 139664": {
+    "n_windows": 2,
+    "ul": 357071991495774.7,
+    "best_key": "HD 139664|A002_Xb2e94e_X361a|229.692208",
+    "med_min": 356965991400303.5,
+    "bias": -0.00029685917124766537,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.982690049014813,
+    "hi": 1.0180844749354494,
+    "mean_min": 357120108904397.25,
+    "bc_ul": 357023874087152.1,
+    "n_alt": 0,
+    "half_sel_only": 0.017697212960318207
+   },
+   "HD202628": {
+    "n_windows": 5,
+    "ul": 385791887651526.0,
+    "best_key": "HD202628|A002_Xd64dca_X410|230.080755",
+    "med_min": 385533833925750.4,
+    "bias": -0.0006688936030938564,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.981764266397091,
+    "hi": 1.0176891675928734,
+    "mean_min": 385641247904702.2,
+    "bc_ul": 385942527398349.8,
+    "n_alt": 0,
+    "half_sel_only": 0.01796245059789126
+   },
+   "HD53143 Gaia DR3 5479222240596469632": {
+    "n_windows": 6,
+    "ul": 397190548033664.44,
+    "best_key": "HD53143 Gaia DR3 5479222240596469632|A002_Xd9668b_X3f6e|229.664382",
+    "med_min": 396698409483204.5,
+    "bias": -0.0012390489977577301,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9791986153724557,
+    "hi": 1.0208315624604818,
+    "mean_min": 397158186242338.1,
+    "bc_ul": 397222909824990.75,
+    "n_alt": 0,
+    "half_sel_only": 0.020816473544013107
+   },
+   "GJ14 Gaia DR3 383426372059603712": {
+    "n_windows": 4,
+    "ul": 401348154125953.0,
+    "best_key": "GJ14 Gaia DR3 383426372059603712|A002_Xd09670_X1d79|229.251676",
+    "med_min": 399254450656315.6,
+    "bias": -0.005216676464345538,
+    "bias_sel_only": -0.004830677134074146,
+    "p_change": 0.36666666666666664,
+    "lo": 0.9748205407989562,
+    "hi": 1.0115224042706128,
+    "mean_min": 399080285022659.5,
+    "bc_ul": 403616023229246.5,
+    "n_alt": 1,
+    "half_sel_only": 0.023561654494317158
+   },
+   "HN Lib": {
+    "n_windows": 5,
+    "ul": 405559135828846.7,
+    "best_key": "HN Lib|A002_Xdcbe57_X2dd3|229.071779",
+    "med_min": 405260208232667.6,
+    "bias": -0.0007370752370505773,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9829393621674789,
+    "hi": 1.0166964979033308,
+    "mean_min": 405419170055389.7,
+    "bc_ul": 405699101602303.7,
+    "n_alt": 0,
+    "half_sel_only": 0.016878567867925964
+   },
+   "HD 10647": {
+    "n_windows": 13,
+    "ul": 429719012496936.7,
+    "best_key": "HD 10647|A002_Xb3d48f_X26f7|229.673509",
+    "med_min": 429375617373393.5,
+    "bias": -0.0007991155000284245,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.982453135554536,
+    "hi": 1.0163053911458986,
+    "mean_min": 429367117438823.75,
+    "bc_ul": 430070907555049.6,
+    "n_alt": 0,
+    "half_sel_only": 0.016926127795681385
+   },
+   "eta Crv": {
+    "n_windows": 6,
+    "ul": 602102987170762.2,
+    "best_key": "eta Crv|A002_X11e10bc_X12662|342.482582",
+    "med_min": 601648093051248.8,
+    "bias": -0.0007555088235835505,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.982063442923002,
+    "hi": 1.0147896163305539,
+    "mean_min": 601401208056972.2,
+    "bc_ul": 602804766284552.2,
+    "n_alt": 0,
+    "half_sel_only": 0.01636308670377596
+   },
+   "GJ 849": {
+    "n_windows": 6,
+    "ul": 715870382970877.4,
+    "best_key": "GJ 849|A002_Xd9668b_X7c83|229.098674",
+    "med_min": 715483362677629.8,
+    "bias": -0.0005406290055491869,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9832619889483877,
+    "hi": 1.0166820847633309,
+    "mean_min": 715588386172694.9,
+    "bc_ul": 716152379769059.9,
+    "n_alt": 0,
+    "half_sel_only": 0.016710047907471562
+   },
+   "hd92945": {
+    "n_windows": 6,
+    "ul": 878840975408309.0,
+    "best_key": "hd92945|A002_Xbbadbe_X3846|344.139024",
+    "med_min": 877262686180428.8,
+    "bias": -0.0017958757864550146,
+    "bias_sel_only": 0.0,
+    "p_change": 0.06333333333333334,
+    "lo": 0.9728076264567034,
+    "hi": 1.0259487677149222,
+    "mean_min": 878087743380615.1,
+    "bc_ul": 879594207436002.9,
+    "n_alt": 1,
+    "half_sel_only": 0.02845631676368999
+   },
+   "HD 285968": {
+    "n_windows": 4,
+    "ul": 958488001650246.1,
+    "best_key": "HD 285968|A002_Xdb7ab7_X5b4e|229.046726",
+    "med_min": 957059047686934.0,
+    "bias": -0.0014908417850321154,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9825063220506308,
+    "hi": 1.0148081052933757,
+    "mean_min": 957188557414205.8,
+    "bc_ul": 959787445886286.5,
+    "n_alt": 0,
+    "half_sel_only": 0.016150891621372468
+   },
+   "HD161868": {
+    "n_windows": 24,
+    "ul": 1098793754043315.2,
+    "best_key": "HD161868|A002_Xce1e34_X7be|226.358202",
+    "med_min": 1096730337713539.0,
+    "bias": -0.001877892299790851,
+    "bias_sel_only": -0.001619825141141562,
+    "p_change": 0.13666666666666666,
+    "lo": 0.9812564008128787,
+    "hi": 1.014626674254189,
+    "mean_min": 1096762553383279.4,
+    "bc_ul": 1100824954703351.1,
+    "n_alt": 1,
+    "half_sel_only": 0.017726728211400287
+   },
+   "HIP 490": {
+    "n_windows": 1,
+    "ul": 1391561460507808.2,
+    "best_key": "HIP 490|A002_X74c92c_X6d5|230.096768",
+    "med_min": 1391907327260866.5,
+    "bias": 0.0002485457975618388,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9833200161755913,
+    "hi": 1.0146917094255137,
+    "mean_min": 1391278899246801.5,
+    "bc_ul": 1391844021768815.0,
+    "n_alt": 0,
+    "half_sel_only": 0.015685846624961124
+   },
+   "HR 1010 Gaia DR3 4722135642226902656": {
+    "n_windows": 13,
+    "ul": 1409338998146064.8,
+    "best_key": "HR 1010 Gaia DR3 4722135642226902656|A002_Xc6e968_X1339|229.610125",
+    "med_min": 1406808735191559.2,
+    "bias": -0.0017953543880031564,
+    "bias_sel_only": -0.0015150475996941193,
+    "p_change": 0.13333333333333333,
+    "lo": 0.9764700247913227,
+    "hi": 1.0166765572624457,
+    "mean_min": 1406407323199632.2,
+    "bc_ul": 1412270673092497.2,
+    "n_alt": 1,
+    "half_sel_only": 0.019767663613327217
+   },
+   "hd107146": {
+    "n_windows": 8,
+    "ul": 1557139763465635.8,
+    "best_key": "hd107146|A002_Xbb9cd7_X40d5|354.274082",
+    "med_min": 1554847235454399.8,
+    "bias": -0.0014722686203412216,
+    "bias_sel_only": -0.00013528454070876883,
+    "p_change": 0.016666666666666666,
+    "lo": 0.9795133689028206,
+    "hi": 1.0155458210631176,
+    "mean_min": 1554020219209744.8,
+    "bc_ul": 1560259307721526.8,
+    "n_alt": 1,
+    "half_sel_only": 0.018016226080148513
+   },
+   "HD110411": {
+    "n_windows": 6,
+    "ul": 1746402573139118.0,
+    "best_key": "HD110411|A002_Xe45e29_Xb7d4|219.369801",
+    "med_min": 1745850497244705.5,
+    "bias": -0.00031612178251672063,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9654224810712358,
+    "hi": 1.0341899384793742,
+    "mean_min": 1745877373848469.5,
+    "bc_ul": 1746927772429766.5,
+    "n_alt": 0,
+    "half_sel_only": 0.03438372870406924
+   },
+   "HD170773": {
+    "n_windows": 8,
+    "ul": 1758246964938388.0,
+    "best_key": "HD170773|A002_Xce574d_X123f|226.374448",
+    "med_min": 1753695394721921.0,
+    "bias": -0.0025886978946819683,
+    "bias_sel_only": 0.0,
+    "p_change": 0.12,
+    "lo": 0.9712648251997102,
+    "hi": 1.0206069250815013,
+    "mean_min": 1752855256819533.8,
+    "bc_ul": 1763638673057242.2,
+    "n_alt": 1,
+    "half_sel_only": 0.0283541108195473
+   },
+   "kap CrB": {
+    "n_windows": 1,
+    "ul": 1785356594919270.0,
+    "best_key": "kap CrB|A002_Xe48598_Xff51|229.703284",
+    "med_min": 1779834959593847.5,
+    "bias": -0.003092735278283243,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.970840236013152,
+    "hi": 1.0286846513910484,
+    "mean_min": 1781642329790904.0,
+    "bc_ul": 1789070860047636.0,
+    "n_alt": 0,
+    "half_sel_only": 0.028922207688948137
+   },
+   "LHS 1140": {
+    "n_windows": 4,
+    "ul": 1978894258658118.5,
+    "best_key": "LHS 1140|A002_Xd9d7c7_X6fd2|229.078335",
+    "med_min": 1977333812941636.5,
+    "bias": -0.0007885442638759788,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9822009814079337,
+    "hi": 1.0174216303987502,
+    "mean_min": 1977990586489999.8,
+    "bc_ul": 1979797930826237.2,
+    "n_alt": 0,
+    "half_sel_only": 0.01761032449540828
+   },
+   "HD61005": {
+    "n_windows": 15,
+    "ul": 1988207977018763.5,
+    "best_key": "HD61005|A002_X7d194b_X58f|230.087999",
+    "med_min": 1990304570758183.5,
+    "bias": 0.0010545142981288613,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9823914072204143,
+    "hi": 1.0163892596499422,
+    "mean_min": 1988603252174101.0,
+    "bc_ul": 1987812701863426.0,
+    "n_alt": 0,
+    "half_sel_only": 0.016998926214763982
+   },
+   "j1256-1257": {
+    "n_windows": 2,
+    "ul": 2002970956967129.2,
+    "best_key": "LP 736-15|A002_Xd9398d_X322a|344.955354",
+    "med_min": 2000678787799000.0,
+    "bias": -0.0011443846253267331,
+    "bias_sel_only": -0.0005320500222885105,
+    "p_change": 0.03666666666666667,
+    "lo": 0.9833002915768572,
+    "hi": 1.0166645390125637,
+    "mean_min": 2001541327867069.5,
+    "bc_ul": 2004400586067189.0,
+    "n_alt": 1,
+    "half_sel_only": 0.01691912414741594
+   },
+   "L 836-122": {
+    "n_windows": 1,
+    "ul": 2282472757208088.0,
+    "best_key": "L 836-122|A002_Xcd64ec_X21c9|345.137454",
+    "med_min": 2279913375110903.0,
+    "bias": -0.0011213198883107678,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9714562169838884,
+    "hi": 1.0303546050562162,
+    "mean_min": 2280547157965940.5,
+    "bc_ul": 2284398356450235.5,
+    "n_alt": 0,
+    "half_sel_only": 0.029449194036163955
+   },
+   "51 Eri": {
+    "n_windows": 1,
+    "ul": 2575612443493749.0,
+    "best_key": "51 Eri|A002_Xb95160_X3e24|229.662803",
+    "med_min": 2575276848767183.5,
+    "bias": -0.00013029705902112276,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9791641876455787,
+    "hi": 1.0246380788778802,
+    "mean_min": 2576475177415612.5,
+    "bc_ul": 2574749709571885.5,
+    "n_alt": 0,
+    "half_sel_only": 0.022736945616150743
+   },
+   "HD14055": {
+    "n_windows": 38,
+    "ul": 2595323927212571.5,
+    "best_key": "HD14055|A002_Xd09670_X23c5|226.359920",
+    "med_min": 2593320712435046.0,
+    "bias": -0.0007718553959763508,
+    "bias_sel_only": 0.0,
+    "p_change": 0.03333333333333333,
+    "lo": 0.9686995426451391,
+    "hi": 1.0251233298391338,
+    "mean_min": 2592109945611297.0,
+    "bc_ul": 2598537908813846.0,
+    "n_alt": 1,
+    "half_sel_only": 0.029379194629860966
+   },
+   "HD 23484 Gaia DR3 4856592239127350400": {
+    "n_windows": 4,
+    "ul": 2753075041581900.5,
+    "best_key": "HD 23484 Gaia DR3 4856592239127350400|A002_X10b33b1_Xf94|229.609831",
+    "med_min": 2751380494927884.0,
+    "bias": -0.000615510521297935,
+    "bias_sel_only": -8.424849206567497e-05,
+    "p_change": 0.06,
+    "lo": 0.9798642441809504,
+    "hi": 1.0198569196614513,
+    "mean_min": 2751765820577358.5,
+    "bc_ul": 2754384262586442.5,
+    "n_alt": 1,
+    "half_sel_only": 0.020650509693387598
+   },
+   "CP-72 2713": {
+    "n_windows": 6,
+    "ul": 2872024619723580.0,
+    "best_key": "CP-72 2713|A002_Xff0235_X4a6d|344.252656",
+    "med_min": 2874221667462898.0,
+    "bias": 0.0007649822094941694,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9845971778206222,
+    "hi": 1.0169738309942322,
+    "mean_min": 2873918247927870.5,
+    "bc_ul": 2870130991519289.5,
+    "n_alt": 0,
+    "half_sel_only": 0.016188326586805
+   },
+   "CD-57 1054": {
+    "n_windows": 1,
+    "ul": 3077695231463380.0,
+    "best_key": "CD-57 1054|A002_Xcf525f_X5aa4|345.123177",
+    "med_min": 3076488110580460.5,
+    "bias": -0.000392215860290257,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.983541729151047,
+    "hi": 1.013567924515672,
+    "mean_min": 3075991493341978.5,
+    "bc_ul": 3079398969584781.5,
+    "n_alt": 0,
+    "half_sel_only": 0.015013097682312466
+   },
+   "TYC 2211-1309-1": {
+    "n_windows": 1,
+    "ul": 3190978837491882.0,
+    "best_key": "TYC 2211-1309-1|A002_Xd189ef_X867b|345.140648",
+    "med_min": 3191066599437785.0,
+    "bias": 2.7503142569162975e-05,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9800459492278781,
+    "hi": 1.0182504365651381,
+    "mean_min": 3189981392278443.0,
+    "bc_ul": 3191976282705321.0,
+    "n_alt": 0,
+    "half_sel_only": 0.019102243668629962
+   },
+   "Barta 161 12": {
+    "n_windows": 1,
+    "ul": 3722831272588275.5,
+    "best_key": "Barta 161 12|A002_Xce1e34_X1fb8|345.157358",
+    "med_min": 3714325121529376.0,
+    "bias": -0.0022848607514209807,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9704025190487697,
+    "hi": 1.0262943918477467,
+    "mean_min": 3714047146503178.5,
+    "bc_ul": 3731615398673372.5,
+    "n_alt": 0,
+    "half_sel_only": 0.027945936399488492
+   },
+   "UCAC2 20312880": {
+    "n_windows": 1,
+    "ul": 3835554346749186.5,
+    "best_key": "UCAC2 20312880|A002_Xcdd033_X85ff|345.101337",
+    "med_min": 3829761435985592.5,
+    "bias": -0.001510319041236885,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9707413186158494,
+    "hi": 1.030891593552407,
+    "mean_min": 3831842752381958.0,
+    "bc_ul": 3839265941116415.0,
+    "n_alt": 0,
+    "half_sel_only": 0.030075137468278716
+   },
+   "HD 45184": {
+    "n_windows": 7,
+    "ul": 6665541529177503.0,
+    "best_key": "HD 45184|A002_X126c7ed_Xe9d|229.665871",
+    "med_min": 6660665457062078.0,
+    "bias": -0.0007315342788100088,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9790550537089109,
+    "hi": 1.0218140038329648,
+    "mean_min": 6658213480790316.0,
+    "bc_ul": 6672869577564690.0,
+    "n_alt": 0,
+    "half_sel_only": 0.021379475062026965
+   },
+   "HD 48370": {
+    "n_windows": 4,
+    "ul": 9367764225679618.0,
+    "best_key": "HD 48370|A002_Xc26103_X155a|230.500443",
+    "med_min": 9355251323370148.0,
+    "bias": -0.0013357405254893484,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9827141656639715,
+    "hi": 1.0163169002080348,
+    "mean_min": 9360751309628206.0,
+    "bc_ul": 9374777141731030.0,
+    "n_alt": 0,
+    "half_sel_only": 0.016801367272031603
+   },
+   "HD 31392": {
+    "n_windows": 9,
+    "ul": 9661934757331214.0,
+    "best_key": "HD 31392|A002_X1294347_X5c2e|229.653127",
+    "med_min": 9654332078386904.0,
+    "bias": -0.0007868692073853545,
+    "bias_sel_only": 0.0,
+    "p_change": 0.03666666666666667,
+    "lo": 0.9783406787271689,
+    "hi": 1.019986013101071,
+    "mean_min": 9652956426599770.0,
+    "bc_ul": 9670913088062658.0,
+    "n_alt": 2,
+    "half_sel_only": 0.021585090280620046
+   },
+   "HD 89452": {
+    "n_windows": 8,
+    "ul": 1.8456064190035036e+16,
+    "best_key": "HD 89452|A002_X1263402_X816f|229.666403",
+    "med_min": 1.8264300529627836e+16,
+    "bias": -0.010390279229237742,
+    "bias_sel_only": -0.007683563792284631,
+    "p_change": 0.47333333333333333,
+    "lo": 0.9645830866737427,
+    "hi": 1.0095700428919465,
+    "mean_min": 1.824386931466299e+16,
+    "bc_ul": 1.866825906540708e+16,
+    "n_alt": 1,
+    "half_sel_only": 0.03040564447298689
+   },
+   "ALMA J153702653-33192492": {
+    "n_windows": 25,
+    "ul": 2.5494683235073212e+16,
+    "best_key": "ALMA J153702653-33192492|A002_Xfe62c1_X398|230.774874",
+    "med_min": 2.5485920352729268e+16,
+    "bias": -0.0003437141094535523,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9689508659382216,
+    "hi": 1.0300967141231447,
+    "mean_min": 2.5473897231359892e+16,
+    "bc_ul": 2.5515469238786532e+16,
+    "n_alt": 0,
+    "half_sel_only": 0.030572924092461654
+   },
+   "HD377": {
+    "n_windows": 2,
+    "ul": 3.240939839412676e+16,
+    "best_key": "HD377|A002_X1239f8e_Xa43b|229.653766",
+    "med_min": 3.2348544534746904e+16,
+    "bias": -0.0018776608760155966,
+    "bias_sel_only": 0.0,
+    "p_change": 0.0,
+    "lo": 0.9772844062912631,
+    "hi": 1.0175613140589503,
+    "mean_min": 3.232319676788209e+16,
+    "bc_ul": 3.249560002037143e+16,
+    "n_alt": 0,
+    "half_sel_only": 0.020138453883843582
+   }
+  },
+  "bias_median": -0.0011328522568187505,
+  "bias_min": -0.010390279229237742,
+  "bias_max": 0.0010545142981288613,
+  "bias_sel_median": 0.0,
+  "bias_sel_min": -0.007683563792284631,
+  "n_bias_gt5": 0,
+  "bias_gt5": [],
+  "n_change_ge20": 3,
+  "change_ge20": [
+   "AU Mic",
+   "GJ14 Gaia DR3 383426372059603712",
+   "HD 89452"
+  ],
+  "n_multi": 35,
+  "median_ul": 1400450229326936.5,
+  "median_ul_boot_p05": 1381841094740026.2,
+  "median_ul_boot_p50": 1398424975440146.0,
+  "median_ul_boot_p95": 1415596776573904.0,
+  "n15": 19,
+  "n15_boot": [
+   19,
+   19,
+   19
+  ],
+  "n16": 39,
+  "n16_boot": [
+   39,
+   39,
+   39
+  ],
+  "halfwidth_median": 0.019187581020860572,
+  "halfwidth_max": 0.034383728704069194,
+  "halfwidth_selected_window_median": 0.019434953640978588,
+  "halfwidth_selected_window_max": 0.03438372870406924
+ },
+ "Q": {
+  "f95_nom_1e15": 0.1450858479815571,
+  "f95_nom_1e16": 0.08031534014487901,
+  "f95_max_1e15": 0.14697632010261252,
+  "f95_max_1e16": 0.08078118418966193,
+  "f95_nom_1e19": 0.06884653604243793,
+  "f95_max_1e19": 0.06884743226253182,
+  "floor": 0.06884260784039486,
+  "f95_nom_dechi_1e15": 0.16953835519829924,
+  "f95_nom_declo_1e15": 0.11624592229863548,
+  "f95_nom_dechi_1e16": 0.0855076941628464,
+  "f95_nom_declo_1e16": 0.07579638314069531,
+  "f95_max_dechi_1e15": 0.17256527972770713,
+  "f95_max_declo_1e15": 0.11791008476957879,
+  "f95_max_dechi_1e16": 0.0864434836292928,
+  "f95_max_declo_1e16": 0.07637562970932019,
+  "n_overlap": 35,
+  "overlap_systems": [
+   "eps Eri",
+   "tau Cet",
+   "HD 69830",
+   "AU Mic",
+   "61 Vir",
+   "bet Pic",
+   "GL 3379 Gaia DR3 3316364602541746048",
+   "HD 38858 Gaia DR3 3023711269067191296",
+   "HD 207129 Gaia DR3 6564091190988411520",
+   "HD 139664",
+   "HD202628",
+   "HD53143 Gaia DR3 5479222240596469632",
+   "GJ14 Gaia DR3 383426372059603712",
+   "HN Lib",
+   "HD 10647",
+   "eta Crv",
+   "GJ 849",
+   "hd92945",
+   "HD 285968",
+   "HD161868",
+   "HR 1010 Gaia DR3 4722135642226902656",
+   "hd107146",
+   "HD110411",
+   "HD170773",
+   "HD61005",
+   "j1256-1257",
+   "HD14055",
+   "HD 23484 Gaia DR3 4856592239127350400",
+   "CP-72 2713",
+   "HD 45184",
+   "HD 48370",
+   "HD 31392",
+   "HD 89452",
+   "ALMA J153702653-33192492",
+   "HD377"
+  ],
+  "overlap_frac": {
+   "eps Eri": 0.5155417406749556,
+   "tau Cet": 1.0,
+   "HD 69830": 1.0,
+   "AU Mic": 0.9994001199760048,
+   "61 Vir": 1.0,
+   "bet Pic": 1.0,
+   "GL 3379 Gaia DR3 3316364602541746048": 0.9994331065759637,
+   "HD 38858 Gaia DR3 3023711269067191296": 1.0,
+   "HD 207129 Gaia DR3 6564091190988411520": 1.0,
+   "HD 139664": 1.0,
+   "HD202628": 0.9348072562358276,
+   "HD53143 Gaia DR3 5479222240596469632": 0.9994331065759637,
+   "GJ14 Gaia DR3 383426372059603712": 1.0,
+   "HN Lib": 1.0,
+   "HD 10647": 0.99981426448737,
+   "eta Crv": 0.9465078724263222,
+   "GJ 849": 0.9994331065759637,
+   "hd92945": 0.929255483472351,
+   "HD 285968": 1.0,
+   "HD161868": 1.0,
+   "HIP 490": 0.0,
+   "HR 1010 Gaia DR3 4722135642226902656": 0.9995964487489911,
+   "hd107146": 1.0,
+   "HD110411": 0.14430613185799906,
+   "HD170773": 0.9409020217729394,
+   "kap CrB": 0.0,
+   "HD61005": 0.2104191880294862,
+   "j1256-1257": 1.0,
+   "L 836-122": 0.0,
+   "51 Eri": 0.0,
+   "HD14055": 0.5201664532650448,
+   "HD 23484 Gaia DR3 4856592239127350400": 1.0,
+   "CP-72 2713": 0.6075064883210222,
+   "CD-57 1054": 0.0,
+   "TYC 2211-1309-1": 0.0,
+   "UCAC2 20312880": 0.0,
+   "HD 45184": 1.0,
+   "HD 48370": 0.23055881203595155,
+   "HD 31392": 1.0,
+   "HD 89452": 1.0,
+   "ALMA J153702653-33192492": 0.9998334443704198,
+   "HD377": 1.0
+  },
+  "n_changed": 26,
+  "C": {
+   "1000000000000000.0": {
+    "eps Eri": [
+     0.9998120504999214,
+     0.9998120504999214
+    ],
+    "tau Cet": [
+     1.0,
+     1.0
+    ],
+    "HD 69830": [
+     0.9999999999999696,
+     0.9997152440929955
+    ],
+    "AU Mic": [
+     0.9999998811214889,
+     0.9999998811214889
+    ],
+    "61 Vir": [
+     0.9743929880647024,
+     0.9534326010683855
+    ],
+    "bet Pic": [
+     0.34219963672580783,
+     0.3419379019708298
+    ],
+    "GL 3379 Gaia DR3 3316364602541746048": [
+     0.999999249601723,
+     0.999999249601723
+    ],
+    "HD 38858 Gaia DR3 3023711269067191296": [
+     0.9348796685613413,
+     0.9348787969235139
+    ],
+    "HD 207129 Gaia DR3 6564091190988411520": [
+     0.9364954003983783,
+     0.936413691807958
+    ],
+    "HD 139664": [
+     0.9999999993566376,
+     0.9999986143183669
+    ],
+    "HD202628": [
+     0.9341541932111819,
+     0.9341541909626018
+    ],
+    "HD53143 Gaia DR3 5479222240596469632": [
+     0.9353735362005134,
+     0.9353735362005134
+    ],
+    "GJ14 Gaia DR3 383426372059603712": [
+     1.0,
+     0.9999999990494745
+    ],
+    "HN Lib": [
+     1.0,
+     0.9999999920753244
+    ],
+    "HD 10647": [
+     0.9726964118159318,
+     0.972550504223128
+    ],
+    "eta Crv": [
+     0.9847214729427524,
+     0.9840141007682063
+    ],
+    "GJ 849": [
+     0.9994331108831827,
+     0.9982592249114188
+    ],
+    "hd92945": [
+     0.9238122176222298,
+     0.9025301737474162
+    ],
+    "HD 285968": [
+     0.9956644629167742,
+     0.9349894110641807
+    ],
+    "HD161868": [
+     0.35225005815891797,
+     0.35225005815891786
+    ],
+    "HIP 490": [
+     0.256123256888106,
+     0.256123256888106
+    ],
+    "HR 1010 Gaia DR3 4722135642226902656": [
+     0.4135221613839908,
+     0.2627629240558197
+    ],
+    "hd107146": [
+     0.1116794661463988,
+     0.1116794661463988
+    ],
+    "HD110411": [
+     0.011501832673705577,
+     0.011501832673705577
+    ],
+    "HD170773": [
+     0.01702314792096797,
+     0.01702314792096797
+    ],
+    "kap CrB": [
+     0.1216129867405634,
+     0.1216129867405634
+    ],
+    "HD61005": [
+     0.00019874575502466248,
+     0.0001931996812731603
+    ],
+    "j1256-1257": [
+     0.010307519387166683,
+     0.005732629085640587
+    ],
+    "L 836-122": [
+     0.0007480395837393259,
+     0.0007480395837393256
+    ],
+    "51 Eri": [
+     0.0002920383906768743,
+     0.0002920383906768737
+    ],
+    "HD14055": [
+     1.1523575817804093e-05,
+     1.1523575817804596e-05
+    ],
+    "HD 23484 Gaia DR3 4856592239127350400": [
+     0.000455808731573599,
+     0.0004322139181564817
+    ],
+    "CP-72 2713": [
+     1.0250878407038425e-06,
+     1.025045138199598e-06
+    ],
+    "CD-57 1054": [
+     9.528407881337725e-07,
+     9.528407881337029e-07
+    ],
+    "TYC 2211-1309-1": [
+     1.9367044661213272e-06,
+     1.9367044661225025e-06
+    ],
+    "UCAC2 20312880": [
+     1.961077998201739e-08,
+     1.961077998433637e-08
+    ],
+    "HD 45184": [
+     2.908528481734795e-17,
+     3.744128280285637e-17
+    ],
+    "HD 48370": [
+     0.0,
+     1.931594958311681e-24
+    ],
+    "HD 31392": [
+     0.0,
+     3.492179140189788e-22
+    ],
+    "HD 89452": [
+     0.0,
+     6.723551100897849e-43
+    ],
+    "ALMA J153702653-33192492": [
+     0.0,
+     3.2003560061493325e-57
+    ],
+    "HD377": [
+     0.0,
+     5.221835821697131e-63
+    ]
+   },
+   "1e+16": {
+    "eps Eri": [
+     0.9998120504999214,
+     0.9998120504999214
+    ],
+    "tau Cet": [
+     1.0,
+     1.0
+    ],
+    "HD 69830": [
+     0.9999999999999696,
+     0.999715244092997
+    ],
+    "AU Mic": [
+     0.9999998811214891,
+     0.9999998811214891
+    ],
+    "61 Vir": [
+     1.0,
+     1.0
+    ],
+    "bet Pic": [
+     0.9999751031429439,
+     0.9989756849672075
+    ],
+    "GL 3379 Gaia DR3 3316364602541746048": [
+     0.9999992496017717,
+     0.9999992496017717
+    ],
+    "HD 38858 Gaia DR3 3023711269067191296": [
+     1.0,
+     0.9999999999999999
+    ],
+    "HD 207129 Gaia DR3 6564091190988411520": [
+     1.0,
+     1.0
+    ],
+    "HD 139664": [
+     1.0,
+     1.0
+    ],
+    "HD202628": [
+     0.9946947749472804,
+     0.9941671033327313
+    ],
+    "HD53143 Gaia DR3 5479222240596469632": [
+     1.0,
+     0.9999999987430798
+    ],
+    "GJ14 Gaia DR3 383426372059603712": [
+     1.0,
+     1.0
+    ],
+    "HN Lib": [
+     1.0,
+     1.0
+    ],
+    "HD 10647": [
+     0.9999999716610689,
+     0.9999720800226629
+    ],
+    "eta Crv": [
+     1.0,
+     1.0
+    ],
+    "GJ 849": [
+     0.9999986197072547,
+     0.9999986197072547
+    ],
+    "hd92945": [
+     0.9875162134376131,
+     0.9870910954537565
+    ],
+    "HD 285968": [
+     1.0,
+     1.0
+    ],
+    "HD161868": [
+     0.6373801666803198,
+     0.5701140834906968
+    ],
+    "HIP 490": [
+     1.0,
+     1.0
+    ],
+    "HR 1010 Gaia DR3 4722135642226902656": [
+     0.9999994490511793,
+     0.9999994490511793
+    ],
+    "hd107146": [
+     0.9285454886433065,
+     0.9284800194000712
+    ],
+    "HD110411": [
+     0.3463778214223598,
+     0.3463778207623029
+    ],
+    "HD170773": [
+     0.9137931617498274,
+     0.9137921072877502
+    ],
+    "kap CrB": [
+     0.9988710590597669,
+     0.9988710590597669
+    ],
+    "HD61005": [
+     0.2391037196714427,
+     0.23910371967144195
+    ],
+    "j1256-1257": [
+     1.0,
+     1.0
+    ],
+    "L 836-122": [
+     1.0,
+     1.0
+    ],
+    "51 Eri": [
+     0.999999999964405,
+     0.999999999964405
+    ],
+    "HD14055": [
+     0.8207746781548827,
+     0.8059688990782578
+    ],
+    "HD 23484 Gaia DR3 4856592239127350400": [
+     1.0,
+     0.9999999999734848
+    ],
+    "CP-72 2713": [
+     0.6675361840534489,
+     0.667536183638589
+    ],
+    "CD-57 1054": [
+     0.9999999999999849,
+     0.9999999999999849
+    ],
+    "TYC 2211-1309-1": [
+     0.9999999999992492,
+     0.9999999999992492
+    ],
+    "UCAC2 20312880": [
+     0.9999999994767991,
+     0.9999999994767991
+    ],
+    "HD 45184": [
+     0.9999824781014996,
+     0.9982702373713909
+    ],
+    "HD 48370": [
+     0.22203616533244414,
+     0.22203616533244414
+    ],
+    "HD 31392": [
+     0.996342630553973,
+     0.9224056351642729
+    ],
+    "HD 89452": [
+     0.08799447909245077,
+     0.03533234449220792
+    ],
+    "ALMA J153702653-33192492": [
+     1.4572102579130774e-05,
+     1.1883831894299814e-05
+    ],
+    "HD377": [
+     1.1269455451896681e-06,
+     1.1269455137299152e-06
+    ]
+   }
+  },
+  "sum_C_nom_1e15": 19.22936479950306,
+  "sum_C_max_1e15": 18.968426415428404,
+  "sum_C_nom_1e16": 35.840749044174785,
+  "sum_C_max_1e16": 35.62803174153459,
+  "drift_distribution": "injections: drift uniform on +-nu_dot_max (12 Hz/GHz x nu; r2_inj.py) = the q_w used here"
+ },
+ "D": {
+  "n_measured": 18,
+  "n_imputed": 24,
+  "nu_max_GHz": 355.137,
+  "n_above600": 0,
+  "n_band6": 31,
+  "n_reextracted": 7,
+  "n_early_cycle": 4,
+  "n_delivered": 4,
+  "delivered": [
+   "61 Vir",
+   "HD 207129 Gaia DR3 6564091190988411520",
+   "HD 10647",
+   "eta Crv"
+  ],
+  "self_calibrated": 0,
+  "calibration_inferred": [
+   "HD 89452"
+  ],
+  "imputed_at_or_below_1e15": [
+   "eps Eri",
+   "tau Cet",
+   "AU Mic",
+   "61 Vir",
+   "bet Pic",
+   "GL 3379 Gaia DR3 3316364602541746048",
+   "HD 38858 Gaia DR3 3023711269067191296",
+   "HD 207129 Gaia DR3 6564091190988411520",
+   "HD 139664",
+   "HD202628",
+   "HD53143 Gaia DR3 5479222240596469632",
+   "HN Lib",
+   "HD 10647",
+   "GJ 849",
+   "hd92945",
+   "HD 285968"
+  ],
+  "deepest": [
+   [
+    "eps Eri",
+    41985773829062.29,
+    "imputed"
+   ],
+   [
+    "tau Cet",
+    93937863443659.73,
+    "imputed"
+   ],
+   [
+    "HD 69830",
+    110838002177249.78,
+    "measured"
+   ],
+   [
+    "AU Mic",
+    140019319479642.56,
+    "imputed"
+   ],
+   [
+    "61 Vir",
+    154674794926142.06,
+    "imputed"
+   ]
+  ],
+  "median_hi_fixed": 2280945449859136.5,
+  "median_hi_resel": 2280945449859136.5,
+  "n15_hi_fixed": 16,
+  "n15_hi_resel": 16,
+  "median_lo": 854274639889431.2,
+  "n15_lo": 23,
+  "n_reselected_hi": 2,
+  "reselected_hi": [
+   "AU Mic",
+   "HD 10647"
+  ],
+  "pv_median_dechi": 2280945449859136.5,
+  "pv_n15_dechi": 16,
+  "f95_range_1e15": [
+   0.11624592229863548,
+   0.16953835519829924
+  ],
+  "f95_range_1e16": [
+   0.07579638314069531,
+   0.0855076941628464
+  ]
+ },
+ "V": {
+  "ul6": {
+   "1000000000000000.0": {
+    "union": 16.28,
+    "nmax": 15,
+    "nsys": 19
+   },
+   "1e+16": {
+    "union": 20.5,
+    "nmax": 30,
+    "nsys": 41
+   },
+   "nsys": 44,
+   "nmax_any": 34
+  },
+  "trigger": {
+   "1000000000000000.0": {
+    "union": 16.3,
+    "nmax": 16,
+    "nsys": 20
+   },
+   "1e+16": {
+    "union": 20.580000000000002,
+    "nmax": 31,
+    "nsys": 41
+   },
+   "nsys": 44,
+   "nmax_any": 34
+  },
+  "note": "observed-frame window extents, 20 MHz cells, deepest window per system and cell (dsign_cov_r39 grid); windows used for a limit (incl. position-conditional systems); trigger basis = eirp90 of the window table (published trigger-level 90 per cent recovery power, Fig. 3c), with the early-cycle factor"
+ },
+ "F": {
+  "t_int_s": 2.0,
+  "t_int_alt_s": 6.05,
+  "drift_ceiling_Hz_s_230": 2760.0,
+  "accel_ceiling_m_s2": 3.5975094960000003,
+  "survey_alpha_ref": 9.411109943999638e-05,
+  "nind_over_cells": 0.7829165737228279,
+  "survey_best_cells_median": 133446.0,
+  "z_cost": 0.5948702245340698,
+  "forecast": {
+   "now230": {
+    "n_drift": 29,
+    "cells": 445440.0,
+    "T": 6.207091298051538,
+    "thr_cost": 1.0314018761553674,
+    "smear": {
+     "2.0": {
+      "delta": 0.01130496,
+      "eta_ceiling": 0.9999935925183644,
+      "eta_p90": 0.9999948056842778,
+      "eta_ceiling_unsmoothed": 0.9999843417659783
+     },
+     "6.05": {
+      "delta": 0.034197504,
+      "eta_ceiling": 0.9999415778067692,
+      "eta_p90": 0.9999526727799202,
+      "eta_ceiling_unsmoothed": 0.9998572362385347
+     }
+    },
+    "median_old": 49391988483857.4,
+    "median": 50943316007656.59,
+    "best": 2459801394813.21,
+    "worst": 138201819273579.83,
+    "n_le_2e13": 8,
+    "n_le_1e13": 2
+   },
+   "wsu230": {
+    "n_drift": 1044,
+    "cells": 1237333333.3333333,
+    "T": 7.352655495313497,
+    "thr_cost": 1.2051072195903691,
+    "smear": {
+     "2.0": {
+      "delta": 0.4088888888888889,
+      "eta_ceiling": 0.9917022975841411,
+      "eta_p90": 0.9932709779577233,
+      "eta_ceiling_unsmoothed": 0.9798355535804165
+     },
+     "6.05": {
+      "delta": 1.236888888888889,
+      "eta_ceiling": 0.9277593468480965,
+      "eta_p90": 0.9408645524606412,
+      "eta_ceiling_unsmoothed": 0.833259884996238
+     }
+    },
+    "median_old": 8212745619926.198,
+    "median": 9980050528613.918,
+    "best": 481887402204.07355,
+    "worst": 27074427964002.133,
+    "n_le_2e13": 36,
+    "n_le_1e13": 24
+   },
+   "now345": {
+    "n_drift": 44,
+    "cells": 675840.0,
+    "T": 6.272306095362074,
+    "thr_cost": 1.0412905919435758,
+    "smear": {
+     "2.0": {
+      "delta": 0.01695744,
+      "eta_ceiling": 0.9999856151546483,
+      "eta_p90": 0.999988343064676,
+      "eta_ceiling_unsmoothed": 0.9999648473379921
+     },
+     "6.05": {
+      "delta": 0.051296256,
+      "eta_ceiling": 0.9998685890250536,
+      "eta_p90": 0.9998935508260728,
+      "eta_ceiling_unsmoothed": 0.999678892460923
+     }
+    },
+    "median_old": 91632371492376.12,
+    "median": 95417298915578.73,
+    "best": 4607230611501.104,
+    "worst": 258853277205630.3,
+    "n_le_2e13": 2,
+    "n_le_1e13": 2
+   },
+   "wsu345": {
+    "n_drift": 1566,
+    "cells": 1856000000.0,
+    "T": 7.406641324487031,
+    "thr_cost": 1.21329325317943,
+    "smear": {
+     "2.0": {
+      "delta": 0.6133333333333333,
+      "eta_ceiling": 0.9814732742481271,
+      "eta_p90": 0.9849538495627213,
+      "eta_ceiling_unsmoothed": 0.9552907751085085
+     },
+     "6.05": {
+      "delta": 1.8553333333333333,
+      "eta_ceiling": 0.84820368040983,
+      "eta_p90": 0.8741599306713939,
+      "eta_ceiling_unsmoothed": 0.6937483719094913
+     }
+    },
+    "median_old": 15236344612110.857,
+    "median": 18835106982564.01,
+    "best": 909454390841.0608,
+    "worst": 51096910354473.67,
+    "n_le_2e13": 25,
+    "n_le_1e13": 12
+   }
+  },
+  "gain": 140.32496381773714,
+  "gain_old": 170.52156418056953,
+  "chain": {
+   "chan_now": 1.1862032083978777,
+   "integration": 0.8271771621845082,
+   "rest": 2.0860369666117937,
+   "dist": 13.430767724478336,
+   "chan_wsu": 5.104514838035782,
+   "medians": [
+    1400450229326936.5,
+    1180615782702550.0,
+    1427282856292404.0,
+    684207844413534.8,
+    50943316007656.59,
+    9980050528613.918
+   ]
+  },
+  "matched": 10.448022532769064,
+  "chan_wsu_bare": 6.014065304058602,
+  "t_epoch_s": 1276.595744680851
+ }
+}

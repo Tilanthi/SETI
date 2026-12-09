@@ -1,0 +1,260 @@
+% sections41/02_sample.tex -- v4.41 (writer H1; F2 (E2): check data, weights, early-block and bright-star sentences rewritten; refresh section in two paragraphs (four earlier blocks, not two; 670 'known' no longer printed); voice pass H3: sample flow, calibration exposure (K4), alpha Cen A/B
+% separation (K4), unprocessed blocks without operational narrative). Rewritten for the human reader: what the sample is and how the archive
+% biased it (2.1), the data sets and what was read at the star (2.2), the bright stars and the coordinate recorded in
+% early blocks (2.3), the archive refresh (2.4). Book-keeping counts that no argument needs were moved to the data
+% record (list in referee_r41/H1.md). G3.2: a limit refers to the observed star (sentence in 2.1). Fig. 2 and Fig. 3
+% captions shortened. F1: book-keeping cut (E_ed 8-13), HD 155555C reconciled, fixed-phase-error caveat moved to Sec. 4.5, early-block paragraph rewritten. Every number must be a macro from numbers/*.tex (nohand gate).
+\section{Sample and data}\label{sec:sample}
+
+Our sample is set by the archive, not by us. We took every nearby star
+with a Gaia~DR3 parallax that falls in the public ALMA observations we
+processed. Because those fields were chosen by other astronomers for
+other reasons, the sample favours the nearest stars and the hosts of
+debris discs. It supports limits on individual systems and, with care,
+on the systems ALMA happened to observe, but not an occurrence rate for
+nearby stars in general. The brightest stars, which Gaia does not
+measure, we treat separately (\S\ref{sec:brightdata}).
+
+\subsection{The stars}\label{sec:stars}
+
+A star enters the sample if its Gaia~DR3 parallax is at least 25\,mas
+and measured to better than \PlxAdqlPct{} per cent, if it is brighter
+than $G=\SfCensusGLim$ \citep{GaiaDR3}, and if its position at the time
+of observation falls inside the field of a public ALMA \emph{execution
+block}, one continuous observation (a \emph{block} below). A window is
+used only where the primary-beam response at the star is at least
+\BmFloorResp. We count \emph{systems}: a bound group counts once, however
+many of its stars were observed. Each spectrum, however, is read at one
+star, so what we can say about a system refers to its observed stars. A
+transmitter at a companion we did not observe would have gone unseen.
+
+The Gaia requirement removes all \BsNBright{} stars in this volume
+brighter than \BsBrightMag{} magnitude, which have no Gaia~DR3 parallax.
+Public ALMA blocks cover \BsNAlmaWord{} stars that it removes:
+\BsStarList. Of these, \QeBrightNBright{} are among the brightest stars
+in the sky, while \QeBrightOther{} lack a parallax for other reasons. We
+searched them with other astrometry, but they
+are not part of the main sample.
+
+\phantomsection\label{sec:positions}%
+The Gaia astrometry of \OmFlagStars{} is disturbed, so their positions at
+the time of observation are uncertain. Their limits hold only at the
+positions we adopted. HD~155555C has no limit in any case, so
+\WbNSysPosWord{} systems are left out of the medians and counts.
+
+One star entered by chance, in fields aimed at the Lupus clouds. This
+is \YeLupName{} (\BkAlmaTwoMass), \emph{the Lupus star} below, which lies
+\TwPbJx\,arcsec from the ALMA source \BkAlmaName{} at the centre of
+those fields. The obvious worry is that it is a reddened background star
+in the cloud. It is not. Its Gaia~DR3 parallax is
+$\QdLupPlxDRthree\pm\QdLupPlxErrDRthree$\,mas with a RUWE of
+\QdLupRuweDRthree, as expected for a single star, and Gaia~DR4 gives
+$\QdLupPlxDRfour\pm\QdLupPlxErrDRfour$\,mas \citep{GaiaDR4}. Its colours
+and absolute magnitude fall between those of M5 and M5.5 dwarfs
+\citep{Pecaut2013}, and its near-infrared colours allow at most
+\QdLupAvMax\,mag of visual extinction. Neither Gaia release lists a
+radial velocity. Its spectrum holds no unattributed crossing: all
+\WaLupNCross{} of its crossings lie on the CO(2--1) line of the cloud.
+
+How biased is the sample? Most of the searched stars, \PctDiscProposal{}
+per cent, were targets of debris-disc or planet-formation proposals.
+Figure~\ref{fig:selection} compares them with all \SfCensusN{} Gaia~DR3
+stars that meet the same cuts. Distance is the strongest bias: the
+nearest stars are over-represented by up to a factor of \SfTopRatio.
+Next come the A~stars, which host bright debris discs. M~dwarfs, the
+commonest stars in the volume, are under-represented, and only
+\SfMClassAStars{} of them have fine-channel data. Of the \CsIntNRow{}
+systems of our sample within \CsIntDistPc\,pc that host a confirmed planet,
+\CsIntNoClassA{} have no fine-channel data. The windows are also shared
+unevenly: \ConcThreeNames{} alone supply \ConcThreeWin{} of the
+\NWindows. Any limit on the fraction of systems hosting a transmitter
+(\S\ref{sec:nondet}) therefore describes the stars ALMA observed, not
+the solar neighbourhood \citep{Wright2018,Margot2023,EarthDetectingEarth2025}.
+In Fig.~\ref{fig:selection} the colour classes have edges at
+BP$-$RP${}=\SfColEdgeAF$, \SfColEdgeFG, \SfColEdgeGK{} and \SfColEdgeKM,
+white dwarfs form their own class, and planet hosts come from the
+\SfHostCatalogue{} \SfHostTable{} table (\SfHostDate).
+
+% Fig. N1 (S4 fig_n1_r38.py, round 3841 -> figures/selection_r38.pdf).
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/selection_r38.pdf}
+\caption{How the archive selected the sample. Each bar is the searched
+stars' share of a class divided by that class's share of the \SfCensusN{}
+Gaia~DR3 stars within 40\,pc with $G<\SfCensusGLim$, so a bar of one
+means no bias; numbers give the counts, searched : Gaia. Colour classes
+are bins in BP$-$RP. The pale planet-host bar is measured against the
+stars covered by public ALMA blocks.}
+\label{fig:selection}
+\end{figure}
+
+\subsection{Data sets and frequency coverage}\label{sec:datasets}
+
+Table~\ref{tab:datasets} lists the data sets. One of them, the
+\emph{main sample}, sets every limit and every expected count; it holds
+\NWindows{} spectral windows toward \NSystems{} systems. The others test
+the method or add stars and epochs without changing any expected count.
+The \emph{check data}, a random subset of blocks held back and the
+blocks searched after the main sample was closed, were processed in the
+same way but take no part in any expected count. We cannot prove that
+the held-back blocks were set aside before the statistic and the line
+mask were fixed.
+\emph{Control stars} beyond 40\,pc test the vetting, and two further sets,
+the bright stars and the archive refresh, are described in
+\S\S\ref{sec:brightdata} and~\ref{sec:refresh}.
+
+The main sample splits cleanly by channel width into two experiments,
+since no window has channels between \ScChanFineMaxMHz{} and
+\ScChanCoarseMinMHz\,MHz. The \NWinA{} fine-channel windows, toward
+\NSysClassA{} systems, make up the \emph{carrier search}. Every limit we
+quote comes from them unless we say otherwise. The other \NWinB{}
+windows are too coarse to follow a drift and can show only excess
+emission in one channel; we call them the \emph{coarse windows}.
+
+Not every carrier-search window could be used. Where a star lies away
+from its phase centre, the stored spectrum sampled the wrong point
+(\S\ref{sec:search}); we extracted those windows again at the star where
+we could and left the rest out. This leaves \WaNWinAStar{} windows
+\emph{read at the star}. Most carrier-search systems without a limit lack
+one for this processing reason, not because their data were poor. Two
+systems, \VbPosList, have uncertain positions, so our medians and counts
+use the other \VbNSys. In short, of the \SfCensusN{} Gaia stars that meet our
+cuts, \NStars{} in \NSystems{} systems fall in the blocks we searched;
+\NSysClassA{} of these systems have fine-channel windows, \WbNSysLim{}
+have one read at the star that gives a limit, and \VbNSys{} enter the
+summaries.
+
+As observed, the carrier search covers \DnuA\,GHz in \DomAIslands{}
+separate intervals between \DomAFreqLo{} and \DomAFreqHi\,GHz, and the
+windows read at the star cover \XeDnuAtStar\,GHz. Figure~\ref{fig:coverage}
+shows how this is shared among the systems. A transmitter between the
+covered intervals was never observable here, whatever its power.
+
+The figure also shows where a crossing could be tested again. That needs
+a second observation at the same frequency, in a separate session more
+than \EpSep{} day away. Of the \WbNSysLim{} systems with a limit,
+\XeNoRepLim{} have no such pair of windows read at the star anywhere in
+their searched band.
+
+Most blocks were recalibrated with ALMA's own tables and final flags;
+the rest use the products as delivered (\emph{cal} in
+Table~\ref{tab:persys}). The expected number of chance crossings,
+between \XfRflCeLo{} and \XfRflCeHi, hardly depends on the choice. We
+also discarded \XrWeightFaultN{} of the \StkNProd{} stored spectra, which
+are zero but carry huge visibility weights and would otherwise dominate
+any weighted average.
+
+% Table 1 (integrator, T2; A7 reconciled window counts). Notes rewritten: H/table_notes_H1.md.
+\input{tab_datasets_v437}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/coverage_r27.pdf}
+\caption{Frequency coverage, by ALMA band. (a)~Number of systems observed
+at each sky frequency (blue, carrier search; grey, coarse windows).
+(b)~Carrier-search windows read at the star, observed once (grey) or again
+after more than a day (blue) or a year (dark). (c)~Systems whose
+single-epoch trigger sensitivity reaches a given EIRP; dashed line,
+$\CovEirpRefTex$\,W.}
+\label{fig:coverage}
+\end{figure*}
+
+\subsection{Bright stars without a Gaia parallax}\label{sec:brightdata}
+
+The Gaia requirement leaves out some of the most interesting nearby
+stars: $\alpha$~Centauri~A and B, Sirius~A, and Vega and Fomalhaut with
+their debris discs. We can still search them, because the pipeline needs
+only a position at the time of each block. For $\alpha$~Centauri~A and B
+we use the orbit and barycentre of \citet{Akeson2021}, fitted to ALMA
+positions, which reproduces their own ALMA positions to
+\QhACenOrbitResMaxMas\,mas or better. For Sirius~A we use the relative
+orbit of \citet{Bond2017}, anchored on Gaia's position of Sirius~B. It
+lies within \QhSirOrbitOffLo--\QhSirOrbitOffHi\,arcsec of the continuum
+centroids in the Sirius blocks, whereas a straight-line Hipparcos
+position is \BsSirCenLo--\BsSirCenHi\,arcsec off. For the others we use
+Hipparcos \citep{vanLeeuwen2007}.
+
+Of the \QhNEb{} blocks toward these stars we processed \QhNEbSearched;
+the data record lists the others, most of which were not processed, and
+the reason for each. Across all \QhNEb{} blocks only \BsFineList{} have fine-channel windows,
+and among the blocks we processed only Vega's (\QhNWinA{} windows) do.
+\BsNoFineList{} were observed only with coarse channels, so for them we
+can limit only excess emission in one channel, as for the coarse windows
+of the main sample.
+
+Both stars of $\alpha$~Centauri lie in every one of its blocks. In the
+Band~3 block that sets their limits (\KdAcDate) they are \KdAcSep\,arcsec
+apart, \KdAcSepBeams{} times the synthesised beam, and we read each
+star's spectrum from the visibilities phased to that star. A carrier at
+one star would appear in the other's spectrum at only \KdAcLeakPct\,per
+cent of its strength (at most \KdAcLeakMaxPct\,per cent at any position
+angle), and the continuum of both stars is removed before the search, so
+the two limits are independent.
+
+All of these stars lie away from their pointing centres, $\alpha$~Centauri
+A and B and Sirius~A by \QhOffLo--\QhOffHi\,arcsec, so we read them with
+the sign convention of \S\ref{sec:search} at the position predicted for
+each block. Which position is that? Fitting each star's continuum in the
+visibilities of every block shows that the coordinate ALMA recorded with
+the data changed. In the \QhNBary{} blocks from ALMA's first two
+observing cycles the star lies where its position without annual
+parallax falls relative to that coordinate; in later blocks, where its
+full position falls. The star's place on the sky is the same either way;
+only the recorded coordinate differs, and we read each block at the
+position its fit selects.
+
+The fit also checks the flux scale. Across the six blocks of the
+programme of \citet{Liseau2016}, all searched here, the continuum we read
+at $\alpha$~Cen~A is \QhLisRatioMidLo--\QhLisRatioMidHi{} of their
+self-calibrated values in Bands~3, 4, 7 and~8, and \QhLisRatioLim{} in the
+Band~\QhLisRatioLimBand{} block that sets the $\alpha$~Centauri limits.
+In Band~6 it is only \QhLisRatioSix, and in Band~9 \QhLisRatioNine. To
+find out why, we imaged the Band~6 block. The delivered calibration
+leaves a fixed phase error on each antenna, which one round of phase
+self-calibration removes: the antenna corrections have an r.m.s. of
+\VcAcenAntPhase\,degrees, and the peak at $\alpha$~Cen~A rises from
+\VcAcenDirty{} to \VcAcenSelf\,mJy, \VcAcenSelfRatio{} of the published
+value. Our decorrelation estimate, taken from the phase scatter on the
+calibrator, cannot see an error of this kind; we return to what it means
+for the other blocks in \S\ref{sec:res-sens}. The Band~9 block may suffer
+in the same way, but we have not tested it. The $\alpha$~Centauri limits
+come from the Band~3 block, which passes the check.
+
+Otherwise these stars, the \emph{bright-star data}, were treated like
+the main sample, but they do not enter its counts.
+
+The changing coordinate matters for the main sample too. Blocks
+observed before October 2015 may have recorded a star's position without
+its parallax. Only AU~Mic's early block \WaCfFitEb{} has continuum bright
+enough to tell: it recorded the barycentric position, and we read it at
+the fitted one. In the other early blocks we cannot tell which position
+was recorded, so we divide each limit by the lowest response the star
+would have if its full parallax were missing (never below
+\XfEarlyRespMin). This sets the
+limits of \WaCfSysList{} (\emph{c4} in Table~\ref{tab:persys}).
+Where a block in fact recorded the barycentric position and the window
+was extracted there, the correction is unnecessary and raises the limit
+by at most \WaNoPxEarlyLossMaxPct{} per cent.
+
+\subsection{An archive refresh}\label{sec:refresh}
+
+Had the archive gained anything since the sample was drawn? A fresh
+query on \XaQueryDate{}, with the selection rule of \S\ref{sec:stars},
+returns every block of the main sample and \XaNBlocksNew{} older blocks
+that our original query had missed, toward stars already in the sample
+and \XaNNewSystems{} systems that are not; none was released after
+\XaLatestRelease. Of the \VcBlkScope{} blocks our original query had
+returned, \VcBlkNotSearched{} were never searched, \FateNoCal{} of them
+for want of a delivered calibration; the data record gives the reason
+for each \citep{SIdeposit}.
+
+Of the newly found blocks we processed one, a \XaLupDate{} Band~6
+observation of the Lupus fields made \XaLupYrBefore{} years before the
+blocks of the main sample there. Four further blocks that we had
+searched, toward HD~14055 and HD~172555, belong to none of the data sets
+above. They hold two crossings toward each star; those toward HD~172555
+lie where the synthesised beam keeps only
+\XfRefRHdSevLo--\XfRefRHdSevHi{} of the star's response, too little to
+count. The Lupus block and the two blocks with the HD~14055 crossings
+form the \emph{refresh data}. Like the check data, they add repeat
+observations and limits but no expected counts (\S\ref{sec:newepochs}).

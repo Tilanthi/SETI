@@ -1,0 +1,61 @@
+% sections41/06_conclusions.tex -- v4.41 (writer H2; voice pass H3; F2 (E2): repeat sentence per ruling 1). Numbered answers to the four questions of Sec. 1,
+% then a short 'what next'. Excess: one sentence (not significant once the phase-centre noise is allowed for) + one on
+% the clustering found after the fact (R3-3.5, Claude 7); repeat: no test follows a drifting carrier between epochs
+% (R3-3.6); median with its decorrelation range and the typical limit at a random searched frequency (R3-3.2/3.3);
+% coarse limits as single-channel limits (R3-3.8); population bound conditional on the band searched (R3-3.1, G3.1).
+% Headline macros here: XcDCross, XcDCrossAttr, XcDCrossUnattr, QaDLrgExp, QaDLrgP, VbNSys, WbNSysLim, WbAroULMult,
+% VbNLeFifteen, XeNoRepLim, QaDFamBonf, KbSfBonf, VbULMed, VbFFifteen, VcCmCompared. (QaP no longer here: R3-3.5.)
+\section{Conclusions}\label{sec:conclusions}
+
+We searched the ALMA archive for narrowband, drifting carriers toward \NSysClassA{} star systems within 40\,pc,
+between \SurvFreqLoA{} and \SurvFreqHiA\,GHz, reading each spectrum at the star and judging it against control
+positions in the same field. Of these systems, \WbNSysLim{} have a window read at the star that gives a limit,
+and our summaries are over the \VbNSys{} of them with secure positions. Our answers to the four questions of
+\S\ref{sec:intro} are as follows.
+\begin{enumerate}[leftmargin=*,itemsep=3pt,topsep=3pt]
+\item \emph{Did ALMA record a carrier from any of these stars? We find none.} Of the \XcDCross{} crossings at the
+stars, the line mask attributes \XcDCrossAttr{} to catalogued transitions; molecular lines are the main false
+positive at these wavelengths. The \XcDCrossUnattr{} unattributed crossings are about as many as chance gives
+(\QaDLrgExp{} expected, $P=\QaDLrgP$). None of the \XbcDRepTested{} that could be looked for in another session
+(\XbcDRepTestedMain{} of the main sample's \XcDCrossUnattr{} and two from blocks added last) was found there at its
+frequency. Those repeats bound an emitter at rest at each crossing's frequency in the star's frame, which could not
+have produced the drifting discoveries; no test here follows a drifting carrier from one epoch to the next. A small surplus of unattributed groups just above the trigger, mostly in 7\,m
+data ($P=\QaDFamBonf$ after allowing for the \XbcGridNWord{} ways of counting we tried), is not significant once the
+excess of noise peaks near the 7\,m phase centre, measured in fields with no star, is allowed for ($P=\KbSfBonf$).
+A clustering of second unattributed groups in windows with an unattributed crossing, noticed after the fact,
+remains unexplained.
+
+\item \emph{How powerful would a transmitter aimed at us have had to be?} Nothing unattributed at the stars reaches
+$T=\QgCleanT$, so each system has an upper limit: the power found at that level in nine of ten injections into its
+best window, averaged over frequency and drift. The median is $\VbULMed$\,W EIRP, about \WbAroULMult{} times the
+Arecibo planetary radar, or $\VbULMedDecLo$ to $\VbULMedDecHi$\,W under the alternative decorrelation calibrations,
+and \VbNLeFifteen{} systems lie at $10^{15}$\,W or below; at a typical frequency within the searched bands the limit
+is $\KdFqMed$\,W. These limits assume ALMA's antenna calibration carries no fixed phase error. Proxima Centauri,
+Barnard's Star, Wolf~359 and $\alpha$~Centauri~A and B were observed only with coarse channels, which give
+single-channel limits on excess emission rather than carrier limits; those toward $\alpha$~Centauri~A and B,
+$\KaACenAUL$ and $\KaACenBUL$\,W, are the first at millimetre wavelengths.
+
+\item \emph{How many of these systems could host such a transmitter?} If a transmitter's frequency lies in the band
+searched toward its star, equally likely anywhere in it, and its drift is distributed as in our injections, the
+nominal 95\,per cent upper limit on the fraction of these systems hosting a continuous $10^{15}$\,W carrier aimed
+at us from one of the stars we observed is \VbFFifteen{} per cent, varying from \VbFFifteenDecLo{} to
+\VbFFifteenDecHi{} per cent under the alternative decorrelation calibrations. That band is a median of only
+\VbBMedGHz\,GHz per system, so for a transmitter free to use any frequency the survey sets no useful limit. With
+\VbNSys{} systems the bound cannot fall below \VbFloor{} per cent, and it describes the stars ALMA happened to
+observe, not nearby stars in general.
+
+\item \emph{How do these limits compare with centimetre-wave searches, and what would a dedicated programme reach?}
+Breakthrough Listen has centimetre-wave limits for \VcCmCompared{} of our stars with a window read at the star. For
+the \VcCmCarrierLim{} with a carrier-search limit, theirs are lower than ours by a median factor of $\QgMbRatioMed$,
+mostly because their channels are so much narrower; ours add a constraint at frequencies those searches do not
+reach. A programme of \QgFcHours\,h on the \QgFcNSys{} nearest planet hosts, with the channels of the Wideband
+Sensitivity Upgrade, would reach a forecast median single-epoch upper limit of $\KcFcWsuMed$\,W, \KcFcGain{} times
+deeper than this survey.
+\end{enumerate}
+
+\emph{What next.} The main barrier is repeat coverage: \XeNoRepLim{} of the \WbNSysLim{} systems with a limit have
+no windows read at the star at a common frequency more than a day apart. A dedicated programme would tune each star
+repeatedly, place it away from the phase centre and avoid the bright molecular lines. Until then, the search leaves
+open a transmitter below these limits, one switched off or beamed elsewhere while ALMA looked, one between the
+covered frequencies, inside the line mask or outside the searched drifts, and every nearby star that ALMA has not
+observed.

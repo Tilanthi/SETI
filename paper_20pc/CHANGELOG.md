@@ -6,6 +6,15 @@ Bump the **minor** number (1.00 → 1.01) for content edits/additions within
 the same broad draft stage; bump the **major** number (1.x → 2.00) once
 Paper II's actual results/discussion/conclusions sections are added.
 
+## v4.41 (2026-12-09) — revision after three referee reports on v4.40
+- Rewritten for human readers: four explicit questions in §1 answered in order in §4–§6; "in brief" paragraph and motivation paragraph on page 1; terms box; captions and table notes shortened (Fig. 1 293 → ~70 words); three dense tables moved to the data record; short Acknowledgements with the ALMA-required project-code statement in small type; no operational logging or provenance statements. 23 pages (v4.40: 29).
+- Coarse-only stars now carry T≥6 upper limits (Proxima 7.8e13, Barnard 2.8e14, Wolf 359 2.9e14, TRAPPIST-1 1.3e16, α Cen A/B 1.5/1.6e13 W); no coarse window read at the star has any group at the trigger (largest T 4.34); coarse UL/trigger 1.13 (>1 everywhere); channel response applied once (c_vis 1.01/1.02 by channel averaging).
+- Surplus: star-free phase-centre factor (1.25) is the primary scaling → smallest P ×8 = 0.14; Table of levels re-evaluated with the attributed share at each threshold (5.25: 9 vs 5.1, P 0.080); clustering of second groups (block-level P 0.002–0.03) reported as found after the fact and unexplained.
+- Population bound: defined per observed star; conditional on the band searched (median 1.8 GHz); nominal 15 % (12–17 % across decorrelation calibrations; lower bracket without epoch independence 14.7 vs 14.5 %); best-window selection bias ≤1 %; typical limit at a random searched frequency 2.4e15 W.
+- Repeat test stated as a bound on a stationary emitter only (zero drift lies outside every crossing's drift interval). β Pic control 9 blocks, 5 sessions, 8.4 yr. Stacks rebuilt from at-star windows (216 groups; 4 CO detections); Proxima stacked limit recalibrated on its own 25-block stack: 1.7e13 W.
+- New end-to-end test: drifting carriers written into calibrated visibilities 15″ off centre recovered at T≥6 at 4–6× the trigger power. ε Eri beam dependence, α Cen A/B separation (4.2″ = 3.3 beams), beam solid-angle definition stated. WSU forecast with 2 s integrations, smearing and a threshold raised for the larger grid: 1.0e13 W (×140).
+- Citations verified (all 65 real); White 2026 RASTI, Carpenter 2022, Gaia DR4 + Prusti 2016, Matthews 2018 added; Morrison 2023 removed. Data record: code/revised/ + reproduce.py now recomputes 321 quantities (clean unzip 321/321).
+
 ## v4.40 (2026-12-08)
 
 **Two referee reports on v4.39 (ChatGPT major, Claude minor-to-moderate) + the remaining v4.39 work items.** 29 pp.

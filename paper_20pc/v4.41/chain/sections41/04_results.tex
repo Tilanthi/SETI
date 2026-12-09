@@ -1,0 +1,409 @@
+% sections41/04_results.tex -- v4.41 (writer H2; voice pass H3). Answers Q1 (4.1 crossings and chance, 4.2 the surplus
+% near the trigger, compressed: the comparisons live in Tables 3-4 and Fig. 9; 4.3 beta Pic; 4.4 looking again, with the
+% plain statement that no test follows a drifting carrier between epochs, R3-3.6) and Q2 (4.5 upper limits with the
+% typical limit at a random searched frequency (K4), eps Eri beam (K4), calibration exposure (K4); 4.6 coarse-only
+% stars and stacks (single-channel limits); 4.7 bright stars). Every v4.40 label kept. Every number is a macro.
+\section{Results}\label{sec:results}
+
+This section answers the first two of our questions: whether anything at the stars looks like a carrier, and,
+having found nothing, how strong a carrier would have had to be for us to see it.
+
+\subsection{Crossings at the stars}\label{sec:chance}
+
+The search finds \XcDCross{} crossings at the stars of the main sample. The line mask attributes \XcDCrossAttr{}
+of them to catalogued molecular transitions, which leaves \XcDCrossUnattr{} unattributed.
+
+Most of the attributions are real line emission rather than chance coincidences in frequency. In the observatory's
+frame the crossings crowd onto the bright lines the observers tuned to: \NtTubeDObs{} lie within
+$\pm\DispoHalfKms$\,km\,s$^{-1}$ of one, where \NtTubeDNull{} would be expected if they fell at random
+(Fig.~\ref{fig:tubes}), and \YeSuppNRecurD{} of the attributed crossings appear again in another block. Much of what the search picks up, in
+other words, is gas around the stars.
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/tube_offsets_r38.pdf}
+\caption{Crossings bunch around the lines the observers tuned to. The histogram gives the offset of each crossing
+from the nearest such line in the observatory's frame, for attributed (black) and unattributed (blue) crossings;
+grey shows the number expected if crossings fell at random channels. The shaded band is
+$\pm\DispoHalfKms$\,km\,s$^{-1}$.}
+\label{fig:tubes}
+\end{figure}
+
+Are there more unattributed crossings than noise alone would give? The control positions answer this. Counting
+each window and each control position once, by its largest group (the adopted count), they
+predict \QaDLrgExp{} unattributed crossings, and \XcDCrossUnattr{} or more occur by chance with $P=\QaDLrgP$. On the
+adopted count, then, the stars cross the trigger about as often as empty sky. These expectations describe the noise
+well away from the phase centre; close to it, where most of our stars sit, we could test them only in part.
+
+\subsection{A small surplus near the trigger}\label{sec:surplus}
+
+We did not fix the counting rule before the search, so we counted in \XbcGridNWord{} reasonable ways, each applied
+in the same way at the stars and at the control positions (Fig.~\ref{fig:forest}). Counting every unattributed
+group above the trigger gives \QaDCellObs{} against \QaDCellExp{} expected ($P=\QaDCellP$). The most extreme of the
+\XbcGridNWord{} counts, made without the SO lines (assumption~\ref{cav:mask}), has $P=\QaDFamBonf$ once all
+\XbcGridNWord{} are allowed for. The surplus sits in the 7\,m data, which hold \QaDSevCellObs{} groups against
+\QaDSevCellExp{} expected, while the 12\,m data match their controls; we made that split after seeing the surplus.
+
+The obvious suspect is the phase centre. Most of our stars were the targets of their observations and so sit
+there, and in 7\,m fields with no star at all, positions within one synthesised beam of the phase centre peak just
+below the trigger \WaPcSub{} times as often as the control annulus (95\,per cent interval \WaPcSubLo--\WaPcSubHi;
+\S\ref{sec:limitsconc}). Because those fields hold no star, the factor cannot have absorbed a real excess at our
+stars, so we adopt it as our model of the phase-centre noise and scale every 7\,m expectation by it, drawing the
+factor afresh in each simulation. With this correction the most extreme count has $P=\KbSfBonf$ once all
+\XbcGridNWord{} are allowed for, so the surplus is not significant. Positions near the phase centre in the stars'
+own 7\,m blocks, at least \KbPcMinSepBeam{} of a synthesised beam from the star, give a similar factor,
+\QdBfourCenRatio, and the same conclusion ($P=\KbStarFieldBonf$). Above the trigger the star-free
+fields give a similar but poorly measured factor, \WaPcFive{} (\WaPcFiveLo--\WaPcFiveHi), so we cannot tell
+whether our correction is too large or too small there.
+
+\emph{Secondary peaks.} Beyond the adopted count, the surplus comes from \QaObs{} secondary peaks at the stars,
+\QaSevObs{} of them in 7\,m data; in three of their windows the crossing is a line. The control positions predict
+\QaExp{} (\KbSfWkExp{} with the phase-centre scaling), but because we picked these peaks out after seeing the
+surplus, we attach no probability to them. Each has a transition of a common molecule within the mask's
+half-width, a possible identification and no more, and none is simply its window's crossing at another drift. The
+data record lists them.
+
+They also cluster, which we noticed after the fact. A window whose crossing is unattributed holds a second
+unattributed group in \QaCondStarK{} of \QaCondStarN{} cases, against \QaCondCtrlK{} of \QaCondCtrlN{} control
+crossings. Allowing for the dependence between positions of one block, chance gives this with $P$ between
+\KbCondPLo{} and \KbCondPHi, depending on how the blocks are resampled. No change in the overall rate of noise
+peaks would produce such clustering. Noise that is broader at those stars than around them could: in
+\QaNzBroadSd{} of the \QaNzNWin{} windows we could test, the statistic at the star is more widely spread than at
+its controls, against \QaNzBroadExp{} expected by chance. This may be related, but we have not shown that it is,
+and the clustering remains unexplained.
+
+\phantomsection\label{sec:levels}%
+\emph{Where the surplus sits.} All \QaObs{} secondary peaks lie below $T=5.25$, so they vanish once the trigger is
+raised (Table~\ref{tab:levels}). The adopted count stays above its expectation at 5.25 (\QaLvFiveQLrgObs{} against
+\QaLvFiveQLrgExp, $P=\QaLvFiveQLrgP$) and at 5.5 (\QaLvFiveHLrgObs{} against \QaLvFiveHLrgExp, $P=\QaLvFiveHLrgP$),
+but with so few groups neither is significant, and at $T\ge\QgCleanT$ there is none. This locates the surplus; it
+does not test it a second time.
+\begin{table*}
+\centering
+\caption{Unattributed groups found / expected ($P$) as the trigger is raised from $T=\StageNullTrig$ to
+\QgCleanT, for three ways of counting. At $T\ge\QgCleanT$ no unattributed control crossing is left, so the
+expectations there are upper limits.}
+\label{tab:levels}
+\small
+\input{tab_levels_r39}
+\end{table*}
+
+The unattributed peaks at the stars look like those at the control positions. Their fitted drift, position in the
+window, distance from the window centre, hour angle and elevation match (Fig.~\ref{fig:kin}), and so does the
+statistic itself. Repeating each comparison for the 7\,m data alone and against the controls of the same windows
+gives \QaKinNTests{} comparisons in all, whose smallest probability, \QaKinMinP, is about what chance gives among
+so many. Nor are they stellar flares: a millimetre flare strong enough to make a one-channel crossing would show as a
+\FlPredLo--\FlPredHi$\sigma$ continuum event in the same integrations, whereas the crossings have a median continuum
+statistic of \FlObsMed.
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/kin_r39.pdf}
+\caption{The unattributed groups at the stars (orange) resemble those at the control positions
+(grey). Each panel is a cumulative distribution, for both arrays together, of one property: fitted drift as a
+fraction of the window's drift ceiling, position in the window, distance from the window centre, hour angle and
+elevation. The Kolmogorov--Smirnov probability of each comparison is printed in its panel.}
+\label{fig:kin}
+\end{figure*}
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/chance_forest_r38.pdf}
+\caption{Every comparison of the crossing count with chance. Dots, the unattributed groups found (orange, the
+adopted count, each window counted once by its largest group); bars, the number expected from the control
+positions, with 90 per cent intervals (dashed); $P$ at the right. $\dagger$ marks the \XbcGridNWord{} ways of
+counting; \emph{phase-centre ratio} rows scale the 7\,m expectations by the factor measured in fields with no star.
+The last rows are the check data and the widened repeat test.}
+\label{fig:forest}
+\end{figure}
+
+\subsection{\texorpdfstring{A positive control: carbon monoxide toward $\beta$~Pictoris}{A positive control: carbon monoxide toward beta Pictoris}}\label{sec:betapic}
+
+Without being told about the disc, the pipeline finds the circumstellar carbon monoxide of $\beta$~Pic
+\citep{Dent2014,Matra2017} in two rotational transitions, in every session (Fig.~\ref{fig:betapic}). The
+crossings come from \KbBpNBlocks{} blocks in \KbBpNSess{} sessions, from \KbBpFirst{} to \KbBpLast{}
+(\KbBpSpanYr\,yr), and all lie within \BpicDvCoHi\,km\,s$^{-1}$ of the star's systemic velocity, itself measured
+with ALMA from the same gas \citep{Matra2017}. This checks our frequency frame from one session to the next, though
+not its absolute zero, and it is the positive control of the repeat test: every feature returns in another block,
+and each transition in another session. In \YdBpNPass{} of these crossings the visibility response peaks at the star.
+
+One unattributed crossing toward $\beta$~Pic lies \YeBpicMethDv\,km\,s$^{-1}$ from \YeBpicMethTrans{} at
+\YeBpicMethGHz\,GHz. Methanol is not a masked species, so the crossing stays unattributed, but it is a plausible
+line; \YeMethNMatchD{} of the \YeMethNExamD{} unattributed crossings in the stored spectra of all data sets lie
+as close to a methanol transition. We keep the mask as defined.
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/bpic_spectra_r38.pdf}
+\caption{The positive control: CO(1--0) and CO(2--1) toward $\beta$~Pic as the pipeline finds it. The de-drifted
+spectrum at the star in each block is coloured by session and plotted against velocity in the star's frame; the
+control positions are grey.}
+\label{fig:betapic}
+\end{figure}
+
+\subsection{Looking again}\label{sec:candidates}
+
+A real transmitter should still be there when we look again. No test here, however, follows a drifting carrier
+from one epoch to the next. Where a repeat exists, it can bound an emitter that holds its frequency in the star's
+frame, which is what a molecular line does.
+
+\phantomsection\label{sec:repeat}%
+\emph{The repeat test.} We looked again at \XbcDRepSel{} unattributed crossings: the \XbcDRepSelMain{} of the main
+sample found in the stored spectra and two toward HD~14055 in blocks added last. For the two that appeared only
+when windows were read again at the star, toward AU~Mic and HR~1010, we have no repeat readings. Of the
+\XbcDRepSel, \XbcDRepTested{}, including \XbcDRepTestedMain{} of the main sample, had a separate session at the
+discovery frequency. None reaches the repeat trigger there; the largest combined reading is \XbcDRepTRepMax{}
+(Fig.~\ref{fig:repeat}). All \XbcDRepDeepN{} repeats that are deep enough by the injection test bound an emitter at
+rest at the discovery frequency below the amplitude that would just have reached the trigger in the discovery
+block; the other \XbcDRepShallowN{} are too shallow. Across all \XbcDRepTested, the bound lies at a median
+\XbcDRepTrigMed{} of that amplitude.
+
+These bounds concern a different signal from the one that was found. For every one of the \KbDrNTested{} crossings,
+zero drift lies outside the 90\,per cent interval of the drift fitted to the discovery (at zero drift the statistic
+is at most \KbDrTZeroMax), so no emitter at rest could have produced the discovery, and the repeat cannot have
+followed it. What the test checks is whether a line or other stationary source sits at the crossing's frequency in
+the star's frame, which is how it finds the CO crossings.
+
+Read on the fixed track, as the unattributed crossings are, \ZeRepNLinesRec{} of the \ZeRepNLines{} crossings on CO
+lines return in another session (Fig.~\ref{fig:repeat}). The one that does not, toward HR~1010,
+matches CO only in frequency and is probably noise: it barely crosses the trigger, its track sweeps
+\XrZetaSweepMHz\,MHz in the hour, which no line does, and the star has no known gas.
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/repeat_test_r38.pdf}
+\caption{The repeat test. For each crossing with another session: the
+combined reading there at a fixed frequency in the star's frame,
+$T_{\rm rep}$, against $T_{\rm pers}$, the reading an emitter at the
+discovery peak would give. Circles, unattributed; diamonds, CO. Above the
+dashed line a crossing is found again; in the shaded region the repeat
+excludes an emitter at rest in the star's frame as bright as the
+discovery peak.}
+\label{fig:repeat}
+\end{figure}
+
+\emph{A drifting carrier.} The fitted drifts of the unattributed crossings correspond to line-of-sight
+accelerations of \ZtALosLo--\ZtALosHi\,m\,s$^{-2}$. A carrier keeping such a drift would leave half a discovery
+channel within \ZtLeaveSecLo--\ZtLeaveSecHi\,s, and one block predicts its
+frequency in the next only to a median of \ZtRegChanMed{} channels. Two broader tests are the most we can do. The
+\emph{widened repeat test} asks whether anything crosses the trigger, at any drift and anywhere in a window of
+another session: \QaDWuNWinExc{} of \QaDWuNWin{} windows do, against \QaDWuExp{} expected ($P=\QaDWuP$), and each of
+them holds a crossing already listed.
+\phantomsection\label{sec:pairtest}%
+The \emph{pair test} (Table~\ref{tab:pairs}) rules out some pairs of crossings as one carrier, but the rest remain
+joinable, as are most random pairs (\OpJoinPctLo{} per cent), so it neither confirms nor excludes a recurring
+carrier. It does join a molecular line, the \TjCtlLine{} line of \TjCtlStar, across \TjCtlDtD\,d, and it shows that
+no HD~14055 triple can be one carrier.
+
+\emph{The visibility test.} Of the \XbcDVisNFit{} crossings whose visibilities we could fit, \XbcDVisNPass{} respond
+at the star, including \XbcDVisNPassUn{} of the \XbcDVisNFitUn{} unattributed ones; as noted in
+\S\ref{sec:vetting}, this test does not distinguish a noise peak from a source. Splitting the baselines does test
+size: of the \QdNcellsTested{} crossings and secondary peaks in 7\,m data that we processed again for this purpose,
+\QdNRextended{} fall below the point-source fifth percentile. Checks by polarisation, by half of the block and with
+each antenna left out give \VcCcNBeyond{} values beyond the range of injected point sources, against \VcCcExp{}
+expected ($P=\VcCcP$); the data record gives every value.
+
+\phantomsection\label{sec:fieldleader}%
+\emph{61~Vir.} One unattributed crossing, toward \EvAStar, beats every control position of its window
+(Fig.~\ref{fig:event}, Table~\ref{tab:leader}). That is less striking than it sounds. A 7\,m control annulus holds
+only about \QaNeffSevMed{} independent beams, so the star competes with that many positions, not \NCtrl, and chance
+alone would give about \HeLeadExpWord{} such cases among the unattributed crossings. Its other sessions, earlier and
+later and far deeper than the 7\,m discovery block, bound an emitter at rest at its frequency to \ZwSxAbsMJy\,mJy,
+\ZwSxAbsPct{} per cent of the measured discovery peak; a carrier keeping the fitted drift, however, would have
+moved half a channel within \ZtSxLeaveSec\,s. We find nothing that sets this crossing apart from a chance peak. Its
+upper limit (Table~\ref{tab:persys}) is lower than its peak-channel EIRP because it comes from a different and far
+more sensitive 12\,m window.
+
+\phantomsection\label{sec:lupus}%
+\emph{The Lupus star.} The M~dwarf in the Lupus fields lies \TwPbJx\,arcsec from the phase
+centre. Its \WaLupNCross{} crossings all lie on the CO(2--1) line of the cloud, and a 12\,m block of the same
+field, observed \XaLupYrBefore\,yr earlier, shows nothing at the star.
+
+\phantomsection\label{sec:hd14055}%
+\emph{HD~14055.} This star has the most fine-channel data of any system, \XeExpMaxH\,h, and its many crossings
+reflect that exposure: in other sessions \TwNExcHD{} of its \TwNWinHD{} windows cross the trigger, where its controls
+predict \TwExpCtrlHD, all in windows tuned to lines. Two were followed by deep blocks in other sessions, which bound
+a stationary emitter to \YaHDFirstFrac{} and \YaHDSecondFrac{} of the measured discovery peaks. Like 61~Vir, it
+shows nothing that chance would not give.
+\begin{table}
+\centering
+\caption{The strongest unattributed crossing, toward \EvAStar, in the 7\,m discovery block, and the bound from its
+other sessions on an emitter at rest in the star's frame at its frequency.}
+\label{tab:leader}
+\footnotesize
+\input{tab_leader_v437}
+\end{table}
+
+\begin{table}
+\centering
+\caption{The pair test: could one drifting carrier explain two crossings toward the same star? \emph{Miss} is the
+departure from constant acceleration in drift-grid steps; \emph{open}, a track within the drift range still joins
+them; \emph{no}, none does. No pair has a miss below \TjAcceptSig.}
+\label{tab:pairs}
+\scriptsize
+\input{tab_pairs_v437}
+\end{table}
+
+\emph{The check data and the control stars.} The reserved blocks behave like the main sample, with \CgHoObs{}
+unattributed crossings against \CgHoExp{} expected, and so do the blocks added later, with \QxObsUnattr{}
+against \QxLam{} (Fig.~\ref{fig:forest}); with so few expected they agree, but have little power. Toward the
+control stars beyond 40\,pc we find \VcCsObs{} crossings where their own controls predict \VcCsExp{}
+($P=\VcCsP$).
+
+\phantomsection\label{sec:interference}%
+\emph{Interference.} Nothing points to interference. No crossing lies within \ScRadMHz\,MHz of a telluric line,
+and no two unattributed crossings toward different stars share a sky frequency within \RfiOccTol\,MHz, where chance
+predicts \YdCoExp; across all records, \ZfCoAllObs{} pairs of peaks share a sky frequency against \ZfCoAllExp{} expected ($P=\ZfCoAllP$). Leakage from the other sideband does not fit either: \XfImgLineObs{} of the \XfImgNTest{}
+unattributed crossings and secondary peaks of the stored spectra lie near a masked or atmospheric line at their
+image frequency, against \XfImgLineExp{} expected, and no two in different blocks share an intermediate frequency.
+
+\phantomsection\label{sec:newepochs}%
+\emph{The new epochs.} The blocks outside the main sample take no part in the comparison with chance, but they add
+repeats: the check data give one to UCAC2~20312880 and $\kappa$~CrB. The two refresh crossings toward HD~14055 do
+not return in its other sessions ($T_{\rm rep}$ of $\XaOutCTRep$ and $\XaOutDTRep$), and neither do the two peaks
+toward HD~172555 that were read too far from the star to count.
+
+\subsection{How strong a carrier would we have seen?}\label{sec:res-sens}
+
+\phantomsection\label{sec:upperlimit}%
+Since no unattributed group anywhere in the main sample reaches $T=\QgCleanT$, every system with a usable window has an upper limit: the power recovered at
+$T\ge\QgCleanT$ in nine of ten injections into the system's best window, averaged over the injected frequencies,
+drifts and sub-channel phases. At that power a carrier at an awkward frequency or drift could still be missed, and
+another found more easily. Each limit holds only for the unmasked frequencies, the epoch and the drift range of its
+window.
+
+Not every system has such a window. Of the \NSysClassA{} systems of the carrier search, \XdPsNNoRead{} have no window
+read at the star, because those windows were not reprocessed. TRAPPIST-1's fine-channel windows sample a point
+where the star keeps less than half its response and were not read again, so only its coarse windows give a limit.
+The usable windows of HIP~10679 and HD~172555 lie wholly inside the line mask. That leaves \WbNSysLim{} systems with
+a carrier-search limit, and without the \XdPsNPos{} whose positions are uncertain, \VbNSys.
+Table~\ref{tab:persys} accounts for all \NSysClassA.
+
+The median upper limit is $\VbULMed$\,W EIRP, about \WbAroULMult{} times the EIRP of the Arecibo planetary radar.
+Of these systems, \VbNLeFifteen{} reach $10^{15}$\,W or less and \VbNLeSixteen{} reach $10^{16}$\,W (Fig.~\ref{fig:limits}a).
+That median takes the best window of each system. At a frequency chosen at random within the bands we searched,
+the typical limit is $\KdFqMed$\,W (68\,per cent range $\KdFqLo$--$\KdFqHi$\,W), and \KdFqPctFifteen\,per cent of
+the bands searched toward the systems, added together, reach $10^{15}$\,W. The finite number of injections leaves each limit uncertain by about
+\VbRelUncPct{} per cent (at most \VbRelUncMaxPct). Taking each system's lowest limit could favour a window that
+happens to scatter low, so we resampled the injections of every usable window, refitted each and chose the best
+window afresh: the chosen limit is biased low by a median of only \KcBsBiasMedPct{} per cent (at most
+\KcBsBiasMaxPct), and the median and the counts above do not change.
+
+The deepest limit, $\VbDeepW$\,W toward $\epsilon$~Eridani, is also the least secure. The star lies at the centre
+of a ring of \KdEeNPoint{} pointings, \KdEeOffLo--\KdEeOffHi\,arcsec from each, where the primary beam passes only
+\KdEeResp{} of its signal, so the limit rests on the beam model: if the beam were a tenth wider or narrower than
+ALMA documents, the limit would be $\KdEeWideTen$ or $\KdEeNarrowTen$\,W. Because the pointings surround the star, a
+common pointing error of two arcseconds changes it by only about \KdEePtgTwoPct\,per cent.
+
+\emph{Calibration.} The limits include our estimate of the signal lost to atmospheric phase noise, and we keep
+its uncertainty separate. Over the decorrelation row of Table~\ref{tab:budget}, choosing each system's best window
+afresh under the adverse factors, the median limit runs from $\VbULMedDecLo$ to $\VbULMedDecHi$\,W and the number of
+systems at $10^{15}$\,W or less from \VbNLeFifteenDecLo{} to \VbNLeFifteenDecHi. For \KcCalNImp{} of the
+\VbNSys{} systems, including \KcCalNImpFifteen{} of the \VbNLeFifteen{} at $10^{15}$\,W or less, $\epsilon$~Eri among them,
+the decorrelation is estimated rather than measured in the block.
+
+That range covers only the part we can estimate. Every block carries ALMA's antenna gain solutions, and none was
+self-calibrated. In the Band~6 block of $\alpha$~Centauri those solutions leave a fixed phase error on each antenna
+(\S\ref{sec:brightdata}), which costs up to a factor \VcDecPowHiSix{} in power and which our estimate, taken from
+the phase scatter on the calibrator, cannot see. An error of this kind could be present in any block, including
+those that set our limits, and it would make a limit too deep. We have not searched for it block by block.
+
+\emph{The flux scale at the star.} An error in the amplitude read at the star would shift every limit, so we
+compared the continuum at the star with published flux densities for \VcContN{} stars (Table~\ref{tab:contcheck}).
+Our values lie between \VcContLo{} and \VcContHi{} times the published ones, with a median of \VcContMedMain{} for
+the main sample, so we do not rescale the limits. Where the star is detected in the block that sets its own limit
+(AU~Mic, 61~Vir and $\eta$~Crv), it reads \KdCalContLo--\KdCalContHi{} of the published value. The published value
+for $\eta$~Crv comes from another epoch. We cannot explain the high ratio toward HD~69830. For
+$\alpha$~Cen~A the table gives the Band~6 block as delivered, where the phase error lowers the reading to
+\VcContACenARatio{} of the published value; the Band~3 block that sets the $\alpha$~Centauri limits reads
+\VcContACenThree.
+\begin{table*}
+\centering
+\footnotesize
+\caption{Continuum at the star compared with published flux densities. \emph{Cal.}: blocks as delivered (del.),
+recalibrated (rec.) or both; for $\alpha$~Cen~A the Band~6 block is shown as delivered.}
+\label{tab:contcheck}
+\setlength{\tabcolsep}{3pt}
+\input{tab_contcheck_r40}
+\end{table*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/r2_limits_r40.pdf}
+\caption{(a)~Cumulative number of systems with an upper limit below a
+given EIRP. (b)~95 per cent upper limit on the fraction of these systems
+hosting a continuous transmitter aimed at us; open symbols,
+\citet{Price2020}. Shading spans the alternative decorrelation
+calibrations; dotted lines mark the Arecibo radar and $10^{15}$\,W (a) and
+the floor set by the number of systems (b).}
+\label{fig:limits}
+\end{figure*}
+
+\begin{table*}
+\centering
+\caption{Upper limits of the carrier search, system by system, in order of upper limit (UL). Each comes from carriers
+injected into the system's best window, read at the star; systems shown with dashes have no limit.}
+\label{tab:persys}
+\footnotesize
+\input{tab_persys_r40}
+\par\smallskip
+\parbox{\textwidth}{\footnotesize\raggedright
+$\nu$, $\Delta\nu$: centre frequency and channel width of the best window. $m_w$: upper limit / trigger power;
+5--95\,\%: range of UL from resampling the injections. dec.: decorrelation loss corrected ($^{*}$ estimated). $t$:
+on-source time. Rep.: repeat at the same frequency after more than a day (d) or a year (yr). Flags: rr, not the
+window most sensitive at the trigger; beam, primary-beam response below \OffAcut; pos, position uncertain; cal,
+products as delivered; re, extracted again at the star; c4, early block, limit divided by the minimum response. No
+limit: nr, no window read at the star; co, coarse windows only; lm, every usable window inside the line mask.}
+\end{table*}
+
+\subsection{Coarse windows: the nearest M dwarfs and stacked epochs}\label{sec:stack}
+
+Barnard's Star, Wolf~359 and Proxima Centauri have only coarse windows, so their limits are single-channel limits:
+they apply to an unresolved excess in one channel rather than to a drifting carrier. No group in any of the
+\KaCoNWinStar{} coarse windows read at the star reaches even the trigger (the largest statistic is \KaCoTMax), so
+each of these stars has an upper limit, measured by injection as for the carrier search. The best coarse window
+gives $\KaBarnUL$\,W toward Barnard's Star and $\KaWolfUL$\,W toward Wolf~359. To our knowledge these are the first
+technosignature limits at these wavelengths for either star: neither is among the targets of
+\citet{Steffes1994}, who observed solar-type stars, or of \citet{Mauersberger1996}.
+
+Stacking epochs helps only for an emitter that holds still in the star's frame. We shift each epoch to that frame,
+divide by its primary-beam response and combine the epochs by inverse variance, using only windows read at the
+star: \KbStkNGroup{} stacked groups toward \KbStkNStar{} stars, with a median gain over the best single epoch of
+\KbStkGainMed. Only \KbStkNSurviveWord{} meet the detection conditions we fixed before computing the stacks, all
+carbon monoxide at the star's velocity, \KbStkNSurviveBpWord{} toward $\beta$~Pic and one toward the Lupus star.
+The stacked values in the data record are sensitivities, estimated at five times the noise of each stack, not
+upper limits. Only toward Proxima Centauri did we measure a stacked upper limit, by injecting carriers into the
+stack and requiring recovery at six times its noise in nine of ten injections. It is a single-channel limit of
+$\KbProxEirp$\,W (68\,per cent range
+$\KbProxEirpLo$--$\KbProxEirpHi$\,W), from \SxProxEbCensus{} blocks in coarse \ChanBModeMHz\,MHz channels at
+\KbProxStackLo--\KbProxStackHi\,GHz, where one channel spans \KbProxTolKms\,km\,s$^{-1}$. It applies to an emitter
+at rest in the star's frame: a transmitter on \PxPlanet{} swings over \PxPPKms\,$\sin i$\,km\,s$^{-1}$ in each
+orbit, so a whole orbit fits inside one channel only if $\sin i\le\KbProxSiniMax$. For a transmitter that follows
+the orbit, the best single-epoch limit, $\KaProxUL$\,W, applies instead.
+
+\subsection{The brightest nearby stars}\label{sec:brightstars}
+
+The Gaia requirement removed the two Sun-like stars nearest to us. We searched their public blocks, and those of
+Sirius, Vega and Fomalhaut, as a separate data set read at positions from Hipparcos and published orbits; it takes no part in the comparison with chance. We searched \QhNEbSearched{} blocks, with
+\QhNWin{} windows toward \QhNStars{} stars in \QhNSys{} systems, and injected carriers into each window as for the
+coarse windows of the main sample (Table~\ref{tab:bright}).
+
+$\alpha$~Centauri~A and B were observed only with coarse channels, and neither has a crossing. Their single-channel
+upper limits, both from the Band~3 window at \QhACenAGHz\,GHz, are $\KaACenAUL$ and $\KaACenBUL$\,W, the first
+millimetre-wave technosignature limits toward either star; with Proxima Centauri they cover all three stars of the
+system. These channels are \QhCoarseChanMHzLo\,MHz wide, and a carrier at the largest searched acceleration would
+move by at most \QhCoarseDriftChanMax{} of a channel within a block, so a drifting carrier stays within one or two
+channels; the injections, whose drifts span the searched range, include that case.
+
+The single-channel limits toward Sirius~A and Fomalhaut are $\KaSiriusUL$ and $\KaFomUL$\,W. Vega was also observed
+with fine channels. Its most sensitive fine window holds nothing at the star above the trigger, and injections into
+it give $\VbCoVegaUL$\,W, a carrier limit like those of the main sample. The fine-channel blocks of $\beta$~Leo and
+MCC~124 were not processed, so these stars have no limit.
+
+The bright-star data hold \VcBrCrossWord{} crossings, both toward Vega and both unattributed. One lies in the coarse
+7\,m window where nearly every control position crosses the trigger as well, a feature shared by the whole field. The
+other, at $T=\QhVegaCrossT$ in a fine window, lies \QhVegaCrossDvKms\,km\,s$^{-1}$ from \TjCtlLine, is matched by
+\QhVegaCrossNCtrl{} of the \NCtrl{} control positions, and does not return in \QhVegaRepN{} other sessions.
+\begin{table*}
+\centering
+\caption{The bright stars, without a Gaia DR3 parallax: blocks and windows searched (fine/coarse), bands, best
+window, its trigger sensitivity (EIRP$_{90}$) and upper limit, and the largest statistic at the star.}
+\label{tab:bright}
+\input{tab_bright_r39}
+\end{table*}
