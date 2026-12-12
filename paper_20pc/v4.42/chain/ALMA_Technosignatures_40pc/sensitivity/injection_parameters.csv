@@ -1,0 +1,15 @@
+parameter,value,meaning
+c_vis,1.026291349178584,"visibility-domain over dynamic-spectrum injection, 90 per cent power at T >= 6, on the 49 windows of the visibility campaign; multiplies every limit"
+c_vis_lo,1.0005779952766918,2.5 per cent point
+c_vis_hi,1.059928005072747,97.5 per cent point
+recovery_threshold_T,6,a carrier counts when its group reaches this statistic
+association_channels,2,the group must hold a channel within this many of the carrier's start
+group_threshold_T,5,"cells at or above the trigger, contiguous in frequency, form a group"
+carriers_best_window,4000,carriers injected in each system's best window
+carriers_other_window,1500,carriers injected in every other window
+f_range_single,1.5 10,"carrier power drawn with ln f uniform between these multiples of the trigger power, windows without online channel averaging"
+f_range_averaged,0.9 10,the same for windows with online channel averaging
+seed_base,40200000,seed of window_row i = seed_base + i
+prevalence_grid_GHz,0.001,frequency grid of the prevalence bound (star's frame)
+prevalence_confidence,0.95,the bound solves prod_i (1 - f C_i) = 1 - this
+n_injected_total,757500,carriers in all windows

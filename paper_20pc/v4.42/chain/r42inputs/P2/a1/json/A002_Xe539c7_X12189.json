@@ -1,0 +1,76 @@
+{
+ "eb": "A002_Xe539c7_X12189",
+ "system": "eps Eri",
+ "version": "p2_selfcal r42 v1",
+ "attempts": [
+  {
+   "kind": "cont",
+   "source": "star",
+   "beam_arcsec": [
+    1.6817035675048828,
+    1.1639596223831177
+   ],
+   "peak_before_Jy": 0.0005873169284313917,
+   "rms_before_Jy": 3.432020758045837e-05,
+   "snr_before": 17.112860610021627,
+   "peak_pix": [
+    235,
+    236
+   ],
+   "offset_from_pred_arcsec": 0.17729434958178844,
+   "fit_major_arcsec": 1.7407653347170684,
+   "compact": true,
+   "refant": "DA43",
+   "refant_source": "uid___A002_Xe539c7_X12189.ms.hifa_spwphaseup.s13_7.spw19_21_23_25.solintinf.gpcal.tbl",
+   "n_solutions": 588,
+   "failed_fraction": 0.9166666666666666,
+   "phase_rms_all_deg": 89.88814612502466,
+   "phase_std_all_deg": 83.41444258451133,
+   "antenna_phase_rms_median_deg": 89.34862411452424,
+   "n_ant_solved": 15,
+   "status": "more than 20 % of solutions failed (0.92)"
+  },
+  {
+   "kind": "cont",
+   "source": "background",
+   "status": "no peak with S/N >= 10 in the image (rms 3.43e-05 Jy)",
+   "fov_radius_arcsec": 41.842944033790594
+  },
+  {
+   "kind": "chk",
+   "source": "check",
+   "status": "no check-source data in this block"
+  }
+ ],
+ "line_flags": {
+  "cont": 39
+ },
+ "cont_ms": "/dev/shm/p2/eb/A002_Xe539c7_X12189/sc/cont_all.ms",
+ "chk_ms": null,
+ "geom": {
+  "nfield": 6,
+  "fmean_GHz": 238.59911780849436,
+  "bmax_m": 292.34573820743066,
+  "beam_est_arcsec": 0.8865030515633601,
+  "dish_m": 12.0,
+  "pb_fwhm_arcsec": 24.404740800553867,
+  "spw_GHz": [
+   232.47478214962646,
+   244.97342635141396,
+   246.97320942362794,
+   229.97505330930906
+  ]
+ },
+ "star_offset_from_nearest_field_arcsec": 17.35478899954147,
+ "app_minus_bary_arcsec": 0.21935589191190052,
+ "imaging": {
+  "cell_arcsec": 0.17730061031267202,
+  "imsize": 472,
+  "mosaic": true,
+  "fov_radius_arcsec": 41.842944033790594
+ },
+ "background_candidates": [],
+ "verified": false,
+ "reason": "star: more than 20 % of solutions failed (0.92); background: no peak with S/N >= 10 in the image (rms 3.43e-05 Jy); check: no check-source data in this block",
+ "seconds": 521
+}

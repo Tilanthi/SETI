@@ -1,0 +1,304 @@
+% sections40/05_discussion.tex -- v4.40 (writer W2). 5.1 what the non-detection means: per-window limits (G2
+% sentence verbatim), decorrelation as a separate systematic, total observed drift + TRAPPIST-1 b (G8, R3 round
+% 4031), prevalence with the uniform-frequency model (G3, R2 round 4020), centimetre counts (C7, R3 round 4034);
+% 5.2 what limits the conclusions: re-extraction rule (R1 pending), the 7 m excess as a plausible instrumental
+% explanation that the controls cannot conclusively test, probabilities conditional on the noise model, scaled
+% family (G4, G5, C1); 5.3 programme: G9 sentence, forecast split (C13).
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What the non-detection means}\label{sec:nondet}
+
+For each of the \VbNSys{} systems entering the statistical summaries, we take the upper limit of its most
+sensitive eligible spectral window (\S\ref{sec:cleanlimit}); the median is $\VbULMed$\,W. This limit applies only
+to the unmasked frequencies and observing epoch of that window. Sensitivity elsewhere in the searched frequency
+range is described by the frequency-dependent recovery probabilities; we use them below to bound the fraction of
+systems with a transmitter. No carrier was found (\S\ref{sec:upperlimit}), and the limits need neither a repeat
+observation nor any assumption about how often chance makes a crossing. They do rest on our estimate of
+atmospheric decorrelation, a
+systematic uncertainty kept apart from the injections: across its plausible range the median limit runs from
+$\VbULMedDecLo$ to $\VbULMedDecHi$\,W (Table~\ref{tab:budget}).
+
+The Arecibo planetary radar had an EIRP of about $\AroEirp$\,W \citep{EarthDetectingEarth2025}. The median upper
+limit is about \WbAroULMult{} times that. An Arecibo-like transmitter would
+have been seen only from a star much closer than most of ours.
+
+A transmitter built for these frequencies need not be large. A \BenchDiam\,m dish radiating
+\BenchPowerMW\,MW has an EIRP of $\BenchTunedEirpLo$ to $\BenchTunedEirpHi$\,W when tuned to the low edge of each
+system's best window, close to the median upper limit. Our limits constrain only transmitters aimed at the Solar
+System, or beams that swept across it while ALMA watched: a \BenchDiam\,m dish at \BenchFreqGHz\,GHz illuminates
+$\BmSkyFrac$ of the sky.
+
+These limits rest on little telescope time. The windows read at the star hold \XeExpTotH\,h of fine-channel data
+in all; the median system with such a window, counting those whose windows lie wholly inside the line mask, had
+\XeExpMedH\,h, and HD~14055 the most, \XeExpMaxH\,h (Table~\ref{tab:persys}). In bandwidth times time
+that is \XeExpTotGHzH\,GHz\,h, \XeExpTotGHzHUm\,GHz\,h of it outside the line mask. Each star was observed at
+different frequencies and depths, so the coverage is patchy: at $\CovEirpRefTex$\,W the covered range falls to
+\XeCovUnionAtRef\,GHz, and even at any power no frequency is covered toward more than \XeCovNMaxFull{} of the
+\XeCovNSys{} systems with a window read at the star outside the line mask (Fig.~\ref{fig:coverage}).
+
+A signal that departs from the searched model is constrained less, or not at all. Each limit applies to an
+unresolved carrier at the star, narrower than one channel, outside the line mask, radiating while ALMA observed,
+and drifting at a constant rate within the searched range (assumption~\ref{cav:drift}). That range corresponds to
+line-of-sight accelerations up to \AccelCeilMed--\AccelCeilMax\,m\,s$^{-2}$. The limits apply to carriers whose
+total observed drift lies inside it. The spectra are topocentric (\S\ref{sec:search}), so that total includes the
+transmitter planet's orbit and spin, the host star's motion and the observatory's own acceleration, up to
+\VcAccObs\,m\,s$^{-2}$. For every known planet of the sample except TRAPPIST-1\,b the orbital acceleration lies at
+least \VcNextMargin\,m\,s$^{-2}$ below the ceiling. For TRAPPIST-1\,b the ceiling equals the orbital acceleration. A
+transmitter on its surface adds the planet's spin, \VcTbSpinLocked\,m\,s$^{-2}$ if the planet is tidally locked,
+and with the observatory's motion the total can exceed the searched range by \VcTbExcLockedPct--\VcTbExcDayPct{} per
+cent near conjunction, for about \VcTbOrbOutLockedPct{} per cent of the orbit, so coverage of that planet is not
+complete. TRAPPIST-1 has only coarse windows in any case (\S\ref{sec:res-sens}). Over one block a constant drift is
+a good description of a carrier on any known planet of the sample; the worst case, TRAPPIST-1\,b, costs
+\QeAfLossPct{} per cent in power (\S\ref{sec:sensitivity}). Emission as wide as the widest line in these fields needs
+\ScNBroadRatio{} times the power of a one-channel carrier, and an intermittent carrier needs more. Nothing is
+constrained inside the line mask, and the survey says nothing about the stars within 40\,pc that ALMA has not
+observed, which are almost all of them.
+
+\phantomsection\label{sec:prevalence}%
+\emph{The fraction of systems with a transmitter.} Suppose a fraction $f$ of these systems carried a continuous
+transmitter, aimed at us and switched on while we watched. For each system we take the band it was searched in,
+in the star's frame and outside the line mask, and assume that the transmitter's frequency is equally likely to
+lie anywhere in it. At each frequency we first combine all the windows of the system that cover it, which come from
+different execution blocks, and then average the chance of recovery over the band. This treats each window as an
+independent look, which holds if the transmitter was on in every block. No two windows of one block overlap in
+frequency within any system, so no joint recovery within a block is needed. The bound on $f$
+is the value at which seeing none would happen only one time in twenty. Over the \VbNSys{} systems it is below
+\VbFFifteen{} per cent at $10^{15}$\,W and below \VbFSixteen{} per cent at $10^{16}$\,W (Fig.~\ref{fig:limits}b).
+Across the decorrelation row of Table~\ref{tab:budget} these become \VbFFifteenDecLo--\VbFFifteenDecHi{} and
+\VbFSixteenDecLo--\VbFSixteenDecHi{} per cent. Even if every system's transmitter were certain to be found,
+\VbNSys{} systems could not push the bound below \VbFloor{} per cent. These are the stars ALMA happened to
+observe, chosen by other astronomers for other reasons, so the limit describes them and not nearby stars in
+general. For a transmitter that could be tuned anywhere between \SurvFreqLoA{} and \SurvFreqHiA\,GHz the survey
+gives no useful limit, because each system was searched over a median of only \VbBMedGHz\,GHz.
+
+On the figure of merit of \citet{Enriquez2017}, where lower is
+better, centimetre-wave searches do far better: this survey scores $\QgCwMed$, against \QgCwEnriquez{} for their survey of nearby stars and \QgCwPrice{} for
+\citet{Price2020}. Few stars, narrow bandwidths and channels far wider than a carrier keep millimetre-wave
+searches well behind centimetre-wave ones on this measure.
+
+\citet{Wright2018} measure a search by the fraction it fills of an eight-dimensional ``cosmic haystack''. Their
+haystack ends at \SttHayHiGHz\,GHz, inside ALMA's Band~3, so almost all of this survey lies outside it. Only our
+\QgHayWrightNWin{} Band~3 windows count, and they fill a fraction $\QgHayWright$ of it, against \HaystackFrac{} for
+every search Wright et al.\ tallied; most of even that share comes from coarse windows, because the haystack credits
+a wide channel with sensitivity to wide signals. Extending the frequency axis to \QgHayExtFmaxGHz\,GHz to take in
+the whole of ALMA's range gives $\QgHayExt$, of which the carrier search supplies $\QgHayExtFine$. The first number
+places the survey within the haystack as defined; the second says how much of a haystack that includes the
+submillimetre we have searched.
+
+\phantomsection\label{sec:centimetre}%
+\emph{The same stars at centimetre wavelengths.} Breakthrough Listen searched \VcCmListed{} of our stars for
+narrowband signals at centimetre wavelengths \citep{Price2020}. \VcCmCompared{} of them have a valid ALMA window to
+compare. \VcCmCarrier{} of those have fine-channel windows: \VcCmCarrierLim{} stars of the carrier search, each
+with a carrier-search limit, and Vega, whose upper limit comes from the bright-star data. Table~\ref{tab:multiband} and Fig.~\ref{fig:multiband} set the two limits side by side for each star, up to
+\QgMbDecades{} decades apart in frequency. The centimetre limits are lower, by a median factor of $\QgMbRatioMed$
+for the carrier-search stars, mainly because their channels of a few hertz are so much narrower than ours. The
+millimetre limits add a second, independent constraint on the same stars at frequencies no centimetre receiver
+covers: a transmitter that radiates at one of them and not the other escapes one search but not both.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/t4_multiband_r39.pdf}
+\caption{\textbf{The same stars at centimetre and millimetre wavelengths.} Open circles: the limit of
+\citet{Price2020} for each receiver, scaled to the star's distance. Filled: this survey (blue, the upper limit of
+the carrier search at $T\ge\QgCleanT$; grey, the 90 per cent recovery power of the best coarse window; grey
+diamonds, the bright stars of \S\ref{sec:brightstars}, whose positions come from Hipparcos and published orbits,
+at their 90 per cent recovery power, or for Vega its upper limit). Lines join the two limits for one star. The dotted line marks the EIRP of the Arecibo planetary radar.}
+\label{fig:multiband}
+\end{figure}
+
+\begin{table*}
+\centering
+\caption{\textbf{Stars searched at both centimetre and millimetre wavelengths.} Centimetre receivers and limits
+from \citet{Price2020} (their EIRP$_{\rm min}$ at signal-to-noise ratio 10, scaled from 50\,pc to the star's
+distance $d$); $\nu_{\rm ALMA}$, the frequency of our best window, and EIRP$_{\rm ALMA}$, its limit: the upper limit at
+$T\ge\QgCleanT$ unless marked; the ratio of the two printed limits. $^{a}$Coarse windows only: the 90 per cent
+recovery power for an unresolved narrowband excess, so the ratio compares a single-channel excess limit with a
+drifting-carrier limit, not like with like. $^{b}$Bright-star data (\S\ref{sec:brightstars}): the 90 per cent recovery power at the trigger, except for Vega, whose best fine window gives an upper
+limit at $T\ge\QgCleanT$.}
+\label{tab:multiband}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tab_multiband_r39}
+\end{table*}
+
+\phantomsection\label{sec:etz}%
+\emph{Stars that can see the Earth, and habitable-zone planets.} Of our stars, \QgEtzN{} lie in an Earth Transit
+Zone \citep{Kaltenegger2021,Heller2016}: from \QgEtzNowN{} of them, Wolf~359, Wolf~28 and PM~J03433+1958, the Earth
+can be seen crossing the Sun today; from TRAPPIST-1 it will be, and from Wolf~219 it once could be. A planet in
+the habitable zone \citep{Kopparapu2014} is known in \QgHzNSys{} systems, in \QgHzNSysLow{} of them a planet of at most ten
+Earth masses: Proxima Centauri, Luyten's Star (BD+05~1668), HN~Lib, TRAPPIST-1 and LHS~1140. Table~\ref{tab:etzhz}
+gives their limits. Wolf~219 and PM~J03433+1958 have no window read close enough to the star to give one, and
+toward the nearest of these stars, Proxima Centauri, Luyten's Star, Wolf~359 and Wolf~28, only coarse windows
+exist.
+
+\begin{table*}
+\centering
+\caption{\textbf{Systems in an Earth Transit Zone or with a habitable-zone planet.} ETZ: the zone and the years
+(negative, past) in which the Earth transits as seen from the star \citep{Kaltenegger2021}. HZ: planets in the
+habitable zone of \citet{Kopparapu2014}; $^{o}$optimistic zone only; $^{g}$planet above ten Earth masses.
+\emph{Window}: \emph{carrier}, the upper limit of the carrier search at $T\ge\QgCleanT$; \emph{coarse}, the
+90 per cent recovery power of the best coarse window, for an unresolved narrowband excess;
+\emph{position-conditional}, a limit that holds only at the adopted position.}
+\label{tab:etzhz}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\input{tab_etzhz_r39}
+\end{table*}
+
+\subsection{What limits the conclusions}\label{sec:limitsconc}
+
+Missing and shallow repeats, molecular lines and drifts measured too poorly to predict a carrier's next frequency
+limit what the archive can tell us, and so does the processing, because many stored spectra sample a point away
+from the star. A small surplus just above the trigger in 7\,m data adds a caveat of its own.
+
+\emph{Spectra read away from the star.} Many stored spectra sample the point reflected through the phase centre
+rather than the star (\S\ref{sec:search}). We read every such window that holds a best window, a crossing or the
+only data of a system again at the star, from the raw data, as far as disk space and time allowed:
+\VaNWinReextAll{} windows in \VaNBlkReextAll{} blocks. A window that was not read again
+at the star gives nothing: we do not correct its power for the response at the star. As a result \XdPsNNoRead{}
+systems have no limit, among them AT~Mic and the Earth-transit stars Wolf~219 and PM~J03433+1958;
+\XcDNWinExcl{} windows in \XcDNBlkExcl{} blocks are left out. Of the blocks we queued for reading
+again, \WaReNBlkNotDone{} were not processed: \WaReNBlkTooLarge{} were too large for the disk space we had,
+\WaReNBlkRelay{} was abandoned after repeated interruptions of the computer running it, and \WaReNBlkTime{} were
+not reached in the time available. Of those \WaReNBlkNotDone, \WaQNdExcl{} hold the windows
+left out; the others are \WaQNdBright{} blocks of the bright stars and \WaQNdCfour{} early blocks whose windows are
+read as stored. The other \WaQExclDone{} blocks with windows left out were processed, but their windows could not be
+matched to one star. Reading those windows
+at the star would restore them.
+
+\emph{Repeat coverage.} A crossing becomes a testable claim only when the star is observed again in a separated
+session at the same frequency. Of the \WbNSysLim{} systems with a limit, \XeNoRepLim{} have no such pair of
+windows read at the star in the main sample; counting every system observed, \ZcNoRepSys{} of \NSysClassA{} have
+none (\XaNoRepOutside{} with every block we searched; \S\ref{sec:newepochs}). Where repeats read at the star exist
+in the main sample they cover \XeConfGHzDay\,GHz,
+and only \XeConfGHzYr\,GHz more than a year apart (Fig.~\ref{fig:coverage}).
+
+\emph{Depth of the repeats.} A repeat can exist and still be too shallow, as for \XbcDRepShallowN{} of the
+\XbcDRepTested{} testable crossings (\S\ref{sec:repeat}).
+
+\emph{Molecular lines.} At these wavelengths the false positive is line emission. A line that fills the primary
+beam raises the star and its controls together, while a carrier raises only the star, so the control positions
+help, but they cannot settle the question. Extended emission that peaks at the star can pass the visibility test:
+the carbon monoxide toward HD~48370 leads its field and gives a positive response at the star, though a weak one.
+Lines outside the mask, such as methanol toward $\beta$~Pic, may explain individual crossings.
+
+\emph{Where to look again.} One block measures a carrier's drift too poorly to predict where it will be next, so
+the archive can test a drifting carrier only through the widened window and the pair test (\S\ref{sec:pairtest}).
+
+\emph{The 7\,m surplus near the trigger.} Just below the trigger we count the separate peaks of each
+drift-maximised spectrum outside the line mask, at the stars and at the control positions whose spectra were kept
+(Fig.~\ref{fig:sevenm}). Per position the stars have \QaDNearAll{} times as many (95 per cent interval
+\ZaNrAllLo--\ZaNrAllHi, resampling whole blocks): \QaDNearSev{} (\ZaNrSevLo--\ZaNrSevHi) in 7\,m data
+against \QaDNearTwl{} (\ZaNrTwlLo--\ZaNrTwlHi) in 12\,m data. Just above the trigger the surplus is larger
+(\S\ref{sec:chance}), and once the trigger is raised a little it is gone (Table~\ref{tab:levels}).
+
+Most of our stars were the targets of their observations, so they sit at the phase centre, where additive
+correlator errors collect. We therefore read positions that are not stars through the same search in
+\QdBfourNblk{} of the 7\,m blocks: some within one synthesised beam of the phase centre, others on a ring at the
+star's distance from it, and groups of the same size placed in the control annulus. Near the phase centre the rate
+of peaks between $T=\CeNearBandLo$ and \CeNearBandHi{} is \QdBfourCenRatio{} times that at the standard controls
+(95\,per cent interval \QdBfourCenLo--\QdBfourCenHi), as large as the excess the stars show in that band, while the groups in the
+annulus give \QdBfourClusRatio. Just below the trigger, then, a position at the phase centre shows the excess
+whether or not a star is there. It is not leakage from bright continuum, since the phase centre carries little
+continuum in these windows. In this sample the array also fixes the correlator, so we cannot say whether the 7\,m
+array or its correlator is responsible.
+
+The ratio at the stars cannot answer the same question above the trigger: in 7\,m data the ratio of peaks at the
+stars to peaks at their controls rises toward the trigger (Fig.~\ref{fig:sevenm}a), but its last point, at
+$T\ge\StageNullTrig$, includes the stars' own crossings. We therefore tested the phase centre directly, in fields
+without a star. We took public 7\,m observations of galaxies and galaxy clusters in Bands~6 and~7 with channels of
+1\,MHz or narrower, and fixed the selection, the positions and the statistic before looking at any of these data.
+We processed \VaPcNFields{} such fields with the survey's own calibration, extraction and search, reading
+positions within one synthesised beam of the phase centre and the usual control annulus. In the \VaPcNWin{}
+windows of \VaPcNBlk{} blocks whose phase-centre continuum is below 20\,mJy, the near-centre positions give
+\WaPcSub{} times the control rate of peaks between $T=\CeNearBandLo$ and \CeNearBandHi{}
+(95\,per cent interval \WaPcSubLo--\WaPcSubHi, resampling whole blocks), as in the stars' own blocks. Above the
+trigger the ratio is \WaPcFive{} (\WaPcFiveLo--\WaPcFiveHi) for $T\ge\StageNullTrig$ and \WaPcFiveQ{}
+(\WaPcFiveQLo--\WaPcFiveQHi) for $T\ge5.25$, while groups of control positions of the same shape elsewhere in the
+field give \VaPcNullFive. In 7\,m fields with no star, then, noise peaks near the phase centre are also more common
+above the trigger, by a factor similar to the 7\,m surplus at the stars (\QaDSevCellObs{} cells against
+\QaDSevCellExp{} expected; \S\ref{sec:chance}).
+
+This supports the phase-centre excess as the explanation of the surplus, but it does not establish it. The
+intervals above the trigger are wide, and reach below a ratio of one, because few noise peaks pass the trigger in \VaPcNWin{} windows;
+the fields are not the stars' own; and the weaker cells also cluster in particular star windows (below). The weaker
+cells sit at stars at the phase centre, almost all in 7\,m data, and just above the trigger, where a raised rate of
+noise peaks would put them. Scaling the 7\,m expectation by the factor measured above the trigger, as in
+\S\ref{sec:chance}, leaves a smallest probability of \VcAtMinPThree{} among the \XbcGridNWord{} ways of counting,
+before any allowance for their number.
+
+Every probability we quote for the surplus therefore holds only on a noise model that we have not fully validated
+near the phase centre. With the 7\,m expectation scaled by the phase-centre ratio measured below the trigger
+(\S\ref{sec:chance}), the every-cell count gives $P=\VcPcCellP$, and the smallest
+probability of the \XbcGridNWord{} ways of counting, \VcPcMinPThree, becomes \VcPcBonf{} once all \XbcGridNWord{} are
+allowed for (\S\ref{sec:chance}). On that model the surplus is not significant. Values this close to the trigger
+also depend on where the controls are placed. For a star at the phase centre the control positions could equally have been placed on
+the mirror image of the annulus; doing so changes the noise estimate slightly and moves values near the trigger by a
+few tenths, enough to carry individual cells across it in either direction.
+
+The weaker cells, picked out after the surplus was seen, also cluster in particular star windows in a way that no
+change of the overall rate would produce. Broader noise at some of these stars is a possible local cause that we
+have not established (\S\ref{sec:chance}).
+
+The controls themselves add a second, smaller
+caveat: in 7\,m windows the control annulus spans only about \QaNeffSevMed{} synthesised beams
+(\QaNeffSevLo--\QaNeffSevHi), against about \QaNeffTwlMed{} in 12\,m windows, so the \NCtrl{} control positions of a
+7\,m window sample each independent beam many times over, and the background they describe is less well measured
+than their number suggests (assumption~\ref{cav:controls}).
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_7m_r38.pdf}
+\caption{\textbf{The 7\,m effect.} \emph{(a)}~The ratio of peaks at the stars to peaks at their control positions,
+per position, above each value of $T$, for 7\,m and 12\,m data separately; the band
+$\CeNearBandLo\le T<\CeNearBandHi$, which holds \ZaNrAllNStar{} peaks at the stars in \ZaNrAllNWin{} windows and
+\ZaNrAllNCtl{} at \ZaNrAllNPos{} control positions, is shaded. \emph{(b)}~The ratio in that band by continuum
+signal-to-noise ratio at the star, by offset from the phase centre and by field type, for each array, with
+block-resampled 95 per cent intervals. All \VcSevNWinAll{} windows of this comparison read a star within one
+synthesised beam of a single-pointing phase centre, so the panel cannot split them by offset; the excess follows the
+array, and the evidence that it follows the phase centre comes from positions near it that are not stars
+(\S\ref{sec:limitsconc}). Its trend with continuum is weak and not monotonic.}
+\label{fig:sevenm}
+\end{figure}
+
+\subsection{What a dedicated programme could do}\label{sec:programme}
+
+A programme designed for this search would reach much further than the archive. Observing the
+\QgFcNSys{} planet hosts within \QgFcDmaxPc\,pc that ALMA reaches well, \QgFcEpochs{} times each, for \QgFcHours\,h
+on source in all (about \QgFcMinPerEpoch\,min per visit), would give single-epoch upper limits with a median of
+$\QgFcNowMedSix$\,W in Band~6 with today's \ChanFineKHz\,kHz channels. With the \QgFcWsuChanKHz\,kHz channels of the
+Wideband Sensitivity Upgrade \citep{Carpenter2023} the median falls to $\QgFcWsuMedSix$\,W, below the EIRP of the
+Arecibo radar for \QgFcWsuNAreSix{} of the systems and \VcFcGain{} times deeper than this survey's median
+upper limit. We split that gain by changing one input at a time for every system and taking the ratio of the
+medians before and after, so the factors multiply to the total. Most of the gain comes from distance and channel
+width. The forecast stars lie at a median distance of \VcFcDfMed\,pc, against \VcFcDsMed\,pc (the root of the
+median squared distance) for the systems of this survey, which gives a factor \VcFcDist. The \QgFcWsuChanKHz\,kHz channels give a factor
+\VcFcChanWsu{} over today's \ChanFineKHz\,kHz channels. Those channels against the survey's best windows, and the
+integration per visit, change little (factors \VcFcChanNow{} and \VcFcInt). The rest, a factor \VcFcRest, comes
+from lower noise and from the absence of beam, decorrelation and extraction losses. At matched
+distance, the programme would go about \VcFcMatched{} times deeper than this survey.
+We scaled the noise from this survey's own 12\,m data, so it includes the weather ALMA actually had; the estimate
+leaves out phase noise and assumes that the injection calibration carries over to the finer channels.
+
+The same programme would remove the obstacles of \S\ref{sec:limitsconc}. It would:
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item repeat each tuning at separated epochs, to confirm or exclude stationary and slowly drifting carriers more
+securely; confirming a carrier whose frequency changes substantially between epochs needs enough frequency
+coverage and a suitable model of its acceleration or orbit (counting every system observed, \PaNSysThree{} of the \NSysClassA{} already have three or more separated
+sessions at a common frequency);
+\item choose its targets, favouring the M~dwarfs that host most nearby habitable-zone planets over the dusty discs
+this archive favours, which are the worst case for line confusion;
+\item use fine channels in every window and tune away from bright molecular lines, recovering most of the
+\MkMaskAGHz\,GHz the mask costs here;
+\item observe a check source in every block, to measure decorrelation rather than estimate it, and keep the
+cross-hand products, so that polarisation can separate a carrier from a line.
+\end{itemize}
+
+It would also place its targets a little away from the phase centre, or read control positions there, so that the
+additive errors that collect at the phase centre cannot mimic a weak excess at the star.
+
+No crossing in this survey justifies a claim, or a follow-up aimed at it alone. A repeat with the 12\,m array
+toward any one crossing would test whether that crossing recurs, and whether emission there is compact or extended,
+toward that star only; it could not test the 7\,m background, because the array and the correlator change together,
+and a non-detection could mean variability, or emission resolved out, as easily as an instrumental origin. For
+that reason we prefer the programme described above.

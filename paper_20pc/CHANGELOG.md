@@ -6,6 +6,13 @@ Bump the **minor** number (1.00 → 1.01) for content edits/additions within
 the same broad draft stage; bump the **major** number (1.x → 2.00) once
 Paper II's actual results/discussion/conclusions sections are added.
 
+## v4.42 (2026-12-12) — revision after the referee reports on v4.41
+- New text written from scratch on the v4.41 outline for human readers; 18 pages (v4.41: 23); no appendix; abstract 1,434 characters.
+- Limit-setting execution blocks re-reduced with one uniform chain, with self-calibration coherence checks and visibility-level injections for the key targets; regeneration from archive identifiers in a clean environment agrees.
+- Results: 57 systems in the occurrence model; 95 % upper limit on the occurrence probability 11 % at 1e15 W; median upper limit 1.6e15 W (24 systems at or below 1e15 W); surplus of T≥5 groups given for the pre-inspection mask (35 vs 25.5 expected, P 0.048) and the full mask (32 vs 22.1, P 0.032); the eight readings combined by minimum-P give P 0.0017; candidate table in the main text (59 groups, strongest 61 Vir, T 5.95); no candidate reaches the T≥6 trigger.
+- Author details updated (R. Dey, OpenKalki, Kolkata); the computing-facility acknowledgement removed.
+- Data record: candidate table, completeness calibration and processing manifest; reproduce.py recomputes 328 quantities (clean unzip 328/328).
+
 ## v4.41 (2026-12-09) — revision after three referee reports on v4.40
 - Rewritten for human readers: four explicit questions in §1 answered in order in §4–§6; "in brief" paragraph and motivation paragraph on page 1; terms box; captions and table notes shortened (Fig. 1 293 → ~70 words); three dense tables moved to the data record; short Acknowledgements with the ALMA-required project-code statement in small type; no operational logging or provenance statements. 23 pages (v4.40: 29).
 - Coarse-only stars now carry T≥6 upper limits (Proxima 7.8e13, Barnard 2.8e14, Wolf 359 2.9e14, TRAPPIST-1 1.3e16, α Cen A/B 1.5/1.6e13 W); no coarse window read at the star has any group at the trigger (largest T 4.34); coarse UL/trigger 1.13 (>1 everywhere); channel response applied once (c_vis 1.01/1.02 by channel averaging).

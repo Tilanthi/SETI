@@ -1,0 +1,751 @@
+{
+ "generated_by": "t1d_family_r39.py",
+ "round": 3915,
+ "mode": "a",
+ "basis": {
+  "mode": "a",
+  "use": [
+   "as published",
+   "re-extracted"
+  ],
+  "windows": {
+   "as published": 1268,
+   "re-extracted": 395
+  }
+ },
+ "macros": {
+  "QaDLrgObs": {
+   "value": "32",
+   "meaning": "D-SIGN largest | whole beam | with SO: found"
+  },
+  "QaDLrgExp": {
+   "value": "22.1",
+   "meaning": "D-SIGN largest | whole beam | with SO: expected"
+  },
+  "QaDLrgP": {
+   "value": "0.032",
+   "meaning": "D-SIGN largest | whole beam | with SO: P"
+  },
+  "QaDLrgNoSOObs": {
+   "value": "35",
+   "meaning": "D-SIGN largest | whole beam | without SO: found"
+  },
+  "QaDLrgNoSOExp": {
+   "value": "22.9",
+   "meaning": "D-SIGN largest | whole beam | without SO: expected"
+  },
+  "QaDLrgNoSOP": {
+   "value": "0.013",
+   "meaning": "D-SIGN largest | whole beam | without SO: P"
+  },
+  "QaDNarObs": {
+   "value": "23",
+   "meaning": "D-SIGN largest | nearest field | with SO: found"
+  },
+  "QaDNarExp": {
+   "value": "21.4",
+   "meaning": "D-SIGN largest | nearest field | with SO: expected"
+  },
+  "QaDNarP": {
+   "value": "0.40",
+   "meaning": "D-SIGN largest | nearest field | with SO: P"
+  },
+  "QaDNarNoSOObs": {
+   "value": "26",
+   "meaning": "D-SIGN largest | nearest field | without SO: found"
+  },
+  "QaDNarNoSOExp": {
+   "value": "22.1",
+   "meaning": "D-SIGN largest | nearest field | without SO: expected"
+  },
+  "QaDNarNoSOP": {
+   "value": "0.24",
+   "meaning": "D-SIGN largest | nearest field | without SO: P"
+  },
+  "QaDWinObs": {
+   "value": "36",
+   "meaning": "D-SIGN any cell | whole beam | with SO: found"
+  },
+  "QaDWinExp": {
+   "value": "22.4",
+   "meaning": "D-SIGN any cell | whole beam | with SO: expected"
+  },
+  "QaDWinP": {
+   "value": "0.006",
+   "meaning": "D-SIGN any cell | whole beam | with SO: P"
+  },
+  "QaDCellObs": {
+   "value": "40",
+   "meaning": "D-SIGN every cell | whole beam | with SO: found"
+  },
+  "QaDCellExp": {
+   "value": "23.1",
+   "meaning": "D-SIGN every cell | whole beam | with SO: expected"
+  },
+  "QaDCellP": {
+   "value": "0.0013",
+   "meaning": "D-SIGN every cell | whole beam | with SO: P"
+  },
+  "QaDWinNoSOObs": {
+   "value": "38",
+   "meaning": "D-SIGN any cell | whole beam | without SO: found"
+  },
+  "QaDWinNoSOExp": {
+   "value": "23.0",
+   "meaning": "D-SIGN any cell | whole beam | without SO: expected"
+  },
+  "QaDWinNoSOP": {
+   "value": "0.0033",
+   "meaning": "D-SIGN any cell | whole beam | without SO: P"
+  },
+  "QaDCellNoSOObs": {
+   "value": "43",
+   "meaning": "D-SIGN every cell | whole beam | without SO: found"
+  },
+  "QaDCellNoSOExp": {
+   "value": "24.3",
+   "meaning": "D-SIGN every cell | whole beam | without SO: expected"
+  },
+  "QaDCellNoSOP": {
+   "value": "0.00055",
+   "meaning": "D-SIGN every cell | whole beam | without SO: P"
+  },
+  "QaDFamMinP": {
+   "value": "0.0006",
+   "meaning": "D-SIGN family of eight: smallest nominal P (every cell | whole beam | without SO)"
+  },
+  "QaDFamBonf": {
+   "value": "0.0044",
+   "meaning": "D-SIGN family of eight: Bonferroni bound (8 x smallest)"
+  },
+  "QaDNWin": {
+   "value": "405",
+   "meaning": "D-SIGN: census (Class A) windows in the comparison"
+  },
+  "QaDNWinAll": {
+   "value": "405",
+   "meaning": "census (Class A) windows before the basis"
+  },
+  "QaDSevLrgObs": {
+   "value": "18",
+   "meaning": "D-SIGN 7m largest: found"
+  },
+  "QaDSevLrgExp": {
+   "value": "13.2",
+   "meaning": "D-SIGN 7m largest: expected"
+  },
+  "QaDSevLrgP": {
+   "value": "0.13",
+   "meaning": "D-SIGN 7m largest: P"
+  },
+  "QaDSevCellObs": {
+   "value": "24",
+   "meaning": "D-SIGN 7m cell: found"
+  },
+  "QaDSevCellExp": {
+   "value": "13.7",
+   "meaning": "D-SIGN 7m cell: expected"
+  },
+  "QaDSevCellP": {
+   "value": "0.0089",
+   "meaning": "D-SIGN 7m cell: P"
+  },
+  "QaDNearSev": {
+   "value": "1.157",
+   "meaning": "D-SIGN 4<=T<5 star/control ratio, 7m"
+  },
+  "QaDTwlLrgObs": {
+   "value": "14",
+   "meaning": "D-SIGN 12m largest: found"
+  },
+  "QaDTwlLrgExp": {
+   "value": "8.9",
+   "meaning": "D-SIGN 12m largest: expected"
+  },
+  "QaDTwlLrgP": {
+   "value": "0.075",
+   "meaning": "D-SIGN 12m largest: P"
+  },
+  "QaDTwlCellObs": {
+   "value": "16",
+   "meaning": "D-SIGN 12m cell: found"
+  },
+  "QaDTwlCellExp": {
+   "value": "9.4",
+   "meaning": "D-SIGN 12m cell: expected"
+  },
+  "QaDTwlCellP": {
+   "value": "0.035",
+   "meaning": "D-SIGN 12m cell: P"
+  },
+  "QaDNearTwl": {
+   "value": "1.037",
+   "meaning": "D-SIGN 4<=T<5 star/control ratio, 12m"
+  },
+  "QaDNearAll": {
+   "value": "1.115",
+   "meaning": "D-SIGN 4<=T<5 star/control ratio, all kept windows"
+  },
+  "QaDNearAllLo": {
+   "value": "1.05",
+   "meaning": "... block-resampled 95 per cent low"
+  },
+  "QaDNearAllHi": {
+   "value": "1.18",
+   "meaning": "... high"
+  },
+  "QaDNearSevLo": {
+   "value": "1.08",
+   "meaning": "7 m: 95 per cent low"
+  },
+  "QaDNearSevHi": {
+   "value": "1.24",
+   "meaning": "7 m: 95 per cent high"
+  },
+  "QaDSrLrgExp": {
+   "value": "24.5",
+   "meaning": "D-SIGN stellar rate per array, largest: expected"
+  },
+  "QaDSrLrgP": {
+   "value": "0.09",
+   "meaning": "D-SIGN stellar rate per array, largest: P"
+  },
+  "QaDSrCellExp": {
+   "value": "25.6",
+   "meaning": "D-SIGN stellar rate per array, cell: expected"
+  },
+  "QaDSrCellP": {
+   "value": "0.0066",
+   "meaning": "D-SIGN stellar rate per array, cell: P"
+  },
+  "QaDSrPcCellExp": {
+   "value": "26.6",
+   "meaning": "every cell with the phase-centre 7 m factor: expected"
+  },
+  "QaDSrPcCellP": {
+   "value": "0.012",
+   "meaning": "every cell with the phase-centre 7 m factor: P"
+  },
+  "QaDSrPcLrgP": {
+   "value": "0.13",
+   "meaning": "largest cell with the phase-centre 7 m factor: P"
+  },
+  "QaDNDistinct": {
+   "value": "8",
+   "meaning": "distinct readings among the family of eight (ruling S2)"
+  },
+  "QaLcLrgObs": {
+   "value": "32",
+   "meaning": "consistency row (outside the family), adopted, line windows conditioned: found"
+  },
+  "QaLcLrgExp": {
+   "value": "20.2",
+   "meaning": "... expected"
+  },
+  "QaLcLrgExpLo": {
+   "value": "18.6",
+   "meaning": "... 90 per cent low"
+  },
+  "QaLcLrgExpHi": {
+   "value": "21.9",
+   "meaning": "... 90 per cent high"
+  },
+  "QaLcLrgP": {
+   "value": "0.011",
+   "meaning": "... P"
+  },
+  "QaLcNBeat": {
+   "value": "26",
+   "meaning": "line windows in which a noise maximum could beat the line"
+  },
+  "QaLcNLine": {
+   "value": "37",
+   "meaning": "line windows conditioned"
+  },
+  "QaLcCellObs": {
+   "value": "40",
+   "meaning": "consistency row, every cell: found"
+  },
+  "QaLcCellExp": {
+   "value": "23.2",
+   "meaning": "... expected"
+  },
+  "QaLcCellP": {
+   "value": "0.0013",
+   "meaning": "... P"
+  },
+  "QaDWuNWinExc": {
+   "value": "7",
+   "meaning": "D-SIGN widened repeat test: windows reaching the trigger"
+  },
+  "QaDWuNWin": {
+   "value": "79",
+   "meaning": "D-SIGN widened repeat test: windows read"
+  },
+  "QaDWuExp": {
+   "value": "7.5",
+   "meaning": "D-SIGN widened repeat test: expected from the control rates"
+  },
+  "QaDWuP": {
+   "value": "0.63",
+   "meaning": "D-SIGN widened repeat test: P"
+  }
+ },
+ "full": {
+  "largest | whole beam | with SO": {
+   "obs": 28,
+   "exp": 22.1081905847147,
+   "p": 0.1341660543936189
+  },
+  "largest | whole beam | without SO": {
+   "obs": 31,
+   "exp": 22.86684236487839,
+   "p": 0.06597523104467658
+  },
+  "largest | nearest field | with SO": {
+   "obs": 31,
+   "exp": 21.409300891349172,
+   "p": 0.03420836208094408
+  },
+  "largest | nearest field | without SO": {
+   "obs": 34,
+   "exp": 22.11771588980448,
+   "p": 0.013594096895276676
+  },
+  "any cell | whole beam | with SO": {
+   "obs": 30,
+   "exp": 22.362192442232182,
+   "p": 0.07633136216422035
+  },
+  "every cell | whole beam | with SO": {
+   "obs": 34,
+   "exp": 23.12419801478463,
+   "p": 0.023233709064269997
+  },
+  "any cell | whole beam | without SO": {
+   "obs": 32,
+   "exp": 22.99384329363713,
+   "p": 0.0482756975480612
+  },
+  "every cell | whole beam | without SO": {
+   "obs": 37,
+   "exp": 24.263852581224544,
+   "p": 0.011666313289520187
+  }
+ },
+ "family": {
+  "largest | whole beam | with SO": {
+   "obs": 32,
+   "exp": 22.1081905847147,
+   "p": 0.03176984489080626
+  },
+  "largest | whole beam | without SO": {
+   "obs": 35,
+   "exp": 22.86684236487839,
+   "p": 0.013009329890962575
+  },
+  "largest | nearest field | with SO": {
+   "obs": 23,
+   "exp": 21.409300891349172,
+   "p": 0.3972960659843614
+  },
+  "largest | nearest field | without SO": {
+   "obs": 26,
+   "exp": 22.11771588980448,
+   "p": 0.2378299026123116
+  },
+  "any cell | whole beam | with SO": {
+   "obs": 36,
+   "exp": 22.362192442232182,
+   "p": 0.005993340496116768
+  },
+  "every cell | whole beam | with SO": {
+   "obs": 40,
+   "exp": 23.12419801478463,
+   "p": 0.0012534914473707078
+  },
+  "any cell | whole beam | without SO": {
+   "obs": 38,
+   "exp": 22.99384329363713,
+   "p": 0.003291741355683302
+  },
+  "every cell | whole beam | without SO": {
+   "obs": 43,
+   "exp": 24.263852581224544,
+   "p": 0.0005511884612514058
+  }
+ },
+ "family_min": {
+  "reading": "every cell | whole beam | without SO",
+  "p": 0.0005511884612514058,
+  "bonferroni": 0.004409507690011246
+ },
+ "n_windows": {
+  "class_a_kept": 405,
+  "class_a_all": 405,
+  "ac_kept": 399,
+  "reext": 119
+ },
+ "arrays": {
+  "7m": {
+   "largest": {
+    "obs": 18,
+    "exp": 13.195726490218862,
+    "p": 0.12580134699795137,
+    "se": 0.0002693736279458508
+   },
+   "cell": {
+    "obs": 24,
+    "exp": 13.719722025933148,
+    "p": 0.00888097531433722,
+    "se": 3.10009188534281e-05
+   },
+   "sec": {
+    "obs": 6,
+    "exp": 0.5239955357142857,
+    "p": 0.0001151253422216591,
+    "se": 5.895081402287624e-07
+   }
+  },
+  "12m": {
+   "largest": {
+    "obs": 14,
+    "exp": 8.912464094495819,
+    "p": 0.07530241686018684,
+    "se": 0.0001884474394609602
+   },
+   "cell": {
+    "obs": 16,
+    "exp": 9.40181068540491,
+    "p": 0.03522399273503495,
+    "se": 0.00010471310510984585
+   },
+   "sec": {
+    "obs": 2,
+    "exp": 0.4893465909090909,
+    "p": 0.09569240292815916,
+    "se": 0.00013914565050383355
+   }
+  }
+ },
+ "near": {
+  "all": {
+   "ratio": 1.1152446421350586,
+   "lo95": 1.0479358297300878,
+   "hi95": 1.1828682305547686,
+   "n_win": 280,
+   "n_star": 1379,
+   "n_ctrl": 9892
+  },
+  "7m": {
+   "ratio": 1.157014555589966,
+   "lo95": 1.0775032333860495,
+   "hi95": 1.2368993052810329,
+   "n_win": 167,
+   "n_star": 934,
+   "n_ctrl": 6458
+  },
+  "12m": {
+   "ratio": 1.0366919044845662,
+   "lo95": 0.9136628838166152,
+   "hi95": 1.1586464155302256,
+   "n_win": 113,
+   "n_star": 445,
+   "n_ctrl": 3434
+  }
+ },
+ "stellar_rate": {
+  "per_array": {
+   "largest": {
+    "obs": 32,
+    "exp": 24.50712699654051,
+    "p": 0.09003603928035553
+   },
+   "cell": {
+    "obs": 40,
+    "exp": 25.628312093293523,
+    "p": 0.006622009243472033
+   }
+  },
+  "census_wide": {
+   "largest": {
+    "obs": 32,
+    "exp": 24.6560410969038,
+    "p": 0.09484060386650527
+   },
+   "cell": {
+    "obs": 40,
+    "exp": 25.789137939658698,
+    "p": 0.007207608181527368
+   }
+  },
+  "pc_measured": {
+   "largest": {
+    "obs": 32,
+    "exp": 25.470222958742394,
+    "p": 0.12635286381964347
+   },
+   "cell": {
+    "obs": 40,
+    "exp": 26.632593952310923,
+    "p": 0.011643828372690217
+   }
+  }
+ },
+ "conditioned": {
+  "largest": {
+   "obs": 32,
+   "exp": 20.22947820745376,
+   "exp_lo90": 18.593124163130774,
+   "exp_hi90": 21.941458813403447,
+   "p": 0.011299496694161498,
+   "n_line": 37,
+   "n_beatable": 26,
+   "lines": [
+    {
+     "eb": "A002_Xcda49e_Xdebb",
+     "star": "lp 876-10 Gaia DR3 6623351805412369024",
+     "t_line": 5.04,
+     "n_beat": 33
+    },
+    {
+     "eb": "A002_Xdb4b9a_X108f",
+     "star": "HD 285968",
+     "t_line": 5.821872,
+     "n_beat": 23
+    },
+    {
+     "eb": "A002_Xdb7ab7_X5b4e",
+     "star": "HD 285968",
+     "t_line": 5.871156,
+     "n_beat": 14
+    },
+    {
+     "eb": "A002_Xa42f75_X319",
+     "star": "AU Mic",
+     "t_line": 5.46,
+     "n_beat": 1
+    },
+    {
+     "eb": "A002_Xc6fa08_X1053",
+     "star": "HR 1010 Gaia DR3 4722135642226902656",
+     "t_line": 5.034593,
+     "n_beat": 17
+    },
+    {
+     "eb": "A002_Xc66ce1_X1345",
+     "star": "HR 1010 Gaia DR3 4722135642226902656",
+     "t_line": 5.071260929107666,
+     "n_beat": 26
+    },
+    {
+     "eb": "A002_Xcccc19_X5564",
+     "star": "TRAPPIST-1",
+     "t_line": 5.0343,
+     "n_beat": 39
+    },
+    {
+     "eb": "A002_Xb54d65_X727",
+     "star": "HD 10647",
+     "t_line": 5.1918,
+     "n_beat": 23
+    },
+    {
+     "eb": "A002_Xf5d76d_Xeb8",
+     "star": "bet Pic",
+     "t_line": 30.765358,
+     "n_beat": 0
+    },
+    {
+     "eb": "A002_Xf5d76d_Xe19",
+     "star": "bet Pic",
+     "t_line": 27.80085,
+     "n_beat": 0
+    },
+    {
+     "eb": "A002_Xf5d76d_Xcc5",
+     "star": "bet Pic",
+     "t_line": 17.346167,
+     "n_beat": 0
+    },
+    {
+     "eb": "A002_Xf5d76d_X32f1",
+     "star": "bet Pic",
+     "t_line": 14.617521,
+     "n_beat": 0
+    },
+    {
+     "eb": "A002_Xf4df6f_Xc7",
+     "star": "bet Pic",
+     "t_line": 17.725908,
+     "n_beat": 0
+    },
+    {
+     "eb": "A002_X7116f1_X1785",
+     "star": "bet Pic",
+     "t_line": 9.42,
+     "n_beat": 6
+    },
+    {
+     "eb": "A002_X6f1341_X1484",
+     "star": "bet Pic",
+     "t_line": 9.87,
+     "n_beat": 0
+    },
+    {
+     "eb": "A002_X75bfbf_Xace",
+     "star": "bet Pic",
+     "t_line": 35.38,
+     "n_beat": 0
+    },
+    {
+     "eb": "A002_Xa7a216_X23e4",
+     "star": "bet Pic",
+     "t_line": 7.02,
+     "n_beat": 0
+    },
+    {
+     "eb": "A002_Xd9668b_Xa9df",
+     "star": "bet Pic",
+     "t_line": 8.390769,
+     "n_beat": 0
+    },
+    {
+     "eb": "A002_Xd9668b_X3a90",
+     "star": "bet Pic",
+     "t_line": 11.592841,
+     "n_beat": 0
+    },
+    {
+     "eb": "A002_Xcf525f_X5aa4",
+     "star": "CD-57 1054",
+     "t_line": 5.692411,
+     "n_beat": 2
+    },
+    {
+     "eb": "A002_X107376c_X4442",
+     "star": "HD172555",
+     "t_line": 5.652,
+     "n_beat": 3
+    },
+    {
+     "eb": "A002_Xff45a6_X10ca8",
+     "star": "HD161868",
+     "t_line": 5.272743,
+     "n_beat": 16
+    },
+    {
+     "eb": "A002_Xb77b17_X3940",
+     "star": "TWA 7",
+     "t_line": 5.01,
+     "n_beat": 108
+    },
+    {
+     "eb": "A002_Xff0235_X8392",
+     "star": "ALMA J153702653-33192492",
+     "t_line": 9.07,
+     "n_beat": 9
+    },
+    {
+     "eb": "A002_Xf8f6a9_X10359",
+     "star": "ALMA J153702653-33192492",
+     "t_line": 5.09,
+     "n_beat": 113
+    },
+    {
+     "eb": "A002_X1009c59_X1ba4d",
+     "star": "ALMA J153702653-33192492",
+     "t_line": 6.38,
+     "n_beat": 57
+    },
+    {
+     "eb": "A002_X1020da2_X78cd",
+     "star": "ALMA J153702653-33192492",
+     "t_line": 9.39,
+     "n_beat": 15
+    },
+    {
+     "eb": "A002_X1020da2_X78cd",
+     "star": "ALMA J153702653-33192492",
+     "t_line": 5.18,
+     "n_beat": 20
+    },
+    {
+     "eb": "A002_Xc26103_X155a",
+     "star": "HD 48370",
+     "t_line": 26.858444,
+     "n_beat": 0
+    },
+    {
+     "eb": "A002_Xff0235_X4a6d",
+     "star": "CP-72 2713",
+     "t_line": 5.698585,
+     "n_beat": 2
+    },
+    {
+     "eb": "A002_Xd3607d_X6487",
+     "star": "TWA 3A 696000",
+     "t_line": 5.55,
+     "n_beat": 12
+    },
+    {
+     "eb": "A002_Xd40be0_X749c",
+     "star": "TWA 3A 696000",
+     "t_line": 6.33,
+     "n_beat": 1
+    },
+    {
+     "eb": "A002_Xd3607d_X6487",
+     "star": "TWA 3A [576064]",
+     "t_line": 5.0502,
+     "n_beat": 66
+    },
+    {
+     "eb": "A002_Xcd8029_Xb6b0",
+     "star": "HD 139084",
+     "t_line": 6.67,
+     "n_beat": 24
+    },
+    {
+     "eb": "A002_Xe3da01_X4265",
+     "star": "HD110411",
+     "t_line": 5.15,
+     "n_beat": 11
+    },
+    {
+     "eb": "A002_Xa95c04_X14cd",
+     "star": "HIP10679",
+     "t_line": 5.23,
+     "n_beat": 108
+    },
+    {
+     "eb": "A002_Xd98580_X3bf6",
+     "star": "HD 285968",
+     "t_line": 5.986218,
+     "n_beat": 32
+    }
+   ]
+  },
+  "cell": {
+   "obs": 40,
+   "exp": 23.20340890002782,
+   "p": 0.0012613972998194289
+  }
+ },
+ "widened": {
+  "full": {
+   "n_win": 96,
+   "n_exc": 11,
+   "exp": 8.578124970000001,
+   "p": 0.23549576599261618,
+   "n_nocfs": 0
+  },
+  "dsign": {
+   "n_win": 79,
+   "n_exc": 7,
+   "exp": 7.498046870000001,
+   "p": 0.6344691591899422,
+   "n_nocfs": 0
+  }
+ }
+}

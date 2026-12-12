@@ -1,0 +1,40 @@
+# r42 SLOT S2 (WP-B2, the surplus of weak candidates) -- branch w42-s2 (astra-climate /data/paper_build/r42/work/chain)
+#
+# FILES ON THE BRANCH
+#   premask_r42.py      NEW module: the pre-inspection mask of FREEZE_r42 section 2 (F0-D1): the 15-line dictionary of
+#                       2026-08-30, hyperfine groups whole, from maskcat_v412.MASK; asserts the freeze's < 1 MHz match and
+#                       that it is nested in the full mask (15 of 111 entries; 9 of the 15 lines lie in searched bands)
+#   chance_v414.py      + `--mask pre` (the M1 list on BOTH sides, no atmospheric screen); writes *_maskpre.json only,
+#                       nothing else changes (production run bit-identical; checked: t1d_family_r39 rebuilds the record)
+#   s2_r42.py           NEW generator, round 4240, prefix \Sr: numbers/survey_numbers_round4240.tex, s2_r42.json,
+#                       s2_family_r42.csv, s2_pcgrid_r42.csv, tab_chance_full_r42.tex (every reading), tab_chance_r42.tex
+#                       (the essential readings; secondary-peak row WITHOUT P).  Checks S0-S9, drives 1-10.
+#   s2_rerun_r42.sh     the ONE COMMAND for the rerun on P1/P2 products (chance pre runs + s2_r42.py + fig_n4_r38.py)
+#   fig_n4_r38.py       the forest figure now draws tab_chance_full_r42.tex; N4b/N4c/N4d against s2_r42.json
+#                       (main row = standard rule with the pre-inspection mask; dagger rows = the new family of eight)
+#   t1_lv_r39.py        step 8: the levels table prints the secondary-peak counts WITHOUT P (numbers unchanged)
+#   tab_chance_r38.py   step 8: its secondary-peak rows print '--' for P (table superseded by tab_chance_r42.tex;
+#                       keep or retire -- the forest no longer reads it)
+#
+# make_v437.sh -- insert ONE block right after `python3 t1_nz_r39.py` (line ~1066) and before the first
+# `python3 fig_n4_r38.py` (line ~1083):
+# r42 SLOT S2 BEGIN  (r42-S2, WP-B2: pre-inspection mask readings, min-P family, star-free factor below/above, 12 m at
+#   5.25/5.5, additional observations, clustering; every P exploratory.  MUST FOLLOW chance_v414.py (production and
+#   --field narrow runs), maskpost_r31.py, chancegrid_r34.py, quality_r19.py, anycell_r36.py, t1d_family_r39.py,
+#   t1_lv_r39.py, t1_nz_r39.py; MUST PRECEDE fig_n4_r38.py (both runs) and zdeposit.py)
+python3 chance_v414.py --mask pre               > /dev/null   # -> chance_resample_r30_maskpre.json, chance_v414_maskpre.json, chance_perwin_v422_maskpre.json
+python3 chance_v414.py --field narrow --mask pre > /dev/null  # -> chance_resample_r30_fieldnarrow_maskpre.json, chance_v414_fieldnarrow_maskpre.json
+python3 s2_r42.py                               > /dev/null   # -> survey_numbers_round4240.tex, s2_r42.json, s2_family_r42.csv, s2_pcgrid_r42.csv, tab_chance_full_r42.tex, tab_chance_r42.tex (~45 min, one core)
+# r42 SLOT S2 END
+#
+# main tex: \input{numbers/survey_numbers_round4240}   (and \input{tab_chance_r42} where the chance table goes, if kept)
+# gate drives: for N in 1 2 3 4 5 6 7 8 9 10: `python3 s2_r42.py --drive N` must print FAILED and exit 1
+#   (drives run 20,000 simulations, ~7 min each; they write nothing).
+# deposit (zdeposit.py): statistics/ s2_r42.json (minus 'macros'), s2_family_r42.csv, s2_pcgrid_r42.csv;
+#   code/ premask_r42.py; the freeze already lists the seeds 4242/4243/4244/4246.
+# retire: r3_c1_r40.py (\VcPc*, \VcAt*) and the SO / no-SO family in t1d_family_r39 / k2_r41 (\KbSf*) are superseded
+#   by \Sr* for the paper's chance comparison (the writer should cite \Sr* only).
+#
+# RERUN on P1's final products (after the integrator has merged w42-p1 and make has regenerated the chance and T1
+# products):   bash s2_rerun_r42.sh        (in the chain directory; logs s2logs/rerun_*.log)
+# With the freeze's further star-free fields (if P2 runs step 7):  S2_EXTRA_FIELDS=<json> bash s2_rerun_r42.sh

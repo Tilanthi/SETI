@@ -1,0 +1,68 @@
+{
+ "eb": "A002_X7d80c7_X15c6",
+ "system": "AU Mic",
+ "version": "p2_selfcal r42 v1",
+ "attempts": [
+  {
+   "kind": "cont",
+   "source": "star",
+   "beam_arcsec": [
+    1.2690889835357666,
+    0.7325775623321533
+   ],
+   "peak_before_Jy": 0.0007677845424041152,
+   "rms_before_Jy": 3.904382994298885e-05,
+   "snr_before": 19.664683088857352,
+   "peak_pix": [
+    192,
+    192
+   ],
+   "offset_from_pred_arcsec": 0.12403715417582366,
+   "fit_major_arcsec": 8.271182290569293,
+   "compact": false,
+   "status": "not compact (fit 8.271182290569293 arcsec vs 1.5 x beam 1.904)"
+  },
+  {
+   "kind": "cont",
+   "source": "background",
+   "status": "no peak with S/N >= 10 in the image (rms 3.91e-05 Jy)",
+   "fov_radius_arcsec": 26.339824990444107
+  },
+  {
+   "kind": "chk",
+   "source": "check",
+   "status": "no check-source data in this block"
+  }
+ ],
+ "line_flags": {
+  "cont": 30
+ },
+ "cont_ms": "/dev/shm/p2/eb/A002_X7d80c7_X15c6/sc/cont_all.ms",
+ "chk_ms": null,
+ "geom": {
+  "nfield": 1,
+  "fmean_GHz": 222.15503503117648,
+  "bmax_m": 405.79623578160755,
+  "beam_est_arcsec": 0.6859329424594819,
+  "dish_m": 12.0,
+  "pb_fwhm_arcsec": 26.21119806958212,
+  "spw_GHz": [
+   230.56459558740622,
+   228.51928864264684,
+   213.51802242958823,
+   216.0182334650646
+  ]
+ },
+ "star_offset_from_nearest_field_arcsec": 0.12404023873624029,
+ "app_minus_bary_arcsec": 0.08978656333842161,
+ "imaging": {
+  "cell_arcsec": 0.13718658849189638,
+  "imsize": 384,
+  "mosaic": false,
+  "fov_radius_arcsec": 26.339824990444107
+ },
+ "background_candidates": [],
+ "verified": false,
+ "reason": "star: not compact (fit 8.271182290569293 arcsec vs 1.5 x beam 1.904); background: no peak with S/N >= 10 in the image (rms 3.91e-05 Jy); check: no check-source data in this block",
+ "seconds": 35
+}

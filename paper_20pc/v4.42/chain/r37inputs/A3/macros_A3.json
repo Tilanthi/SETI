@@ -1,0 +1,257 @@
+{
+ "\\YcNBlkCat": {
+  "value": "407",
+  "meaning": "catalogue blocks",
+  "source": "qa0_parsed_A3.json"
+ },
+ "\\YcNBlkReport": {
+  "value": "337",
+  "meaning": "blocks whose QA0 report the archive serves",
+  "source": "qa0_parsed_A3.json"
+ },
+ "\\YcNBlkNoReport": {
+  "value": "70",
+  "meaning": "blocks with no QA0 report (HTTP 404)",
+  "source": "qa0_parsed_A3.json"
+ },
+ "\\YcNBlkMeas": {
+  "value": "282",
+  "meaning": "blocks with a recorded phase-calibrator phase rms (both report formats) [v4.36: 279]",
+  "source": "qa0_parsed_A3.json"
+ },
+ "\\YcNBlkOldFmt": {
+  "value": "3",
+  "meaning": "blocks whose value is printed only in the older report format the v4.36 harvest missed",
+  "source": "qa0_parsed_A3.json"
+ },
+ "\\YcNBlkReportNoValue": {
+  "value": "55",
+  "meaning": "reports that print no phase rms",
+  "source": "qa0_parsed_A3.json"
+ },
+ "\\YcHdSigmaDeg": {
+  "value": "85",
+  "meaning": "HD 172555 best block: QA0 antenna-based phase-calibrator rms, deg at 340.9 GHz",
+  "source": "QA0 report uid___A002_X107376c_X4442"
+ },
+ "\\YcHdPathUm": {
+  "value": "208",
+  "meaning": "same, micron of path",
+  "source": "idem"
+ },
+ "\\YcHdNAntHigh": {
+  "value": "33",
+  "meaning": "antennas the QA0 report flags with scaled phase rms > 1 rad (of 45)",
+  "source": "QA0 report text \"33 / 45 antennas\""
+ },
+ "\\YcHdInscanDeg": {
+  "value": "11",
+  "meaning": "HD 172555 block: mean in-scan antenna phase rms implied by the QA0 in-scan warnings (deg)",
+  "source": "QA0 report, QA0_High_inscan_phase_rms lines"
+ },
+ "\\YcLooN": {
+  "value": "279",
+  "meaning": "measured blocks withheld one at a time",
+  "source": "loo_impute_A3.json"
+ },
+ "\\YcLooPathMed": {
+  "value": "0.97",
+  "meaning": "imputed / measured path, median",
+  "source": "idem"
+ },
+ "\\YcLooPathLo": {
+  "value": "0.47",
+  "meaning": "imputed / measured path, 16th percentile",
+  "source": "idem"
+ },
+ "\\YcLooPathHi": {
+  "value": "1.69",
+  "meaning": "imputed / measured path, 84th percentile",
+  "source": "idem"
+ },
+ "\\YcLooUnderPct": {
+  "value": "51",
+  "meaning": "per cent of withheld blocks the rule under-corrects",
+  "source": "idem"
+ },
+ "\\YcLooTwelveN": {
+  "value": "72",
+  "meaning": "12-m blocks in the test",
+  "source": "idem"
+ },
+ "\\YcLooCorrLo": {
+  "value": "0.86",
+  "meaning": "12-m: imputed / measured correction factor, 16th percentile",
+  "source": "idem"
+ },
+ "\\YcLooCorrHi": {
+  "value": "1.04",
+  "meaning": "12-m: imputed / measured correction factor, 84th percentile",
+  "source": "idem"
+ },
+ "\\YcLooCorrFiveLo": {
+  "value": "0.64",
+  "meaning": "12-m: 5th percentile",
+  "source": "idem"
+ },
+ "\\YcLooCorrFiveHi": {
+  "value": "1.18",
+  "meaning": "12-m: 95th percentile",
+  "source": "idem"
+ },
+ "\\YcLooBigMed": {
+  "value": "0.86",
+  "meaning": "blocks whose measured correction exceeds 10 %: imputed/measured correction, median (regression to the median)",
+  "source": "idem"
+ },
+ "\\YcEpsBmax": {
+  "value": "312",
+  "meaning": "eps Eri best block longest baseline, m (its QA0 report)",
+  "source": "epseri_A3.json"
+ },
+ "\\YcEpsNMatch": {
+  "value": "48",
+  "meaning": "measured blocks matched to it",
+  "source": "idem"
+ },
+ "\\YcEpsSigmaDeg": {
+  "value": "12",
+  "meaning": "its imputed phase rms at 230 GHz, deg",
+  "source": "idem"
+ },
+ "\\YcEpsCorrPct": {
+  "value": "2.1",
+  "meaning": "its imputed correction, per cent",
+  "source": "idem"
+ },
+ "\\YcEpsEirp": {
+  "value": "3.8\\times10^{13}",
+  "meaning": "eps Eri limit after the imputed correction, W [v4.36 3.7e13 uncorrected] = new \\EirpNinetySysLoA",
+  "source": "idem"
+ },
+ "\\YcSysMedFiftySeven": {
+  "value": "1.3\\times10^{15}",
+  "meaning": "median over 57 (unchanged from v4.36)",
+  "source": "recompute_A3.json"
+ },
+ "\\YcSysMedFiftyOne": {
+  "value": "1.2\\times10^{15}",
+  "meaning": "median over 51 (unchanged)",
+  "source": "idem"
+ },
+ "\\YcNSysEfifteen": {
+  "value": "25",
+  "meaning": "count reaching 1e15 W (unchanged)",
+  "source": "idem"
+ },
+ "\\YcCkNBlk": {
+  "value": "24",
+  "meaning": "blocks with a check-source fit and a QA0 phase rms",
+  "source": "checksource_A3.json"
+ },
+ "\\YcCkNProj": {
+  "value": "8",
+  "meaning": "projects they come from",
+  "source": "idem"
+ },
+ "\\YcCkNSub": {
+  "value": "23",
+  "meaning": "of them below 600 GHz",
+  "source": "idem"
+ },
+ "\\YcCkRatioMed": {
+  "value": "0.97",
+  "meaning": "measured / predicted coherence, median (below 600 GHz)",
+  "source": "idem"
+ },
+ "\\YcCkRatioLo": {
+  "value": "0.75",
+  "meaning": "lowest",
+  "source": "idem"
+ },
+ "\\YcCkRatioHi": {
+  "value": "1.63",
+  "meaning": "highest",
+  "source": "idem"
+ },
+ "\\YcCkNHiSig": {
+  "value": "5",
+  "meaning": "blocks with QA0 phase rms > 50 deg",
+  "source": "idem"
+ },
+ "\\YcCkHiLo": {
+  "value": "1.18",
+  "meaning": "their ratio, lowest (all > 1: the rule over-corrects)",
+  "source": "idem"
+ },
+ "\\YcCkHiHi": {
+  "value": "1.63",
+  "meaning": "highest",
+  "source": "idem"
+ },
+ "\\YcCkNMidSig": {
+  "value": "4",
+  "meaning": "blocks with QA0 phase rms 20-50 deg",
+  "source": "idem"
+ },
+ "\\YcCkMidLo": {
+  "value": "0.75",
+  "meaning": "their ratio, lowest (all < 1: the rule under-corrects or non-phase losses)",
+  "source": "idem"
+ },
+ "\\YcCkMidHi": {
+  "value": "0.90",
+  "meaning": "highest",
+  "source": "idem"
+ },
+ "\\YcCkBandTenRatio": {
+  "value": "0.20",
+  "meaning": "the one Band 10 block (872 GHz)",
+  "source": "idem"
+ },
+ "\\YcHdCkCoh": {
+  "value": "0.54",
+  "meaning": "HD 172555 block: check-source point-source coherence (peak/gfluxscale)",
+  "source": "table_decor_A3.json"
+ },
+ "\\YcHdPredCoh": {
+  "value": "0.33",
+  "meaning": "HD 172555 block: coherence the QA0 rule predicts",
+  "source": "idem"
+ },
+ "\\YcHdCkEirp": {
+  "value": "3.5\\times10^{15}",
+  "meaning": "HD 172555 limit with the check-source coherence instead, W",
+  "source": "idem"
+ },
+ "\\YcHdEirp": {
+  "value": "5.7\\times10^{15}",
+  "meaning": "HD 172555 adopted limit (QA0 rule), W",
+  "source": "idem"
+ },
+ "\\YcHdEirpBefore": {
+  "value": "1.9\\times10^{15}",
+  "meaning": "HD 172555 limit without correction, W",
+  "source": "idem"
+ },
+ "\\YcKMedLo": {
+  "value": "1.3\\times10^{15}",
+  "meaning": "median over 57 if sigma were 0.5x the QA0 value",
+  "source": "kscan_A3.json"
+ },
+ "\\YcKMedHi": {
+  "value": "1.4\\times10^{15}",
+  "meaning": "median over 57 if sigma were 1.71x",
+  "source": "idem"
+ },
+ "\\YcKNLo": {
+  "value": "23",
+  "meaning": "count at 1e15 W if sigma were 1.71x",
+  "source": "idem"
+ },
+ "\\YcKNHi": {
+  "value": "25",
+  "meaning": "count at 1e15 W if sigma were 0.5x",
+  "source": "idem"
+ }
+}

@@ -1,0 +1,34 @@
+# r42 SLOT P1 (WP-A3 + processing manifest + sample hierarchy) -- branch w42-p1 (astra-climate /data/paper_build/r42/work/chain)
+#
+# FILES ON THE BRANCH
+#   pa_r42.py                 NEW generator, round 4210, prefix \Pa: numbers/survey_numbers_round4210.tex, pa_r42.json.
+#                             Checks A1-A8 (drives 1-8 fire). Reads r42inputs/P1/*, freeze_r42/a3_windows.csv, the
+#                             deposit catalogues (after make), r40inputs/R2/{system_limits,coarse_system_limits}.csv and
+#                             (optional) s1_system_q_r42.csv -> run it AFTER t7_dsign_r39.py, zdeposit and s1_r42.py.
+#   r42inputs/P1/install_p1.sh  run ONCE after merging (idempotent): t7_dsign patch (A3 reads, target_id match),
+#                             R2 re-pointing (r42inputs/P1/handoff/* -> r40inputs/R2/, frozen/*.gz incl.)
+#   r42inputs/P1/reext_windows_r42.csv   star side (r40inputs_R1/reext_windows_r40.csv columns + target_id, a3_row,
+#                             both-mask flags, screen flag, host/product)
+#   r42inputs/P1/p1_windows.csv          S3 format (every group T>=5 at the star): `bash s3_rerun.sh r42inputs/P1/p1_windows.csv`
+#   r42inputs/P1/control_rows_r42.json   control side (corrected_export_v399 rows schema); NOT swapped by the installer
+#                             (see install_p1.sh header) -- integrator decision
+#   r42inputs/P1/handoff/                R2-format hand-off, c_vis 1.026 (ruling R2), every at-star window (record + A3):
+#                             window_limits.csv, system_limits.csv, coarse_{window,system}_limits.csv, coarse_summary.json,
+#                             prevalence*.json/csv, validation*.json/csv, criteria.json, edge_mask.json, decor_range.json,
+#                             window_products.csv, window_sign_response_r42.csv (preview of the table rows after install),
+#                             frozen/window_channels.csv.gz, frozen/injection_records.csv.gz (deposit)
+#   r42inputs/P1/p1_manifest.csv         processing manifest: every A3 EB (status, reason, sizes, route, software,
+#                             read position + phase convention)
+#   r42inputs/P1/validation.json + validation/*.json   validation numbers (macros \PaVal*, \PaOnline*)
+#   r42inputs/P1/p1_secondary_reads.csv  barycentric-frame secondary reads (PROPOSAL only; read by nothing)
+#   r42inputs/P1/star_table.csv          Gaia DR3 astrometry of every A3 star component
+#   r42inputs/P1/code/                   every program run (lane chain copies, segmented extractor, lean legacy, R2 patches)
+#
+# make_v437.sh (after zdeposit.py and s1_r42.py, before the round-42 table generators):
+# r42 SLOT P1 BEGIN
+python3 pa_r42.py > /dev/null   # -> numbers/survey_numbers_round4210.tex, pa_r42.json
+# r42 SLOT P1 END
+# main tex: \input{numbers/survey_numbers_round4210}
+#
+# RERUNS AFTER INSTALL (one command each): s1: python3 s1_r42.py --handoff r40inputs/R2 [--coherence <P2 csv>]
+#   (c_vis already 1.026 -> do NOT add --rescale-cvis); s2: bash s2_rerun_r42.sh; s3: bash s3_rerun.sh r42inputs/P1/p1_windows.csv

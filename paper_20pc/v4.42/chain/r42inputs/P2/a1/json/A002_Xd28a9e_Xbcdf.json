@@ -1,0 +1,134 @@
+{
+ "eb": "A002_Xd28a9e_Xbcdf",
+ "system": "gam Lep",
+ "version": "p2_selfcal r42 v1",
+ "attempts": [
+  {
+   "kind": "cont",
+   "source": "star",
+   "beam_arcsec": [
+    0.4078882038593292,
+    0.31179073452949524
+   ],
+   "peak_before_Jy": 0.0003481344610918313,
+   "rms_before_Jy": 1.1779758031846654e-05,
+   "snr_before": 29.553617328186835,
+   "peak_pix": [
+    656,
+    656
+   ],
+   "offset_from_pred_arcsec": 0.005316833377061933,
+   "fit_major_arcsec": 0.630149363599426,
+   "compact": false,
+   "status": "not compact (fit 0.630149363599426 arcsec vs 1.5 x beam 0.612)"
+  },
+  {
+   "kind": "cont",
+   "source": "star_bary",
+   "beam_arcsec": [
+    0.4078882038593292,
+    0.31179073452949524
+   ],
+   "peak_before_Jy": 0.0003481344610918313,
+   "rms_before_Jy": 1.1779758031846654e-05,
+   "snr_before": 29.553617328186835,
+   "peak_pix": [
+    656,
+    656
+   ],
+   "offset_from_pred_arcsec": 0.11692172165036425,
+   "fit_major_arcsec": 0.630149363599426,
+   "compact": false,
+   "status": "not compact (fit 0.630149363599426 arcsec vs 1.5 x beam 0.612)"
+  },
+  {
+   "kind": "cont",
+   "source": "background",
+   "status": "no peak with S/N >= 10 in the image (rms 1.18e-05 Jy)",
+   "fov_radius_arcsec": 25.06084089889566
+  },
+  {
+   "kind": "chk",
+   "source": "check",
+   "beam_arcsec": [
+    0.4014158844947815,
+    0.3110661804676056
+   ],
+   "peak_before_Jy": 0.034309037029743195,
+   "rms_before_Jy": 0.0003935736433340935,
+   "snr_before": 87.17310625554066,
+   "peak_pix": [
+    128,
+    128
+   ],
+   "offset_from_pred_arcsec": 0.0,
+   "fit_major_arcsec": 0.5986638518156193,
+   "compact": true,
+   "refant": "DA42",
+   "refant_source": "uid___A002_Xd28a9e_Xbcdf.ms.hifa_spwphaseup.s13_3.spw5_7_17_19.solintinf.gpcal.tbl",
+   "n_solutions": 188,
+   "failed_fraction": 0.02127659574468085,
+   "phase_rms_all_deg": 9.351613055260783,
+   "phase_std_all_deg": 7.944721042649427,
+   "antenna_phase_rms_median_deg": 7.151238616477931,
+   "n_ant_solved": 46,
+   "peak_after_Jy": 0.03494051843881607,
+   "rms_after_Jy": 0.00039004342331027146,
+   "peak_after_pix": [
+    128,
+    128
+   ],
+   "C_raw": 0.9819269593787323,
+   "C": 0.9819269593787323,
+   "sigma_C": 0.015717205523438416,
+   "status": "self-calibrated",
+   "check_names": [
+    "J0544-2241"
+   ],
+   "fmean_GHz": 233.00000000005002
+  }
+ ],
+ "line_flags": {
+  "cont": 52,
+  "chk": 52
+ },
+ "cont_ms": "/dev/shm/p2/eb/A002_Xd28a9e_Xbcdf/sc/cont_all.ms",
+ "chk_ms": "/dev/shm/p2/eb/A002_Xd28a9e_Xbcdf/sc/chk_all.ms",
+ "geom": {
+  "nfield": 1,
+  "fmean_GHz": 233.00000000005002,
+  "bmax_m": 1389.4026096337288,
+  "beam_est_arcsec": 0.1910125068513389,
+  "dish_m": 12.0,
+  "pb_fwhm_arcsec": 24.991200108823477,
+  "spw_GHz": [
+   224.0,
+   226.0,
+   240.00000000020006,
+   242.00000000000003
+  ]
+ },
+ "star_offset_from_nearest_field_arcsec": 0.005316485217831864,
+ "app_minus_bary_arcsec": 0.11166458193207877,
+ "imaging": {
+  "cell_arcsec": 0.038202501370267775,
+  "imsize": 1312,
+  "mosaic": false,
+  "fov_radius_arcsec": 25.06084089889566
+ },
+ "background_candidates": [],
+ "geom_check": {
+  "fmean_GHz": 233.00000000005002,
+  "beam_est_arcsec": 0.1910423476503362
+ },
+ "verified": true,
+ "source_used": "check",
+ "C": 0.9819269593787323,
+ "sigma_C": 0.015717205523438416,
+ "nu_cont_GHz": 233.00000000005002,
+ "nu_window_GHz": 225.985938,
+ "C_window": 0.9829895275697956,
+ "antenna_phase_rms_deg": 7.151238616477931,
+ "sigma_C_window": 0.014801169397462682,
+ "seconds": 81
+}

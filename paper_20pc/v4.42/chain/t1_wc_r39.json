@@ -1,0 +1,1394 @@
+{
+ "generated_by": "t1_wc_r39.py",
+ "round": 3910,
+ "seed": 3910,
+ "n_sim": 1000000,
+ "macros": {
+  "QaGfourP": {
+   "value": "5e-05",
+   "meaning": "G4: P(>=6 weaker cells), realised counts, unconditional 405-window expectation"
+  },
+  "QaGfourExp": {
+   "value": "1.0",
+   "meaning": "G4: its mean expectation"
+  },
+  "QaNSim": {
+   "value": "1\\,000\\,000",
+   "meaning": "simulations per row"
+  },
+  "QaObs": {
+   "value": "8",
+   "meaning": "weaker cells at the stars (D-SIGN basis)"
+  },
+  "QaNWinCross": {
+   "value": "59",
+   "meaning": "star windows holding a crossing"
+  },
+  "QaNWinLine": {
+   "value": "27",
+   "meaning": "of them with an attributed (or screened) primary"
+  },
+  "QaExp": {
+   "value": "3.0",
+   "meaning": "C1: weaker cells expected over the 51 crossing windows"
+  },
+  "QaExpLo": {
+   "value": "2.3",
+   "meaning": "C1: 90 per cent interval low"
+  },
+  "QaExpHi": {
+   "value": "3.7",
+   "meaning": "C1: 90 per cent interval high"
+  },
+  "QaExpLine": {
+   "value": "2.1",
+   "meaning": "C1: of which from line-primary windows (point)"
+  },
+  "QaExpUn": {
+   "value": "0.9",
+   "meaning": "C1: of which from unattributed-primary windows (point)"
+  },
+  "QaP": {
+   "value": "0.011",
+   "meaning": "C1: P(>= 6), realised counts"
+  },
+  "QaNTail": {
+   "value": "11413",
+   "meaning": "C1: simulations with >= 6"
+  },
+  "QaXlObs": {
+   "value": "4",
+   "meaning": "C1 without the line-primary windows that hold weaker cells: found"
+  },
+  "QaXlNWin": {
+   "value": "4",
+   "meaning": "line-primary windows (crossing at the star attributed) holding weaker cells"
+  },
+  "QaXlNWinWord": {
+   "value": "four",
+   "meaning": "... in words"
+  },
+  "QaXlNCell": {
+   "value": "4",
+   "meaning": "weaker cells in them"
+  },
+  "QaXlExp": {
+   "value": "2.7",
+   "meaning": "... expected"
+  },
+  "QaXlP": {
+   "value": "0.29",
+   "meaning": "... P"
+  },
+  "QaUnObs": {
+   "value": "4",
+   "meaning": "C1 unattributed-primary windows only: found"
+  },
+  "QaUnExp": {
+   "value": "0.9",
+   "meaning": "... expected"
+  },
+  "QaUnP": {
+   "value": "0.017",
+   "meaning": "... P"
+  },
+  "QaSevObs": {
+   "value": "6",
+   "meaning": "C1 7m windows: found"
+  },
+  "QaSevExp": {
+   "value": "1.5",
+   "meaning": "C1 7m windows: expected"
+  },
+  "QaSevP": {
+   "value": "0.0048",
+   "meaning": "C1 7m windows: P"
+  },
+  "QaSevNWin": {
+   "value": "30",
+   "meaning": "C1 7m crossing windows"
+  },
+  "QaTwlObs": {
+   "value": "2",
+   "meaning": "C1 12m windows: found"
+  },
+  "QaTwlExp": {
+   "value": "1.4",
+   "meaning": "C1 12m windows: expected"
+  },
+  "QaTwlP": {
+   "value": "0.42",
+   "meaning": "C1 12m windows: P"
+  },
+  "QaTwlNWin": {
+   "value": "29",
+   "meaning": "C1 12m crossing windows"
+  },
+  "QaLineLrgExp": {
+   "value": "1.9",
+   "meaning": "part of the adopted largest-cell expectation from the line-primary windows (point)"
+  },
+  "QaModP": {
+   "value": "0.014",
+   "meaning": "C1 variant (per-window Poisson model): P"
+  },
+  "QaModExp": {
+   "value": "2.9",
+   "meaning": "C1 variant: expected"
+  }
+ },
+ "basis": {
+  "mode": "a",
+  "use": [
+   "as published",
+   "re-extracted"
+  ],
+  "windows": {
+   "as published": 1268,
+   "re-extracted": 395
+  }
+ },
+ "star_windows": [
+  {
+   "key": "GL_3379__Gaia_DR3_3316364602541746048__B6_EB_X6873__A002_Xdaef5a_X6873_spw3",
+   "eb": "A002_Xdaef5a_X6873",
+   "star": "GL 3379 Gaia DR3 3316364602541746048",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 204,
+   "window": 0
+  },
+  {
+   "key": "61_Vir_B7_EB_X82f__A002_Xc079b5_X82f_spw16",
+   "eb": "A002_Xc079b5_X82f",
+   "star": "61 Vir",
+   "kind": "U",
+   "n_weaker": 1,
+   "array": "7m",
+   "block": 124,
+   "window": 0
+  },
+  {
+   "key": "61_Vir_B7_EB_X822__A002_Xc067f7_X822_spw16",
+   "eb": "A002_Xc067f7_X822",
+   "star": "61 Vir",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 121,
+   "window": 0
+  },
+  {
+   "key": "GJ_849_B6_EB_X841a__A002_Xd9668b_X841a_spw3",
+   "eb": "A002_Xd9668b_X841a",
+   "star": "GJ 849",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 192,
+   "window": 0
+  },
+  {
+   "key": "HD_285968_B6_EB_X108f__A002_Xdb4b9a_X108f_spw3",
+   "eb": "A002_Xdb4b9a_X108f",
+   "star": "HD 285968",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 207,
+   "window": 0
+  },
+  {
+   "key": "HD_285968_B6_EB_X5b4e__A002_Xdb7ab7_X5b4e_spw3",
+   "eb": "A002_Xdb7ab7_X5b4e",
+   "star": "HD 285968",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 208,
+   "window": 0
+  },
+  {
+   "key": "HR_1010__Gaia_DR3_4722135642226902656__B6_EB_X1053__A002_Xc6fa08_X1053_spw0",
+   "eb": "A002_Xc6fa08_X1053",
+   "star": "HR 1010 Gaia DR3 4722135642226902656",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 143,
+   "window": 0
+  },
+  {
+   "key": "HR_1010__Gaia_DR3_4722135642226902656__B6_EB_Xaa9__A002_Xc66ce1_Xaa9_spw0",
+   "eb": "A002_Xc66ce1_Xaa9",
+   "star": "HR 1010 Gaia DR3 4722135642226902656",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 134,
+   "window": 0
+  },
+  {
+   "key": "HD_69830_B7_EB_X16edb__A002_X12209f7_X16edb_spw2",
+   "eb": "A002_X12209f7_X16edb",
+   "star": "HD 69830",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 33,
+   "window": 1
+  },
+  {
+   "key": "LHS_1140_B6_EB_X6fd2__A002_Xd9d7c7_X6fd2_spw3",
+   "eb": "A002_Xd9d7c7_X6fd2",
+   "star": "LHS 1140",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 196,
+   "window": 0
+  },
+  {
+   "key": "HD_207129__Gaia_DR3_6564091190988411520__B6_EB_X5706__A002_Xc19d6f_X5706_spw20",
+   "eb": "A002_Xc19d6f_X5706",
+   "star": "HD 207129 Gaia DR3 6564091190988411520",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 127,
+   "window": 0
+  },
+  {
+   "key": "HD_23484__Gaia_DR3_4856592239127350400__B6_EB_X2445__A002_X10b22d7_X2445_spw2",
+   "eb": "A002_X10b22d7_X2445",
+   "star": "HD 23484 Gaia DR3 4856592239127350400",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 24,
+   "window": 0
+  },
+  {
+   "key": "HD_10647_B7_EB_Xaf70__A002_Xff294f_Xaf70_spw0",
+   "eb": "A002_Xff294f_Xaf70",
+   "star": "HD 10647",
+   "kind": "U",
+   "n_weaker": 1,
+   "array": "7m",
+   "block": 238,
+   "window": 0
+  },
+  {
+   "key": "GaiaDR3_4912580642524184960_B7_EB_X5df0__A002_X1171dca_X5df0_spw3",
+   "eb": "A002_X1171dca_X5df0",
+   "star": "HD 10647",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 28,
+   "window": 1
+  },
+  {
+   "key": "bet_Pic_B3_EB_Xeb8__A002_Xf5d76d_Xeb8_spw3",
+   "eb": "A002_Xf5d76d_Xeb8",
+   "star": "bet Pic",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 227,
+   "window": 0
+  },
+  {
+   "key": "bet_Pic_B3_EB_Xe19__A002_Xf5d76d_Xe19_spw3",
+   "eb": "A002_Xf5d76d_Xe19",
+   "star": "bet Pic",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 226,
+   "window": 0
+  },
+  {
+   "key": "bet_Pic_B3_EB_Xcc5__A002_Xf5d76d_Xcc5_spw3",
+   "eb": "A002_Xf5d76d_Xcc5",
+   "star": "bet Pic",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 225,
+   "window": 0
+  },
+  {
+   "key": "bet_Pic_B3__A002_Xf5d76d_X32f1_spw3",
+   "eb": "A002_Xf5d76d_X32f1",
+   "star": "bet Pic",
+   "kind": "L",
+   "n_weaker": 1,
+   "array": "12m",
+   "block": 224,
+   "window": 0
+  },
+  {
+   "key": "GaiaDR3_4792774797545800832_B3_EB_Xc7__A002_Xf4df6f_Xc7_spw3",
+   "eb": "A002_Xf4df6f_Xc7",
+   "star": "bet Pic",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 223,
+   "window": 0
+  },
+  {
+   "key": "bet_Pic_B6_EB_Xa9df__A002_Xd9668b_Xa9df_spw5",
+   "eb": "A002_Xd9668b_Xa9df",
+   "star": "bet Pic",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 194,
+   "window": 4
+  },
+  {
+   "key": "bet_Pic_B6__A002_Xd9668b_X3a90_spw5",
+   "eb": "A002_Xd9668b_X3a90",
+   "star": "bet Pic",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 189,
+   "window": 4
+  },
+  {
+   "key": "bet_Pic_B6__A002_Xd9668b_X3a90_spw6",
+   "eb": "A002_Xd9668b_X3a90",
+   "star": "bet Pic",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 189,
+   "window": 5
+  },
+  {
+   "key": "HD_31392_B6_EB_X6946__A002_X129754b_X6946_spw3",
+   "eb": "A002_X129754b_X6946",
+   "star": "HD 31392",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 72,
+   "window": 0
+  },
+  {
+   "key": "CD-57_1054_B7__A002_Xcf525f_X5aa4_spw3",
+   "eb": "A002_Xcf525f_X5aa4",
+   "star": "CD-57 1054",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 167,
+   "window": 0
+  },
+  {
+   "key": "HD161868_B7_EB_X10ca8__A002_Xff45a6_X10ca8_spw3",
+   "eb": "A002_Xff45a6_X10ca8",
+   "star": "HD161868",
+   "kind": "L",
+   "n_weaker": 1,
+   "array": "7m",
+   "block": 241,
+   "window": 1
+  },
+  {
+   "key": "HD161868_B7_EB_Xd7__A002_Xff699e_Xd7_spw3",
+   "eb": "A002_Xff699e_Xd7",
+   "star": "HD161868",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 245,
+   "window": 1
+  },
+  {
+   "key": "HD14055_B7_EB_Xd46__A002_Xfff3d8_Xd46_spw0",
+   "eb": "A002_Xfff3d8_Xd46",
+   "star": "HD14055",
+   "kind": "U",
+   "n_weaker": 1,
+   "array": "7m",
+   "block": 251,
+   "window": 0
+  },
+  {
+   "key": "HD14055_B7_EB_X24be0__A002_Xff99e1_X24be0_spw0",
+   "eb": "A002_Xff99e1_X24be0",
+   "star": "HD14055",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 248,
+   "window": 0
+  },
+  {
+   "key": "HD14055_B7_EB_X3835__A002_Xfffde1_X3835_spw3",
+   "eb": "A002_Xfffde1_X3835",
+   "star": "HD14055",
+   "kind": "U",
+   "n_weaker": 1,
+   "array": "7m",
+   "block": 252,
+   "window": 1
+  },
+  {
+   "key": "HD14055_B7_EB_X2b2ee__A002_Xff99e1_X2b2ee_spw3",
+   "eb": "A002_Xff99e1_X2b2ee",
+   "star": "HD14055",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 249,
+   "window": 1
+  },
+  {
+   "key": "HD_48370_B6_EB_X155a__A002_Xc26103_X155a_spw16",
+   "eb": "A002_Xc26103_X155a",
+   "star": "HD 48370",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 130,
+   "window": 1
+  },
+  {
+   "key": "GaiaDR3_5592237639209047424_B10_EB_X5257__A002_X11d9ce7_X5257_spw0",
+   "eb": "A002_X11d9ce7_X5257",
+   "star": "HD61005",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 29,
+   "window": 3
+  },
+  {
+   "key": "GaiaDR3_5592237639209047424_B10_EB_X5257__A002_X11d9ce7_X5257_spw5",
+   "eb": "A002_X11d9ce7_X5257",
+   "star": "HD61005",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 29,
+   "window": 6
+  },
+  {
+   "key": "CP-72_2713_B7__A002_Xff0235_X4a6d_spw3",
+   "eb": "A002_Xff0235_X4a6d",
+   "star": "CP-72 2713",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 231,
+   "window": 1
+  },
+  {
+   "key": "CP-72_2713_EB2__A002_Xff0235_X502d_spw3",
+   "eb": "A002_Xff0235_X502d",
+   "star": "CP-72 2713",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 232,
+   "window": 1
+  },
+  {
+   "key": "HD170773_B7_EB_X8c42__A002_Xff0235_X8c42_spw0",
+   "eb": "A002_Xff0235_X8c42",
+   "star": "HD170773",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 234,
+   "window": 0
+  },
+  {
+   "key": "HD_285968_B6__A002_Xd98580_X3bf6_spw3",
+   "eb": "A002_Xd98580_X3bf6",
+   "star": "HD 285968",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 195,
+   "window": 0
+  },
+  {
+   "key": "lp_876-10__Gaia_DR3_6623351805412369024__B7__A002_Xcda49e_Xdebb_spw3",
+   "eb": "A002_Xcda49e_Xdebb",
+   "star": "lp 876-10 Gaia DR3 6623351805412369024",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 157,
+   "window": 0
+  },
+  {
+   "key": "AU_Mic_B6_EB_X319__A002_Xa42f75_X319_spw0",
+   "eb": "A002_Xa42f75_X319",
+   "star": "AU Mic",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 88,
+   "window": 0
+  },
+  {
+   "key": "HR_1010__Gaia_DR3_4722135642226902656__B7_EB_X1345__A002_Xc66ce1_X1345_spw0",
+   "eb": "A002_Xc66ce1_X1345",
+   "star": "HR 1010 Gaia DR3 4722135642226902656",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 133,
+   "window": 0
+  },
+  {
+   "key": "TRAPPIST-1_B7__A002_Xcccc19_X5564_spw3",
+   "eb": "A002_Xcccc19_X5564",
+   "star": "TRAPPIST-1",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 149,
+   "window": 0
+  },
+  {
+   "key": "GaiaDR3_4912580642524184960_B7_EB_X727__A002_Xb54d65_X727_spw3",
+   "eb": "A002_Xb54d65_X727",
+   "star": "HD 10647",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 101,
+   "window": 0
+  },
+  {
+   "key": "bet_Pic_B6_EB_X1785__A002_X7116f1_X1785_spw0",
+   "eb": "A002_X7116f1_X1785",
+   "star": "bet Pic",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 78,
+   "window": 1
+  },
+  {
+   "key": "bet_Pic_B6_EB_X1484__A002_X6f1341_X1484_spw0",
+   "eb": "A002_X6f1341_X1484",
+   "star": "bet Pic",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 77,
+   "window": 1
+  },
+  {
+   "key": "bet_Pic_B6_EB_Xace__A002_X75bfbf_Xace_spw0",
+   "eb": "A002_X75bfbf_Xace",
+   "star": "bet Pic",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 82,
+   "window": 1
+  },
+  {
+   "key": "GaiaDR3_4792774797545800832_B6_EB_X23e4__A002_Xa7a216_X23e4_spw0",
+   "eb": "A002_Xa7a216_X23e4",
+   "star": "bet Pic",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 90,
+   "window": 1
+  },
+  {
+   "key": "HD172555_B7__A002_X107376c_X4442_spw3",
+   "eb": "A002_X107376c_X4442",
+   "star": "HD172555",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 13,
+   "window": 2
+  },
+  {
+   "key": "TWA_7_B7__A002_Xb77b17_X3940_spw25",
+   "eb": "A002_Xb77b17_X3940",
+   "star": "TWA 7",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 102,
+   "window": 0
+  },
+  {
+   "key": "ALMA_J153702653-33192492_B6_EB_X8392__A002_Xff0235_X8392_spw2",
+   "eb": "A002_Xff0235_X8392",
+   "star": "ALMA J153702653-33192492",
+   "kind": "L",
+   "n_weaker": 1,
+   "array": "7m",
+   "block": 233,
+   "window": 2
+  },
+  {
+   "key": "ALMA_J153702653-33192492_B6_EB_X10359__A002_Xf8f6a9_X10359_spw2",
+   "eb": "A002_Xf8f6a9_X10359",
+   "star": "ALMA J153702653-33192492",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 228,
+   "window": 2
+  },
+  {
+   "key": "ALMA_J153702653-33192492_B6_EB_X1ba4d__A002_X1009c59_X1ba4d_spw2",
+   "eb": "A002_X1009c59_X1ba4d",
+   "star": "ALMA J153702653-33192492",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 6,
+   "window": 2
+  },
+  {
+   "key": "ALMA_J153702653-33192492_B6_EB_X78cd__A002_X1020da2_X78cd_spw2",
+   "eb": "A002_X1020da2_X78cd",
+   "star": "ALMA J153702653-33192492",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 10,
+   "window": 2
+  },
+  {
+   "key": "ALMA_J153702653-33192492_B6_EB_X78cd__A002_X1020da2_X78cd_spw3",
+   "eb": "A002_X1020da2_X78cd",
+   "star": "ALMA J153702653-33192492",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "7m",
+   "block": 10,
+   "window": 3
+  },
+  {
+   "key": "TWA_3A_696000_B6__A002_Xd3607d_X6487_spw2",
+   "eb": "A002_Xd3607d_X6487",
+   "star": "TWA 3A 696000",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 179,
+   "window": 1
+  },
+  {
+   "key": "TWA_3A_696000_B6_EB_X749c__A002_Xd40be0_X749c_spw2",
+   "eb": "A002_Xd40be0_X749c",
+   "star": "TWA 3A 696000",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 180,
+   "window": 1
+  },
+  {
+   "key": "TWA_3A_576064_B6__A002_Xd3607d_X6487_spw2",
+   "eb": "A002_Xd3607d_X6487",
+   "star": "TWA 3A [576064]",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 179,
+   "window": 3
+  },
+  {
+   "key": "HD_139084B_921024_B7_EB_Xb6b0__A002_Xcd8029_Xb6b0_spw3",
+   "eb": "A002_Xcd8029_Xb6b0",
+   "star": "HD 139084B 921024",
+   "kind": "L",
+   "n_weaker": 1,
+   "array": "12m",
+   "block": 153,
+   "window": 0
+  },
+  {
+   "key": "HD110411_B6__A002_Xe3da01_X4265_spw4",
+   "eb": "A002_Xe3da01_X4265",
+   "star": "HD110411",
+   "kind": "U",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 216,
+   "window": 0
+  },
+  {
+   "key": "HIP10679_B6__A002_Xa95c04_X14cd_spw0",
+   "eb": "A002_Xa95c04_X14cd",
+   "star": "HIP10679",
+   "kind": "L",
+   "n_weaker": 0,
+   "array": "12m",
+   "block": 91,
+   "window": 1
+  }
+ ],
+ "e_trig": 36.322265625,
+ "star_window_expectation": [
+  {
+   "key": "GL_3379__Gaia_DR3_3316364602541746048__B6_EB_X6873__A002_Xdaef5a_X6873_spw3",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.072265625,
+   "unattr_share": 0.8867671441054433,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "61_Vir_B7_EB_X82f__A002_Xc079b5_X82f_spw16",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.11328125,
+   "unattr_share": 0.8442534729339257,
+   "n_weaker": 1,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "61_Vir_B7_EB_X822__A002_Xc067f7_X822_spw16",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.111328125,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "GJ_849_B6_EB_X841a__A002_Xd9668b_X841a_spw3",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.0625,
+   "unattr_share": 0.24361871721366993,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HD_285968_B6_EB_X108f__A002_Xdb4b9a_X108f_spw3",
+   "kind": "L",
+   "array": "7m",
+   "p_trig": 0.1640625,
+   "unattr_share": 0.24361871721366993,
+   "n_weaker": 0,
+   "expected": 0.04452239945168478
+  },
+  {
+   "key": "HD_285968_B6_EB_X5b4e__A002_Xdb7ab7_X5b4e_spw3",
+   "kind": "L",
+   "array": "7m",
+   "p_trig": 0.16015625,
+   "unattr_share": 0.24361871721366993,
+   "n_weaker": 0,
+   "expected": 0.04346234232188276
+  },
+  {
+   "key": "HR_1010__Gaia_DR3_4722135642226902656__B6_EB_X1053__A002_Xc6fa08_X1053_spw0",
+   "kind": "L",
+   "array": "7m",
+   "p_trig": 0.04296875,
+   "unattr_share": 0.8442534729339257,
+   "n_weaker": 0,
+   "expected": 0.037418823734642226
+  },
+  {
+   "key": "HR_1010__Gaia_DR3_4722135642226902656__B6_EB_Xaa9__A002_Xc66ce1_Xaa9_spw0",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.046875,
+   "unattr_share": 0.8867671441054433,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HD_69830_B7_EB_X16edb__A002_X12209f7_X16edb_spw2",
+   "kind": "U",
+   "array": "12m",
+   "p_trig": 0.0546875,
+   "unattr_share": 0.8442534729339257,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "LHS_1140_B6_EB_X6fd2__A002_Xd9d7c7_X6fd2_spw3",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.078125,
+   "unattr_share": 0.8442534729339257,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HD_207129__Gaia_DR3_6564091190988411520__B6_EB_X5706__A002_Xc19d6f_X5706_spw20",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.1015625,
+   "unattr_share": 0.8442534729339257,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HD_23484__Gaia_DR3_4856592239127350400__B6_EB_X2445__A002_X10b22d7_X2445_spw2",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.03125,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HD_10647_B7_EB_Xaf70__A002_Xff294f_Xaf70_spw0",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.109375,
+   "unattr_share": 0.8867671441054433,
+   "n_weaker": 1,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "GaiaDR3_4912580642524184960_B7_EB_X5df0__A002_X1171dca_X5df0_spw3",
+   "kind": "U",
+   "array": "12m",
+   "p_trig": 0.076171875,
+   "unattr_share": 0.8867671441054433,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "bet_Pic_B3_EB_Xeb8__A002_Xf5d76d_Xeb8_spw3",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.046875,
+   "unattr_share": 0.24361871721366993,
+   "n_weaker": 0,
+   "expected": 0.012720009036113903
+  },
+  {
+   "key": "bet_Pic_B3_EB_Xe19__A002_Xf5d76d_Xe19_spw3",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.076171875,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.05215739070458404
+  },
+  {
+   "key": "bet_Pic_B3_EB_Xcc5__A002_Xf5d76d_Xcc5_spw3",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.044921875,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.030759486825780336
+  },
+  {
+   "key": "bet_Pic_B3__A002_Xf5d76d_X32f1_spw3",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.029296875,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 1,
+   "expected": 0.02006053488637848
+  },
+  {
+   "key": "GaiaDR3_4792774797545800832_B3_EB_Xc7__A002_Xf4df6f_Xc7_spw3",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.0859375,
+   "unattr_share": 0.8442534729339257,
+   "n_weaker": 0,
+   "expected": 0.07489324835678443
+  },
+  {
+   "key": "bet_Pic_B6_EB_Xa9df__A002_Xd9668b_Xa9df_spw5",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.8125,
+   "unattr_share": 0.04506684120736636,
+   "n_weaker": 0,
+   "expected": 0.059293704229303516
+  },
+  {
+   "key": "bet_Pic_B6__A002_Xd9668b_X3a90_spw5",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.892578125,
+   "unattr_share": 0.05100540619223893,
+   "n_weaker": 0,
+   "expected": 0.07043368839728248
+  },
+  {
+   "key": "bet_Pic_B6__A002_Xd9668b_X3a90_spw6",
+   "kind": "U",
+   "array": "12m",
+   "p_trig": 0.197265625,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HD_31392_B6_EB_X6946__A002_X129754b_X6946_spw3",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.0390625,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "CD-57_1054_B7__A002_Xcf525f_X5aa4_spw3",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.048828125,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.0334342248106308
+  },
+  {
+   "key": "HD161868_B7_EB_X10ca8__A002_Xff45a6_X10ca8_spw3",
+   "kind": "L",
+   "array": "7m",
+   "p_trig": 0.130859375,
+   "unattr_share": 0.5181412833517535,
+   "n_weaker": 1,
+   "expected": 0.07140717865741975
+  },
+  {
+   "key": "HD161868_B7_EB_Xd7__A002_Xff699e_Xd7_spw3",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.119140625,
+   "unattr_share": 0.8867671441054433,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HD14055_B7_EB_Xd46__A002_Xfff3d8_Xd46_spw0",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.150390625,
+   "unattr_share": 0.8442534729339257,
+   "n_weaker": 1,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HD14055_B7_EB_X24be0__A002_Xff99e1_X24be0_spw0",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.12890625,
+   "unattr_share": 0.8442534729339257,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HD14055_B7_EB_X3835__A002_Xfffde1_X3835_spw3",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.125,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 1,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HD14055_B7_EB_X2b2ee__A002_Xff99e1_X2b2ee_spw3",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.146484375,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HD_48370_B6_EB_X155a__A002_Xc26103_X155a_spw16",
+   "kind": "L",
+   "array": "7m",
+   "p_trig": 0.90625,
+   "unattr_share": 0.15617780784105503,
+   "n_weaker": 0,
+   "expected": 0.1667529883432413
+  },
+  {
+   "key": "GaiaDR3_5592237639209047424_B10_EB_X5257__A002_X11d9ce7_X5257_spw0",
+   "kind": "U",
+   "array": "12m",
+   "p_trig": 0.072265625,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "GaiaDR3_5592237639209047424_B10_EB_X5257__A002_X11d9ce7_X5257_spw5",
+   "kind": "U",
+   "array": "12m",
+   "p_trig": 0.08984375,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "CP-72_2713_B7__A002_Xff0235_X4a6d_spw3",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.125,
+   "unattr_share": 0.8442534729339257,
+   "n_weaker": 0,
+   "expected": 0.10893563397350463
+  },
+  {
+   "key": "CP-72_2713_EB2__A002_Xff0235_X502d_spw3",
+   "kind": "U",
+   "array": "12m",
+   "p_trig": 0.099609375,
+   "unattr_share": 0.8442534729339257,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HD170773_B7_EB_X8c42__A002_Xff0235_X8c42_spw0",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.123046875,
+   "unattr_share": 0.8442534729339257,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HD_285968_B6__A002_Xd98580_X3bf6_spw3",
+   "kind": "L",
+   "array": "7m",
+   "p_trig": 0.21484375,
+   "unattr_share": 0.08435067355564824,
+   "n_weaker": 0,
+   "expected": 0.024112627358267982
+  },
+  {
+   "key": "lp_876-10__Gaia_DR3_6623351805412369024__B7__A002_Xcda49e_Xdebb_spw3",
+   "kind": "U",
+   "array": "12m",
+   "p_trig": 0.0703125,
+   "unattr_share": 0.8867671441054433,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "AU_Mic_B6_EB_X319__A002_Xa42f75_X319_spw0",
+   "kind": "U",
+   "array": "12m",
+   "p_trig": 0.056640625,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HR_1010__Gaia_DR3_4722135642226902656__B7_EB_X1345__A002_Xc66ce1_X1345_spw0",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.064453125,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "TRAPPIST-1_B7__A002_Xcccc19_X5564_spw3",
+   "kind": "U",
+   "array": "12m",
+   "p_trig": 0.095703125,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "GaiaDR3_4912580642524184960_B7_EB_X727__A002_Xb54d65_X727_spw3",
+   "kind": "U",
+   "array": "12m",
+   "p_trig": 0.12109375,
+   "unattr_share": 0.3737657314721008,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "bet_Pic_B6_EB_X1785__A002_X7116f1_X1785_spw0",
+   "kind": "L",
+   "array": "7m",
+   "p_trig": 0.279296875,
+   "unattr_share": 0.5002788648325127,
+   "n_weaker": 0,
+   "expected": 0.14742141867687067
+  },
+  {
+   "key": "bet_Pic_B6_EB_X1484__A002_X6f1341_X1484_spw0",
+   "kind": "L",
+   "array": "7m",
+   "p_trig": 0.193359375,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.13240657200061212
+  },
+  {
+   "key": "bet_Pic_B6_EB_Xace__A002_X75bfbf_Xace_spw0",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.15625,
+   "unattr_share": 0.24361871721366993,
+   "n_weaker": 0,
+   "expected": 0.042400030120379684
+  },
+  {
+   "key": "GaiaDR3_4792774797545800832_B6_EB_X23e4__A002_Xa7a216_X23e4_spw0",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.181640625,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.12437531629554656
+  },
+  {
+   "key": "HD172555_B7__A002_X107376c_X4442_spw3",
+   "kind": "U",
+   "array": "12m",
+   "p_trig": 0.154296875,
+   "unattr_share": 0.9055886875309807,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "TWA_7_B7__A002_Xb77b17_X3940_spw25",
+   "kind": "U",
+   "array": "12m",
+   "p_trig": 0.216796875,
+   "unattr_share": 0.8867671441054433,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "ALMA_J153702653-33192492_B6_EB_X8392__A002_Xff0235_X8392_spw2",
+   "kind": "L",
+   "array": "7m",
+   "p_trig": 0.26953125,
+   "unattr_share": 0.3737657314721008,
+   "n_weaker": 1,
+   "expected": 0.10810864153486487
+  },
+  {
+   "key": "ALMA_J153702653-33192492_B6_EB_X10359__A002_Xf8f6a9_X10359_spw2",
+   "kind": "L",
+   "array": "7m",
+   "p_trig": 0.251953125,
+   "unattr_share": 0.6396772095015406,
+   "n_weaker": 0,
+   "expected": 0.16794873546754058
+  },
+  {
+   "key": "ALMA_J153702653-33192492_B6_EB_X1ba4d__A002_X1009c59_X1ba4d_spw2",
+   "kind": "L",
+   "array": "7m",
+   "p_trig": 0.255859375,
+   "unattr_share": 0.24361871721366993,
+   "n_weaker": 0,
+   "expected": 0.06937850432379174
+  },
+  {
+   "key": "ALMA_J153702653-33192492_B6_EB_X78cd__A002_X1020da2_X78cd_spw2",
+   "kind": "L",
+   "array": "7m",
+   "p_trig": 0.224609375,
+   "unattr_share": 0.24361871721366993,
+   "n_weaker": 0,
+   "expected": 0.06090479387203091
+  },
+  {
+   "key": "ALMA_J153702653-33192492_B6_EB_X78cd__A002_X1020da2_X78cd_spw3",
+   "kind": "U",
+   "array": "7m",
+   "p_trig": 0.08203125,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "TWA_3A_696000_B6__A002_Xd3607d_X6487_spw2",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.212890625,
+   "unattr_share": 0.5181412833517535,
+   "n_weaker": 0,
+   "expected": 0.11606512633341182
+  },
+  {
+   "key": "TWA_3A_696000_B6_EB_X749c__A002_Xd40be0_X749c_spw2",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.17578125,
+   "unattr_share": 0.8442534729339257,
+   "n_weaker": 0,
+   "expected": 0.15306072895188635
+  },
+  {
+   "key": "TWA_3A_576064_B6__A002_Xd3607d_X6487_spw2",
+   "kind": "U",
+   "array": "12m",
+   "p_trig": 0.1640625,
+   "unattr_share": 0.6573426573426573,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HD_139084B_921024_B7_EB_Xb6b0__A002_Xcd8029_Xb6b0_spw3",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.173828125,
+   "unattr_share": 0.14951542259806375,
+   "n_weaker": 1,
+   "expected": 0.030826120327038707
+  },
+  {
+   "key": "HD110411_B6__A002_Xe3da01_X4265_spw4",
+   "kind": "U",
+   "array": "12m",
+   "p_trig": 0.033203125,
+   "unattr_share": 0.8442534729339257,
+   "n_weaker": 0,
+   "expected": 0.027972027972027972
+  },
+  {
+   "key": "HIP10679_B6__A002_Xa95c04_X14cd_spw0",
+   "kind": "L",
+   "array": "12m",
+   "p_trig": 0.533203125,
+   "unattr_share": 0.1078542534426608,
+   "n_weaker": 0,
+   "expected": 0.07236151808290206
+  }
+ ],
+ "results": {
+  "g4_uncond": {
+   "label": "G4 realised counts, 405 windows (printed expectation)",
+   "obs": 8,
+   "n_sim": 1000000,
+   "n_tail": 54,
+   "p": 5.4e-05,
+   "se": 8.09158106988531e-06,
+   "exp_mean": 1.0173691885869187,
+   "exp_lo90": 0.4850566275167786,
+   "exp_hi90": 1.6149389942881054,
+   "cnt_mean": 1.018005,
+   "p_poisson_on_exp": 6.123632515947988e-05
+  },
+  "c1_all": {
+   "label": "C1 all 51 crossing windows",
+   "obs": 8,
+   "n_sim": 1000000,
+   "n_tail": 11413,
+   "p": 0.011413,
+   "se": 0.0001176817742898194,
+   "exp_mean": 2.9739306925740614,
+   "exp_lo90": 2.266114330740849,
+   "exp_hi90": 3.7345748396192664,
+   "cnt_mean": 2.974194,
+   "p_poisson_on_exp": 0.01421698089154972,
+   "exp_point": 2.970726682179272,
+   "exp_point_L": 2.0756217870743776,
+   "exp_point_U": 0.8951048951048951
+  },
+  "c1_xl": {
+   "label": "C1 without the two line-primary windows with cells",
+   "obs": 4,
+   "n_sim": 1000000,
+   "n_tail": 294419,
+   "p": 0.294419,
+   "se": 0.0006623458708496493,
+   "exp_mean": 2.743478436643141,
+   "exp_lo90": 2.0537833365728235,
+   "exp_hi90": 3.4888141156994177,
+   "cnt_mean": 2.741781,
+   "p_poisson_on_exp": 0.29740139297809726
+  },
+  "c1_u": {
+   "label": "C1 unattributed-primary windows only",
+   "obs": 4,
+   "n_sim": 1000000,
+   "n_tail": 16898,
+   "p": 0.016898,
+   "se": 0.00012862757337203765,
+   "exp_mean": 0.8961744704483885,
+   "exp_lo90": 0.4280936454849498,
+   "exp_hi90": 1.4222222222222223,
+   "cnt_mean": 0.896118,
+   "p_poisson_on_exp": 0.01845646190132121
+  },
+  "c1_l": {
+   "label": "C1 line-primary windows only",
+   "obs": 4,
+   "n_sim": 1000000,
+   "n_tail": 151669,
+   "p": 0.151669,
+   "se": 0.0005839438960073223,
+   "exp_mean": 2.0781648320904003,
+   "exp_lo90": 1.658952541135883,
+   "exp_hi90": 2.525148609946491,
+   "cnt_mean": 2.074619,
+   "p_poisson_on_exp": 0.16006701346674532
+  },
+  "c1_7m": {
+   "label": "C1 7m windows (own control exceedances)",
+   "obs": 6,
+   "n_sim": 1000000,
+   "n_tail": 4844,
+   "p": 0.004844,
+   "se": 6.29218395689195e-05,
+   "exp_mean": 1.5339301199311801,
+   "exp_lo90": 1.0257026609319275,
+   "exp_hi90": 2.0875109216883785,
+   "cnt_mean": 1.534006,
+   "p_poisson_on_exp": 0.006811516844533593,
+   "n_windows": 30,
+   "n_L": 12
+  },
+  "c1_12m": {
+   "label": "C1 12m windows (own control exceedances)",
+   "obs": 2,
+   "n_sim": 1000000,
+   "n_tail": 420994,
+   "p": 0.420994,
+   "se": 0.0005371760468069634,
+   "exp_mean": 1.4406482990770482,
+   "exp_lo90": 0.962849457493535,
+   "exp_hi90": 1.9868515840296859,
+   "cnt_mean": 1.440612,
+   "p_poisson_on_exp": 0.41718846622956446,
+   "n_windows": 29,
+   "n_L": 15
+  },
+  "c1_model": {
+   "label": "C1 variant: per-window Poisson-model P(>=2|>=1)",
+   "obs": 8,
+   "n_sim": 1000000,
+   "n_tail": 13817,
+   "p": 0.013817,
+   "se": 0.00014096864152972756,
+   "exp_mean": 2.9211921410708332,
+   "exp_lo90": 2.154799601171536,
+   "exp_hi90": 3.9768003139495027,
+   "cnt_mean": 2.922329,
+   "p_poisson_on_exp": 0.015493903969813929
+  }
+ },
+ "n_ctrl_exc": 286,
+ "n_ctrl_sec": 8,
+ "f_adj_channels": 3,
+ "adopted_expectation_in_line_primary_windows": 1.8907929203102103
+}

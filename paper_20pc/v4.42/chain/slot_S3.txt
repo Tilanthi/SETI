@@ -1,0 +1,49 @@
+r42-S3 (WP-B4) SLOT FILE -- branch w42-s3 (off i42 ce24019).  Integrator installs; nothing here changes an analysis rule.
+
+1. make_v437.sh -- insert directly after the line "# r41 SLOT K2 END":
+# r42 SLOT S3 BEGIN  (r42-S3 WP-B4: the main-text candidate table.  s3_r42.py -> tab_candidates_r42.tex,
+#   numbers/survey_numbers_round4250.tex (\Ss, 29 macros), candidates_r42.csv (deposit catalogue), s3_r42.json.
+#   Reads s3_core.py + r42inputs/S3/ (frozen: drift_extra_s3.json, array_extra_s3.json, lines_query_s3.json.gz) and the
+#   chain records named in its header.  MUST FOLLOW w2_c1x_r39.py (\XbcDRep*, \XbcDVis*), archrefresh_r39.py (\XaOut*),
+#   lines_r38.py, traj_v418.py (\ZtALos*), t1_lv_r39 / t1d generators (\QaObs, \QaCondStarK, \QaLvFiveQ*), fig_n6_r38.py.
+#   Checks S1-S12; drives 1-5 in drives_v437.sh.  P1 rerun: bash s3_rerun.sh r42inputs/P1/p1_windows.csv)
+python3 s3_r42.py                  > /dev/null
+# r42 SLOT S3 END
+
+2. drives_v437.sh -- add:
+r29drive s3_r42_1 "FAIL" python3 s3_r42.py --drive 1
+r29drive s3_r42_2 "FAIL" python3 s3_r42.py --drive 2
+r29drive s3_r42_3 "FAIL" python3 s3_r42.py --drive 3
+r29drive s3_r42_4 "FAILED" python3 s3_r42.py --drive 4
+r29drive s3_r42_5 "FAIL" python3 s3_r42.py --drive 5
+r29drive fig_n6_r38_5 "^FAILED: " python3 fig_n6_r38.py --drive 5
+   (s3_r42 drives exit 1 and write nothing; drive 4 fails in row assembly with "FAILED: row assembly")
+
+3. Main tex: \input{numbers/survey_numbers_round4250}% r42-S3 s3_r42.py: candidate table counts (\Ss)
+
+4. Results section: the table float (replaces Table tab:leader / tab_leader_v437 and the HD 14055 / 61 Vir narrative;
+   61 Vir keeps Fig. 5 and one footnote).  Caption: results/S3/text_S3.md section "Caption".
+\begin{table*}
+\centering
+\caption{...}
+\label{tab:candidates}
+\scriptsize
+\input{tab_candidates_r42}
+\end{table*}
+   (the fragment sets \tabcolsep 2.8pt itself; fits the openjournal text width at \scriptsize with no overfull box)
+
+5. fig_n6_r38.py (modified on this branch): HD 14055's four additional-observation candidates (2 searched last, already
+   drawn; 2 refresh readings from archrefresh_r39.json) are drawn as orange squares; new check N6f + drive 5.  All its
+   other checks and macros (\ZeRep*) unchanged.  Fig. 11 caption: text_S3.md section "Fig. 11 caption".
+
+6. zdeposit.py: deposit candidates_r42.csv as candidates/candidate_table.csv (columns documented in text_S3.md
+   section "Deposit columns"); secondary_peaks.csv stays (its 7 rows = block S).
+
+7. Retire when the text no longer prints them: tab_leader_v437.tex (Table 4) and the macros only it uses.
+   Synonyms the synmacro gate may group: \SsNOutFull = \XcDCrossUnattr, \SsNCand = \XcDCross, \SsNSecFull = \QaObs,
+   \SsNTwoWin = \QaCondStarK, \SsRepMaxFig = \XbcDRepTRepMax, \SsNRepTested = \XbcDRepTested, \SsALosLo/Hi =
+   \ZtALosLo/Hi (identical by check in record mode; after the P1 rerun the \Ss values are the current ones).
+
+8. P1 rerun (one command, chain root):  bash s3_rerun.sh r42inputs/P1/p1_windows.csv
+   (S3_PYQ=/data/paper_build/r42/venv_casa/bin/python3 if the env python lacks astroquery; the query step needs network
+   and only queries candidates not yet in r42inputs/S3/lines_query_s3.json.gz).

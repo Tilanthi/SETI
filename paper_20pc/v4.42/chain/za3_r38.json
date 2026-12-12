@@ -1,0 +1,649 @@
+{
+ "generated_by": "za3_r38.py",
+ "round": 3810,
+ "seed": 3810,
+ "n_sim": 1000000,
+ "macros": {
+  "ZaNoCtlNWin": {
+   "value": "6",
+   "meaning": "windows without kept control spectra (enter E_trig with the pooled cell rate)"
+  },
+  "ZaNoCtlEtrigPct": {
+   "value": "1",
+   "meaning": "their share of E_trig, per cent"
+  },
+  "ZaEtrig": {
+   "value": "36.3",
+   "meaning": "expected star exceedances at the trigger from the control rates (sum over 405 windows)"
+  },
+  "ZaCtlSecNBlk": {
+   "value": "8",
+   "meaning": "distinct blocks holding the control weaker cells"
+  },
+  "ZaStarSecNBlk": {
+   "value": "6",
+   "meaning": "distinct blocks holding the star weaker cells"
+  },
+  "ZaSecExpLo": {
+   "value": "0.5",
+   "meaning": "weaker-cell expectation, block-resampled 90 per cent interval, low"
+  },
+  "ZaSecExpHi": {
+   "value": "1.6",
+   "meaning": "weaker-cell expectation, block-resampled 90 per cent interval, high"
+  },
+  "ZaSecP": {
+   "value": "0.0016",
+   "meaning": "P(>= 6 weaker cells), rate re-estimated in each block resampling"
+  },
+  "ZaSecNSim": {
+   "value": "1\\,000\\,000",
+   "meaning": "block resamplings (one simulated count each)"
+  },
+  "ZaSecNTail": {
+   "value": "1598",
+   "meaning": "simulated counts >= observed weaker cells"
+  },
+  "ZaCellP": {
+   "value": "0.02",
+   "meaning": "every cell P, rate re-estimated in each block resampling"
+  },
+  "ZaCellNTail": {
+   "value": "23674",
+   "meaning": "simulated every-cell counts >= observed"
+  },
+  "ZaCellNoSOP": {
+   "value": "0.012",
+   "meaning": "every cell, without SO: P (block-resampled rate)"
+  },
+  "ZaSecNoSOP": {
+   "value": "0.0063",
+   "meaning": "weaker cells, without SO: P (block-resampled rate)"
+  },
+  "ZaCbN": {
+   "value": "14",
+   "meaning": "conditional binomial: star + control weaker cells"
+  },
+  "ZaCbShare": {
+   "value": "0.113",
+   "meaning": "expected star share E_trig / (E_trig + control exceedances)"
+  },
+  "ZaCbP": {
+   "value": "0.0027",
+   "meaning": "conditional binomial P(>= 6 of 14)"
+  },
+  "ZaXlSecObs": {
+   "value": "4",
+   "meaning": "weaker cells without the two line-primary windows"
+  },
+  "ZaXlSecExp": {
+   "value": "1.0",
+   "meaning": "their expectation"
+  },
+  "ZaXlSecP": {
+   "value": "0.028",
+   "meaning": "their P (block-resampled rate)"
+  },
+  "ZaXlCellObs": {
+   "value": "32",
+   "meaning": "every cell without the two line-primary windows"
+  },
+  "ZaXlCellExp": {
+   "value": "23.0",
+   "meaning": "its expectation"
+  },
+  "ZaXlCellP": {
+   "value": "0.050",
+   "meaning": "its P"
+  },
+  "ZaXlCbP": {
+   "value": "0.038",
+   "meaning": "conditional binomial without the two line-primary windows"
+  },
+  "ZaSevSecP": {
+   "value": "0.0008",
+   "meaning": "7m windows: weaker-cell P (block-resampled)"
+  },
+  "ZaSevCellP": {
+   "value": "0.005",
+   "meaning": "7m windows: every-cell P (block-resampled)"
+  },
+  "ZaSevCtlSec": {
+   "value": "4",
+   "meaning": "7m windows: control weaker cells"
+  },
+  "ZaSevCtlExc": {
+   "value": "154",
+   "meaning": "7m windows: control exceedances"
+  },
+  "ZaTwlSecP": {
+   "value": "0.37",
+   "meaning": "12m windows: weaker-cell P (block-resampled)"
+  },
+  "ZaTwlCellP": {
+   "value": "0.59",
+   "meaning": "12m windows: every-cell P (block-resampled)"
+  },
+  "ZaTwlCtlSec": {
+   "value": "4",
+   "meaning": "12m windows: control weaker cells"
+  },
+  "ZaTwlCtlExc": {
+   "value": "132",
+   "meaning": "12m windows: control exceedances"
+  },
+  "ZaSrArrLrgExp": {
+   "value": "24.4",
+   "meaning": "largest cell, stellar rate per array: predicted"
+  },
+  "ZaSrArrLrgP": {
+   "value": "0.26",
+   "meaning": "largest cell, stellar rate per array: P"
+  },
+  "ZaSrArrCellExp": {
+   "value": "25.5",
+   "meaning": "every cell, stellar rate per array: predicted"
+  },
+  "ZaSrArrCellP": {
+   "value": "0.07",
+   "meaning": "every cell, stellar rate per array: P"
+  },
+  "ZaSrSevOnlyLrgExp": {
+   "value": "24.1",
+   "meaning": "largest cell, stellar rate 7 m only: predicted"
+  },
+  "ZaSrSevOnlyLrgP": {
+   "value": "0.25",
+   "meaning": "largest cell, stellar rate 7 m only: P"
+  },
+  "ZaSrSevOnlyCellExp": {
+   "value": "25.2",
+   "meaning": "every cell, stellar rate 7 m only: predicted"
+  },
+  "ZaSrSevOnlyCellP": {
+   "value": "0.06",
+   "meaning": "every cell, stellar rate 7 m only: P"
+  },
+  "ZaSglNWin": {
+   "value": "395",
+   "meaning": "single field windows"
+  },
+  "ZaSglLrgObs": {
+   "value": "28",
+   "meaning": "single field: largest cell found"
+  },
+  "ZaSglLrgExp": {
+   "value": "21.5",
+   "meaning": "single field: largest cell predicted"
+  },
+  "ZaSglCellObs": {
+   "value": "34",
+   "meaning": "single field: every cell found"
+  },
+  "ZaSglCellExp": {
+   "value": "22.5",
+   "meaning": "single field: every cell predicted"
+  },
+  "ZaSglCellP": {
+   "value": "0.017",
+   "meaning": "single field: every-cell P"
+  },
+  "ZaSglLrgP": {
+   "value": "0.11",
+   "meaning": "single field: largest-cell P"
+  },
+  "ZaSglNBlk": {
+   "value": "246",
+   "meaning": "single field blocks"
+  },
+  "ZaMosNWin": {
+   "value": "10",
+   "meaning": "mosaic windows"
+  },
+  "ZaMosLrgObs": {
+   "value": "0",
+   "meaning": "mosaic: largest cell found"
+  },
+  "ZaMosLrgExp": {
+   "value": "0.6",
+   "meaning": "mosaic: largest cell predicted"
+  },
+  "ZaMosCellObs": {
+   "value": "0",
+   "meaning": "mosaic: every cell found"
+  },
+  "ZaMosCellExp": {
+   "value": "0.6",
+   "meaning": "mosaic: every cell predicted"
+  },
+  "ZaMosCellP": {
+   "value": "1.00",
+   "meaning": "mosaic: every-cell P"
+  },
+  "ZaMosLrgP": {
+   "value": "1.00",
+   "meaning": "mosaic: largest-cell P"
+  },
+  "ZaMosNBlk": {
+   "value": "9",
+   "meaning": "mosaic blocks"
+  }
+ },
+ "windows_without_control_spectra": [
+  {
+   "eb": "A002_X1001fdc_X29ae",
+   "star": "HD14055",
+   "flo": "330.384371",
+   "p_trig": 0.126953125
+  },
+  {
+   "eb": "A002_X1001fdc_X29ae",
+   "star": "HD14055",
+   "flo": "344.217367",
+   "p_trig": 0.1171875
+  },
+  {
+   "eb": "A002_X99c183_X4f1e",
+   "star": "eps Eri",
+   "flo": "229.652822",
+   "p_trig": 0.060546875
+  },
+  {
+   "eb": "A002_Xb9c01c_X2004",
+   "star": "eps Eri",
+   "flo": "229.618873",
+   "p_trig": 0.072265625
+  },
+  {
+   "eb": "A002_Xe539c7_X12189",
+   "star": "eps Eri",
+   "flo": "229.112260",
+   "p_trig": 0.03515625
+  },
+  {
+   "eb": "A002_Xff294f_Xaf70",
+   "star": "HD 10647",
+   "flo": "344.183392",
+   "p_trig": 0.111328125
+  }
+ ],
+ "block_rate_with_SO": {
+  "n_windows": 405,
+  "n_blocks": 255,
+  "e_trig": 36.322265625,
+  "e_cen": 22.108190584714684,
+  "ctrl_exc": 286,
+  "ctrl_sec": 8,
+  "rate": 0.027972027972027972,
+  "star_sec": 6,
+  "star_largest": 28,
+  "frac_rate_zero": 0.000291,
+  "sec": {
+   "obs": 6,
+   "p": 0.0016117542113106198,
+   "se": 3.2733649533449365e-06,
+   "n_sim": 1000000,
+   "n_tail": 1598,
+   "exp_mean": 1.018134894624699,
+   "exp_lo90": 0.48354313047130554,
+   "exp_hi90": 1.6315660819516822,
+   "exp_lo95": 0.3838026535160351,
+   "exp_hi95": 1.7643418070444203,
+   "exp": 1.01600743006993
+  },
+  "cell": {
+   "obs": 34,
+   "p": 0.023648880013002874,
+   "se": 8.937223722909994e-05,
+   "n_sim": 1000000,
+   "n_tail": 23674,
+   "exp_mean": 23.156303713804785,
+   "exp_lo90": 21.23965085437398,
+   "exp_hi90": 25.1239539533063,
+   "exp_lo95": 20.882227868060127,
+   "exp_hi95": 25.511577393406007,
+   "exp": 23.124198014784614
+  },
+  "largest_p": 0.1344701836908819,
+  "sec_fixed_etrig": {
+   "p": 0.0015536626286733093,
+   "exp_lo90": 0.48591659698996653,
+   "exp_hi90": 1.6143229166666668
+  }
+ },
+ "block_rate_without_SO": {
+  "n_windows": 405,
+  "n_blocks": 255,
+  "e_trig": 36.322265625,
+  "e_cen": 22.866842364878394,
+  "ctrl_exc": 286,
+  "ctrl_sec": 11,
+  "rate": 0.038461538461538464,
+  "star_sec": 6,
+  "star_largest": 31,
+  "frac_rate_zero": 3.6e-05,
+  "sec": {
+   "obs": 6,
+   "p": 0.006303756351844168,
+   "se": 1.0066917173252063e-05,
+   "n_sim": 1000000,
+   "n_tail": 6219,
+   "exp_mean": 1.4001196332735097,
+   "exp_lo90": 0.7113235011785227,
+   "exp_hi90": 2.1791546093264356,
+   "exp_lo95": 0.6065404721977873,
+   "exp_hi95": 2.3497981207983627,
+   "exp": 1.397010216346154
+  },
+  "cell": {
+   "obs": 37,
+   "p": 0.012062460675382598,
+   "se": 3.999809774361745e-05,
+   "n_sim": 1000000,
+   "n_tail": 12067,
+   "exp_mean": 24.29779404956637,
+   "exp_lo90": 22.251369562084065,
+   "exp_hi90": 26.39901261001199,
+   "exp_lo95": 21.869391486033585,
+   "exp_hi95": 26.81618552624464,
+   "exp": 24.263852581224548
+  },
+  "largest_p": 0.06605562327097465,
+  "sec_fixed_etrig": {
+   "p": 0.006192111665494138,
+   "exp_lo90": 0.7216344163907286,
+   "exp_hi90": 2.1649032491721854
+  }
+ },
+ "cond_binom": {
+  "n": 14,
+  "k": 6,
+  "share": 0.11268928491356064,
+  "p": 0.0027474868131335513
+ },
+ "block_rate_excl_lineprim": {
+  "n_windows": 403,
+  "n_blocks": 254,
+  "e_trig": 36.162109375,
+  "e_cen": 22.02112885454924,
+  "ctrl_exc": 284,
+  "ctrl_sec": 8,
+  "rate": 0.028169014084507043,
+  "star_sec": 4,
+  "star_largest": 28,
+  "frac_rate_zero": 0.000305,
+  "sec": {
+   "obs": 4,
+   "p": 0.027702688815333613,
+   "se": 3.0831201930490094e-05,
+   "n_sim": 1000000,
+   "n_tail": 27758,
+   "exp_mean": 1.020538322189493,
+   "exp_lo90": 0.4853587381372954,
+   "exp_hi90": 1.6345632185909924,
+   "exp_lo95": 0.3850064242046191,
+   "exp_hi95": 1.7689843058537937,
+   "exp": 1.0186509683098592
+  },
+  "cell": {
+   "obs": 32,
+   "p": 0.05004355345544598,
+   "se": 0.0001627881598862863,
+   "n_sim": 1000000,
+   "n_tail": 49976,
+   "exp_mean": 23.070884436398668,
+   "exp_lo90": 21.149389485435133,
+   "exp_hi90": 25.036193296793478,
+   "exp_lo95": 20.796121382098015,
+   "exp_hi95": 25.426176852162886,
+   "exp": 23.0397798228591
+  },
+  "largest_p": 0.1304367888057679,
+  "sec_fixed_etrig": {
+   "p": 0.027314067594053807,
+   "exp_lo90": 0.48703177609427606,
+   "exp_hi90": 1.617474540734824
+  }
+ },
+ "cond_binom_excl_lineprim": {
+  "n": 12,
+  "k": 4,
+  "share": 0.11294937257126822,
+  "p": 0.03822080087882205
+ },
+ "binomial_method_excl_lineprim": {
+  "obs": 4,
+  "exp": 1.0186509683098592,
+  "p": 0.027567950143788263
+ },
+ "block_rate_by_array": {
+  "7m": {
+   "n_windows": 215,
+   "n_blocks": 145,
+   "e_trig": 20.173828125,
+   "e_cen": 13.195726490218862,
+   "ctrl_exc": 154,
+   "ctrl_sec": 4,
+   "rate": 0.025974025974025976,
+   "star_sec": 5,
+   "star_largest": 20,
+   "frac_rate_zero": 0.017318,
+   "sec": {
+    "obs": 5,
+    "p": 0.0007553310213603822,
+    "se": 1.175976102060973e-06,
+    "n_sim": 1000000,
+    "n_tail": 699,
+    "exp_mean": 0.5254731197032808,
+    "exp_lo90": 0.13289439899948988,
+    "exp_hi90": 0.9822348468264922,
+    "exp_lo95": 0.11868553418300332,
+    "exp_hi95": 1.086317729298056,
+    "exp": 0.5239955357142857
+   },
+   "cell": {
+    "obs": 25,
+    "p": 0.004929050016994621,
+    "se": 1.9062711381918607e-05,
+    "n_sim": 1000000,
+    "n_tail": 4906,
+    "exp_mean": 13.728624066845889,
+    "exp_lo90": 12.355046857035209,
+    "exp_hi90": 15.118703934445925,
+    "exp_lo95": 12.093864861437108,
+    "exp_hi95": 15.389369731012698,
+    "exp": 13.719722025933148
+   },
+   "largest_p": 0.05233341432530796,
+   "sec_fixed_etrig": {
+    "p": 0.0006732403544701315,
+    "exp_lo90": 0.13912984913793103,
+    "exp_hi90": 0.9530942421259843
+   }
+  },
+  "12m": {
+   "n_windows": 190,
+   "n_blocks": 110,
+   "e_trig": 16.1484375,
+   "e_cen": 8.912464094495819,
+   "ctrl_exc": 132,
+   "ctrl_sec": 4,
+   "rate": 0.030303030303030304,
+   "star_sec": 1,
+   "star_largest": 8,
+   "frac_rate_zero": 0.016985,
+   "sec": {
+    "obs": 1,
+    "p": 0.37056782025187424,
+    "se": 0.0001318369637283484,
+    "n_sim": 1000000,
+    "n_tail": 370988,
+    "exp_mean": 0.4909444621679222,
+    "exp_lo90": 0.12349006847936786,
+    "exp_hi90": 0.919551480575141,
+    "exp_lo95": 0.11138649569352377,
+    "exp_hi95": 1.0171897167650725,
+    "exp": 0.48934659090909094
+   },
+   "cell": {
+    "obs": 9,
+    "p": 0.5917975469048558,
+    "se": 0.0004168447844959247,
+    "n_sim": 1000000,
+    "n_tail": 591890,
+    "exp_mean": 9.413981653548543,
+    "exp_lo90": 8.155550944764512,
+    "exp_hi90": 10.766786412015966,
+    "exp_lo95": 7.933447918770049,
+    "exp_hi95": 11.046420330596725,
+    "exp": 9.40181068540491
+   },
+   "largest_p": 0.6610962780211876,
+   "sec_fixed_etrig": {
+    "p": 0.3724962172694221,
+    "exp_lo90": 0.12615966796875,
+    "exp_hi90": 0.93001472513089
+   }
+  }
+ },
+ "stellar_rate": {
+  "near_by_array": {
+   "7m": 1.1535802469135803,
+   "12m": 1.029313673863437
+  },
+  "near_source": "bkg_r28.json configurations/array near",
+  "near_all": 1.1022686091179241,
+  "per_array": {
+   "largest": {
+    "obs": 28,
+    "exp": 24.396050583072217,
+    "p": 0.26487621508789266,
+    "se": 0.0005411989571677627
+   },
+   "cell": {
+    "obs": 34,
+    "exp": 25.511964909223508,
+    "p": 0.06829419730692599,
+    "se": 0.0002178312061796602
+   }
+  },
+  "seven_only": {
+   "largest": {
+    "obs": 28,
+    "exp": 24.134793517286592,
+    "p": 0.2479429703475011,
+    "se": 0.0005223965557306424
+   },
+   "cell": {
+    "obs": 34,
+    "exp": 25.237466723709797,
+    "p": 0.061371443375879305,
+    "se": 0.0001953425724170544
+   }
+  },
+  "census_wide": {
+   "largest": {
+    "obs": 28,
+    "exp": 24.369164485927442,
+    "p": 0.2628636030820535,
+    "se": 0.0005342638063478052
+   },
+   "cell": {
+    "obs": 34,
+    "exp": 25.4890775827241,
+    "p": 0.06752525560966216,
+    "se": 0.0002137081818626542
+   }
+  }
+ },
+ "field_split": {
+  "single field": {
+   "n_windows": 395,
+   "n_blocks": 246,
+   "e_trig": 35.533203125,
+   "e_cen": 21.511250886007673,
+   "ctrl_exc": 283,
+   "ctrl_sec": 8,
+   "rate": 0.028268551236749116,
+   "star_sec": 6,
+   "star_largest": 28,
+   "frac_rate_zero": 0.000291,
+   "sec": {
+    "obs": 6,
+    "p": 0.0015276505912040959,
+    "se": 2.3484831850064094e-06,
+    "n_sim": 1000000,
+    "n_tail": 1504,
+    "exp_mean": 1.0065134116463301,
+    "exp_lo90": 0.47791070427265453,
+    "exp_hi90": 1.6138007366597469,
+    "exp_lo95": 0.37948948242765157,
+    "exp_hi95": 1.7459763807569835,
+    "exp": 1.0044721731448762
+   },
+   "cell": {
+    "obs": 34,
+    "p": 0.01722903568717619,
+    "se": 6.182681721518519e-05,
+    "n_sim": 1000000,
+    "n_tail": 17005,
+    "exp_mean": 22.543780293345108,
+    "exp_lo90": 20.632243603317725,
+    "exp_hi90": 24.506595349889533,
+    "exp_lo95": 20.27620392164235,
+    "exp_hi95": 24.89192110199227,
+    "exp": 22.51572305915255
+   },
+   "largest_p": 0.10837899537487046,
+   "sec_fixed_etrig": {
+    "p": 0.0014727767009374117,
+    "exp_lo90": 0.4801784206081081,
+    "exp_hi90": 1.596997893258427
+   }
+  },
+  "mosaic": {
+   "n_windows": 10,
+   "n_blocks": 9,
+   "e_trig": 0.7890625,
+   "e_cen": 0.5969396987070118,
+   "ctrl_exc": 3,
+   "ctrl_sec": 0,
+   "rate": 0.0,
+   "star_sec": 0,
+   "star_largest": 0,
+   "frac_rate_zero": 1.0,
+   "sec": {
+    "obs": 0,
+    "p": 1.0,
+    "se": 0.0,
+    "n_sim": 1000000,
+    "n_tail": 1000000,
+    "exp_mean": 0.0,
+    "exp_lo90": 0.0,
+    "exp_hi90": 0.0,
+    "exp_lo95": 0.0,
+    "exp_hi95": 0.0,
+    "exp": 0.0
+   },
+   "cell": {
+    "obs": 0,
+    "p": 1.0,
+    "se": 0.0,
+    "n_sim": 1000000,
+    "n_tail": 1000000,
+    "exp_mean": 0.601278429153637,
+    "exp_lo90": 0.43534216441184054,
+    "exp_hi90": 0.7719955750541828,
+    "exp_lo95": 0.4053047047409682,
+    "exp_hi95": 0.8050582068619331,
+    "exp": 0.5969396987070118
+   },
+   "largest_p": 1.0,
+   "sec_fixed_etrig": {
+    "p": 1.0,
+    "exp_lo90": 0.0,
+    "exp_hi90": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "eb": "A002_Xd64dca_X410",
+ "system": "HD202628",
+ "version": "p2_selfcal r42 v1",
+ "attempts": [
+  {
+   "kind": "cont",
+   "source": "star",
+   "beam_arcsec": [
+    0.6166217923164368,
+    0.5506799221038818
+   ],
+   "peak_before_Jy": 1.4215807823347859e-05,
+   "rms_before_Jy": 1.3034233435155328e-05,
+   "snr_before": 1.090651620908188,
+   "peak_pix": [
+    346,
+    347
+   ],
+   "offset_from_pred_arcsec": 0.06716239679204171,
+   "status": "S/N < 10"
+  },
+  {
+   "kind": "cont",
+   "source": "bg0",
+   "beam_arcsec": [
+    0.6166217923164368,
+    0.5506799221038818
+   ],
+   "peak_before_Jy": 0.00017352894064970315,
+   "rms_before_Jy": 1.2999454646512731e-05,
+   "snr_before": 13.348940041592783,
+   "peak_pix": [
+    308,
+    371
+   ],
+   "offset_from_pred_arcsec": 0.0,
+   "fit_major_arcsec": 1.347442848667921,
+   "compact": false,
+   "status": "not compact (fit 1.347442848667921 arcsec vs 1.5 x beam 0.925)"
+  },
+  {
+   "kind": "chk",
+   "source": "check",
+   "beam_arcsec": [
+    0.609801709651947,
+    0.5600273013114929
+   ],
+   "peak_before_Jy": 0.10434631258249283,
+   "rms_before_Jy": 0.000998912247136468,
+   "snr_before": 104.45993918046075,
+   "peak_pix": [
+    129,
+    128
+   ],
+   "offset_from_pred_arcsec": 0.07182337160946983,
+   "fit_major_arcsec": 0.9907994586434676,
+   "compact": false,
+   "status": "not compact (fit 0.9907994586434676 arcsec vs 1.5 x beam 0.915)",
+   "check_names": [
+    "J2126-4605"
+   ],
+   "fmean_GHz": 238.98269058351153
+  }
+ ],
+ "line_flags": {
+  "cont": 54,
+  "chk": 54
+ },
+ "cont_ms": "/dev/shm/p2/eb/A002_Xd64dca_X410/sc/cont_all.ms",
+ "chk_ms": "/dev/shm/p2/eb/A002_Xd64dca_X410/sc/chk_all.ms",
+ "geom": {
+  "nfield": 1,
+  "fmean_GHz": 238.98269058351153,
+  "bmax_m": 733.1339699652648,
+  "beam_est_arcsec": 0.35293607056482523,
+  "dish_m": 12.0,
+  "pb_fwhm_arcsec": 24.36557062412985,
+  "spw_GHz": [
+   232.47391733157164,
+   245.4724589460903,
+   247.47223457900841,
+   230.5121514773758
+  ]
+ },
+ "star_offset_from_nearest_field_arcsec": 0.030505758719567698,
+ "app_minus_bary_arcsec": 0.03493910992626475,
+ "imaging": {
+  "cell_arcsec": 0.07058721411296505,
+  "imsize": 692,
+  "mosaic": false,
+  "fov_radius_arcsec": 24.423176083085906
+ },
+ "background_candidates": [
+  {
+   "pix": [
+    308.0,
+    371.0
+   ],
+   "peak_Jy": 0.00017352894064970315,
+   "snr": 13.309491425271762,
+   "pb": 0.967605710029602,
+   "sep_from_star_arcsec": 3.181202966787944
+  }
+ ],
+ "verified": false,
+ "reason": "star: S/N < 10; bg0: not compact (fit 1.347442848667921 arcsec vs 1.5 x beam 0.925); check: not compact (fit 0.9907994586434676 arcsec vs 1.5 x beam 0.915)",
+ "seconds": 83
+}

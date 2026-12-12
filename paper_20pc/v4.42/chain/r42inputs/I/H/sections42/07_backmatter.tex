@@ -1,0 +1,52 @@
+% sections42/07_backmatter.tex -- writer H, round 42. Acknowledgements with the OJA-required generative-AI
+% declaration (OJA: "you must declare it in the acknowledgments section"; account of validation steps), the ALMA
+% data statement (unaltered; project tags from h3_r41.py, \HeAlmaDataTags), contributions, funding, competing
+% interests, data availability (Part 6.4: DOI slot, not bit-for-bit). No human check is named (Part 6.2).
+\section*{Acknowledgements}
+We thank the principal investigators and teams whose ALMA observations made this work possible. This work has made use of
+data from the European Space Agency (ESA) mission {\it Gaia} (\url{https://www.cosmos.esa.int/gaia};
+\citealt{GaiaMission2016,GaiaDR3,GaiaDR4}), processed by the {\it Gaia} Data Processing and Analysis Consortium
+(DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}); funding for the DPAC has been provided by national
+institutions, in particular the institutions participating in the {\it Gaia} Multilateral Agreement. It has also made
+use of the ESA {\it Hipparcos} mission \citep{vanLeeuwen2007}, the SIMBAD database \citep{SIMBAD2000}, the NASA
+Exoplanet Archive \citep{NEA2013}, the Splatalogue line database \citep{Splatalogue2007} and the Breakthrough Listen
+open data archive \citep{Price2020}, with \textsc{casa} \citep{CASA2022}, \textsc{astropy} \citep{Astropy2022},
+\textsc{numpy} \citep{Harris2020}, \textsc{scipy} \citep{Virtanen2020} and \textsc{astroquery} \citep{Ginsburg2019}.
+
+\par\smallskip
+{\fontsize{6}{7}\selectfont\raggedright\emph{ALMA data.} This paper makes use of the following ALMA data: \HeAlmaDataTags. ALMA is a
+partnership of ESO (representing its member states), NSF (USA) and NINS (Japan), together with NRC (Canada), NSTC
+and ASIAA (Taiwan), and KASI (Republic of Korea), in cooperation with the Republic of Chile. The Joint ALMA
+Observatory is operated by ESO, AUI/NRAO and NAOJ.\par}
+
+\emph{Use of generative artificial intelligence.} We used large language models (Anthropic Claude) to help prepare
+the manuscript and, through the ASTRA framework \citep{White2026ASTRA}, to write the scripts for archive retrieval,
+calibration, the search, the injections and the statistical tests. We validated these methods in five ways. Synthetic carriers and point sources were injected into the data and
+recovered by the same code (\S\ref{sec:sensitivity}). Extracted products were reproduced from the raw data. The
+continuum at the stars was compared with published flux densities (\S\ref{sec:calib}). Selected EBs were
+regenerated independently from their archive identifiers in a clean environment, and the candidate statistics,
+completeness functions and occurrence limit were reproduced from those products (\S\ref{sec:reproduction}). Recomputing the
+deposited numbers from the deposited inputs is a self-consistency check, not an independent test.
+\TODO{Glenn: human checks performed, if any (for example a hand derivation of the occurrence likelihood, or spot
+checks of rows of Table~\ref{tab:persys} against archive products); otherwise delete this slot}. The authors
+designed the analysis and are responsible for the content.
+
+\emph{Author contributions.} G.J.W.\ conceived the survey, defined the sample and wrote the manuscript. R.D.\ designed
+and ran the retrieval, calibration and search pipeline and the injection campaigns. Both authors designed the
+vetting and the statistical tests.
+%% Authors to confirm this division before submission.
+
+\emph{Funding.} This work received no dedicated funding and used only public archival data.
+
+\emph{Competing interests.} The authors declare no competing interests. \TODO{Glenn: R.D.'s affiliation and the
+related sentence, to be settled with Robin Dey}
+
+\section*{Data availability}
+All observations used here are public in the ALMA Science Archive and can be retrieved by their EB identifiers
+\citep{Chen2022}. The data deposit \citep{SIdeposit}, \TODO{Glenn: DOI}, holds the processing manifest (EBs,
+calibration products, software versions, extraction coordinates and phase convention), the search configuration,
+both line masks, the timestamped file of analysis rules, the injection parameters and seeds, the per-window
+completeness, the candidate catalogue, and the code that regenerates every table and figure. It is available through the journal
+during review and public on publication. The calibrated visibilities, of order a terabyte,
+were not kept. The analysis can therefore be regenerated from the archive with the same code, but not repeated
+bit for bit.

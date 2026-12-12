@@ -1,0 +1,206 @@
+\section{Results}\label{sec:results}
+
+This section answers the first two questions: did ALMA record a carrier from any of these stars, and, if not, how
+strong a carrier would we have seen?
+
+\subsection{Candidates at the stars}\label{sec:candidates}
+
+No convincing technosignature was identified among the \SsNCand{} candidates that the search finds at the stars
+of the main sample. Under the full mask, \WdNCandIn{} of them coincide with molecular lines and \SsNOutFull{} lie outside the
+mask, and under the pre-inspection mask \SrLrgPreObs{} lie outside it. Table~\ref{tab:candidates} lists every candidate
+and secondary peak outside the full mask, with the nearest masked line, the nearest common species, the repeat
+reading and the visibility test.
+
+Most of the candidates on lines are real emission from gas around the stars. In the observatory's frame they
+crowd onto the bright lines the observers tuned to, and \YeSuppNRecurD{} of them appear in another EB. The positive
+control in \S\ref{sec:betapic} shows the same for carbon monoxide toward $\beta$~Pic.
+
+The strongest candidate outside the mask, toward \EvAStar{} at $T=\SsStrongT$ (Fig.~\ref{fig:event}), is
+consistent with noise.\footnote{Its other epochs, earlier and later and far deeper than the 7\,m discovery EB,
+bound a stationary emitter at its frequency to \ZwSxAbsMJy\,mJy, \ZwSxAbsPct\,per cent of the discovery peak, and a
+carrier keeping the fitted drift would have moved half a channel within \ZtSxLeaveSec\,s. Its upper limit
+(Table~\ref{tab:persys}) comes from a different, more sensitive 12\,m window. } It beats every control position of its 7\,m window, but that annulus holds
+only about \QaNeffSevMed{} independent beams, so chance alone gives about \HeLeadExpWord{} such cases among the
+candidates outside the mask. Candidates between $T=\StageNullTrig$ and $T=\QgCleanT$ cannot be excluded one by one, but what we can test
+is whether, as a population, they exceed what noise gives (\S\ref{sec:chance}).
+
+\phantomsection\label{sec:repeat}%
+\emph{Repeat test.} \SsNRepTestedMain{} candidates
+outside the mask had a separate epoch at the same frequency. No repeat reading reaches the detection threshold: no
+stationary emitter was found (Fig.~\ref{fig:schematic}b). \XbcDRepDeepN{} of these repeats are deep enough, by
+injection, to exclude a stationary emitter that would just have reached the detection threshold in the discovery
+EB. This bounds a different signal from the one found, since zero drift lies outside the 90\,per cent interval of
+every fitted drift (\S\ref{sec:repeatmethod}). The two candidates
+toward HD~14055 found in the additional observations do not return in its other epochs either
+(Table~\ref{tab:candidates}).
+
+\emph{Visibility test.} Of the \XbcDVisNFit{} candidates whose visibilities we could fit, \XbcDVisNPass{} respond at the
+star, including \SsNVisPos{} of the \SsNVisFit{} outside the mask. As noted in \S\ref{sec:vetting}, this test does
+not distinguish a noise peak from a source.
+
+\phantomsection\label{sec:interference}%
+\emph{Interference.} Nothing points to interference. No candidate lies within \ScRadMHz\,MHz of a telluric line,
+and no two candidates outside the mask toward different stars share a sky frequency within \RfiOccTol\,MHz. No two
+in different EBs share an intermediate frequency, and leakage from the image sideband does not fit their
+frequencies. The Lupus star's \WaLupNCross{} candidates all lie on the CO(2--1) line of the cloud, and toward the
+control stars beyond 40\,pc the count matches its own expectation (\VcCsObs{} against \VcCsExp).
+
+\begin{table*}
+\centering
+\caption{The candidates. The first part lists every candidate outside the molecular-line mask in the main
+sample. The second lists the candidates that are outside only the pre-inspection mask; the full mask attributes them to
+\SsPreOnlySpecies. The third lists the secondary peaks. The last lists the candidates toward HD~14055 in additional
+observations. $\nu_\star$ is the frequency in the star's frame. $\dot\nu$ is the fitted drift, and $a=c\dot\nu/\nu$ is
+the line-of-sight acceleration it implies. The nearest masked line is given with its velocity offset; ``none within
+\SsFarKms'' means that no masked line lies within \SsFarKms\,km\,s$^{-1}$. The common species is the nearest transition
+of a small molecule with a published detection, within \MaskHalfKms\,km\,s$^{-1}$; it marks a possible identification,
+not an attribution. $T_{\rm rep}$ is the combined reading of the other sessions at a fixed frequency in the star's
+frame; it tests only an emitter at rest in that frame. ``None'' means that no other session covers the frequency, and
+a dash means not tested; the candidates toward AU~Mic and HR~1010 show dashes because their spectral windows were not
+in the set selected for the repeat and visibility tests. Visibility gives the response at the star in a fit to the
+visibilities: point-like, weaker than a point source, or none; for secondary peaks it gives the ratio of long- to
+short-baseline response, and a dash means not fitted. $^\dagger$ marks a spectral window with two candidates outside
+the mask; $^\ddagger$ a 12\,m candidate at $T\ge5.25$. EB identifiers omit the prefix A002\_.}
+\label{tab:candidates}
+\scriptsize
+\input{tab_candidates_r42}
+\end{table*}
+
+\subsection{Comparison with chance and the surplus of weak candidates}\label{sec:chance}
+
+Are there more candidates outside the mask than noise alone would give? With the pre-inspection mask and the
+standard counting rule, the main reading, we find \SrLrgPreObs{} candidates outside the mask against \SrLrgPreExp{}
+expected (exploratory $P=\SrLrgPreP$). The full mask and the other counting rules give the readings in
+Table~\ref{tab:chance}. Combined by the minimum-$P$ method, the eight readings give $P=\SrFamP$. \WdSurplusWhere: at $T\ge5.25$ the
+12\,m data alone, with no phase-centre factor, give \SrLvQPreTwlObs{} candidates against \SrLvQPreTwlExp{} expected
+($P=\SrLvQPreTwlP$).
+
+The obvious suspect is the phase centre, where most of our stars sit. In star-free 7\,m fields, positions within
+one synthesised beam of the phase centre carry \SrPcBelow{} times as many noise peaks as the control annulus just
+below the detection threshold (95\,per cent interval \SrPcBelowLo--\SrPcBelowHi). Above it the factor is \SrPcAbove{}
+(\SrPcAboveLo--\SrPcAboveHi), so it is poorly measured where it matters.
+
+Drawing the 7\,m factor from its above-threshold distribution in each simulation, $P$ runs from \SrPcMainPLo{} to
+\SrPcMainPHi{} over the supported range of factors, against \SrLrgPreP{} with no factor. With the factor applied to
+the 7\,m term only, the combined 7\,m and 12\,m statistic gives $P=\SrLvQPreCombP$. We do not take any one of these
+values as the verdict. The surplus is of the size seen near the phase centre in fields with no star, but we have not
+shown that this explains it.
+
+\emph{Secondary peaks.} The stars also carry \SsNSecPre{} secondary peaks outside the mask, mostly in 7\,m data,
+where the control positions predict \QaExp. They cluster: a window whose candidate lies outside the mask
+holds a second such peak in \SrClPreStarK{} of \SrClPreStarN{} cases. A uniform rate of noise peaks gives this clustering with
+$P=\SrClPreUnifP$, and a window-dependent rate with $P=\SrClPreRateP$. Noise that varies from window to window could
+produce the clustering, but its origin is not established.
+
+\emph{Additional observations.} They are kept out of the main comparison, whose spectral windows were fixed before the search as those of the main sample read at the star, and no pre-inspection reading exists for them. Under the full mask the EBs set aside give \SrAddResObs{} candidates against \SrAddResExp{} expected, and those identified later \SrAddLatObs{} against \SrAddLatExp.
+
+\input{tab_chance_main_r42}
+
+\subsection{\texorpdfstring{A positive control: carbon monoxide toward $\beta$~Pictoris}{A positive control: carbon monoxide toward beta Pictoris}}\label{sec:betapic}
+
+Without being told about the disc, the pipeline finds the circumstellar carbon monoxide of $\beta$~Pic
+\citep{Dent2014,Matra2017} in two rotational transitions, in every epoch (Fig.~\ref{fig:betapic}). The candidates
+come from \KbBpNBlocks{} EBs in \KbBpNSess{} sessions over \KbBpSpanYr\,yr, and all lie within
+\BpicDvCoHi\,km\,s$^{-1}$ of the star's systemic velocity, itself measured with ALMA from the same gas
+\citep{Matra2017}. This checks our frequency frame from one epoch to the next, though not its absolute zero, and
+it is the positive control of the repeat test: every feature returns in another EB. One candidate toward
+$\beta$~Pic lies outside the mask, \YeBpicMethDv\,km\,s$^{-1}$ from \YeBpicMethTrans. Methanol is not a masked
+species, so the candidate stays outside the mask, although the line is plausible.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/bpic_spectra_r38.pdf}
+\caption{The positive control: CO(1--0) and CO(2--1) toward $\beta$~Pic as the pipeline finds it. The de-drifted
+spectrum at the star in each EB is coloured by session and plotted against velocity in the star's frame; the
+control positions are grey.}
+\label{fig:betapic}
+\end{figure}
+
+\subsection{How strong a carrier would we have seen?}\label{sec:res-sens}
+
+\phantomsection\label{sec:upperlimit}%
+Because the strongest feature outside the mask in the main sample lies below $T=\QgCleanT$, every system with a
+usable window has an upper limit (\S\ref{sec:sensitivity}). Table~\ref{tab:persys} gives them system by system, including the
+\XdPsNNoValid{} systems with fine-channel data but no limit, each with its reason.
+
+The median upper limit of the \SqNSys{} systems with secure astrometry is $\SqULMedCohNom$\,W EIRP, about
+\WdAroMult{} times the EIRP of the Arecibo planetary radar. Of these systems, \SqNLeFifteenCohNom{} reach $10^{15}$\,W or
+less and \SqNLeSixteen{} reach $10^{16}$\,W (Fig.~\ref{fig:limits}a). The median takes the best window of each system, whereas at a frequency
+chosen at random within the bands we searched, the typical limit is $\KdFqMed$\,W.
+
+The coherence of the best window was measured in \SqCohNVal{} of these systems and is not verified in the other
+\SqCohNUnv. For the validated systems alone the median limit is $\SqCohULMedVal$\,W, with \SqCohNLeVal{} at
+$10^{15}$\,W or less. If every unverified system suffered the largest loss we allow, the median of all systems would rise to
+$\SqULMedCohAdv$\,W, and \SqNLeFifteenCohAdv{} systems would remain at $10^{15}$\,W or less. Phase errors can only lower the
+amplitude at the star, so this systematic can only make the limits weaker. \WdSixMed.
+
+Taking each system's lowest limit could favour a window that happens to scatter low. Resampling the injections of
+every usable window and choosing the best window afresh, the chosen limit is biased low by a median of only
+\KcBsBiasMedPct\,per cent, and the median and counts do not change.
+
+The deepest limit, $\VbDeepW$\,W toward $\epsilon$~Eridani, also leans most on the beam model. The star lies
+at the centre of a ring of \KdEeNPoint{} pointings, \KdEeOffLo--\KdEeOffHi\,arcsec from each, where the primary beam
+passes only \KdEeResp{} of its signal. If the beam were a tenth wider or narrower than ALMA documents, the limit
+would be $\KdEeWideTen$--$\KdEeNarrowTen$\,W.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/s1_limits_r42.pdf}
+\caption{(a)~Cumulative number of systems with an upper limit below a given EIRP, for the systems with secure
+astrometry; shading spans the favourable and adverse coherence factors of systems whose coherence is not verified. (b)~95\,per cent upper limit on the occurrence probability
+under the model of \S\ref{sec:occmodel}: primary (each system's most sensitive window, solid) and secondary (windows
+combined at fixed stellar-frame frequency, dashed); open symbols, \citet{Price2020}. Shading in (b) spans the same
+coherence range for the primary model; the dotted line marks the perfect-sensitivity floor.}
+\label{fig:limits}
+\end{figure*}
+
+\begin{table*}
+\centering
+\caption{Upper limits of the carrier search, system by system, in order of upper limit (UL). Each comes from
+carriers injected into the system's best spectral window, read at the star. $q$ is the band-averaged detection
+probability at $10^{15}$\,W in the primary occurrence model. Systems shown with dashes have no limit; the notes
+give the reason.}
+\label{tab:persys}
+\scriptsize
+\input{tab_persys_r42}
+\end{table*}
+
+\subsection{Low-resolution windows and the brightest stars}\label{sec:stack}
+
+Barnard's Star, Wolf~359 and Proxima Centauri have only low-resolution windows. Their limits are limits on an
+unresolved spectral excess in one \WdChanLowMHz\,MHz channel, which apply to a sufficiently narrow carrier under
+the injection model. No feature in any low-resolution window read at the star reaches the detection threshold
+(largest $T=\KaCoTMax$). The best window gives $\KaBarnUL$\,W toward Barnard's Star and $\KaWolfUL$\,W
+toward Wolf~359. To our knowledge these are the first technosignature limits at these wavelengths for either star.
+
+Toward Proxima Centauri the best single epoch gives $\KaProxUL$\,W, and stacking epochs in the star's frame helps
+only for an emitter fixed in that frame. The stack of \SxProxEbCensus{} EBs, in which
+one channel spans \KbProxTolKms\,km\,s$^{-1}$, contains no feature outside
+the mask at $T\ge\QgCleanT$ and gives $\KbProxEirp$\,W. A transmitter on \PxPlanet{} would keep within one
+channel over an orbit only if $\sin i\le\KbProxSiniMax$.
+
+\phantomsection\label{sec:brightstars}%
+$\alpha$~Centauri~A and B were observed only with low-resolution windows, and neither has a candidate. In the
+Band~3 window at \QhACenAGHz\,GHz, the limits on unresolved spectral excess in one \QhCoarseChanMHzLo\,MHz channel are
+$\KaACenAUL$\,W toward A and $\KaACenBUL$\,W toward B, and a carrier at the largest searched acceleration moves by
+at most \QhCoarseDriftChanMax{} of a channel within the EB. With Proxima Centauri these cover all three stars of the
+system.
+
+The low-resolution limits toward Sirius~A and Fomalhaut are $\KaSiriusUL$ and $\KaFomUL$\,W. Vega's
+most sensitive fine-channel window holds nothing at the star above the detection threshold and gives a carrier
+limit of $\VbCoVegaUL$\,W. Vega has the only two candidates among the bright stars, both outside the mask. One,
+at $T=\QhVegaCrossT$ in a fine-channel window, is matched by \QhVegaCrossNCtrl{} of the \NCtrl{} control positions
+and does not return in \QhVegaRepN{} other epochs. The other lies in a low-resolution 7\,m window where
+\KaBrFieldCtrl{} of the \KaBrFieldNCtrl{} control positions also exceed $T=\QgCleanT$, a property of the whole field;
+that window gives no limit.
+
+\subsection{Reproduction}\label{sec:reproduction}
+
+Two kinds of reproduction are distinguished here. A \emph{self-consistency} check
+recomputes the deposited quantities from the deposited inputs with the deposited code, which tests the arithmetic and the code
+but not the data processing. An \emph{independent regeneration} starts from the archive identifiers alone, in a clean
+software environment with no access to the deposited products, and repeats the fetch, calibration, extraction, search
+and injections.
+
+Run from the deposit alone, the reproduction script recomputes all \RepNQty{} quantities it lists and finds each equal to the printed value; this is a self-consistency check. Six EBs regenerated from their archive identifiers in a clean environment agree with the main run: threshold powers within \PbAFivePtrigMaxDev\,per cent, every limit within its tolerance, both candidates in the same channel, and the control statistics within tolerance in \PbAFiveCtrlOK{} of \PbAFiveNWin{} windows. The regenerated EBs test the extraction, the search and the limits independently, but not the statistics built on them. The calibrated
+visibilities were not kept, so the analysis can be regenerated from the archive but not repeated bit for bit.

@@ -1,0 +1,110 @@
+{
+ "eb": "A002_Xd0fb35_X90dc",
+ "system": "alf CMa B",
+ "version": "p2_selfcal r42 v1",
+ "attempts": [
+  {
+   "kind": "cont",
+   "source": "star",
+   "beam_arcsec": [
+    1.5116586685180664,
+    0.8971312642097473
+   ],
+   "peak_before_Jy": 8.376828191103414e-05,
+   "rms_before_Jy": 9.438195971561071e-05,
+   "snr_before": 0.8875454818213413,
+   "peak_pix": [
+    167,
+    233
+   ],
+   "offset_from_pred_arcsec": 1.5094779575867294,
+   "status": "S/N < 10"
+  },
+  {
+   "kind": "cont",
+   "source": "bg0",
+   "beam_arcsec": [
+    1.5116586685180664,
+    0.8971312642097473
+   ],
+   "peak_before_Jy": 0.005142404232174158,
+   "rms_before_Jy": 9.406589080717821e-05,
+   "snr_before": 54.66810751535177,
+   "peak_pix": [
+    232,
+    203
+   ],
+   "offset_from_pred_arcsec": 0.0,
+   "fit_major_arcsec": 1.7718201333454007,
+   "compact": true,
+   "refant": "DA47",
+   "refant_source": "uid___A002_Xd0fb35_X90dc.ms.hifa_spwphaseup.s13_3.spw5_7_9_11.solintinf.gpcal.tbl",
+   "n_solutions": 86,
+   "failed_fraction": 0.06976744186046512,
+   "phase_rms_all_deg": 6.804994512804067,
+   "phase_std_all_deg": 5.957348204929053,
+   "antenna_phase_rms_median_deg": 4.225370627914149,
+   "n_ant_solved": 40,
+   "peak_after_Jy": 0.005196086596697569,
+   "rms_after_Jy": 9.412610031613439e-05,
+   "peak_after_pix": [
+    232,
+    203
+   ],
+   "C_raw": 0.9896686932512769,
+   "C": 0.9896686932512769,
+   "sigma_C": 0.025477978328612535,
+   "status": "self-calibrated"
+  }
+ ],
+ "line_flags": {
+  "cont": 26,
+  "chk": 26
+ },
+ "cont_ms": "/dev/shm/p2/eb/A002_Xd0fb35_X90dc/sc/cont_all.ms",
+ "chk_ms": "/dev/shm/p2/eb/A002_Xd0fb35_X90dc/sc/chk_all.ms",
+ "geom": {
+  "nfield": 1,
+  "fmean_GHz": 202.97895,
+  "bmax_m": 439.862904906901,
+  "beam_est_arcsec": 0.6925920401404636,
+  "dish_m": 12.0,
+  "pb_fwhm_arcsec": 28.68745564679057,
+  "spw_GHz": [
+   195.994575,
+   197.932075,
+   207.994575,
+   209.994575
+  ]
+ },
+ "star_offset_from_nearest_field_arcsec": 7.750637249232085,
+ "app_minus_bary_arcsec": 0.31778838027637474,
+ "imaging": {
+  "cell_arcsec": 0.13851840802809273,
+  "imsize": 416,
+  "mosaic": false,
+  "fov_radius_arcsec": 28.81182886984329
+ },
+ "background_candidates": [
+  {
+   "pix": [
+    232.0,
+    203.0
+   ],
+   "peak_Jy": 0.005142404232174158,
+   "snr": 54.25430402491919,
+   "pb": 0.9762496948242188,
+   "sep_from_star_arcsec": 11.100186948256354
+  }
+ ],
+ "verified": true,
+ "source_used": "bg0",
+ "C": 0.9896686932512769,
+ "sigma_C": 0.025477978328612535,
+ "nu_cont_GHz": 202.97895,
+ "nu_window_GHz": 197.964887,
+ "C_window": 0.990170318729606,
+ "antenna_phase_rms_deg": 4.225370627914149,
+ "sigma_C_window": 0.024247075513033296,
+ "seconds": 24
+}

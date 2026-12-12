@@ -1,0 +1,98 @@
+{
+ "eb": "A002_Xe50c9e_X17ab",
+ "system": "WD0346-011",
+ "version": "p2_selfcal r42 v1",
+ "attempts": [
+  {
+   "kind": "cont",
+   "source": "star",
+   "beam_arcsec": [
+    1.539617896080017,
+    1.2480955123901367
+   ],
+   "peak_before_Jy": 2.252918238809798e-05,
+   "rms_before_Jy": 2.6262819162445792e-05,
+   "snr_before": 0.8578356439476733,
+   "peak_pix": [
+    143,
+    151
+   ],
+   "offset_from_pred_arcsec": 0.9860256467712384,
+   "status": "S/N < 10"
+  },
+  {
+   "kind": "cont",
+   "source": "bg0",
+   "beam_arcsec": [
+    1.539617896080017,
+    1.2480955123901367
+   ],
+   "peak_before_Jy": 0.00033927842741832137,
+   "rms_before_Jy": 2.629800171765737e-05,
+   "snr_before": 12.901300679074728,
+   "peak_pix": [
+    119,
+    110
+   ],
+   "offset_from_pred_arcsec": 0.0,
+   "fit_major_arcsec": 1.709091920689844,
+   "compact": true,
+   "refant": "DA43",
+   "refant_source": "uid___A002_Xe50c9e_X17ab.ms.hifa_spwphaseup.s13_3.spw17_19_21_23.solintinf.gpcal.tbl",
+   "n_solutions": 172,
+   "failed_fraction": 0.877906976744186,
+   "phase_rms_all_deg": 59.35712060648615,
+   "phase_std_all_deg": 49.92256162125848,
+   "antenna_phase_rms_median_deg": 70.35157610912148,
+   "n_ant_solved": 5,
+   "status": "more than 20 % of solutions failed (0.88)"
+  },
+  {
+   "kind": "chk",
+   "source": "check",
+   "status": "no check-source data in this block"
+  }
+ ],
+ "line_flags": {
+  "cont": 48
+ },
+ "cont_ms": "/dev/shm/p2/eb/A002_Xe50c9e_X17ab/sc/cont_all.ms",
+ "chk_ms": null,
+ "geom": {
+  "nfield": 1,
+  "fmean_GHz": 233.00000000005002,
+  "bmax_m": 313.66359127845277,
+  "beam_est_arcsec": 0.8461080051089821,
+  "dish_m": 12.0,
+  "pb_fwhm_arcsec": 24.991200108823477,
+  "spw_GHz": [
+   224.0,
+   226.0,
+   240.00000000020006,
+   242.00000000000003
+  ]
+ },
+ "star_offset_from_nearest_field_arcsec": 0.0007969166834089255,
+ "app_minus_bary_arcsec": 0.01689363766274919,
+ "imaging": {
+  "cell_arcsec": 0.16922160102179643,
+  "imsize": 296,
+  "mosaic": false,
+  "fov_radius_arcsec": 25.04479695122587
+ },
+ "background_candidates": [
+  {
+   "pix": [
+    119.0,
+    110.0
+   ],
+   "peak_Jy": 0.00033927842741832137,
+   "snr": 12.899678225373442,
+   "pb": 0.7720261812210083,
+   "sep_from_star_arcsec": 8.088615023990437
+  }
+ ],
+ "verified": false,
+ "reason": "star: S/N < 10; bg0: more than 20 % of solutions failed (0.88); check: no check-source data in this block",
+ "seconds": 31
+}

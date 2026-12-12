@@ -1,0 +1,76 @@
+{
+ "eb": "A002_X828760_Xe46",
+ "system": "Fomalhaut",
+ "version": "p2_selfcal r42 v1",
+ "attempts": [
+  {
+   "kind": "cont",
+   "source": "star",
+   "beam_arcsec": [
+    0.42511314153671265,
+    0.36887457966804504
+   ],
+   "peak_before_Jy": 0.0016199848614633083,
+   "rms_before_Jy": 5.45407771818418e-05,
+   "snr_before": 29.70226947925942,
+   "peak_pix": [
+    242,
+    242
+   ],
+   "offset_from_pred_arcsec": 0.00011806812728005647,
+   "fit_major_arcsec": 0.4285637542194645,
+   "compact": true,
+   "refant": "DA48",
+   "refant_source": "uid___A002_X828760_Xe46.ms.hifa_spwphaseup.s14_7.spw9_11_13_15.solintinf.gpcal.tbl",
+   "n_solutions": 350,
+   "failed_fraction": 0.4114285714285714,
+   "phase_rms_all_deg": 66.29359027628816,
+   "phase_std_all_deg": 42.02118295822455,
+   "antenna_phase_rms_median_deg": 66.49330700677113,
+   "n_ant_solved": 23,
+   "status": "more than 20 % of solutions failed (0.41)"
+  },
+  {
+   "kind": "cont",
+   "source": "background",
+   "status": "no peak with S/N >= 10 in the image (rms 5.45e-05 Jy)",
+   "fov_radius_arcsec": 16.917690260463434
+  },
+  {
+   "kind": "chk",
+   "source": "check",
+   "status": "no check-source data in this block"
+  }
+ ],
+ "line_flags": {
+  "cont": 42
+ },
+ "cont_ms": "/dev/shm/p2/eb/A002_X828760_Xe46/sc/cont_all.ms",
+ "chk_ms": null,
+ "geom": {
+  "nfield": 1,
+  "fmean_GHz": 344.97895,
+  "bmax_m": 512.8112355166426,
+  "beam_est_arcsec": 0.34953905496825277,
+  "dish_m": 12.0,
+  "pb_fwhm_arcsec": 16.879144728561325,
+  "spw_GHz": [
+   337.994575,
+   339.932075,
+   349.994575,
+   351.994575
+  ]
+ },
+ "star_offset_from_nearest_field_arcsec": 0.00011807184062523538,
+ "app_minus_bary_arcsec": 1.013812331130395e-06,
+ "imaging": {
+  "cell_arcsec": 0.06990781099365055,
+  "imsize": 484,
+  "mosaic": false,
+  "fov_radius_arcsec": 16.917690260463434
+ },
+ "background_candidates": [],
+ "verified": false,
+ "reason": "star: more than 20 % of solutions failed (0.41); background: no peak with S/N >= 10 in the image (rms 5.45e-05 Jy); check: no check-source data in this block",
+ "seconds": 51
+}

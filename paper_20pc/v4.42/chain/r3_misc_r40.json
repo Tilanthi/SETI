@@ -1,0 +1,286 @@
+{
+ "generated_by": "r3_misc_r40.py",
+ "round": 4034,
+ "macros": {
+  "VcCmListed": {
+   "value": "36",
+   "meaning": "stars with Breakthrough Listen centimetre limits that we observed"
+  },
+  "VcCmCompared": {
+   "value": "36",
+   "meaning": "of them with a valid ALMA window (compared)"
+  },
+  "VcCmCarrier": {
+   "value": "19",
+   "meaning": "of them in the carrier search (any fine-channel window)"
+  },
+  "VcCmCarrierLim": {
+   "value": "19",
+   "meaning": "... of which with a carrier-search limit"
+  },
+  "VcVisRhoMed": {
+   "value": "0.96",
+   "meaning": "point injections (7 m, T 4.5-6.5): median Re/sigma over T*"
+  },
+  "VcVisPassPct": {
+   "value": "100",
+   "meaning": "share of injections at 5 <= T* < 5.5 with Re/sigma >= 4 (per cent)"
+  },
+  "VcVisNSel": {
+   "value": "65",
+   "meaning": "... out of this many injections"
+  },
+  "VcCcNScored": {
+   "value": "30",
+   "meaning": "per-cell checks scored against injected point sources (hands, halves, one antenna; 10 cells)"
+  },
+  "VcCcNBeyond": {
+   "value": "3",
+   "meaning": "... beyond the injected 95th percentile"
+  },
+  "VcCcExp": {
+   "value": "1.5",
+   "meaning": "... expected by chance"
+  },
+  "VcCcP": {
+   "value": "0.19",
+   "meaning": "... P(>= observed), binomial"
+  },
+  "VcCcNLooBeyond": {
+   "value": "3",
+   "meaning": "of them in the one-antenna column (10 checks)"
+  },
+  "VcCcLooExp": {
+   "value": "0.5",
+   "meaning": "... expected in that column"
+  },
+  "VcCcLooP": {
+   "value": "0.012",
+   "meaning": "... P(>= observed) in that column alone (chosen after the fact)"
+  },
+  "VcCcHandsLo": {
+   "value": "0.20",
+   "meaning": "injected point sources, 5th percentile of hands |difference| of T"
+  },
+  "VcCcHandsHi": {
+   "value": "2.87",
+   "meaning": "... 95th percentile"
+  },
+  "VcCcHalvesLo": {
+   "value": "0.12",
+   "meaning": "injected point sources, 5th percentile of halves |difference| of T"
+  },
+  "VcCcHalvesHi": {
+   "value": "3.08",
+   "meaning": "... 95th percentile"
+  },
+  "VcCcLooLo": {
+   "value": "19",
+   "meaning": "injected point sources, 5th percentile of one antenna drop (per cent of T)"
+  },
+  "VcCcLooHi": {
+   "value": "34",
+   "meaning": "... 95th percentile"
+  },
+  "VcCsExp": {
+   "value": "5.7",
+   "meaning": "control stars beyond 40 pc: crossings of any kind expected from their control positions"
+  },
+  "VcCsObs": {
+   "value": "6",
+   "meaning": "... found"
+  },
+  "VcCsP": {
+   "value": "0.50",
+   "meaning": "... P(>= found)"
+  },
+  "VcCsUnattrUpper": {
+   "value": "3.5",
+   "meaning": "... unattributed expected if a noise maximum fell anywhere in its window (an upper bound)"
+  },
+  "VcCsUnattrObs": {
+   "value": "2",
+   "meaning": "... unattributed found"
+  },
+  "VcBlkScope": {
+   "value": "656",
+   "meaning": "blocks the original census query exposed"
+  },
+  "VcBlkNotFrozen": {
+   "value": "177",
+   "meaning": "... not processed when the main sample was frozen"
+  },
+  "VcBlkLaterSearched": {
+   "value": "144",
+   "meaning": "... of which calibrated and searched later"
+  },
+  "VcBlkNotSearched": {
+   "value": "33",
+   "meaning": "... of which never searched"
+  },
+  "VcBlkRefresh": {
+   "value": "715",
+   "meaning": "blocks the 2026 December 4 query finds"
+  },
+  "VcBlkKnown": {
+   "value": "670",
+   "meaning": "... already known to the survey"
+  },
+  "VcBlkKnownScope": {
+   "value": "632",
+   "meaning": "... of which in the original scope or processed"
+  },
+  "VcBlkKnownAudit": {
+   "value": "38",
+   "meaning": "... of which known only from the audit of untried blocks"
+  },
+  "VcBlkScopeNotRefresh": {
+   "value": "29",
+   "meaning": "original-scope blocks the refresh rule does not match"
+  },
+  "VcFcGain": {
+   "value": "193",
+   "meaning": "forecast WSU Band 6 median vs survey median upper limit (= \\QgFcGainSurvey)"
+  },
+  "VcFcDist": {
+   "value": "16.1",
+   "meaning": "distance factor: median d^2 of the survey systems over that of the forecast targets (step 4 of the chain)"
+  },
+  "VcFcChanNow": {
+   "value": "1.07",
+   "meaning": "step 1: survey best windows scaled to 488 kHz channels (ratio of medians)"
+  },
+  "VcFcChanWsu": {
+   "value": "6.01",
+   "meaning": "step 5: 488 kHz vs the 13.5 kHz WSU channels, sqrt(488.28/13.5)"
+  },
+  "VcFcInt": {
+   "value": "1.01",
+   "meaning": "step 2: survey limits scaled to the forecast integration per visit (ratio of medians)"
+  },
+  "VcFcRest": {
+   "value": "1.84",
+   "meaning": "step 3: the forecast noise per unit time without beam, decorrelation or extraction losses (ratio of medians)"
+  },
+  "VcFcMatched": {
+   "value": "12",
+   "meaning": "gain at matched distance: the gain divided by the distance factor"
+  },
+  "VcFcDsMed": {
+   "value": "23.8",
+   "meaning": "survey systems with a limit: square root of the median squared distance (pc)"
+  },
+  "VcFcDfMed": {
+   "value": "5.9",
+   "meaning": "median distance of the forecast targets (pc)"
+  },
+  "VcFcGainGm": {
+   "value": "162",
+   "meaning": "the same gain in geometric means instead of medians (for comparison only)"
+  }
+ },
+ "c7": {
+  "kinds": {
+   "carrier": 19,
+   "coarse": 12,
+   "bright coarse": 4,
+   "bright carrier": 1
+  },
+  "no_valid": [],
+  "no_valid_in_carrier_search": []
+ },
+ "c9": {
+  "n_point": 263,
+  "rho_p05": 0.85785252192855,
+  "rho_p50": 0.9559473928476429,
+  "n_sel": 65,
+  "frac_re_ge4": 1.0
+ },
+ "c10": {
+  "n_cells": 10,
+  "n_scored": 30,
+  "beyond": {
+   "hands": 0,
+   "halves": 0,
+   "one antenna": 3
+  },
+  "exp": 1.5,
+  "P_all": 0.18782118685303942,
+  "P_loo": 0.011503557379296871,
+  "ranges": {
+   "hands": [
+    0.19857589606061676,
+    2.873546615238581
+   ],
+   "halves": [
+    0.12241157035441042,
+    3.0799079884748637
+   ],
+   "one antenna": [
+    0.18537629436862546,
+    0.344652654392744
+   ]
+  },
+  "R_below_p05": 0
+ },
+ "c11": {
+  "exp_all": 5.662109375,
+  "obs_all": 6,
+  "P_all": 0.49864363768212194,
+  "exp_unattr_upper": 3.5279742941029486,
+  "obs_unattr": 2,
+  "n_win": 73
+ },
+ "c12": {
+  "scope": 656,
+  "processed": 484,
+  "processed_in_scope": 479,
+  "processed_outside_scope": 5,
+  "not_processed_at_freeze": 177,
+  "fates": {
+   "FateDone": 144,
+   "FateNoCal": 18,
+   "FateCalFail": 11,
+   "FateUnattempted": 3,
+   "FateInfeas": 1,
+   "FateScope": 177
+  },
+  "refresh": {
+   "blocks": 715,
+   "known": 670,
+   "new": 45,
+   "known_by_set": {
+    "main sample": 407,
+    "original scope, not processed at the freeze (no export or not searched)": 17,
+    "known to the survey outside the original scope query (audit of untried blocks; not searched)": 38,
+    "later archival (incl. eps Eri Band 6 withheld)": 123,
+    "reserved": 77,
+    "searched last": 8
+   },
+   "scope_not_in_refresh": 29,
+   "scope_in_refresh": 627
+  }
+ },
+ "c13": {
+  "n_sys": 57,
+  "gain": 192.6444499183829,
+  "medians": [
+   1582139862270291.0,
+   1476816548224971.8,
+   1465538059187435.2,
+   797049901256397.0,
+   49391988483857.4,
+   8212745619926.198
+  ],
+  "chan_survey_to_now": 1.0713178046196126,
+  "integration": 1.0076958008472259,
+  "rest": 1.83870301831453,
+  "dist": 16.137230464347347,
+  "chan_now_to_wsu": 6.014065304058602,
+  "rms_median_d_survey": 23.7875,
+  "median_d_forecast": 5.921535,
+  "gain_matched_distance": 11.937888000298457,
+  "t_epoch_s": 1276.595744680851,
+  "gain_gm": 162.34068037762194
+ }
+}

@@ -1,0 +1,276 @@
+{
+ "query": {
+  "query": "SELECT * FROM ivoa.obscore WHERE antenna_arrays LIKE '%CM%' AND (band_list = '6' OR band_list = '7')",
+  "service": "https://almascience.eso.org/tap (astroquery Alma.query_tap)",
+  "start_utc": "2026-12-09T20:41:57Z",
+  "end_utc": "2026-12-09T20:42:46Z",
+  "n_rows": 129358,
+  "file": "obscore_p3_20261209.xml",
+  "sha256": "7db6e89c0bfbd55cbac2050c2ebcc6af561b2b6d43e6a29ea6347e2124afc77f"
+ },
+ "selection": {
+  "utc": "2026-12-09T20:49:03Z",
+  "source": "obscore_p3_20261209.xml.gz",
+  "source_sha256": "d16de104f2bf054eaa836d795cfa95f16a2447b2ae14c0e9b667e351dd2784d9",
+  "n_obscore_rows": 129358,
+  "n_crit12_mous": 1330,
+  "n_eligible_mous_before_excl": 73,
+  "n_after_excl": 0,
+  "n_eligible_in_rows73": 73,
+  "n_rows73": 73,
+  "n_info_fail": 0,
+  "n_no_asdm": 0,
+  "n_le30": 0,
+  "n_gt30": 0,
+  "n_selected": 0,
+  "files": {
+   "p3_mous_eligible.csv": "9614375fc905d54d73cbff6a462da02518ddd60e47dbe5a58a029e36d241053a",
+   "p3_mous_sizes.csv": "43281daa7a32cb0806c93c649bdf26b37c8db3552b493d675f7859351eaad308",
+   "p3_selected.csv": "90b15ca3ce2b88b1c86a323fb44f418d495a024492b7f2feed3e38aec0aa1743"
+  }
+ },
+ "fields": [],
+ "factors": {
+  "primary_1_45": {
+   "n_blocks": 31,
+   "n_windows": 35,
+   "bands": {
+    "n_45": {
+     "point": 1.2546624708151457,
+     "lo95": 1.1785517770575134,
+     "hi95": 1.336345216701623,
+     "lo68": 1.2162248588433566,
+     "hi68": 1.2969043012759658,
+     "p_le1": 0.0,
+     "events_cen": 2414,
+     "events_ctrl": 19702
+    },
+    "n_ge5": {
+     "point": 1.5778616352201258,
+     "lo95": 0.930909090909091,
+     "hi95": 2.4116472049689395,
+     "lo68": 1.2212844036697248,
+     "hi68": 1.9703940771261188,
+     "p_le1": 0.04255,
+     "events_cen": 49,
+     "events_ctrl": 318
+    },
+    "n_ge5.25": {
+     "point": 2.56,
+     "lo95": 0.8334883720930233,
+     "hi95": 5.12,
+     "lo68": 1.5251063829787235,
+     "hi68": 3.7101449275362315,
+     "p_le1": 0.046,
+     "events_cen": 22,
+     "events_ctrl": 88
+    },
+    "n_ge5.5": {
+     "point": 3.5200000000000005,
+     "lo95": 0.5535135135135135,
+     "hi95": 8.664615384615384,
+     "lo68": 1.536,
+     "hi68": 5.688888888888889,
+     "p_le1": 0.0764,
+     "events_cen": 11,
+     "events_ctrl": 32
+    }
+   }
+  },
+  "step7": {
+   "n_blocks": 0,
+   "n_windows": 0,
+   "bands": {}
+  },
+  "additional_pooled": {
+   "n_blocks": 19,
+   "n_windows": 35,
+   "bands": {
+    "n_45": {
+     "point": 1.220639253921153,
+     "lo95": 1.1226602749832773,
+     "hi95": 1.3123281920373742,
+     "lo68": 1.1683186269919028,
+     "hi68": 1.2668983308204909,
+     "p_le1": 0.0,
+     "events_cen": 5624,
+     "events_ctrl": 47180
+    },
+    "n_ge5": {
+     "point": 1.3692176386913228,
+     "lo95": 1.1272148541114058,
+     "hi95": 1.6463022508038585,
+     "lo68": 1.248780487804878,
+     "hi68": 1.5034920634920634,
+     "p_le1": 0.00135,
+     "events_cen": 94,
+     "events_ctrl": 703
+    },
+    "n_ge5.25": {
+     "point": 0.9309090909090909,
+     "lo95": 0.5551807228915663,
+     "hi95": 1.3524528301886793,
+     "lo68": 0.7361756862745098,
+     "hi68": 1.1325345622119816,
+     "p_le1": 0.6349,
+     "events_cen": 19,
+     "events_ctrl": 209
+    },
+    "n_ge5.5": {
+     "point": 0.579622641509434,
+     "lo95": 0.0,
+     "hi95": 1.6669767441860464,
+     "lo68": 0.23230888661899934,
+     "hi68": 1.0239999999999998,
+     "p_le1": 0.8345,
+     "events_cen": 3,
+     "events_ctrl": 53
+    }
+   }
+  },
+  "all_fields": {
+   "n_blocks": 50,
+   "n_windows": 70,
+   "bands": {
+    "n_45": {
+     "point": 1.2306617625071021,
+     "lo95": 1.1597661070630896,
+     "hi95": 1.3019101731059368,
+     "lo68": 1.1934931331191692,
+     "hi68": 1.2657441692159943,
+     "p_le1": 0.0,
+     "events_cen": 8038,
+     "events_ctrl": 66882
+    },
+    "n_ge5": {
+     "point": 1.434201762977473,
+     "lo95": 1.1612335079713818,
+     "hi95": 1.7593032287910162,
+     "lo68": 1.289410184556509,
+     "hi68": 1.5878544319253178,
+     "p_le1": 0.00105,
+     "events_cen": 143,
+     "events_ctrl": 1021
+    },
+    "n_ge5.25": {
+     "point": 1.4136026936026935,
+     "lo95": 0.8257960510278702,
+     "hi95": 2.2755555555555556,
+     "lo68": 1.0738576779026219,
+     "hi68": 1.7884931506849315,
+     "p_le1": 0.10355,
+     "events_cen": 41,
+     "events_ctrl": 297
+    },
+    "n_ge5.5": {
+     "point": 1.6865882352941177,
+     "lo95": 0.46126126126126127,
+     "hi95": 3.8399999999999994,
+     "lo68": 0.8849382716049382,
+     "hi68": 2.6006349206349206,
+     "p_le1": 0.2112,
+     "events_cen": 14,
+     "events_ctrl": 85
+    }
+   }
+  }
+ },
+ "macros": {
+  "PqQueryDate": {
+   "value": "2026-12-09",
+   "meaning": "date of the one fresh ALMA archive query for further star-free fields"
+  },
+  "PqQueryRows": {
+   "value": "129,358",
+   "meaning": "rows returned (7 m antennas, Band 6/7)"
+  },
+  "PqQueryShaShort": {
+   "value": "7db6e89c0bfb",
+   "meaning": "first 12 hex of the sha256 of the query result file"
+  },
+  "PqEligibleMous": {
+   "value": "73",
+   "meaning": "member OUSs meeting R1a criteria 1-3 (incl. public, on-source >= 600 s)"
+  },
+  "PqEligibleInOld": {
+   "value": "73",
+   "meaning": "of them already among the 73 listed fields"
+  },
+  "PqNewFields": {
+   "value": "0",
+   "meaning": "further fields chosen by the rule (<= 30 GB, smallest EB per MOUS)"
+  },
+  "PqNewFieldsDone": {
+   "value": "0",
+   "meaning": "further fields processed"
+  },
+  "PqMaxFields": {
+   "value": "200",
+   "meaning": "cap on further fields"
+  },
+  "PqAddBlocks": {
+   "value": "19",
+   "meaning": "additional_pooled: blocks"
+  },
+  "PqAddWindows": {
+   "value": "35",
+   "meaning": "additional_pooled: windows"
+  },
+  "PqAddBelow": {
+   "value": "1.22",
+   "meaning": "additional_pooled near-centre/annulus rate ratio n_45"
+  },
+  "PqAddBelowLo": {
+   "value": "1.12",
+   "meaning": "additional_pooled 95% block-resampling lower n_45"
+  },
+  "PqAddBelowHi": {
+   "value": "1.31",
+   "meaning": "additional_pooled 95% block-resampling upper n_45"
+  },
+  "PqAddAbove": {
+   "value": "1.37",
+   "meaning": "additional_pooled near-centre/annulus rate ratio n_ge5"
+  },
+  "PqAddAboveLo": {
+   "value": "1.13",
+   "meaning": "additional_pooled 95% block-resampling lower n_ge5"
+  },
+  "PqAddAboveHi": {
+   "value": "1.65",
+   "meaning": "additional_pooled 95% block-resampling upper n_ge5"
+  },
+  "PqAllBlocks": {
+   "value": "50",
+   "meaning": "all_fields: blocks"
+  },
+  "PqAllWindows": {
+   "value": "70",
+   "meaning": "all_fields: windows"
+  },
+  "PqAllBelow": {
+   "value": "1.23",
+   "meaning": "all_fields near-centre/annulus rate ratio n_45"
+  },
+  "PqAllBelowLo": {
+   "value": "1.16",
+   "meaning": "all_fields 95% block-resampling lower n_45"
+  },
+  "PqAllBelowHi": {
+   "value": "1.30",
+   "meaning": "all_fields 95% block-resampling upper n_45"
+  },
+  "PqAllAbove": {
+   "value": "1.43",
+   "meaning": "all_fields near-centre/annulus rate ratio n_ge5"
+  },
+  "PqAllAboveLo": {
+   "value": "1.16",
+   "meaning": "all_fields 95% block-resampling lower n_ge5"
+  },
+  "PqAllAboveHi": {
+   "value": "1.76",
+   "meaning": "all_fields 95% block-resampling upper n_ge5"
+  }
+ }
+}

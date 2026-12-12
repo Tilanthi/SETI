@@ -1,0 +1,67 @@
+slot_K2 — branch k2 (off i40 93f26a2), /data/paper_build/r41/work/chain   (also in the chain as slot_K2.txt)
+
+(a) MAKE / DRIVES (already applied on the branch)
+  make_v437.sh: "# r41 SLOT K2 BEGIN ... python3 k2_r41.py ... # r41 SLOT K2 END" inserted just before the line
+     "python3 tab_chance_r38.py > /dev/null   # r40-I: RE-RUN after r3_c1_r40.py" (i.e. after r1fill_r40.py).
+     k2_r41.py MUST FOLLOW t1_lv_r39, t1_nz_r39, fig_n5_r38, w2_c1x_r39, r3_c1_r40, r3_flux_r40, r1fill_r40;
+     MUST PRECEDE the tab_chance_r38 re-run (Table 6 prints \KbSf*) and zdeposit.py (repeat_drift_intervals.csv).
+     No other order changes: the modified generators keep their places.
+  technosignatures_40pc_v4.40.tex: \input{numbers/survey_numbers_round4120} after the round4073 line.
+  drives_v437.sh: k2_r41_1..10 ("^FAILED: .*K<n>") and fig_n5_r38_5 added before the final summary (all fire; tested).
+  Order inside the integrator's own run: int_misc_v437.py must be re-run before zdeposit (RepNQty 252 -> 249,
+     RepNPrinted -> 211: three level-6 article_values rows retired, nine renamed to ...ExpUp).
+
+(b) CHANGED GENERATORS / FILES (commit list)
+  t1_lv_r39.py        C3: every term at each level (attributed share per window/block + prior strength + telluric
+                      factor from the retained control spectra at T); T>=6 = bound (all 9 control crossings on lines);
+                      runs both (old rows kept in t1_lv_r39.json 'levels_trigger_share'); new macros QaLvShare*,
+                      QaLvTrigShare*Exp, QaLv{Six...}ExpUp; at_star_levels_r39.json gains share_counts, telluric_only.
+  fig_t1_levels_r39.py  skips bound rows.
+  zdeposit_code/comparison_at_star.py  levels(): reads statistics/at_star_level_shares.csv + at_star_level_telluric.csv,
+                      re-estimates share/prior per level; level_bound() for a degenerate level.
+  zdeposit.py         two new level tables; statistics/repeat_drift_intervals.csv (C8); article_values: level-6
+                      'expected' rows -> 'expected, one-sided 95 per cent upper bound' (QaLvSix*ExpUp); QaLvSixCellExpLo/Hi/
+                      PgeOne rows removed.
+  r3_c1_r40.py        C6/C7: REC['star_free'] (star-free factor, R1's block bootstrap rebuilt draw for draw, C6/C7 checks);
+                      above-trigger draw fractions.  (its \Vc macros unchanged)
+  t1_nz_r39.py        C7: REC['cond_block'] block-level versions of the second-group test (macros unchanged).
+  fig_n5_r38.py       C4: draws the 2 re-read 2013 blocks (r41inputs/K2/bpic_co_reread_r41.json); \ZeBpNBlock 7->9,
+                      \ZeBpNSess 3->5 (meaning now "read at the star, stored or re-read"); N5a'/N5b re-stated; drive 5.
+  r3_flux_r40.py      C11: eps Eri frequencies + nu^2 (ratio 1.10 -> 0.98; medians 1.06/0.99 -> 1.00/0.97).
+  tab_chance_r38.py   C6: phase-centre rows -> \KbSf* (label "phase-centre factor (star-free fields)"); weaker-cell
+                      row -> \KbSfWk*.
+  k2_r41.py (NEW)     round 4120, 96 \Kb macros, K1-K10; k2_r41.json; k2_repeat_drift_r41.csv.
+  r41inputs/K2/       bpic_co_reread_r41.json (+ extract script), drift_ci_r41.json (+ drift_ci_r41.py),
+                      stack/{stack7_atstar_result.jsonl, groups_atstar.json, stack_atstar_summary.json,
+                      stack_atstar_groups.csv, build_atstar_log.json} (C5; code: /workspace/SETI/referee_r41/code/K2/stack)
+  sections40/03_method.tex, 04_results.tex: minimal swaps so the build reads the new numbers (T>=6 sentences ->
+                      \QaLvSixCellExpUp; beta Pic sentence -> \KbBp*; Table 5 caption one sentence; Table 6 caption
+                      phase-centre clause -> \KbSfBonf).  Writers' sections41 supersede these.
+
+(c) OLD MACRO -> NEW MACRO (retire the old ones from the prose)
+  \QaLvSixCellExp (0.6)            -> "fewer than \QaLvSixCellExpUp" (0.6, bound).  All \QaLvSix*Exp -> \QaLvSix*ExpUp.
+  \QaLvSixCellExpLo/Hi/PgeOne      -> retired (no expectation at T>=6, only a bound).
+  \QaLvFiveQ*/\QaLvFiveH*          same names, NEW VALUES (level-wise share): e.g. FiveQLrg 9/6.1(0.17)->9/5.1(0.080).
+  \CsBpCoBlocksD / \CsBpCoSessD / \BpBaselineYr (7 / 3 / 8.4)  -> \KbBpNBlocks / \KbBpNSess / \KbBpSpanYr (9 / 5 / 8.4)
+                                   (+ \KbBpFirst, \KbBpLast).  \ZeBpNBlock/\ZeBpNSess now 9/5.
+  \VcPcMinP/\VcPcMinPThree/\VcPcBonf (0.015/0.0147/0.12, in-star-field 1.23) -> \KbSfMinP/\KbSfMinPThree/\KbSfBonf
+                                   (0.018/0.0177/0.14, star-free 1.25) as PRIMARY; 1.23 result kept as check:
+                                   \KbStarFieldBonf (= \VcPcBonf).  \VcPc{Lrg,...}Exp/P -> \KbSf{Lrg,...}Exp/P (Table 6).
+  \XfWkPcExp/\XfWkPcP (weaker cells, 1.23)   -> \KbSfWkExp/\KbSfWkP (2.1 / 0.0065).
+  \XeStkNGroupStar/\XeStkNGroupNot (227/89)  -> \KbStkNGroup (216; every stack read at the star).
+  \XeStkGainMedStar (1.53)          -> \KbStkGainMed (1.48).
+  \StkNSurvive (2, "both beta Pic") -> \KbStkNSurvive (4: \KbStkNSurviveBp 3 beta Pic + 1 Lupus star, all CO).
+  \VcContEpsEriRatio (1.10->0.98), \VcContMedMain (1.06->1.00), \VcContMedAll (0.99->0.97): same names, new values.
+  NEW facts (no old macro): \KbAtBelowPcPct/\KbAtBelowOnePct (C7), \KbCondP* (C7 clustering with blocks),
+  \KbDr* (C8), \KbPcMinSep* (C6), \KbEps* (C11), \KbLvSix* (C3 reason).
+
+(d) TABLE / FIGURE FILES THAT CHANGE
+  tab_levels_r39.tex (Table 5), figures/levels_r39.pdf (Fig. 10 panel; bound rows not drawn), tab_chance_v437.tex +
+  tab_chance_full_r38.tex (Table 6 / Fig. forest), figures/chance_forest_r38.pdf, figures/bpic_spectra_r38.pdf
+  (Fig. 11: 9 blocks, 5 dates), tab_contcheck_r40.tex (Table 3 eps Eri row).  Deposit: statistics/at_star_level_shares.csv,
+  at_star_level_telluric.csv, repeat_drift_intervals.csv (new); article_values.csv (level-6 rows).
+
+(e) TESTS DONE IN THE SANDBOX (git worktree /data/paper_build/r41/sbx_K2/chain, env.sh)
+  every modified generator re-run in make order: all checks PASS; k2 drives 1-10 + fig_n5 drive 5 fire;
+  pdflatex x3: 29 pp, no undefined control sequence (font warnings = record's 29); int_misc + zdeposit RC 0;
+  reproduce.py on the sandbox deposit: see K2.md.

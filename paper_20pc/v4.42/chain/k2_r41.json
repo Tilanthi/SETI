@@ -1,0 +1,1920 @@
+{
+ "generated_by": "k2_r41.py",
+ "round": 4120,
+ "macros": {
+  "KbLvSixNLineWin": {
+   "value": "17",
+   "meaning": "level 6: star windows whose largest cell reaches 6 (all line windows)"
+  },
+  "KbLvSixNLineWinWord": {
+   "value": "17",
+   "meaning": "... in words"
+  },
+  "KbLvSixNFieldWin": {
+   "value": "6",
+   "meaning": "of them, 7 m windows whose own control positions reach T >= 6 at a rate above 2 per cent (extended line emission across the field)"
+  },
+  "KbLvSixNFieldWinWord": {
+   "value": "six",
+   "meaning": "... in words"
+  },
+  "KbLvSixFieldRateLo": {
+   "value": "0.05",
+   "meaning": "... their control rate at T >= 6, lowest"
+  },
+  "KbLvSixFieldRateHi": {
+   "value": "0.76",
+   "meaning": "... highest"
+  },
+  "KbLvOldFiveQLrgExp": {
+   "value": "7.6",
+   "meaning": "level 5.25, largest: expected as printed in v4.40 (share held at the trigger)"
+  },
+  "KbLvOldFiveQWkExp": {
+   "value": "0.9",
+   "meaning": "level 5.25, weaker: expected as printed in v4.40 (share held at the trigger)"
+  },
+  "KbLvOldFiveHLrgExp": {
+   "value": "2.8",
+   "meaning": "level 5.50, largest: expected as printed in v4.40 (share held at the trigger)"
+  },
+  "KbLvOldFiveHWkExp": {
+   "value": "0.6",
+   "meaning": "level 5.50, weaker: expected as printed in v4.40 (share held at the trigger)"
+  },
+  "KbLvOldSixCellExp": {
+   "value": "0.7",
+   "meaning": "level 6, every cell: expected as printed in v4.40 (share held at the trigger)"
+  },
+  "KbBpNBlocks": {
+   "value": "9",
+   "meaning": "beta Pic: blocks whose CO crossing was read at the star (stored or re-read)"
+  },
+  "KbBpNSess": {
+   "value": "5",
+   "meaning": "... the sessions they fall in"
+  },
+  "KbBpNSessWord": {
+   "value": "five",
+   "meaning": "... in words"
+  },
+  "KbBpSpanYr": {
+   "value": "8.4",
+   "meaning": "... first to last block (years)"
+  },
+  "KbBpFirst": {
+   "value": "2013 October 6",
+   "meaning": "... first block (UT date)"
+  },
+  "KbBpLast": {
+   "value": "2022 March 3",
+   "meaning": "... last block (UT date)"
+  },
+  "KbBpNReread": {
+   "value": "2",
+   "meaning": "... of the blocks, re-read at the star (2013 Band 6, 7 m)"
+  },
+  "KbBpNRereadWord": {
+   "value": "two",
+   "meaning": "... in words"
+  },
+  "KbBpNStored": {
+   "value": "7",
+   "meaning": "... of the blocks, read at the star in the stored products"
+  },
+  "KbBpStoredSpanYr": {
+   "value": "3.0",
+   "meaning": "... span of the stored-product blocks alone (years)"
+  },
+  "KbSfLrgExp": {
+   "value": "25.8",
+   "meaning": "largest | whole beam | with SO, 7 m scaled by the star-free factor (drawn per simulation): expected"
+  },
+  "KbSfLrgP": {
+   "value": "0.14",
+   "meaning": "... P"
+  },
+  "KbSfLrgNoSOExp": {
+   "value": "26.7",
+   "meaning": "largest | whole beam | without SO, 7 m scaled by the star-free factor (drawn per simulation): expected"
+  },
+  "KbSfLrgNoSOP": {
+   "value": "0.078",
+   "meaning": "... P"
+  },
+  "KbSfNarExp": {
+   "value": "25.0",
+   "meaning": "largest | nearest field | with SO, 7 m scaled by the star-free factor (drawn per simulation): expected"
+  },
+  "KbSfNarP": {
+   "value": "0.68",
+   "meaning": "... P"
+  },
+  "KbSfNarNoSOExp": {
+   "value": "25.8",
+   "meaning": "largest | nearest field | without SO, 7 m scaled by the star-free factor (drawn per simulation): expected"
+  },
+  "KbSfNarNoSOP": {
+   "value": "0.51",
+   "meaning": "... P"
+  },
+  "KbSfWinExp": {
+   "value": "26.1",
+   "meaning": "any cell | whole beam | with SO, 7 m scaled by the star-free factor (drawn per simulation): expected"
+  },
+  "KbSfWinP": {
+   "value": "0.044",
+   "meaning": "... P"
+  },
+  "KbSfWinNoSOExp": {
+   "value": "26.8",
+   "meaning": "any cell | whole beam | without SO, 7 m scaled by the star-free factor (drawn per simulation): expected"
+  },
+  "KbSfWinNoSOP": {
+   "value": "0.029",
+   "meaning": "... P"
+  },
+  "KbSfCellExp": {
+   "value": "27.0",
+   "meaning": "every cell | whole beam | with SO, 7 m scaled by the star-free factor (drawn per simulation): expected"
+  },
+  "KbSfCellP": {
+   "value": "0.015",
+   "meaning": "... P"
+  },
+  "KbSfCellNoSOExp": {
+   "value": "28.3",
+   "meaning": "every cell | whole beam | without SO, 7 m scaled by the star-free factor (drawn per simulation): expected"
+  },
+  "KbSfCellNoSOP": {
+   "value": "0.0081",
+   "meaning": "... P"
+  },
+  "KbSfRatio": {
+   "value": "1.25",
+   "meaning": "star-free factor: near-centre / control rate ratio below the trigger, star-free 7 m fields"
+  },
+  "KbSfRatioLo": {
+   "value": "1.18",
+   "meaning": "... 2.5 per cent point (block bootstrap)"
+  },
+  "KbSfRatioHi": {
+   "value": "1.34",
+   "meaning": "... 97.5 per cent point"
+  },
+  "KbSfNBlk": {
+   "value": "31",
+   "meaning": "... blocks of the star-free test (primary set)"
+  },
+  "KbSfNWin": {
+   "value": "35",
+   "meaning": "... windows"
+  },
+  "KbSfMinP": {
+   "value": "0.0081",
+   "meaning": "family of eight scaled by the star-free factor: smallest P (every cell | whole beam | without SO)"
+  },
+  "KbSfMinPThree": {
+   "value": "0.00814",
+   "meaning": "... to three figures"
+  },
+  "KbSfBonf": {
+   "value": "0.065",
+   "meaning": "... times 8"
+  },
+  "KbSfBonfThree": {
+   "value": "0.0651",
+   "meaning": "... times 8, three figures"
+  },
+  "KbSfFixBonf": {
+   "value": "0.062",
+   "meaning": "... factor fixed at its point value, times 8"
+  },
+  "KbStarFieldMinP": {
+   "value": "0.0067",
+   "meaning": "consistency check: scaled by the in-star-field factor (1.23), smallest P"
+  },
+  "KbStarFieldBonf": {
+   "value": "0.053",
+   "meaning": "... times 8"
+  },
+  "KbUnscaledMinP": {
+   "value": "0.00055",
+   "meaning": "unscaled family: smallest P"
+  },
+  "KbUnscaledBonf": {
+   "value": "0.0044",
+   "meaning": "... times 8"
+  },
+  "KbPcMinSepBeam": {
+   "value": "0.25",
+   "meaning": "in-star-field factor: near-centre positions lie at least this many synthesised beams from the star (rule of t2_window.py)"
+  },
+  "KbPcMinSepLo": {
+   "value": "1.1",
+   "meaning": "... that separation in arcsec, smallest window"
+  },
+  "KbPcMinSepHi": {
+   "value": "2.0",
+   "meaning": "... largest window"
+  },
+  "KbPcStarOffMax": {
+   "value": "5.8",
+   "meaning": "largest offset of the star from the phase centre in those windows (arcsec)"
+  },
+  "KbSfWkExp": {
+   "value": "3.4",
+   "meaning": "weaker cells expected with the star-free 7 m factor (12 m: its own ratio)"
+  },
+  "KbSfWkP": {
+   "value": "0.024",
+   "meaning": "... Poisson P(>= observed)"
+  },
+  "KbAtBelowPcPct": {
+   "value": "17",
+   "meaning": "block resamples of the above-trigger star-free ratio below the in-star-field factor 1.23 (per cent)"
+  },
+  "KbAtBelowSfPct": {
+   "value": "19",
+   "meaning": "... below the star-free factor below the trigger (per cent)"
+  },
+  "KbAtBelowOnePct": {
+   "value": "4.5",
+   "meaning": "... below 1 (per cent)"
+  },
+  "KbAtNDraw": {
+   "value": "5000",
+   "meaning": "... number of block resamples"
+  },
+  "KbCondPBoot": {
+   "value": "0.037",
+   "meaning": "second-group test: P with both sides resampled by block (one-sided)"
+  },
+  "KbCondPCtrlBlk": {
+   "value": "0.017",
+   "meaning": "... P with the control share resampled by block"
+  },
+  "KbCondPFishBlk": {
+   "value": "0.17",
+   "meaning": "... Fisher P counting blocks instead of windows"
+  },
+  "KbCondNStarBlk": {
+   "value": "31",
+   "meaning": "... blocks holding the star windows"
+  },
+  "KbCondNCtrlBlk": {
+   "value": "132",
+   "meaning": "... blocks holding control exceedances"
+  },
+  "KbCondNSecBlkStar": {
+   "value": "4",
+   "meaning": "... star blocks with a second group (each in its own block)"
+  },
+  "KbCondNSecBlkCtrl": {
+   "value": "8",
+   "meaning": "... control blocks with a second group"
+  },
+  "KbCondPLo": {
+   "value": "0.017",
+   "meaning": "second-group test with block dependence: smallest of the three P"
+  },
+  "KbCondPHi": {
+   "value": "0.17",
+   "meaning": "... largest"
+  },
+  "KbStkNGroup": {
+   "value": "216",
+   "meaning": "stacked groups rebuilt from windows read at the star (replaces XeStkNGroupStar/Not)"
+  },
+  "KbStkNGroupGone": {
+   "value": "100",
+   "meaning": "census groups of the earlier stack with too few blocks left at the star"
+  },
+  "KbStkNGroupOld": {
+   "value": "316",
+   "meaning": "census groups of the earlier stack (= SyStkNGroup)"
+  },
+  "KbStkNStar": {
+   "value": "43",
+   "meaning": "stars with an at-star stacked group"
+  },
+  "KbStkGainMed": {
+   "value": "1.48",
+   "meaning": "median stacking gain over the best single epoch, at-star groups"
+  },
+  "KbStkNSurvive": {
+   "value": "4",
+   "meaning": "at-star stacked groups meeting the detection conditions"
+  },
+  "KbStkNSurviveWord": {
+   "value": "four",
+   "meaning": "... in words"
+  },
+  "KbStkNSurviveBp": {
+   "value": "3",
+   "meaning": "... of them beta Pic CO"
+  },
+  "KbStkNSurviveBpWord": {
+   "value": "three",
+   "meaning": "... in words"
+  },
+  "KbStkNSurviveOther": {
+   "value": "1",
+   "meaning": "... of them CO at the Lupus star (Gaia DR3 6015967739554000768)"
+  },
+  "KbStkSurviveDvMax": {
+   "value": "3.9",
+   "meaning": "largest offset of a stacked detection from its CO line, star frame (km/s)"
+  },
+  "KbStkProxNBlk": {
+   "value": "25",
+   "meaning": "Proxima: blocks in each at-star stacked group (= the census blocks, all read at the star)"
+  },
+  "KbDrNTested": {
+   "value": "21",
+   "meaning": "repeat-tested crossings with a drift profile"
+  },
+  "KbDrNZeroIn": {
+   "value": "0",
+   "meaning": "... whose 90 per cent drift interval contains zero"
+  },
+  "KbDrNZeroInWord": {
+   "value": "no",
+   "meaning": "... in words"
+  },
+  "KbDrNDeepExclZeroIn": {
+   "value": "0",
+   "meaning": "... of the deep repeats that exclude the trigger amplitude, those whose drift interval contains zero"
+  },
+  "KbDrTZeroMax": {
+   "value": "4.5",
+   "meaning": "largest statistic at zero drift at a discovery group"
+  },
+  "KbDrTMaxLo": {
+   "value": "5.0",
+   "meaning": "statistic at the fitted drift, lowest"
+  },
+  "KbDrTMaxHi": {
+   "value": "5.9",
+   "meaning": "... highest"
+  },
+  "KbDrAbsDriftMin": {
+   "value": "519",
+   "meaning": "smallest |drift| of a tested crossing (Hz/s)"
+  },
+  "KbEpsOursGHz": {
+   "value": "239",
+   "meaning": "epsilon Eri: mean frequency of our 16 windows (GHz)"
+  },
+  "KbEpsPubGHz": {
+   "value": "225",
+   "meaning": "... frequency of the published value (1.33 mm, GHz)"
+  },
+  "KbEpsScale": {
+   "value": "0.89",
+   "meaning": "... nu^2 factor applied"
+  },
+  "KbEpsUnscaled": {
+   "value": "1.10",
+   "meaning": "... ratio without it"
+  },
+  "KbEpsLoGHz": {
+   "value": "230",
+   "meaning": "... our windows, lowest frequency (GHz)"
+  },
+  "KbEpsHiGHz": {
+   "value": "248",
+   "meaning": "... highest"
+  }
+ },
+ "c3": {
+  "line_windows_t6": [
+   [
+    "bet_Pic_B3_EB_Xeb8__A002_Xf5d76d_Xeb8_spw3",
+    "12m",
+    0.00390625
+   ],
+   [
+    "bet_Pic_B3_EB_Xe19__A002_Xf5d76d_Xe19_spw3",
+    "12m",
+    0.001953125
+   ],
+   [
+    "bet_Pic_B3_EB_Xcc5__A002_Xf5d76d_Xcc5_spw3",
+    "12m",
+    0.0
+   ],
+   [
+    "bet_Pic_B3__A002_Xf5d76d_X32f1_spw3",
+    "12m",
+    0.001953125
+   ],
+   [
+    "GaiaDR3_4792774797545800832_B3_EB_Xc7__A002_Xf4df6f_Xc7_spw3",
+    "12m",
+    0.0
+   ],
+   [
+    "bet_Pic_B6_EB_X1785__A002_X7116f1_X1785_spw0",
+    "7m",
+    0.119140625
+   ],
+   [
+    "bet_Pic_B6_EB_X1484__A002_X6f1341_X1484_spw0",
+    "7m",
+    0.05078125
+   ],
+   [
+    "bet_Pic_B6_EB_Xace__A002_X75bfbf_Xace_spw0",
+    "12m",
+    0.052734375
+   ],
+   [
+    "GaiaDR3_4792774797545800832_B6_EB_X23e4__A002_Xa7a216_X23e4_spw0",
+    "12m",
+    0.001953125
+   ],
+   [
+    "bet_Pic_B6_EB_Xa9df__A002_Xd9668b_Xa9df_spw5",
+    "12m",
+    0.009765625
+   ],
+   [
+    "bet_Pic_B6__A002_Xd9668b_X3a90_spw5",
+    "12m",
+    0.013671875
+   ],
+   [
+    "ALMA_J153702653-33192492_B6_EB_X8392__A002_Xff0235_X8392_spw2",
+    "7m",
+    0.119140625
+   ],
+   [
+    "ALMA_J153702653-33192492_B6_EB_X1ba4d__A002_X1009c59_X1ba4d_spw2",
+    "7m",
+    0.1328125
+   ],
+   [
+    "ALMA_J153702653-33192492_B6_EB_X78cd__A002_X1020da2_X78cd_spw2",
+    "7m",
+    0.12109375
+   ],
+   [
+    "HD_48370_B6_EB_X155a__A002_Xc26103_X155a_spw16",
+    "7m",
+    0.76171875
+   ],
+   [
+    "TWA_3A_696000_B6_EB_X749c__A002_Xd40be0_X749c_spw2",
+    "12m",
+    0.001953125
+   ],
+   [
+    "HD_139084B_921024_B7_EB_Xb6b0__A002_Xcd8029_Xb6b0_spw3",
+    "12m",
+    0.07421875
+   ]
+  ],
+  "share_at_level": {
+   "5.00": {
+    "n_exc_recorded": 286,
+    "n_exc_in_mask": 89,
+    "pooled_share": 0.3111888111888112,
+    "telluric_only": 9,
+    "telluric_factor": 0.9543147208121827,
+    "prior_strength": 0.588843655355589,
+    "attr_blocks": 132
+   },
+   "5.25": {
+    "n_exc_recorded": 97,
+    "n_exc_in_mask": 47,
+    "pooled_share": 0.4845360824742268,
+    "telluric_only": 1,
+    "telluric_factor": 0.98,
+    "prior_strength": 0.4365158322401661,
+    "attr_blocks": 62
+   },
+   "5.50": {
+    "n_exc_recorded": 35,
+    "n_exc_in_mask": 24,
+    "pooled_share": 0.6857142857142857,
+    "telluric_only": 0,
+    "telluric_factor": 1.0,
+    "prior_strength": 0.01,
+    "attr_blocks": 25
+   }
+  },
+  "bound_t6": {
+   "n": 9,
+   "u": 0.2831288355631135
+  },
+  "table5_old": {
+   "5.00": {
+    "level": 5.0,
+    "e_trig": 36.322265625,
+    "largest": {
+     "obs": 32,
+     "exp": 22.1081905847147,
+     "p": 0.03176984489080626
+    },
+    "cell": {
+     "obs": 40,
+     "exp": 23.12419801478463,
+     "p": 0.0012523842489115227,
+     "exp_lo90": 21.31630236664848,
+     "exp_hi90": 25.009528089966732,
+     "p_ge1": 0.9999999998356521
+    },
+    "weaker": {
+     "obs": 8,
+     "exp": 2.974264760243397,
+     "exp_lo90": 2.266745799115247,
+     "exp_hi90": 3.7347078775017266,
+     "p": 0.0117,
+     "p_poisson": 0.014220629353427628,
+     "p_realised": 0.0117,
+     "n_win": 59,
+     "n_L": 27,
+     "nsim": 200000
+    },
+    "arrays": {
+     "7m": {
+      "largest": {
+       "obs": 18,
+       "exp": 13.195726490218862,
+       "p": 0.12580134699795137
+      },
+      "cell": {
+       "obs": 24,
+       "exp": 13.719722025933148,
+       "p": 0.00888097531433722
+      },
+      "weaker": {
+       "obs": 6,
+       "exp": 1.53449271951356,
+       "exp_lo90": 1.0269955373615898,
+       "exp_hi90": 2.090113758523942,
+       "p": 0.00462,
+       "p_poisson": 0.006826614711895329,
+       "p_realised": 0.00462,
+       "n_win": 30,
+       "n_L": 12,
+       "nsim": 200000
+      }
+     },
+     "12m": {
+      "largest": {
+       "obs": 14,
+       "exp": 8.912464094495819,
+       "p": 0.07530241686018684
+      },
+      "cell": {
+       "obs": 16,
+       "exp": 9.40181068540491,
+       "p": 0.03522399273503495
+      },
+      "weaker": {
+       "obs": 2,
+       "exp": 1.439993360123736,
+       "exp_lo90": 0.9625458231863437,
+       "exp_hi90": 1.9849881490967967,
+       "p": 0.42196,
+       "p_poisson": 0.41698208508436974,
+       "p_realised": 0.42196,
+       "n_win": 29,
+       "n_L": 15,
+       "nsim": 200000
+      }
+     }
+    }
+   },
+   "5.25": {
+    "level": 5.25,
+    "e_trig": 13.82421875,
+    "largest": {
+     "obs": 10,
+     "exp": 7.565091930565379,
+     "p": 0.23423410426094018
+    },
+    "cell": {
+     "obs": 10,
+     "exp": 7.565091930565379,
+     "p": 0.23423410426094018,
+     "exp_lo90": 6.8224932296724,
+     "exp_hi90": 8.357697662044634,
+     "p_ge1": 0.9994271983563627
+    },
+    "weaker": {
+     "obs": 0,
+     "exp": 0.8674836009171804,
+     "exp_lo90": 0.6164326980890978,
+     "exp_hi90": 1.15253367773889,
+     "p": 1.0,
+     "p_poisson": 1.0,
+     "p_realised": 1.0,
+     "n_win": 34,
+     "n_L": 24,
+     "nsim": 200000
+    },
+    "arrays": {
+     "7m": {
+      "largest": {
+       "obs": 5,
+       "exp": 4.721315502264873,
+       "p": 0.5070767571856918
+      },
+      "cell": {
+       "obs": 5,
+       "exp": 4.721315502264873,
+       "p": 0.5070767571856918
+      },
+      "weaker": {
+       "obs": 0,
+       "exp": 0.5561852521357888,
+       "exp_lo90": 0.3331576017085026,
+       "exp_hi90": 0.8166594375703906,
+       "p": 1.0,
+       "p_poisson": 1.0,
+       "p_realised": 1.0,
+       "n_win": 15,
+       "n_L": 10,
+       "nsim": 200000
+      }
+     },
+     "12m": {
+      "largest": {
+       "obs": 5,
+       "exp": 2.84377642830051,
+       "p": 0.1614914213953799
+      },
+      "cell": {
+       "obs": 5,
+       "exp": 2.84377642830051,
+       "p": 0.1614914213953799
+      },
+      "weaker": {
+       "obs": 0,
+       "exp": 0.31070346560321555,
+       "exp_lo90": 0.20701439980117683,
+       "exp_hi90": 0.436780247432057,
+       "p": 1.0,
+       "p_poisson": 1.0,
+       "p_realised": 1.0,
+       "n_win": 19,
+       "n_L": 14,
+       "nsim": 200000
+      }
+     }
+    }
+   },
+   "5.50": {
+    "level": 5.5,
+    "e_trig": 5.908203125,
+    "largest": {
+     "obs": 4,
+     "exp": 2.751228441714195,
+     "p": 0.2982273794987814
+    },
+    "cell": {
+     "obs": 4,
+     "exp": 2.751228441714195,
+     "p": 0.2982273794987814,
+     "exp_lo90": 2.2841848464075567,
+     "exp_hi90": 3.296434142798164,
+     "p_ge1": 0.9332043321292787
+    },
+    "weaker": {
+     "obs": 0,
+     "exp": 0.5702236645670667,
+     "exp_lo90": 0.3694214209610944,
+     "exp_hi90": 0.8082809554724517,
+     "p": 1.0,
+     "p_poisson": 1.0,
+     "p_realised": 1.0,
+     "n_win": 27,
+     "n_L": 23,
+     "nsim": 200000
+    },
+    "arrays": {
+     "7m": {
+      "largest": {
+       "obs": 2,
+       "exp": 1.9108983815637055,
+       "p": 0.5632005699077752
+      },
+      "cell": {
+       "obs": 2,
+       "exp": 1.9108983815637055,
+       "p": 0.5632005699077752
+      },
+      "weaker": {
+       "obs": 0,
+       "exp": 0.44393322413409636,
+       "exp_lo90": 0.2534688704464585,
+       "exp_hi90": 0.6753146931537825,
+       "p": 1.0,
+       "p_poisson": 1.0,
+       "p_realised": 1.0,
+       "n_win": 11,
+       "n_L": 9,
+       "nsim": 200000
+      }
+     },
+     "12m": {
+      "largest": {
+       "obs": 2,
+       "exp": 0.8403300601504924,
+       "p": 0.20627241641875046
+      },
+      "cell": {
+       "obs": 2,
+       "exp": 0.8403300601504924,
+       "p": 0.20627241641875046
+      },
+      "weaker": {
+       "obs": 0,
+       "exp": 0.12656108835990948,
+       "exp_lo90": 0.07303199444677992,
+       "exp_hi90": 0.19553338338585763,
+       "p": 1.0,
+       "p_poisson": 1.0,
+       "p_realised": 1.0,
+       "n_win": 16,
+       "n_L": 14,
+       "nsim": 200000
+      }
+     }
+    }
+   },
+   "6.00": {
+    "level": 6.0,
+    "e_trig": 2.361328125,
+    "largest": {
+     "obs": 0,
+     "exp": 0.7137711533929242,
+     "p": 1.0
+    },
+    "cell": {
+     "obs": 0,
+     "exp": 0.7137711533929242,
+     "p": 1.0,
+     "exp_lo90": 0.36593277661397033,
+     "exp_hi90": 1.1539226892488306,
+     "p_ge1": 0.4959420135653744
+    },
+    "weaker": {
+     "obs": 0,
+     "exp": 0.34996621482325296,
+     "exp_lo90": 0.19322189939034923,
+     "exp_hi90": 0.547188714889841,
+     "p": 1.0,
+     "p_poisson": 1.0,
+     "p_realised": 1.0,
+     "n_win": 17,
+     "n_L": 17,
+     "nsim": 200000
+    },
+    "arrays": {
+     "7m": {
+      "largest": {
+       "obs": 0,
+       "exp": 0.6412249068457027,
+       "p": 1.0
+      },
+      "cell": {
+       "obs": 0,
+       "exp": 0.6412249068457027,
+       "p": 1.0
+      },
+      "weaker": {
+       "obs": 0,
+       "exp": 0.3182350191112029,
+       "exp_lo90": 0.1646340780328802,
+       "exp_hi90": 0.5146805589915564,
+       "p": 1.0,
+       "p_poisson": 1.0,
+       "p_realised": 1.0,
+       "n_win": 6,
+       "n_L": 6,
+       "nsim": 200000
+      }
+     },
+     "12m": {
+      "largest": {
+       "obs": 0,
+       "exp": 0.07254624654722122,
+       "p": 1.0
+      },
+      "cell": {
+       "obs": 0,
+       "exp": 0.07254624654722122,
+       "p": 1.0
+      },
+      "weaker": {
+       "obs": 0,
+       "exp": 0.03160166115524828,
+       "exp_lo90": 0.007021249576498153,
+       "exp_hi90": 0.07019387254715376,
+       "p": 1.0,
+       "p_poisson": 1.0,
+       "p_realised": 1.0,
+       "n_win": 11,
+       "n_L": 11,
+       "nsim": 200000
+      }
+     }
+    }
+   }
+  },
+  "table5_new": {
+   "5.00": {
+    "level": 5.0,
+    "e_trig": 36.322265625,
+    "largest": {
+     "obs": 32,
+     "exp": 22.1081905847147,
+     "p": 0.03176984489080626
+    },
+    "cell": {
+     "obs": 40,
+     "exp": 23.12419801478463,
+     "p": 0.0012523842489115227,
+     "exp_lo90": 21.31630236664848,
+     "exp_hi90": 25.009528089966732,
+     "p_ge1": 0.9999999998356521
+    },
+    "weaker": {
+     "obs": 8,
+     "exp": 2.974264760243397,
+     "exp_lo90": 2.266745799115247,
+     "exp_hi90": 3.7347078775017266,
+     "p": 0.0117,
+     "p_poisson": 0.014220629353427628,
+     "p_realised": 0.0117,
+     "n_win": 59,
+     "n_L": 27,
+     "nsim": 200000
+    },
+    "arrays": {
+     "7m": {
+      "largest": {
+       "obs": 18,
+       "exp": 13.195726490218862,
+       "p": 0.12580134699795137
+      },
+      "cell": {
+       "obs": 24,
+       "exp": 13.719722025933148,
+       "p": 0.00888097531433722
+      },
+      "weaker": {
+       "obs": 6,
+       "exp": 1.53449271951356,
+       "exp_lo90": 1.0269955373615898,
+       "exp_hi90": 2.090113758523942,
+       "p": 0.00462,
+       "p_poisson": 0.006826614711895329,
+       "p_realised": 0.00462,
+       "n_win": 30,
+       "n_L": 12,
+       "nsim": 200000
+      }
+     },
+     "12m": {
+      "largest": {
+       "obs": 14,
+       "exp": 8.912464094495819,
+       "p": 0.07530241686018684
+      },
+      "cell": {
+       "obs": 16,
+       "exp": 9.40181068540491,
+       "p": 0.03522399273503495
+      },
+      "weaker": {
+       "obs": 2,
+       "exp": 1.439993360123736,
+       "exp_lo90": 0.9625458231863437,
+       "exp_hi90": 1.9849881490967967,
+       "p": 0.42196,
+       "p_poisson": 0.41698208508436974,
+       "p_realised": 0.42196,
+       "n_win": 29,
+       "n_L": 15,
+       "nsim": 200000
+      }
+     }
+    }
+   },
+   "5.25": {
+    "level": 5.25,
+    "e_trig": 13.82421875,
+    "largest": {
+     "obs": 10,
+     "exp": 5.979294118556635,
+     "p": 0.08792689084817254
+    },
+    "cell": {
+     "obs": 10,
+     "exp": 5.979294118556635,
+     "p": 0.08792689084817254,
+     "exp_lo90": 5.291312840957715,
+     "exp_hi90": 6.756426450890842,
+     "p_ge1": 0.9972924861911444
+    },
+    "weaker": {
+     "obs": 0,
+     "exp": 0.6817858785760823,
+     "exp_lo90": 0.42535877341056216,
+     "exp_hi90": 0.9650206038202521,
+     "p": 1.0,
+     "p_poisson": 1.0,
+     "p_realised": 1.0,
+     "n_win": 34,
+     "n_L": 24,
+     "nsim": 200000
+    },
+    "arrays": {
+     "7m": {
+      "largest": {
+       "obs": 5,
+       "exp": 3.6386029094836956,
+       "p": 0.30498917985129226
+      },
+      "cell": {
+       "obs": 5,
+       "exp": 3.6386029094836956,
+       "p": 0.30498917985129226
+      },
+      "weaker": {
+       "obs": 0,
+       "exp": 0.4201553592828856,
+       "exp_lo90": 0.19508090039504566,
+       "exp_hi90": 0.6707386814584541,
+       "p": 1.0,
+       "p_poisson": 1.0,
+       "p_realised": 1.0,
+       "n_win": 15,
+       "n_L": 10,
+       "nsim": 200000
+      }
+     },
+     "12m": {
+      "largest": {
+       "obs": 5,
+       "exp": 2.340691209072948,
+       "p": 0.09288008918858506
+      },
+      "cell": {
+       "obs": 5,
+       "exp": 2.340691209072948,
+       "p": 0.09288008918858506
+      },
+      "weaker": {
+       "obs": 0,
+       "exp": 0.2618415265004595,
+       "exp_lo90": 0.14796750078397383,
+       "exp_hi90": 0.4015271867472686,
+       "p": 1.0,
+       "p_poisson": 1.0,
+       "p_realised": 1.0,
+       "n_win": 19,
+       "n_L": 14,
+       "nsim": 200000
+      }
+     }
+    }
+   },
+   "5.50": {
+    "level": 5.5,
+    "e_trig": 5.908203125,
+    "largest": {
+     "obs": 4,
+     "exp": 1.2338662414617647,
+     "p": 0.04169647605569492
+    },
+    "cell": {
+     "obs": 4,
+     "exp": 1.2338662414617647,
+     "p": 0.04169647605569492,
+     "exp_lo90": 0.9357148174819566,
+     "exp_hi90": 1.6349720226107711,
+     "p_ge1": 0.7086083367639879
+    },
+    "weaker": {
+     "obs": 0,
+     "exp": 0.21358927490337512,
+     "exp_lo90": 0.03119697398190665,
+     "exp_hi90": 0.4412016213565925,
+     "p": 1.0,
+     "p_poisson": 1.0,
+     "p_realised": 1.0,
+     "n_win": 27,
+     "n_L": 23,
+     "nsim": 200000
+    },
+    "arrays": {
+     "7m": {
+      "largest": {
+       "obs": 2,
+       "exp": 0.7591009175575949,
+       "p": 0.18245339014909712
+      },
+      "cell": {
+       "obs": 2,
+       "exp": 0.7591009175575949,
+       "p": 0.18245339014909712
+      },
+      "weaker": {
+       "obs": 0,
+       "exp": 0.13228627285063102,
+       "exp_lo90": 0.0,
+       "exp_hi90": 0.335750399391464,
+       "p": 1.0,
+       "p_poisson": 1.0,
+       "p_realised": 1.0,
+       "n_win": 11,
+       "n_L": 9,
+       "nsim": 200000
+      }
+     },
+     "12m": {
+      "largest": {
+       "obs": 2,
+       "exp": 0.4747653239041721,
+       "p": 0.08687409748962517
+      },
+      "cell": {
+       "obs": 2,
+       "exp": 0.4747653239041721,
+       "p": 0.08687409748962517
+      },
+      "weaker": {
+       "obs": 0,
+       "exp": 0.08140168939700886,
+       "exp_lo90": 0.017793269608634706,
+       "exp_hi90": 0.17950349754153735,
+       "p": 1.0,
+       "p_poisson": 1.0,
+       "p_realised": 1.0,
+       "n_win": 16,
+       "n_L": 14,
+       "nsim": 200000
+      }
+     }
+    }
+   },
+   "6.00": {
+    "level": 6.0,
+    "bound": true,
+    "n_exc_recorded": 9,
+    "u_bound": 0.2831288355631135,
+    "arrays": {
+     "7m": {
+      "largest": {
+       "obs": 0,
+       "exp": 0.6045430292861423,
+       "p": 1.0,
+       "bound": true
+      },
+      "cell": {
+       "obs": 0,
+       "exp": 0.6045430292861423,
+       "p": 1.0,
+       "bound": true
+      },
+      "weaker": {
+       "obs": 0,
+       "exp": 0.3690167457717823,
+       "p": 1.0,
+       "bound": true,
+       "n_win": 6
+      },
+      "e_trig": 2.126953125,
+      "x": 0.0
+     },
+     "12m": {
+      "largest": {
+       "obs": 0,
+       "exp": 0.06635832083510475,
+       "p": 1.0,
+       "bound": true
+      },
+      "cell": {
+       "obs": 0,
+       "exp": 0.06635832083510475,
+       "p": 1.0,
+       "bound": true
+      },
+      "weaker": {
+       "obs": 0,
+       "exp": 0.04585840716926539,
+       "p": 1.0,
+       "bound": true,
+       "n_win": 11
+      },
+      "e_trig": 0.234375,
+      "x": 0.0
+     }
+    },
+    "largest": {
+     "obs": 0,
+     "exp": 0.670901350121247,
+     "p": 1.0,
+     "bound": true
+    },
+    "cell": {
+     "obs": 0,
+     "exp": 0.670901350121247,
+     "p": 1.0,
+     "bound": true
+    },
+    "weaker": {
+     "obs": 0,
+     "exp": 0.4148751529410477,
+     "p": 1.0,
+     "bound": true,
+     "n_win": 17
+    },
+    "e_trig": 2.361328125,
+    "x": 0.0
+   }
+  }
+ },
+ "c4": {
+  "blocks": [
+   {
+    "eb": "A002_X6f1341_X1484",
+    "line": "CO(2-1)",
+    "t_mid_mjd": 56571.30142000001,
+    "date": "2013 October 6",
+    "reread": true,
+    "peak_v": 0.42714273784310103,
+    "peak_snr": 6.003726923528394
+   },
+   {
+    "eb": "A002_X7116f1_X1785",
+    "line": "CO(2-1)",
+    "t_mid_mjd": 56596.429516944445,
+    "date": "2013 October 31",
+    "reread": true,
+    "peak_v": 0.7413065661278129,
+    "peak_snr": 6.4378164634375965
+   },
+   {
+    "eb": "A002_Xd9668b_X3a90",
+    "line": "CO(2-1)",
+    "t_mid_mjd": 58554.030512777776,
+    "date": "2019 March 12",
+    "reread": false,
+    "peak_v": 0.3071989875963322,
+    "peak_snr": 30.92879612476268
+   },
+   {
+    "eb": "A002_Xd9668b_Xa9df",
+    "line": "CO(2-1)",
+    "t_mid_mjd": 58555.04767777779,
+    "date": "2019 March 13",
+    "reread": false,
+    "peak_v": 0.38937256015691185,
+    "peak_snr": 24.871292133250197
+   },
+   {
+    "eb": "A002_Xf4df6f_Xc7",
+    "line": "CO(1-0)",
+    "t_mid_mjd": 59588.155292777774,
+    "date": "2022 January 9",
+    "reread": false,
+    "peak_v": 0.2310012025064768,
+    "peak_snr": 20.16964835463078
+   },
+   {
+    "eb": "A002_Xf5d76d_Xcc5",
+    "line": "CO(1-0)",
+    "t_mid_mjd": 59640.985340555555,
+    "date": "2022 March 2",
+    "reread": false,
+    "peak_v": 0.24661215155988434,
+    "peak_snr": 19.485805222501636
+   },
+   {
+    "eb": "A002_Xf5d76d_Xe19",
+    "line": "CO(1-0)",
+    "t_mid_mjd": 59641.028151666666,
+    "date": "2022 March 3",
+    "reread": false,
+    "peak_v": 0.24342878688172084,
+    "peak_snr": 30.861222081069855
+   },
+   {
+    "eb": "A002_Xf5d76d_Xeb8",
+    "line": "CO(1-0)",
+    "t_mid_mjd": 59641.061149999994,
+    "date": "2022 March 3",
+    "reread": false,
+    "peak_v": 0.24263137489036787,
+    "peak_snr": 34.04457803452229
+   },
+   {
+    "eb": "A002_Xf5d76d_X32f1",
+    "line": "CO(1-0)",
+    "t_mid_mjd": 59641.91675388888,
+    "date": "2022 March 3",
+    "reread": false,
+    "peak_v": -0.3725974614954674,
+    "peak_snr": 15.671368395548313
+   }
+  ],
+  "sessions": {
+   "Xf5d76d": "2022 March 2",
+   "Xf4df6f": "2022 January 9",
+   "Xd9668b": "2019 March 12",
+   "X6f1341": "2013 October 6",
+   "X7116f1": "2013 October 31"
+  }
+ },
+ "c6c7": {
+  "star_free": {
+   "min_reading": "every cell | whole beam | without SO",
+   "min_p": 0.008141256006363022,
+   "bonferroni": 0.06513004805090418
+  },
+  "star_field": {
+   "min_reading": "every cell | whole beam | without SO",
+   "min_p": 0.006671959762910492,
+   "bonferroni": 0.05337567810328393
+  },
+  "unscaled": {
+   "min_reading": "every cell | whole beam | without SO",
+   "min_p": 0.0005511884612514058,
+   "bonferroni": 0.004409507690011246
+  },
+  "frac_below": {
+   "pc7": 0.1676,
+   "star_free": 0.1892,
+   "one": 0.0448,
+   "n_draws": 5000
+  },
+  "cond_block": {
+   "n_ctrl_blocks": 132,
+   "ctrl_blocks_with_second": 8,
+   "ctrl_second_by_block": [
+    [
+     "A002_X7116f1_X1785",
+     4,
+     1
+    ],
+    [
+     "A002_Xc26103_X155a",
+     9,
+     1
+    ],
+    [
+     "A002_Xccea8d_X2ff5",
+     2,
+     1
+    ],
+    [
+     "A002_Xd0e450_Xc008",
+     2,
+     1
+    ],
+    [
+     "A002_Xd0e450_Xc7a1",
+     1,
+     1
+    ],
+    [
+     "A002_Xd3607d_X6487",
+     6,
+     1
+    ],
+    [
+     "A002_Xe64b7b_X1704c",
+     1,
+     1
+    ],
+    [
+     "A002_Xff45a6_X107fe",
+     3,
+     1
+    ]
+   ],
+   "star_blocks": 31,
+   "star_blocks_with_second": 4,
+   "star_second_by_block": [
+    [
+     "A002_Xc079b5_X82f",
+     1,
+     1
+    ],
+    [
+     "A002_Xff294f_Xaf70",
+     1,
+     1
+    ],
+    [
+     "A002_Xfff3d8_Xd46",
+     1,
+     1
+    ],
+    [
+     "A002_Xfffde1_X3835",
+     1,
+     1
+    ]
+   ],
+   "p_block_resampled_ctrl": 0.01684632653399065,
+   "q_ctrl_lo95": 0.010752688172043012,
+   "q_ctrl_hi95": 0.04814814814814815,
+   "p_block_bootstrap_both": 0.0375,
+   "n_draws": 20000,
+   "seed": 4120,
+   "p_fisher_by_block": 0.17256635232903741,
+   "star_share_by_block": 0.12903225806451613,
+   "ctrl_share_by_block": 0.06060606060606061
+  },
+  "near_centre_min_sep_arcsec": [
+   1.1400092356676512,
+   1.9564728783488246
+  ],
+  "weaker_sf": {
+   "exp": 3.4180729831932632,
+   "p": 0.02370853321683397
+  }
+ },
+ "c5": {
+  "n_groups": 216,
+  "survivors": [
+   {
+    "skey": "ALMA J153702653-33192492",
+    "band": "B6",
+    "N": 5,
+    "chanw_Hz": 244140.625,
+    "z_star": 24.744,
+    "nu_sf_GHz": 230.5399,
+    "nearest_line": "CO(2-1)",
+    "dv_kms": 2.48,
+    "attributed": true,
+    "census": true
+   },
+   {
+    "skey": "bet Pic",
+    "band": "B3",
+    "N": 5,
+    "chanw_Hz": 244140.625,
+    "z_star": 46.892,
+    "nu_sf_GHz": 115.2699,
+    "nearest_line": "CO(1-0)",
+    "dv_kms": -3.39,
+    "attributed": true,
+    "census": true
+   },
+   {
+    "skey": "bet Pic",
+    "band": "B6",
+    "N": 2,
+    "chanw_Hz": 244140.625,
+    "z_star": 13.979,
+    "nu_sf_GHz": 230.535,
+    "nearest_line": "CO(2-1)",
+    "dv_kms": -3.9,
+    "attributed": true,
+    "census": true
+   },
+   {
+    "skey": "bet Pic",
+    "band": "B6",
+    "N": 2,
+    "chanw_Hz": 15258.7890625,
+    "z_star": 12.087,
+    "nu_sf_GHz": 230.5353,
+    "nearest_line": "CO(2-1)",
+    "dv_kms": -3.55,
+    "attributed": true,
+    "census": true
+   }
+  ],
+  "gain_med": 1.4803500973653536,
+  "record": {
+   "n_rows": 364,
+   "n_census": 316,
+   "n_census_at_star_dsigncov": 227,
+   "n_census_not": 89,
+   "gain_med_census": 1.500924836665524,
+   "gain_med_census_at_star_dsigncov": 1.53417518602835,
+   "survivors": [
+    {
+     "skey": "bet Pic",
+     "band": "B3",
+     "N": 8,
+     "chanw_Hz": 244140.625,
+     "z_star": 58.245,
+     "nu_sf_GHz": 115.2699,
+     "nearest_line": "CO(1-0)",
+     "dv_kms": -3.39,
+     "attributed": true,
+     "census": true
+    },
+    {
+     "skey": "bet Pic",
+     "band": "B6",
+     "N": 2,
+     "chanw_Hz": 15258.7890625,
+     "z_star": 12.087,
+     "nu_sf_GHz": 230.5353,
+     "nearest_line": "CO(2-1)",
+     "dv_kms": -3.55,
+     "attributed": true,
+     "census": true
+    }
+   ],
+   "deepest_census": [
+    {
+     "skey": "Proxima Cen",
+     "band": "B6",
+     "N": 66,
+     "chanw_Hz": 15625000.0,
+     "sf_lo_GHz": 223.0168,
+     "sf_hi_GHz": 224.9699,
+     "d_pc": 1.3016,
+     "sigma_stack_meas_mjy": 0.28402124340480933,
+     "eirp_stack_W": 4497733507070.246,
+     "gain_real_vs_best": 3.1881222016561943
+    },
+    {
+     "skey": "Proxima Cen",
+     "band": "B6",
+     "N": 66,
+     "chanw_Hz": 15625000.0,
+     "sf_lo_GHz": 225.0168,
+     "sf_hi_GHz": 226.9699,
+     "d_pc": 1.3016,
+     "sigma_stack_meas_mjy": 0.32988248363535705,
+     "eirp_stack_W": 5223987763223.678,
+     "gain_real_vs_best": 3.514084772224768
+    },
+    {
+     "skey": "Proxima Cen",
+     "band": "B6",
+     "N": 66,
+     "chanw_Hz": 15625000.0,
+     "sf_lo_GHz": 239.0164,
+     "sf_hi_GHz": 240.9694,
+     "d_pc": 1.3016,
+     "sigma_stack_meas_mjy": 0.37727620253533706,
+     "eirp_stack_W": 5974510206424.483,
+     "gain_real_vs_best": 3.3164839800777983
+    },
+    {
+     "skey": "Proxima Cen",
+     "band": "B6",
+     "N": 66,
+     "chanw_Hz": 15625000.0,
+     "sf_lo_GHz": 241.0163,
+     "sf_hi_GHz": 242.9694,
+     "d_pc": 1.3016,
+     "sigma_stack_meas_mjy": 0.4857516709785962,
+     "eirp_stack_W": 7692317449515.112,
+     "gain_real_vs_best": 2.446713772581646
+    },
+    {
+     "skey": "bet Pic",
+     "band": "B6",
+     "N": 2,
+     "chanw_Hz": 15258.7890625,
+     "sf_lo_GHz": 230.5063,
+     "sf_hi_GHz": 230.5649,
+     "d_pc": 19.6345,
+     "sigma_stack_meas_mjy": 4.5840792074192,
+     "eirp_stack_W": 16132215344328.865,
+     "gain_real_vs_best": 1.3839659408671758
+    }
+   ],
+   "proxima": [
+    {
+     "N": 66,
+     "sf_lo_GHz": 239.0164,
+     "eirp_stack_W": 5974510206424.483
+    },
+    {
+     "N": 66,
+     "sf_lo_GHz": 241.0163,
+     "eirp_stack_W": 7692317449515.112
+    },
+    {
+     "N": 66,
+     "sf_lo_GHz": 223.0168,
+     "eirp_stack_W": 4497733507070.246
+    },
+    {
+     "N": 66,
+     "sf_lo_GHz": 225.0168,
+     "eirp_stack_W": 5223987763223.678
+    }
+   ]
+  },
+  "proxima": [
+   {
+    "N": 25,
+    "sf_lo_GHz": 241.00803047523755,
+    "eirp_stack_W": 9214381073500.87
+   },
+   {
+    "N": 25,
+    "sf_lo_GHz": 223.00801786770472,
+    "eirp_stack_W": 5884387938511.275
+   },
+   {
+    "N": 25,
+    "sf_lo_GHz": 225.00801969239734,
+    "eirp_stack_W": 6355339520438.243
+   },
+   {
+    "N": 25,
+    "sf_lo_GHz": 239.00802865074488,
+    "eirp_stack_W": 9768007023799.018
+   }
+  ]
+ },
+ "c8": [
+  {
+   "cid": "U20",
+   "star": "HD 23484 Gaia DR3 4856592239127350400",
+   "eb": "A002_X10b22d7_X2445",
+   "f_GHz": 230.7903809,
+   "drift_disc_Hz_s": -1421.7181396484375,
+   "T_disc": 5.492339453686514,
+   "T_max_profile": 5.492339453686515,
+   "T_zero": 3.119779038516304,
+   "ci90_lo": -1421.7181351337258,
+   "ci90_hi": -1421.7181351337258,
+   "zero_inside_ci90": false,
+   "deep": false,
+   "f_trig": 1.3731530200579578,
+   "chanw_Hz": 976562.5,
+   "duration_s": 3268.1759996414185,
+   "drift_step": 149.40482093179025
+  },
+  {
+   "cid": "U39",
+   "star": "HD 10647",
+   "eb": "A002_X1171dca_X5df0",
+   "f_GHz": 344.5040496,
+   "drift_disc_Hz_s": 2598.2431640625,
+   "T_disc": 5.4932106398658505,
+   "T_max_profile": 5.4932106398658505,
+   "T_zero": 0.6840521715806266,
+   "ci90_lo": 2598.243168318025,
+   "ci90_hi": 2598.243168318025,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.42749696667409515,
+   "chanw_Hz": 488281.25,
+   "duration_s": 2716.800000190735,
+   "drift_step": 89.8633042486972
+  },
+  {
+   "cid": "U17",
+   "star": "HD 14055",
+   "eb": "A002_X1190de8_Xd526",
+   "f_GHz": 344.467647,
+   "drift_disc_Hz_s": -2588.6630859375,
+   "T_disc": 5.006050114077026,
+   "T_max_profile": 5.006050114077027,
+   "T_zero": 0.7128926627114228,
+   "ci90_lo": -2791.2493239552696,
+   "ci90_hi": -2588.6631706898825,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.3327898545536439,
+   "chanw_Hz": 488281.25,
+   "duration_s": 3615.3599996566772,
+   "drift_step": 67.52871775512904
+  },
+  {
+   "cid": "U18",
+   "star": "HD 14055",
+   "eb": "A002_X11adad7_X25c5e",
+   "f_GHz": 345.456382,
+   "drift_disc_Hz_s": 2584.05224609375,
+   "T_disc": 5.447666229256609,
+   "T_max_profile": 5.447666229256609,
+   "T_zero": 0.6268287628028703,
+   "ci90_lo": 2584.0523518909176,
+   "ci90_hi": 2785.8321361325397,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.5217016283787489,
+   "chanw_Hz": 488281.25,
+   "duration_s": 3629.807999610901,
+   "drift_step": 67.2599280805407
+  },
+  {
+   "cid": "U22",
+   "star": "HD 69830",
+   "eb": "A002_X12209f7_X16edb",
+   "f_GHz": 322.4324914,
+   "drift_disc_Hz_s": -708.6790161132812,
+   "T_disc": 5.077469290312379,
+   "T_max_profile": 5.07746929031238,
+   "T_zero": 1.4068677474119324,
+   "ci90_lo": -737.1543457752487,
+   "ci90_hi": -708.6790181484566,
+   "zero_inside_ci90": false,
+   "deep": false,
+   "f_trig": 0.3147987935100813,
+   "chanw_Hz": 244140.625,
+   "duration_s": 4286.880000114441,
+   "drift_step": 28.475327626792023
+  },
+  {
+   "cid": "U21",
+   "star": "HD 31392",
+   "eb": "A002_X129754b_X6946",
+   "f_GHz": 231.19984480000002,
+   "drift_disc_Hz_s": -2359.48974609375,
+   "T_disc": 5.2501675857006385,
+   "T_max_profile": 5.250167584787323,
+   "T_zero": 2.2700161122653393,
+   "ci90_lo": -2359.4896286053267,
+   "ci90_hi": -2359.4896286053267,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.350895768421344,
+   "chanw_Hz": 976562.5,
+   "duration_s": 3601.680000305176,
+   "drift_step": 135.5704143506996
+  },
+  {
+   "cid": "U01",
+   "star": "61 Vir",
+   "eb": "A002_Xc067f7_X822",
+   "f_GHz": 345.5598724,
+   "drift_disc_Hz_s": 1052.315673828125,
+   "T_disc": 5.0407346762413905,
+   "T_max_profile": 5.0407346762413905,
+   "T_zero": 1.9028464919355026,
+   "ci90_lo": 1052.315674516447,
+   "ci90_hi": 1052.315674516447,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.024093465885361206,
+   "chanw_Hz": 488281.25,
+   "duration_s": 3426.1439990997314,
+   "drift_step": 71.25813306859027
+  },
+  {
+   "cid": "U02",
+   "star": "61 Vir",
+   "eb": "A002_Xc079b5_X82f",
+   "f_GHz": 346.3138115,
+   "drift_disc_Hz_s": 3181.552001953125,
+   "T_disc": 5.9466298866127865,
+   "T_max_profile": 5.9466298866127865,
+   "T_zero": -0.4223260659270809,
+   "ci90_lo": 3181.5521199870436,
+   "ci90_hi": 3181.5521199870436,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.060625495034266834,
+   "chanw_Hz": 488281.25,
+   "duration_s": 3430.127999305725,
+   "drift_step": 71.17536868869502
+  },
+  {
+   "cid": "U19",
+   "star": "HD 207129 Gaia DR3 6564091190988411520",
+   "eb": "A002_Xc19d6f_X5706",
+   "f_GHz": 230.42261760000002,
+   "drift_disc_Hz_s": -2701.22998046875,
+   "T_disc": 5.447395398775556,
+   "T_max_profile": 5.4473953963240955,
+   "T_zero": 0.481981169229696,
+   "ci90_lo": -2766.738403716501,
+   "ci90_hi": -2701.230076882195,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.09636693384600399,
+   "chanw_Hz": 488281.25,
+   "duration_s": 3726.8640003204346,
+   "drift_step": 65.50832683430599
+  },
+  {
+   "cid": "U33",
+   "star": "HR 1010 Gaia DR3 4722135642226902656",
+   "eb": "A002_Xc66ce1_Xaa9",
+   "f_GHz": 230.834752,
+   "drift_disc_Hz_s": 1088.581787109375,
+   "T_disc": 5.055507633284829,
+   "T_max_profile": 5.055507633471028,
+   "T_zero": 1.7437030337503232,
+   "ci90_lo": 1088.581831020951,
+   "ci90_hi": 1088.581831020951,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.5546449071510513,
+   "chanw_Hz": 976562.5,
+   "duration_s": 3419.9040002822876,
+   "drift_step": 142.77630306572837
+  },
+  {
+   "cid": "U15",
+   "star": "GJ 849",
+   "eb": "A002_Xd9668b_X841a",
+   "f_GHz": 230.87691030000002,
+   "drift_disc_Hz_s": 1681.591552734375,
+   "T_disc": 5.083770709867611,
+   "T_max_profile": 5.08377070986761,
+   "T_zero": 2.0990530044748454,
+   "ci90_lo": 1681.5916125500362,
+   "ci90_hi": 1911.340751412794,
+   "zero_inside_ci90": false,
+   "deep": false,
+   "f_trig": 0.7026138290337149,
+   "chanw_Hz": 488281.25,
+   "duration_s": 3187.9200010299683,
+   "drift_step": 76.58304628758606
+  },
+  {
+   "cid": "U34",
+   "star": "LHS 1140",
+   "eb": "A002_Xd9d7c7_X6fd2",
+   "f_GHz": 230.63546440000002,
+   "drift_disc_Hz_s": 518.6729736328125,
+   "T_disc": 5.187640766114165,
+   "T_max_profile": 5.187640769154094,
+   "T_zero": 4.525002916404788,
+   "ci90_lo": 233.57254074344974,
+   "ci90_hi": 732.4983005438958,
+   "zero_inside_ci90": false,
+   "deep": false,
+   "f_trig": 0.6785236229998466,
+   "chanw_Hz": 488281.25,
+   "duration_s": 3425.3280000686646,
+   "drift_step": 71.27510854292086
+  },
+  {
+   "cid": "U38",
+   "star": "GL 3379 Gaia DR3 3316364602541746048",
+   "eb": "A002_Xdaef5a_X6873",
+   "f_GHz": 229.88854790000002,
+   "drift_disc_Hz_s": -2460.31591796875,
+   "T_disc": 5.047187755954014,
+   "T_max_profile": 5.047187755954014,
+   "T_zero": 0.6165827756351068,
+   "ci90_lo": -2460.3158520481393,
+   "ci90_hi": -2235.925195066787,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.6174240368994262,
+   "chanw_Hz": 488281.25,
+   "duration_s": 3264.047999382019,
+   "drift_step": 74.7968856604507
+  },
+  {
+   "cid": "U45",
+   "star": "CP-72 2713",
+   "eb": "A002_Xff0235_X502d",
+   "f_GHz": 344.7652639,
+   "drift_disc_Hz_s": 982.7211303710938,
+   "T_disc": 5.051718001688705,
+   "T_max_profile": 5.051718001688705,
+   "T_zero": 2.8304251296836167,
+   "ci90_lo": 982.7211378094653,
+   "ci90_hi": 982.7211378094653,
+   "zero_inside_ci90": false,
+   "deep": false,
+   "f_trig": 10.611554199518102,
+   "chanw_Hz": 488281.25,
+   "duration_s": 3716.3520002365112,
+   "drift_step": 65.6936223975722
+  },
+  {
+   "cid": "U32",
+   "star": "HD170773",
+   "eb": "A002_Xff0235_X8c42",
+   "f_GHz": 331.0101355,
+   "drift_disc_Hz_s": -763.9151611328125,
+   "T_disc": 5.053162487635823,
+   "T_max_profile": 5.053162487635822,
+   "T_zero": 2.563834712836576,
+   "ci90_lo": -763.9151845643873,
+   "ci90_hi": -704.4406403550088,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.060963656483126946,
+   "chanw_Hz": 488281.25,
+   "duration_s": 4104.960000038147,
+   "drift_step": 59.474544209378564
+  },
+  {
+   "cid": "U16",
+   "star": "HD 10647",
+   "eb": "A002_Xff294f_Xaf70",
+   "f_GHz": 331.657036,
+   "drift_disc_Hz_s": -3296.471923828125,
+   "T_disc": 5.197972363402157,
+   "T_max_profile": 5.197972363402157,
+   "T_zero": 2.4020849265298874,
+   "ci90_lo": -3296.4719623089895,
+   "ci90_hi": -3296.4719623089895,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.04437077921752887,
+   "chanw_Hz": 488281.25,
+   "duration_s": 3596.7840003967285,
+   "drift_step": 67.87747748351603
+  },
+  {
+   "cid": "U40",
+   "star": "HD161868",
+   "eb": "A002_Xff699e_Xd7",
+   "f_GHz": 344.5739449,
+   "drift_disc_Hz_s": -4075.7939453125,
+   "T_disc": 5.202285493771275,
+   "T_max_profile": 5.202285493771276,
+   "T_zero": 2.364517923122987,
+   "ci90_lo": -4075.7938413541983,
+   "ci90_hi": -4010.129055011257,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.05862734052670165,
+   "chanw_Hz": 488281.25,
+   "duration_s": 3717.9840002059937,
+   "drift_step": 65.66478634294117
+  },
+  {
+   "cid": "U41",
+   "star": "HD14055",
+   "eb": "A002_Xff99e1_X24be0",
+   "f_GHz": 331.2580546,
+   "drift_disc_Hz_s": 1635.351806640625,
+   "T_disc": 5.097965215889745,
+   "T_max_profile": 5.0979652158897455,
+   "T_zero": 1.0445232214296305,
+   "ci90_lo": 1635.3518384728113,
+   "ci90_hi": 1635.3518384728113,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.01998890096753148,
+   "chanw_Hz": 488281.25,
+   "duration_s": 4133.520000457764,
+   "drift_step": 59.06361284642708
+  },
+  {
+   "cid": "U27",
+   "star": "HD14055",
+   "eb": "A002_Xff99e1_X2b2ee",
+   "f_GHz": 344.7006991,
+   "drift_disc_Hz_s": -2425.631591796875,
+   "T_disc": 5.179785629133527,
+   "T_max_profile": 5.1797856371144455,
+   "T_zero": 1.822903364333472,
+   "ci90_lo": -2425.631663186231,
+   "ci90_hi": -2425.631663186231,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.027144500575628682,
+   "chanw_Hz": 488281.25,
+   "duration_s": 4125.7919998168945,
+   "drift_step": 59.174244608268054
+  },
+  {
+   "cid": "U29",
+   "star": "HD14055",
+   "eb": "A002_Xfff3d8_Xd46",
+   "f_GHz": 331.7699224,
+   "drift_disc_Hz_s": -3857.32470703125,
+   "T_disc": 5.573924345968026,
+   "T_max_profile": 5.573924346816405,
+   "T_zero": 2.7242486511797916,
+   "ci90_lo": -3857.3247001841582,
+   "ci90_hi": -3502.2544469246923,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.031753986154306725,
+   "chanw_Hz": 488281.25,
+   "duration_s": 4125.503999710083,
+   "drift_step": 59.17837554324433
+  },
+  {
+   "cid": "U42",
+   "star": "HD14055",
+   "eb": "A002_Xfffde1_X3835",
+   "f_GHz": 345.0948663,
+   "drift_disc_Hz_s": 2123.220947265625,
+   "T_disc": 5.169472804110906,
+   "T_max_profile": 5.169472804110906,
+   "T_zero": 1.9738342569241136,
+   "ci90_lo": 2123.221059781855,
+   "ci90_hi": 2300.5292596535382,
+   "zero_inside_ci90": false,
+   "deep": true,
+   "f_trig": 0.025656833112937212,
+   "chanw_Hz": 488281.25,
+   "duration_s": 4130.783999443054,
+   "drift_step": 59.10273329056099
+  }
+ ]
+}

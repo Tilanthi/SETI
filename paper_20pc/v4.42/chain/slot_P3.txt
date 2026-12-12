@@ -1,0 +1,22 @@
+# r42 SLOT P3 (WP-B2 step 7, FREEZE_r42 section 5: further star-free 7 m fields) -- branch w42-p3 (astra-climate /data/paper_build/r42/work/chain)
+#
+# FILES ON THE BRANCH
+#   p3_r42.py              NEW generator, round 4260, prefix \Pq (24 macros): numbers/survey_numbers_round4260.tex, p3_r42.json.
+#                          Checks P1-P7, drives 1-7 all fire. Reads r42inputs/P3/* and r40inputs_R1/pc_test.json.
+#   r42inputs/P3/          query meta (date, text, rows, sha256), selection code + counts, empty field list, empty
+#                          p3_extra_fields.json, README_P3.md, p3_manifest.csv
+#
+# RESULT: the frozen rule selects 0 further fields (all 73 eligible MOUS in the fresh query are R1 rows 1-73).
+#   -> do NOT set S2_EXTRA_FIELDS in s2_rerun_r42.sh (an empty 'windows' list would leave S2's 'step7' set with 0 blocks;
+#      s2_r42.pc_set/np.percentile are not guarded for that).  S2's 'additional_46_73' row IS the pooled additional row.
+#
+# make_v437.sh -- anywhere after the r40inputs_R1 inputs exist and before zdeposit.py (no dependency on other r42 slots):
+# r42 SLOT P3 BEGIN  (r42-P3, freeze section 5 step 7: further star-free fields -- none selected)
+python3 p3_r42.py > /dev/null   # -> numbers/survey_numbers_round4260.tex, p3_r42.json (seconds)
+# r42 SLOT P3 END
+#
+# main tex: \input{numbers/survey_numbers_round4260}
+# Suggested sentence (writer): "On \PqQueryDate{} we queried the ALMA archive again with the same criteria and a 30 GB size
+#   limit. It returned no further star-free 7 m field: all \PqEligibleMous{} eligible fields were already in our list."
+# DEPOSIT: add /data/paper_build/r42/p3/query/obscore_p3_20261209.xml.gz (40.5 MB, sha256 d16de104f2bf054eaa836d795cfa95f16a2447b2ae14c0e9b667e351dd2784d9)
+#   as ALMA_Technosignatures_40pc/data/r42_step7/ (the query record); everything else is in r42inputs/P3.

@@ -1,0 +1,66 @@
+{
+ "eb": "A002_X10b33b1_Xf94",
+ "system": "HD 23484 Gaia DR3 4856592239127350400",
+ "version": "p2_selfcal r42 v1",
+ "attempts": [
+  {
+   "kind": "cont",
+   "source": "star",
+   "beam_arcsec": [
+    8.293063163757324,
+    4.748264312744141
+   ],
+   "peak_before_Jy": 0.0003055352717638016,
+   "rms_before_Jy": 0.00014647277658882558,
+   "snr_before": 2.0859526178130148,
+   "peak_pix": [
+    63,
+    63
+   ],
+   "offset_from_pred_arcsec": 1.6878459374171988,
+   "status": "S/N < 10"
+  },
+  {
+   "kind": "cont",
+   "source": "background",
+   "status": "no peak with S/N >= 10 in the image (rms 0.000147 Jy)",
+   "fov_radius_arcsec": 76.42458850144882
+  },
+  {
+   "kind": "chk",
+   "source": "check",
+   "status": "no check-source data in this block"
+  }
+ ],
+ "line_flags": {
+  "cont": 68
+ },
+ "cont_ms": "/dev/shm/p2/eb/A002_X10b33b1_Xf94/sc/cont_all.ms",
+ "chk_ms": null,
+ "geom": {
+  "nfield": 1,
+  "fmean_GHz": 223.998743502271,
+  "bmax_m": 46.23566559875197,
+  "beam_est_arcsec": 5.97067097667569,
+  "dish_m": 7.0,
+  "pb_fwhm_arcsec": 44.56363996369408,
+  "spw_GHz": [
+   215.48824540961962,
+   217.48824540961962,
+   230.53024159492236,
+   232.48824159492236
+  ]
+ },
+ "star_offset_from_nearest_field_arcsec": 0.0013765949156248568,
+ "app_minus_bary_arcsec": 0.06225042711297414,
+ "imaging": {
+  "cell_arcsec": 1.1941341953351379,
+  "imsize": 128,
+  "mosaic": false,
+  "fov_radius_arcsec": 76.42458850144882
+ },
+ "background_candidates": [],
+ "verified": false,
+ "reason": "star: S/N < 10; background: no peak with S/N >= 10 in the image (rms 0.000147 Jy); check: no check-source data in this block",
+ "seconds": 6
+}

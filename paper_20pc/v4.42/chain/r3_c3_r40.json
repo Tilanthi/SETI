@@ -1,0 +1,228 @@
+{
+ "generated_by": "r3_c3_r40.py",
+ "round": 4033,
+ "macros": {
+  "VcDecAmpLo": {
+   "value": "0.75",
+   "meaning": "check sources below 600 GHz: lowest measured/predicted coherence"
+  },
+  "VcDecAmpHi": {
+   "value": "1.63",
+   "meaning": "... highest"
+  },
+  "VcDecAmpSix": {
+   "value": "0.56",
+   "meaning": "alpha Cen A, Band 6 block as delivered: continuum / published"
+  },
+  "VcDecAmpTen": {
+   "value": "0.20",
+   "meaning": "the one check source above 600 GHz (Band 10)"
+  },
+  "VcDecPowLo": {
+   "value": "0.61",
+   "meaning": "decorrelation row: power factor, low (1 / highest coherence ratio)"
+  },
+  "VcDecPowHi": {
+   "value": "1.33",
+   "meaning": "... high, check sources below 600 GHz"
+  },
+  "VcDecPowHiSix": {
+   "value": "1.79",
+   "meaning": "... high, Band 6 on the alpha Cen A evidence"
+  },
+  "VcDecPowTen": {
+   "value": "5",
+   "meaning": "... above 600 GHz on the one Band 10 check source"
+  },
+  "VcContProbeSd": {
+   "value": "1.12",
+   "meaning": "estimator check at control probes: s.d. of value/error"
+  },
+  "VcContProbeN": {
+   "value": "2400",
+   "meaning": "... readings"
+  },
+  "VcAcenDirty": {
+   "value": "7.6",
+   "meaning": "alpha Cen A, Band 6 block: image peak as delivered (mJy)"
+  },
+  "VcAcenSelf": {
+   "value": "12.9",
+   "meaning": "... after one round of phase self-calibration (mJy)"
+  },
+  "VcAcenSelfRatio": {
+   "value": "0.95",
+   "meaning": "... over Liseau et al. (2016)"
+  },
+  "VcAcenSelfRatioB": {
+   "value": "0.92",
+   "meaning": "alpha Cen B, same: over Liseau et al. (2016)"
+  },
+  "VcAcenAntPhase": {
+   "value": "50",
+   "meaning": "r.m.s. of the antenna phase corrections self-calibration applied (deg)"
+  },
+  "VcAcenGain": {
+   "value": "1.68",
+   "meaning": "peak gain from self-calibration"
+  }
+ },
+ "decorrelation": {
+  "amp_check_lo": 0.75,
+  "amp_check_hi": 1.63,
+  "amp_b6_acen": 0.56,
+  "amp_above_cut": 0.2,
+  "cut_GHz": 600.0,
+  "pow_lo": 0.6134969325153374,
+  "pow_hi": 1.3333333333333333,
+  "pow_hi_b6": 1.7857142857142856,
+  "pow_above_cut": 5.0
+ },
+ "comparisons": [
+  {
+   "key": "tauCet",
+   "star": "tau Cet",
+   "set": "main",
+   "ours_mJy": 0.5828734881294828,
+   "ours_err": 0.04030704064040154,
+   "ours_GHz": 225.05394456074725,
+   "lit_mJy": 0.69,
+   "lit_err": 0.035,
+   "lit_GHz": 234.0,
+   "nu2_scale": 1.0810815514626027,
+   "ratio": 0.9132373548600582,
+   "ratio_err": 0.07832057444282405,
+   "ref": "MacGregor et al. 2016",
+   "what": "unresolved central source (joint visibility model fit; 12 m 2014 Dec + ACA 2014 Jul)",
+   "blocks": "A002_X9707f1_Xa89",
+   "note": "same 12 m block as MacGregor et al. 2016 (2014 Dec)"
+  },
+  {
+   "key": "61Vir",
+   "star": "61 Vir",
+   "set": "main",
+   "ours_mJy": 0.3831829625474554,
+   "ours_err": 0.03392403909409248,
+   "ours_GHz": 340.971221828387,
+   "lit_mJy": 0.374,
+   "lit_err": 0.016,
+   "lit_GHz": 340.971221828387,
+   "nu2_scale": 1.0,
+   "ratio": 1.0245533757953351,
+   "ratio_err": 0.10074098810204987,
+   "ref": "Marino et al. 2017b",
+   "what": "stellar emission at the centre of the 0.86 mm ALMA image (same block)",
+   "blocks": "A002_X9db5ce_X224b",
+   "note": "same 12 m block as Marino et al. 2017 (2015 Apr)"
+  },
+  {
+   "key": "etaCrv",
+   "star": "eta Crv",
+   "set": "main",
+   "ours_mJy": 0.210249136560486,
+   "ours_err": 0.028807637361216748,
+   "ours_GHz": 350.7861898498343,
+   "lit_mJy": 0.258,
+   "lit_err": 0.02,
+   "lit_GHz": 341.66,
+   "nu2_scale": 0.9486440751692348,
+   "ratio": 0.7730682081688077,
+   "ratio_err": 0.12170073539016595,
+   "ref": "Marino et al. 2017a",
+   "what": "peak at the stellar location of the 0.88 mm image (2013-2014 blocks)",
+   "blocks": "A002_X11e10bc_X12662;A002_X122b6ff_X1041e",
+   "note": "12 m blocks of 2024; the published value is from 2013-14 data"
+  },
+  {
+   "key": "HD69830",
+   "star": "HD 69830",
+   "set": "main",
+   "ours_mJy": 0.09433728576932938,
+   "ours_err": 0.011083991988559992,
+   "ours_GHz": 235.47235392427933,
+   "lit_mJy": 0.05,
+   "lit_err": 0.01,
+   "lit_GHz": 236.06,
+   "nu2_scale": 1.0049974388268694,
+   "ratio": 1.89617461168109,
+   "ratio_err": 0.43983346025780834,
+   "ref": "Kral et al. 2020",
+   "what": "continuum flux at 1.27 mm (unresolved; consistent with the photosphere)",
+   "blocks": "A002_Xcbb583_Xb78;A002_Xcbc47c_Xd4",
+   "note": "12 m blocks of 2018"
+  },
+  {
+   "key": "Fomalhaut",
+   "star": "Fomalhaut",
+   "set": "bright",
+   "ours_mJy": 1.7212422305139958,
+   "ours_err": 0.03794554946948351,
+   "ours_GHz": 344.59155371442193,
+   "lit_mJy": 1.789,
+   "lit_err": 0.037,
+   "lit_GHz": 344.6,
+   "nu2_scale": 1.0000490226124266,
+   "ratio": 0.9621725043626354,
+   "ratio_err": 0.02908474911686164,
+   "ref": "Su et al. 2016",
+   "what": "central point source at 870 um (ALMA Cycle 1)",
+   "blocks": "A002_X828760_X119f;A002_X828760_Xe46",
+   "note": "T5 bright-star products (Cycle 1, 12 m)"
+  },
+  {
+   "key": "epsEri",
+   "star": "epsilon Eri",
+   "set": "main",
+   "ratio": 1.1,
+   "ratio_err": 0.31,
+   "ref": "Burton et al. 2022",
+   "what": "existing check (\\PxEpsRatio)",
+   "note": "2016 ACA blocks, Band 6"
+  },
+  {
+   "key": "aCenA",
+   "star": "alpha Cen A",
+   "set": "bright",
+   "ratio": 0.7292026625791013,
+   "ratio_err": NaN,
+   "ref": "Liseau et al. 2016",
+   "what": "T5 continuum fits, Bands 6 and 7 as delivered (median)",
+   "note": "B6 0.56, B7 0.89"
+  }
+ ],
+ "median_main": 1.0245533757953351,
+ "median_all": 0.9621725043626354,
+ "scale_applied": 1.0,
+ "probe_check": {
+  "n_windows": 300,
+  "n_readings": 2400,
+  "z_mean": -0.0624967783675989,
+  "z_sd": 1.1248461034372874,
+  "frac_abs_gt3": 0.01,
+  "epseri": {
+   "blocks": [
+    "A002_Xba4d35_Xbb59",
+    "A002_Xba839d_X26d2",
+    "A002_Xba9cdb_X1a87",
+    "A002_Xbaedce_Xa06b"
+   ],
+   "n_win": 16,
+   "c_mJy": 0.7890746279024966,
+   "err_mJy": 0.2520992420986407
+  }
+ },
+ "acen_selfcal": {
+  "dirty_A": 7.643915247172117,
+  "dirty_B": 3.08846402913332,
+  "selfcal_A": 12.852768413722515,
+  "selfcal_B": 5.6692371144890785,
+  "selfcal60_A": 12.860775925219059,
+  "ratio_A": 0.9464483367984179,
+  "ratio_B": 0.9158702931323228,
+  "gain_A": 1.6814378493374091,
+  "ant_phase_rms_deg": 50.32855721493911,
+  "n_sol": 25,
+  "rms_dirty": 0.4705687642458672,
+  "rms_selfcal": 0.16171023100981266
+ }
+}

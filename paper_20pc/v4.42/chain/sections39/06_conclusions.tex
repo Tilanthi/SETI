@@ -1,0 +1,68 @@
+% sections39/06_conclusions.tex -- v4.39 (writer W2), D-SIGN basis. Numbered conclusions, new results first: upper
+% limits (T4 N1 on the valid windows, T7 round 3981) + G1 sentence; prevalence/context (T4 N2, N5); nearest stars incl.
+% the stated data set (T6); chance (G2 family sentence; weaker cells; phase-centre effect, T2 B4); lines; follow-up (G6;
+% no individual target) and the programme forecast (T4 N5c).
+\section{Conclusions}\label{sec:conclusions}
+
+We searched the ALMA archive for narrowband, drifting carriers toward \NSysClassA{} star systems within 40\,pc,
+between \SurvFreqLoA{} and \SurvFreqHiA\,GHz, reading each spectrum at the star and judging it against control
+positions in the same field. Of these, \QgNSysAll{} have fine-channel windows read at the star that give limits,
+and the summaries below are over the \QgNSys{} of them with secure positions;
+\XdPsNNoRead{} others have no limit for a processing reason, because their
+stored spectra sample the point reflected through the phase centre (\S\ref{sec:limitsconc}).
+\begin{enumerate}[leftmargin=*,itemsep=2pt,topsep=3pt]
+\item \emph{Each system has an upper limit.} Nothing unattributed at the stars reaches $T=\QgCleanT$, a level
+chosen after the search. A continuous carrier strong enough to reach it with 90 per cent probability,
+outside the line mask and within the band and drifts searched in a system's best window, would have been found
+while ALMA observed. For the \QgNSys{} systems of the summaries the median of these limits is $\QgCleanSysMed$\,W
+EIRP, about \XbwAroCleanMultD{} times the Arecibo planetary radar, and \QgCleanNfifteen{} systems lie at
+$10^{15}$\,W or below. The limits need no repeat observation. The trigger itself is reached nine times in ten at a
+median $\QgNinetySysMed$\,W (\S\ref{sec:sensitivity}).
+\item \emph{Few of these systems can host a transmitter aimed at us.} Weighting each system by its chance of
+finding such a carrier, fewer than \QgPrevFifteenPct{} per cent of them carried a continuous transmitter of
+$10^{15}$\,W, and fewer than \QgPrevSixteenPct{} per cent one of $10^{16}$\,W, aimed at us and tuned within the
+band searched toward each (95\,per cent confidence). The stars are those ALMA happened to observe. Breakthrough Listen
+has centimetre-wave limits for \QgMbNStar{} of our stars; for the \QgMbNCarrier{} of them in the carrier search they
+are lower than ours by a median factor of $\QgMbRatioMed$. Ours add a constraint at frequencies those searches do
+not reach. Among our stars, \QgEtzN{} lie in an Earth
+Transit Zone and \QgHzNSysLow{} host a habitable-zone planet of at most ten Earth masses
+(Table~\ref{tab:etzhz}).
+\item \emph{The nearest stars.} For Barnard's Star, Wolf~359 and Proxima Centauri the archive holds only coarse
+channels, which limit excess emission in one channel rather than a drifting carrier. Proxima Centauri's stacked
+limit, $\SzProxEirpCensus$\,W, holds for an emitter at rest in the star's frame, and its single-epoch limit,
+$\PxEirpCensB$\,W, for one on \PxPlanet, though that case was not calibrated. $\alpha$~Centauri~A and
+B were also observed only with coarse channels; their 90 per cent recovery powers, $\QhACenAEirp$\,W each, are the
+first millimetre-wave technosignature limits toward them. Sirius~A and Fomalhaut reach $\QhSiriusEirp$ and $\QhFomalhautEirp$\,W, and
+Vega, whose fields hold crossings everywhere, $\QhVegaEirp$\,W at the trigger.
+\item \emph{No carrier was detected or confirmed.} None of the \XbcDRepTested{} unattributed crossings that
+could be looked for again in a separate session was found there. The repeats of \XbcDRepDeepN{} were deep enough
+by our injection test, and \XbcDRepTrigDeepN{} of these exclude a stationary emitter strong enough to have
+triggered the discovery. The pair test leaves pairs of crossings joinable by a bounded drift track, as it would most random pairs.
+\item \emph{Repeat coverage is the main barrier.} In the main sample, the data set behind every expected count,
+\XeNoRepLim{} of the \QgNSysAll{} systems with a limit lack windows read at the star at a common frequency
+more than a day apart. Counting every system observed, \ZcNoRepSys{} of the \NSysClassA{} lack such observations;
+adding the check data leaves \XaNoRepCheck, and adding every other block we searched, \XaNoRepOutside. No block covering
+these stars has been made public since the sample was drawn.
+\item \emph{Under the adopted count the crossings are consistent with chance:} \XcDCrossUnattr{} unattributed
+crossings against \QaDLrgExp{} expected ($P=\QaDLrgP$). Counting every unattributed cell above the trigger, the
+stars show a small surplus, mostly in 7\,m data and all of it just above the trigger. The most extreme of the
+\XbcGridNWord{} ways of counting we tried, every cell with SO left out of the line list, gives $P=\QaDFamBonf$
+after allowing for all of them. Most of our stars sit at the phase centre, where empty positions in 7\,m data
+show a raised rate of noise peaks just below the trigger. Scaling the 7\,m expectation by that phase-centre ratio
+reduces the every-cell surplus but does not remove it ($P=\QaDSrPcCellP$; scaling by the stars' own 7\,m ratio
+gives $P=\QaDSrCellP$), and applying either ratio above the trigger is an extrapolation. The \QaObs{} weaker cells,
+picked out afterwards, compare with \QaExp{} expected ($P=\QaP$); no scaling of the rate removes them, they cluster
+in a few star windows, and we have not found their cause (\S\ref{sec:chance}).
+\item \emph{Molecular lines are the main false positive.} The mask attributes \XcDCrossAttr{} of the \XcDCross{}
+crossings at the stars to catalogued transitions, and extended line emission can pass the visibility test; only a
+split of the baselines by length tells a compact response from an extended one.
+\item \emph{A dedicated programme is the better next step.} No crossing justifies a claim on its own; 61~Vir and HD~14055
+show nothing that chance would not give. A programme of \QgFcHours\,h on the \QgFcNSys{} nearest planet hosts,
+with repeated tunings, targets placed away from the phase centre and the channels of the Wideband Sensitivity
+Upgrade, would reach a median single-epoch limit of $\QgFcWsuMedSix$\,W, \QgFcGainSurvey{} times deeper than the
+median upper limit of this survey.
+\end{enumerate}
+
+The search leaves open a transmitter below these limits, one switched off or beamed elsewhere while ALMA looked,
+one between the covered frequencies, inside the line mask or outside the searched drifts, and every nearby star
+ALMA has not observed.

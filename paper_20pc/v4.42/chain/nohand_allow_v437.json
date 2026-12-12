@@ -1,0 +1,90 @@
+{
+ "40pc": {
+  "context": "(?<![\\d.])40(?:~|\\\\,|\\s)*pc\\b",
+  "reason": "the sample's defining radius (title and selection rule), a stated constant, not a measured quantity"
+ },
+ "25mas": {
+  "context": "(?<![\\d.])25(?:~|\\\\,|\\s)*mas\\b",
+  "reason": "the parallax cut equivalent to 40 pc (1/0.025 arcsec), a stated selection constant"
+ },
+ "recpower": {
+  "context": "(?<![\\d.])90(?:~|\\\\,|\\s)*per(?:~|\\s)+cent(?:~|\\s)+recovery(?:~|\\s)+power",
+  "reason": "r38 (A6, Part B.2(4)): the name of the paper's defined limit, 'the 90 per cent recovery power' (EIRP_90), not a measured quantity"
+ },
+ "interval": {
+  "context": "(?<![\\d.])(?:90|95)(?:~|\\\\,|\\s)*per(?:~|\\s)+cent(?:~|\\s)+intervals?\\b",
+  "reason": "r38: the stated confidence level of an interval ('90/95 per cent interval'), a convention, not a measured quantity"
+ },
+ "recovery90": {
+  "context": "(?<![\\d.])90(?:~|\\\\,|\\s)*per(?:~|\\s)+cent(?:~|\\s)+recovery(?:~|\\s)+(?:at|in)\\b",
+  "reason": "r39 (G1 wording, binding): '90 per cent recovery at the local trigger' -- the defined recovery fraction of the limit, a convention"
+ },
+ "mauersberger203": {
+  "context": "(?<![\\d.])203\\\\,GHz by \\\\citet",
+  "reason": "r39 (W2): the observing frequency of Mauersberger et al. (1996), a literature fact"
+ },
+ "radar94": {
+  "context": "cloud-radar band near 94\\\\,GHz",
+  "reason": "r39 (W2): the W-band cloud-radar allocation, a physical constant of the check"
+ },
+ "conf95": {
+  "context": "(?<![\\d.])95(?:~|\\\\,|\\s)*per(?:~|\\s)+cent(?:~|\\s)+(?:upper(?:~|\\s)+limit|confidence|of(?:~|\\s)+injected)\\b",
+  "reason": "r39 (T4/W2): the 95 per cent confidence level of the prevalence limit and the point-source range, a convention"
+ },
+ "levels": {
+  "context": "(?:\\$T=5\\.25\\$, 5\\.5 and 6|to 5\\.25, 5\\.5 and 6|from \\$T=5\\$ \\(the adopted trigger\\)|below 5\\.25)",
+  "reason": "r39 (W2, T1 A1): the trigger levels of Table tab:levels, fixed parameters of the description"
+ },
+ "price2020": {
+  "context": "signal-to-noise ratio 10, scaled from 50\\\\,pc",
+  "reason": "r39 (T4/W2): Price et al. (2020) quote EIRP_min at S/N 10 for 50 pc, a literature convention"
+ },
+ "desig_r39": {
+  "context": "(?:BD\\+05~1668|~1668\\)|UCAC2~20312880)",
+  "reason": "r39: star designations (catalogue numbers)"
+ },
+ "prob90": {
+  "context": "(?<![\\d.])90(?:~|\\\\,|\\s)*per(?:~|\\s)+cent(?:~|\\s)+probability\\b",
+  "reason": "F1 (R2 ruling): the upper-limit wording \"would have been found with 90 per cent probability\" -- the defining recovery fraction of the limit, not a survey quantity"
+ },
+ "range595": {
+  "context": "(?<![\\d.])5--95(?:~|\\\\,|\\s)*(?:per(?:~|\\s)+cent|\\\\%)",
+  "reason": "r40 (W2, R2/R3): the stated 5-95 per cent range of a resampled or injected quantity, a convention"
+ },
+ "pct95th": {
+  "context": "(?<![\\d.])95th(?:~|\\s)+percentile",
+  "reason": "r40 (W2, R3 C10): the injected 95th percentile against which the per-cell checks are scored, a convention"
+ },
+ "sigma1": {
+  "context": "(?<![\\d.])1\\$\\\\sigma\\$(?:~|\\s)+error",
+  "reason": "r40 (W2, R3 C3b): 'ratio with its 1 sigma error', the stated error convention of Table contcheck"
+ },
+ "visbin_r40": {
+  "context": "\\$5\\\\le T_\\\\star<5\\.5\\$ reach 4\\$\\\\sigma\\$",
+  "reason": "r40 (W2, R3 C9): the near-trigger injection bin (5 to 5.5) and the 4 sigma response criterion of the visibility test, fixed parameters of the description"
+ },
+ "desig_r40": {
+  "context": "(?:UCAC3~176-23654|MCC~124)",
+  "reason": "r40: star designations (catalogue numbers)"
+ },
+ "pcrules_r40": {
+  "context": "(?:1\\\\,MHz or narrower|below 20\\\\,mJy|68 per cent intervals|for \\$T\\\\ge5\\.25\\$)",
+  "reason": "r40 (F1, R1 (a)): the rules of the phase-centre test fixed in advance (channel cut, continuum cut, the interval convention, the trigger level of Table tab:levels), stated constants, not measured quantities"
+ },
+ "levels41": {
+  "context": "(?:expectation at 5\\.25 \\(|and at 5\\.5 \\(|below \\$T=5\\.25\\$|estimates at 5\\.5\\b)",
+  "reason": "r41 (K2 C3): the trigger levels of Table tab:levels named in the 'Where the surplus sits' sentence, fixed parameters of the description (as class levels)"
+ },
+ "conf68": {
+  "context": "(?<![\\d.])68(?:~|\\\\,|\\s)*per(?:~|\\s)+cent(?:~|\\s)+range\\b",
+  "reason": "r41 (K2b): the stated 68 per cent range of the injection-calibrated Proxima stacked limit, a convention"
+ },
+ "conf95lim": {
+  "context": "(?<![\\d.])95(?:~|\\\\,|\\s)*per(?:~|\\s)+cent(?:~|\\s)+limit\\b",
+  "reason": "r41 (F1 abstract): the 95 per cent confidence level of the prevalence limit, a convention (as conf95)"
+ },
+ "price2020b": {
+  "context": "signal-to-noise ratio 10, scaled to the star",
+  "reason": "r41 (F1 Table 12 caption): Price et al. (2020) quote EIRP_min at S/N 10, a literature convention (as price2020)"
+ }
+}

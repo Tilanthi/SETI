@@ -1,0 +1,1976 @@
+{
+ "generated_by": "s2_r42.py",
+ "round": 4240,
+ "seeds": {
+  "minp": 4242,
+  "pc": 4243,
+  "pc_draw": 4244,
+  "clustering": 4246
+ },
+ "nsim": 1000000,
+ "macros": {
+  "SrLrgPreObs": {
+   "value": "35",
+   "meaning": "largest cell | whole beam, pre-inspection mask: unattributed groups found (exploratory)"
+  },
+  "SrLrgPreExp": {
+   "value": "25.5",
+   "meaning": "... expected by chance"
+  },
+  "SrLrgPreP": {
+   "value": "0.048",
+   "meaning": "... P(count >= found), exploratory"
+  },
+  "SrNarPreObs": {
+   "value": "26",
+   "meaning": "largest cell | nearest field, pre-inspection mask: unattributed groups found (exploratory)"
+  },
+  "SrNarPreExp": {
+   "value": "24.7",
+   "meaning": "... expected by chance"
+  },
+  "SrNarPreP": {
+   "value": "0.43",
+   "meaning": "... P(count >= found), exploratory"
+  },
+  "SrWinPreObs": {
+   "value": "38",
+   "meaning": "any cell, by window | whole beam, pre-inspection mask: unattributed groups found (exploratory)"
+  },
+  "SrWinPreExp": {
+   "value": "25.7",
+   "meaning": "... expected by chance"
+  },
+  "SrWinPreP": {
+   "value": "0.016",
+   "meaning": "... P(count >= found), exploratory"
+  },
+  "SrCellPreObs": {
+   "value": "43",
+   "meaning": "every cell | whole beam, pre-inspection mask: unattributed groups found (exploratory)"
+  },
+  "SrCellPreExp": {
+   "value": "27.3",
+   "meaning": "... expected by chance"
+  },
+  "SrCellPreP": {
+   "value": "0.0044",
+   "meaning": "... P(count >= found), exploratory"
+  },
+  "SrLrgFullObs": {
+   "value": "32",
+   "meaning": "largest cell | whole beam, full mask: unattributed groups found (exploratory)"
+  },
+  "SrLrgFullExp": {
+   "value": "22.1",
+   "meaning": "... expected by chance"
+  },
+  "SrLrgFullP": {
+   "value": "0.032",
+   "meaning": "... P(count >= found), exploratory"
+  },
+  "SrNarFullObs": {
+   "value": "23",
+   "meaning": "largest cell | nearest field, full mask: unattributed groups found (exploratory)"
+  },
+  "SrNarFullExp": {
+   "value": "21.4",
+   "meaning": "... expected by chance"
+  },
+  "SrNarFullP": {
+   "value": "0.40",
+   "meaning": "... P(count >= found), exploratory"
+  },
+  "SrWinFullObs": {
+   "value": "36",
+   "meaning": "any cell, by window | whole beam, full mask: unattributed groups found (exploratory)"
+  },
+  "SrWinFullExp": {
+   "value": "22.4",
+   "meaning": "... expected by chance"
+  },
+  "SrWinFullP": {
+   "value": "0.006",
+   "meaning": "... P(count >= found), exploratory"
+  },
+  "SrCellFullObs": {
+   "value": "40",
+   "meaning": "every cell | whole beam, full mask: unattributed groups found (exploratory)"
+  },
+  "SrCellFullExp": {
+   "value": "23.1",
+   "meaning": "... expected by chance"
+  },
+  "SrCellFullP": {
+   "value": "0.0013",
+   "meaning": "... P(count >= found), exploratory"
+  },
+  "SrPreNLines": {
+   "value": "9",
+   "meaning": "pre-inspection mask: dictionary transitions inside the searched bands (of 15)"
+  },
+  "SrPreNEntries": {
+   "value": "15",
+   "meaning": "pre-inspection mask: catalogue entries (hyperfine components counted)"
+  },
+  "SrFullNEntries": {
+   "value": "111",
+   "meaning": "full mask: catalogue entries"
+  },
+  "SrSevPreObs": {
+   "value": "19",
+   "meaning": "7m windows, pre-inspection mask, largest cell: found"
+  },
+  "SrSevPreExp": {
+   "value": "15.1",
+   "meaning": "... expected"
+  },
+  "SrSevPreP": {
+   "value": "0.19",
+   "meaning": "... P (exploratory)"
+  },
+  "SrTwlPreObs": {
+   "value": "16",
+   "meaning": "12m windows, pre-inspection mask, largest cell: found"
+  },
+  "SrTwlPreExp": {
+   "value": "10.4",
+   "meaning": "... expected"
+  },
+  "SrTwlPreP": {
+   "value": "0.071",
+   "meaning": "... P (exploratory)"
+  },
+  "SrSevFullObs": {
+   "value": "18",
+   "meaning": "7m windows, full mask, largest cell: found"
+  },
+  "SrSevFullExp": {
+   "value": "13.2",
+   "meaning": "... expected"
+  },
+  "SrSevFullP": {
+   "value": "0.13",
+   "meaning": "... P (exploratory)"
+  },
+  "SrTwlFullObs": {
+   "value": "14",
+   "meaning": "12m windows, full mask, largest cell: found"
+  },
+  "SrTwlFullExp": {
+   "value": "8.9",
+   "meaning": "... expected"
+  },
+  "SrTwlFullP": {
+   "value": "0.075",
+   "meaning": "... P (exploratory)"
+  },
+  "SrFamMinP": {
+   "value": "0.0012",
+   "meaning": "family of eight: smallest single P (every | full)"
+  },
+  "SrFamP": {
+   "value": "0.0017",
+   "meaning": "family of eight: P of the smallest P under the joint null (min-P, 1000000 simulations)"
+  },
+  "SrFamPEmp": {
+   "value": "0.0019",
+   "meaning": "... with the simulation's own tails"
+  },
+  "SrFamBonf": {
+   "value": "0.01",
+   "meaning": "... Bonferroni bound (smallest P x 8), for comparison"
+  },
+  "SrFamNSim": {
+   "value": "1{,}000{,}000",
+   "meaning": "joint simulations"
+  },
+  "SrFamMinRule": {
+   "value": "every cell",
+   "meaning": "rule of the smallest P"
+  },
+  "SrFamMinMask": {
+   "value": "full mask",
+   "meaning": "mask of the smallest P"
+  },
+  "SrPcBelow": {
+   "value": "1.25",
+   "meaning": "star-free 7 m phase-centre factor below (4 <= T < 5): near-centre / control rate ratio"
+  },
+  "SrPcBelowLo": {
+   "value": "1.18",
+   "meaning": "... 2.5 per cent point (block resampling, 20000 draws)"
+  },
+  "SrPcBelowHi": {
+   "value": "1.34",
+   "meaning": "... 97.5 per cent point"
+  },
+  "SrPcBelowPleOne": {
+   "value": "0",
+   "meaning": "... share of block resamples at or below 1"
+  },
+  "SrPcAbove": {
+   "value": "1.58",
+   "meaning": "star-free 7 m phase-centre factor above (T >= 5): near-centre / control rate ratio"
+  },
+  "SrPcAboveLo": {
+   "value": "0.92",
+   "meaning": "... 2.5 per cent point (block resampling, 20000 draws)"
+  },
+  "SrPcAboveHi": {
+   "value": "2.42",
+   "meaning": "... 97.5 per cent point"
+  },
+  "SrPcAbovePleOne": {
+   "value": "0.046",
+   "meaning": "... share of block resamples at or below 1"
+  },
+  "SrPcAboveQ": {
+   "value": "2.56",
+   "meaning": "star-free 7 m phase-centre factor T >= 5.25: near-centre / control rate ratio"
+  },
+  "SrPcAboveQLo": {
+   "value": "0.83",
+   "meaning": "... 2.5 per cent point (block resampling, 20000 draws)"
+  },
+  "SrPcAboveQHi": {
+   "value": "5.17",
+   "meaning": "... 97.5 per cent point"
+  },
+  "SrPcAboveQPleOne": {
+   "value": "0.045",
+   "meaning": "... share of block resamples at or below 1"
+  },
+  "SrPcAboveH": {
+   "value": "3.52",
+   "meaning": "star-free 7 m phase-centre factor T >= 5.5: near-centre / control rate ratio"
+  },
+  "SrPcAboveHLo": {
+   "value": "0.57",
+   "meaning": "... 2.5 per cent point (block resampling, 20000 draws)"
+  },
+  "SrPcAboveHHi": {
+   "value": "8.67",
+   "meaning": "... 97.5 per cent point"
+  },
+  "SrPcAboveHPleOne": {
+   "value": "0.077",
+   "meaning": "... share of block resamples at or below 1"
+  },
+  "SrPcAddBelow": {
+   "value": "1.22",
+   "meaning": "star-free factor below (4 <= T < 5), additional_46_73 fields"
+  },
+  "SrPcAddBelowLo": {
+   "value": "1.12",
+   "meaning": "... 2.5 per cent point"
+  },
+  "SrPcAddBelowHi": {
+   "value": "1.31",
+   "meaning": "... 97.5 per cent point"
+  },
+  "SrPcAddAbove": {
+   "value": "1.37",
+   "meaning": "star-free factor above (T >= 5), additional_46_73 fields"
+  },
+  "SrPcAddAboveLo": {
+   "value": "1.13",
+   "meaning": "... 2.5 per cent point"
+  },
+  "SrPcAddAboveHi": {
+   "value": "1.64",
+   "meaning": "... 97.5 per cent point"
+  },
+  "SrPcAddNBlk": {
+   "value": "19",
+   "meaning": "additional_46_73 fields: execution blocks"
+  },
+  "SrPcNBlk": {
+   "value": "31",
+   "meaning": "star-free primary set: execution blocks"
+  },
+  "SrPcNWin": {
+   "value": "35",
+   "meaning": "star-free primary set: windows"
+  },
+  "SrPcRuleFires": {
+   "value": "yes",
+   "meaning": "freeze section 5 rule for extra star-free fields fires"
+  },
+  "SrPcHiLoRatio": {
+   "value": "2.6",
+   "meaning": "above-threshold factor: upper/lower 95 per cent ratio"
+  },
+  "SrPcMainPLo": {
+   "value": "0.028",
+   "meaning": "main reading P over the supported factor range (incl. 1): lowest"
+  },
+  "SrPcMainPHi": {
+   "value": "0.96",
+   "meaning": "... highest"
+  },
+  "SrPcAltPLo": {
+   "value": "0.018",
+   "meaning": "alternative (full mask) reading P over the supported range: lowest"
+  },
+  "SrPcAltPHi": {
+   "value": "0.92",
+   "meaning": "... highest"
+  },
+  "SrPcFamPLo": {
+   "value": "0.0007",
+   "meaning": "family min-P P over the supported range: lowest"
+  },
+  "SrPcFamPHi": {
+   "value": "0.76",
+   "meaning": "... highest"
+  },
+  "SrDrAboveMainP": {
+   "value": "0.47",
+   "meaning": "main reading, 7 m factor drawn per simulation from its above (T >= 5) distribution: P"
+  },
+  "SrDrAboveMainExp": {
+   "value": "34.5",
+   "meaning": "... expected"
+  },
+  "SrDrAboveAltP": {
+   "value": "0.39",
+   "meaning": "... alternative (full mask): P"
+  },
+  "SrDrAboveFamP": {
+   "value": "0.18",
+   "meaning": "... family of eight, min-P"
+  },
+  "SrDrBelowMainP": {
+   "value": "0.18",
+   "meaning": "main reading, 7 m factor drawn per simulation from its below (4 <= T < 5) distribution: P"
+  },
+  "SrDrBelowMainExp": {
+   "value": "29.4",
+   "meaning": "... expected"
+  },
+  "SrDrBelowAltP": {
+   "value": "0.13",
+   "meaning": "... alternative (full mask): P"
+  },
+  "SrDrBelowFamP": {
+   "value": "0.016",
+   "meaning": "... family of eight, min-P"
+  },
+  "SrLvQPreTwlObs": {
+   "value": "7",
+   "meaning": "12 m windows alone, T >= 5.25, pre-inspection mask, no factor: found"
+  },
+  "SrLvQPreTwlExp": {
+   "value": "2.6",
+   "meaning": "... expected"
+  },
+  "SrLvQPreTwlP": {
+   "value": "0.019",
+   "meaning": "... P (exploratory)"
+  },
+  "SrLvQPreSevObs": {
+   "value": "6",
+   "meaning": "7 m windows alone, T >= 5.25: found"
+  },
+  "SrLvQPreSevExp": {
+   "value": "3.9",
+   "meaning": "... expected (no factor)"
+  },
+  "SrLvQPreSevP": {
+   "value": "0.20",
+   "meaning": "... P"
+  },
+  "SrLvQPreAllObs": {
+   "value": "13",
+   "meaning": "both arrays, T >= 5.25: found"
+  },
+  "SrLvQPreAllExp": {
+   "value": "6.5",
+   "meaning": "... expected (no factor)"
+  },
+  "SrLvQPreAllP": {
+   "value": "0.018",
+   "meaning": "... P (no factor)"
+  },
+  "SrLvQPreCombExp": {
+   "value": "12.8",
+   "meaning": "combined, 7 m term x the star-free factor at the same level (drawn per resampling): expected"
+  },
+  "SrLvQPreCombP": {
+   "value": "0.48",
+   "meaning": "... P"
+  },
+  "SrLvQPreCombFiveP": {
+   "value": "0.14",
+   "meaning": "... with the T >= 5 factor instead: P"
+  },
+  "SrLvHPreTwlObs": {
+   "value": "4",
+   "meaning": "12 m windows alone, T >= 5.50, pre-inspection mask, no factor: found"
+  },
+  "SrLvHPreTwlExp": {
+   "value": "0.6",
+   "meaning": "... expected"
+  },
+  "SrLvHPreTwlP": {
+   "value": "0.0034",
+   "meaning": "... P (exploratory)"
+  },
+  "SrLvHPreSevObs": {
+   "value": "2",
+   "meaning": "7 m windows alone, T >= 5.50: found"
+  },
+  "SrLvHPreSevExp": {
+   "value": "0.9",
+   "meaning": "... expected (no factor)"
+  },
+  "SrLvHPreSevP": {
+   "value": "0.22",
+   "meaning": "... P"
+  },
+  "SrLvHPreAllObs": {
+   "value": "6",
+   "meaning": "both arrays, T >= 5.50: found"
+  },
+  "SrLvHPreAllExp": {
+   "value": "1.4",
+   "meaning": "... expected (no factor)"
+  },
+  "SrLvHPreAllP": {
+   "value": "0.0048",
+   "meaning": "... P (no factor)"
+  },
+  "SrLvHPreCombExp": {
+   "value": "3.8",
+   "meaning": "combined, 7 m term x the star-free factor at the same level (drawn per resampling): expected"
+  },
+  "SrLvHPreCombP": {
+   "value": "0.23",
+   "meaning": "... P"
+  },
+  "SrLvHPreCombFiveP": {
+   "value": "0.023",
+   "meaning": "... with the T >= 5 factor instead: P"
+  },
+  "SrLvQFullTwlObs": {
+   "value": "5",
+   "meaning": "12 m windows alone, T >= 5.25, full mask, no factor: found"
+  },
+  "SrLvQFullTwlExp": {
+   "value": "2.3",
+   "meaning": "... expected"
+  },
+  "SrLvQFullTwlP": {
+   "value": "0.093",
+   "meaning": "... P (exploratory)"
+  },
+  "SrLvQFullSevObs": {
+   "value": "5",
+   "meaning": "7 m windows alone, T >= 5.25: found"
+  },
+  "SrLvQFullSevExp": {
+   "value": "3.6",
+   "meaning": "... expected (no factor)"
+  },
+  "SrLvQFullSevP": {
+   "value": "0.30",
+   "meaning": "... P"
+  },
+  "SrLvQFullAllObs": {
+   "value": "10",
+   "meaning": "both arrays, T >= 5.25: found"
+  },
+  "SrLvQFullAllExp": {
+   "value": "6.0",
+   "meaning": "... expected (no factor)"
+  },
+  "SrLvQFullAllP": {
+   "value": "0.088",
+   "meaning": "... P (no factor)"
+  },
+  "SrLvQFullCombExp": {
+   "value": "11.9",
+   "meaning": "combined, 7 m term x the star-free factor at the same level (drawn per resampling): expected"
+  },
+  "SrLvQFullCombP": {
+   "value": "0.64",
+   "meaning": "... P"
+  },
+  "SrLvQFullCombFiveP": {
+   "value": "0.32",
+   "meaning": "... with the T >= 5 factor instead: P"
+  },
+  "SrLvHFullTwlObs": {
+   "value": "2",
+   "meaning": "12 m windows alone, T >= 5.50, full mask, no factor: found"
+  },
+  "SrLvHFullTwlExp": {
+   "value": "0.5",
+   "meaning": "... expected"
+  },
+  "SrLvHFullTwlP": {
+   "value": "0.087",
+   "meaning": "... P (exploratory)"
+  },
+  "SrLvHFullSevObs": {
+   "value": "2",
+   "meaning": "7 m windows alone, T >= 5.50: found"
+  },
+  "SrLvHFullSevExp": {
+   "value": "0.8",
+   "meaning": "... expected (no factor)"
+  },
+  "SrLvHFullSevP": {
+   "value": "0.18",
+   "meaning": "... P"
+  },
+  "SrLvHFullAllObs": {
+   "value": "4",
+   "meaning": "both arrays, T >= 5.50: found"
+  },
+  "SrLvHFullAllExp": {
+   "value": "1.2",
+   "meaning": "... expected (no factor)"
+  },
+  "SrLvHFullAllP": {
+   "value": "0.042",
+   "meaning": "... P (no factor)"
+  },
+  "SrLvHFullCombExp": {
+   "value": "3.3",
+   "meaning": "combined, 7 m term x the star-free factor at the same level (drawn per resampling): expected"
+  },
+  "SrLvHFullCombP": {
+   "value": "0.39",
+   "meaning": "... P"
+  },
+  "SrLvHFullCombFiveP": {
+   "value": "0.10",
+   "meaning": "... with the T >= 5 factor instead: P"
+  },
+  "SrAddResObs": {
+   "value": "5",
+   "meaning": "reserved blocks: unattributed found (full mask)"
+  },
+  "SrAddResExp": {
+   "value": "3.9",
+   "meaning": "... expected"
+  },
+  "SrAddLatObs": {
+   "value": "7",
+   "meaning": "blocks added later: unattributed found"
+  },
+  "SrAddLatExp": {
+   "value": "4.5",
+   "meaning": "... expected"
+  },
+  "SrPoolObs": {
+   "value": "44",
+   "meaning": "main + additional observations pooled (full mask, information only): found"
+  },
+  "SrPoolExp": {
+   "value": "30.5",
+   "meaning": "... expected"
+  },
+  "SrPoolP": {
+   "value": "0.014",
+   "meaning": "... P"
+  },
+  "SrClPreStarK": {
+   "value": "5",
+   "meaning": "windows with an unattributed largest group that hold a second (pre-inspection mask)"
+  },
+  "SrClPreStarN": {
+   "value": "35",
+   "meaning": "... windows with an unattributed largest group"
+  },
+  "SrClPreCtrlK": {
+   "value": "13",
+   "meaning": "... control exceedances with a second unattributed group"
+  },
+  "SrClPreCtrlN": {
+   "value": "286",
+   "meaning": "... control exceedances"
+  },
+  "SrClPreUnifExp": {
+   "value": "1.6",
+   "meaning": "uniform-rate model: expected windows with a second group"
+  },
+  "SrClPreUnifP": {
+   "value": "0.035",
+   "meaning": "... Fisher one-sided P"
+  },
+  "SrClPreWinExp": {
+   "value": "1.6",
+   "meaning": "window-dependent model (a, per-window shares shrunk): expected"
+  },
+  "SrClPreWinP": {
+   "value": "0.02",
+   "meaning": "... P"
+  },
+  "SrClPreNoiseExp": {
+   "value": "0.9",
+   "meaning": "window-dependent model (b, own near-threshold noise-peak count): expected"
+  },
+  "SrClPreNoiseP": {
+   "value": "0.0065",
+   "meaning": "... P"
+  },
+  "SrClPreNoiseRatio": {
+   "value": "0.54",
+   "meaning": "stars' near-threshold noise-peak count / controls' (exceedance positions)"
+  },
+  "SrClPreRateExp": {
+   "value": "0.8",
+   "meaning": "window-dependent model (c, the window's control exceedance rate): expected"
+  },
+  "SrClPreRateP": {
+   "value": "0.0032",
+   "meaning": "... P"
+  },
+  "SrClFullStarK": {
+   "value": "4",
+   "meaning": "windows with an unattributed largest group that hold a second (full mask)"
+  },
+  "SrClFullStarN": {
+   "value": "32",
+   "meaning": "... windows with an unattributed largest group"
+  },
+  "SrClFullCtrlK": {
+   "value": "8",
+   "meaning": "... control exceedances with a second unattributed group"
+  },
+  "SrClFullCtrlN": {
+   "value": "286",
+   "meaning": "... control exceedances"
+  },
+  "SrClFullUnifExp": {
+   "value": "0.9",
+   "meaning": "uniform-rate model: expected windows with a second group"
+  },
+  "SrClFullUnifP": {
+   "value": "0.024",
+   "meaning": "... Fisher one-sided P"
+  },
+  "SrClFullWinExp": {
+   "value": "0.9",
+   "meaning": "window-dependent model (a, per-window shares shrunk): expected"
+  },
+  "SrClFullWinP": {
+   "value": "0.012",
+   "meaning": "... P"
+  },
+  "SrClFullNoiseExp": {
+   "value": "0.5",
+   "meaning": "window-dependent model (b, own near-threshold noise-peak count): expected"
+  },
+  "SrClFullNoiseP": {
+   "value": "0.0043",
+   "meaning": "... P"
+  },
+  "SrClFullNoiseRatio": {
+   "value": "0.53",
+   "meaning": "stars' near-threshold noise-peak count / controls' (exceedance positions)"
+  },
+  "SrClFullRateExp": {
+   "value": "0.5",
+   "meaning": "window-dependent model (c, the window's control exceedance rate): expected"
+  },
+  "SrClFullRateP": {
+   "value": "0.0024",
+   "meaning": "... P"
+  },
+  "SrLrgPreExpLo": {
+   "value": "23.7",
+   "meaning": "largest cell | whole beam, pre-inspection mask: 5 per cent point of the resampled expectation"
+  },
+  "SrLrgPreExpHi": {
+   "value": "27.5",
+   "meaning": "... 95 per cent point"
+  },
+  "SrLrgPreDrExp": {
+   "value": "34.5",
+   "meaning": "... 7 m expectation x the above-threshold star-free factor drawn per simulation: expected"
+  },
+  "SrLrgPreDrExpLo": {
+   "value": "25.5",
+   "meaning": "... its 5 per cent point"
+  },
+  "SrLrgPreDrExpHi": {
+   "value": "45.4",
+   "meaning": "... its 95 per cent point"
+  },
+  "SrLrgPreDrP": {
+   "value": "0.47",
+   "meaning": "... P (exploratory)"
+  },
+  "SrNarPreExpLo": {
+   "value": "22.8",
+   "meaning": "largest cell | nearest field, pre-inspection mask: 5 per cent point of the resampled expectation"
+  },
+  "SrNarPreExpHi": {
+   "value": "26.7",
+   "meaning": "... 95 per cent point"
+  },
+  "SrNarPreDrExp": {
+   "value": "33.5",
+   "meaning": "... 7 m expectation x the above-threshold star-free factor drawn per simulation: expected"
+  },
+  "SrNarPreDrExpLo": {
+   "value": "24.6",
+   "meaning": "... its 5 per cent point"
+  },
+  "SrNarPreDrExpHi": {
+   "value": "44.2",
+   "meaning": "... its 95 per cent point"
+  },
+  "SrNarPreDrP": {
+   "value": "0.83",
+   "meaning": "... P (exploratory)"
+  },
+  "SrWinPreExpLo": {
+   "value": "23.8",
+   "meaning": "any cell, by window | whole beam, pre-inspection mask: 5 per cent point of the resampled expectation"
+  },
+  "SrWinPreExpHi": {
+   "value": "27.7",
+   "meaning": "... 95 per cent point"
+  },
+  "SrWinPreDrExp": {
+   "value": "34.6",
+   "meaning": "... 7 m expectation x the above-threshold star-free factor drawn per simulation: expected"
+  },
+  "SrWinPreDrExpLo": {
+   "value": "25.6",
+   "meaning": "... its 5 per cent point"
+  },
+  "SrWinPreDrExpHi": {
+   "value": "45.6",
+   "meaning": "... its 95 per cent point"
+  },
+  "SrWinPreDrP": {
+   "value": "0.35",
+   "meaning": "... P (exploratory)"
+  },
+  "SrCellPreExpLo": {
+   "value": "25.3",
+   "meaning": "every cell | whole beam, pre-inspection mask: 5 per cent point of the resampled expectation"
+  },
+  "SrCellPreExpHi": {
+   "value": "29.4",
+   "meaning": "... 95 per cent point"
+  },
+  "SrCellPreDrExp": {
+   "value": "36.8",
+   "meaning": "... 7 m expectation x the above-threshold star-free factor drawn per simulation: expected"
+  },
+  "SrCellPreDrExpLo": {
+   "value": "27.2",
+   "meaning": "... its 5 per cent point"
+  },
+  "SrCellPreDrExpHi": {
+   "value": "48.4",
+   "meaning": "... its 95 per cent point"
+  },
+  "SrCellPreDrP": {
+   "value": "0.25",
+   "meaning": "... P (exploratory)"
+  },
+  "SrLrgFullExpLo": {
+   "value": "20.4",
+   "meaning": "largest cell | whole beam, full mask: 5 per cent point of the resampled expectation"
+  },
+  "SrLrgFullExpHi": {
+   "value": "23.9",
+   "meaning": "... 95 per cent point"
+  },
+  "SrLrgFullDrExp": {
+   "value": "29.9",
+   "meaning": "... 7 m expectation x the above-threshold star-free factor drawn per simulation: expected"
+  },
+  "SrLrgFullDrExpLo": {
+   "value": "22.0",
+   "meaning": "... its 5 per cent point"
+  },
+  "SrLrgFullDrExpHi": {
+   "value": "39.4",
+   "meaning": "... its 95 per cent point"
+  },
+  "SrLrgFullDrP": {
+   "value": "0.39",
+   "meaning": "... P (exploratory)"
+  },
+  "SrNarFullExpLo": {
+   "value": "19.7",
+   "meaning": "largest cell | nearest field, full mask: 5 per cent point of the resampled expectation"
+  },
+  "SrNarFullExpHi": {
+   "value": "23.2",
+   "meaning": "... 95 per cent point"
+  },
+  "SrNarFullDrExp": {
+   "value": "29.0",
+   "meaning": "... 7 m expectation x the above-threshold star-free factor drawn per simulation: expected"
+  },
+  "SrNarFullDrExpLo": {
+   "value": "21.3",
+   "meaning": "... its 5 per cent point"
+  },
+  "SrNarFullDrExpHi": {
+   "value": "38.4",
+   "meaning": "... its 95 per cent point"
+  },
+  "SrNarFullDrP": {
+   "value": "0.81",
+   "meaning": "... P (exploratory)"
+  },
+  "SrWinFullExpLo": {
+   "value": "20.6",
+   "meaning": "any cell, by window | whole beam, full mask: 5 per cent point of the resampled expectation"
+  },
+  "SrWinFullExpHi": {
+   "value": "24.2",
+   "meaning": "... 95 per cent point"
+  },
+  "SrWinFullDrExp": {
+   "value": "30.2",
+   "meaning": "... 7 m expectation x the above-threshold star-free factor drawn per simulation: expected"
+  },
+  "SrWinFullDrExpLo": {
+   "value": "22.3",
+   "meaning": "... its 5 per cent point"
+  },
+  "SrWinFullDrExpHi": {
+   "value": "39.9",
+   "meaning": "... its 95 per cent point"
+  },
+  "SrWinFullDrP": {
+   "value": "0.23",
+   "meaning": "... P (exploratory)"
+  },
+  "SrCellFullExpLo": {
+   "value": "21.3",
+   "meaning": "every cell | whole beam, full mask: 5 per cent point of the resampled expectation"
+  },
+  "SrCellFullExpHi": {
+   "value": "25.0",
+   "meaning": "... 95 per cent point"
+  },
+  "SrCellFullDrExp": {
+   "value": "31.3",
+   "meaning": "... 7 m expectation x the above-threshold star-free factor drawn per simulation: expected"
+  },
+  "SrCellFullDrExpLo": {
+   "value": "23.0",
+   "meaning": "... its 5 per cent point"
+  },
+  "SrCellFullDrExpHi": {
+   "value": "41.2",
+   "meaning": "... its 95 per cent point"
+  },
+  "SrCellFullDrP": {
+   "value": "0.15",
+   "meaning": "... P (exploratory)"
+  }
+ },
+ "readings": {
+  "largest cell | whole beam | pre-inspection mask": {
+   "obs": 35,
+   "exp": 25.54570979677184,
+   "p": 0.048386329870135435
+  },
+  "largest cell | nearest field | pre-inspection mask": {
+   "obs": 26,
+   "exp": 24.738192742200766,
+   "p": 0.42960779034963215
+  },
+  "any cell, by window | whole beam | pre-inspection mask": {
+   "obs": 38,
+   "exp": 25.672710725530578,
+   "p": 0.015949112359407488
+  },
+  "every cell | whole beam | pre-inspection mask": {
+   "obs": 43,
+   "exp": 27.323722799394215,
+   "p": 0.0043697191256819624
+  },
+  "largest cell | whole beam | full mask": {
+   "obs": 32,
+   "exp": 22.1081905847147,
+   "p": 0.03176984489080626
+  },
+  "largest cell | nearest field | full mask": {
+   "obs": 23,
+   "exp": 21.409300891349172,
+   "p": 0.3972960659843614
+  },
+  "any cell, by window | whole beam | full mask": {
+   "obs": 36,
+   "exp": 22.362192442232182,
+   "p": 0.005993340496116768
+  },
+  "every cell | whole beam | full mask": {
+   "obs": 40,
+   "exp": 23.12419801478463,
+   "p": 0.0012534914473707078
+  }
+ },
+ "premask": {
+  "entries": [
+   "13CO(2-1)",
+   "13CO(J=2-1,F=3/2-1/2)",
+   "13CO(J=2-1,F=3/2-3/2)",
+   "13CO(J=2-1,F=5/2-3/2)",
+   "C18O(2-1)",
+   "CN(N=1-0,J=3/2-1/2,F=1/2-1/2)",
+   "CN(N=1-0,J=3/2-1/2,F=3/2-1/2)",
+   "CN(N=1-0,J=3/2-1/2,F=3/2-3/2)",
+   "CN(N=1-0,J=3/2-1/2,F=5/2-3/2)",
+   "CO(1-0)",
+   "CO(2-1)",
+   "CO(3-2)",
+   "CS(5-4)",
+   "H2CO(3(0,3)-2(0,2))",
+   "SiO(5-4)"
+  ],
+  "n": 15,
+  "groups": {
+   "CO(1-0)": {
+    "f_dict": 115.271,
+    "in_island": true,
+    "entries": [
+     "CO(1-0)"
+    ],
+    "f_strongest": 115.271202,
+    "strongest": "CO(1-0)"
+   },
+   "CO(2-1)": {
+    "f_dict": 230.538,
+    "in_island": true,
+    "entries": [
+     "CO(2-1)"
+    ],
+    "f_strongest": 230.538,
+    "strongest": "CO(2-1)"
+   },
+   "CO(3-2)": {
+    "f_dict": 345.796,
+    "in_island": true,
+    "entries": [
+     "CO(3-2)"
+    ],
+    "f_strongest": 345.79599,
+    "strongest": "CO(3-2)"
+   },
+   "CO(4-3)": {
+    "f_dict": 461.041,
+    "in_island": false,
+    "entries": []
+   },
+   "CO(6-5)": {
+    "f_dict": 691.473,
+    "in_island": false,
+    "entries": []
+   },
+   "13CO(2-1)": {
+    "f_dict": 220.399,
+    "in_island": true,
+    "entries": [
+     "13CO(J=2-1,F=3/2-3/2)",
+     "13CO(J=2-1,F=3/2-1/2)",
+     "13CO(2-1)",
+     "13CO(J=2-1,F=5/2-3/2)"
+    ],
+    "f_strongest": 220.398701,
+    "strongest": "13CO(J=2-1,F=5/2-3/2)"
+   },
+   "C18O(2-1)": {
+    "f_dict": 219.56,
+    "in_island": true,
+    "entries": [
+     "C18O(2-1)"
+    ],
+    "f_strongest": 219.560354,
+    "strongest": "C18O(2-1)"
+   },
+   "HCN(1-0)": {
+    "f_dict": 88.632,
+    "in_island": false,
+    "entries": []
+   },
+   "HCN(3-2)": {
+    "f_dict": 265.886,
+    "in_island": false,
+    "entries": []
+   },
+   "HCO+(1-0)": {
+    "f_dict": 89.189,
+    "in_island": false,
+    "entries": []
+   },
+   "HCO+(3-2)": {
+    "f_dict": 267.558,
+    "in_island": false,
+    "entries": []
+   },
+   "CS(5-4)": {
+    "f_dict": 244.936,
+    "in_island": true,
+    "entries": [
+     "CS(5-4)"
+    ],
+    "f_strongest": 244.935557,
+    "strongest": "CS(5-4)"
+   },
+   "CN(1-0)": {
+    "f_dict": 113.491,
+    "in_island": true,
+    "entries": [
+     "CN(N=1-0,J=3/2-1/2,F=3/2-1/2)",
+     "CN(N=1-0,J=3/2-1/2,F=5/2-3/2)",
+     "CN(N=1-0,J=3/2-1/2,F=1/2-1/2)",
+     "CN(N=1-0,J=3/2-1/2,F=3/2-3/2)"
+    ],
+    "f_strongest": 113.49097,
+    "strongest": "CN(N=1-0,J=3/2-1/2,F=5/2-3/2)"
+   },
+   "SiO(5-4)": {
+    "f_dict": 217.105,
+    "in_island": true,
+    "entries": [
+     "SiO(5-4)"
+    ],
+    "f_strongest": 217.104919,
+    "strongest": "SiO(5-4)"
+   },
+   "H2CO": {
+    "f_dict": 218.222,
+    "in_island": true,
+    "entries": [
+     "H2CO(3(0,3)-2(0,2))"
+    ],
+    "f_strongest": 218.222192,
+    "strongest": "H2CO(3(0,3)-2(0,2))"
+   }
+  }
+ },
+ "record_full_set": {
+  "pre": {
+   "observed": 31,
+   "expected": 25.545709796771845
+  },
+  "full": {
+   "observed": 28,
+   "expected": 22.108190584714695
+  }
+ },
+ "arrays_T5": {
+  "pre": {
+   "7m": {
+    "largest": {
+     "obs": 19,
+     "exp": 15.112844929467595,
+     "p": 0.19423297195367087,
+     "se": 0.00031525783849221955
+    },
+    "cell": {
+     "obs": 25,
+     "exp": 15.767839349110453,
+     "p": 0.0220279524847613,
+     "se": 5.7204882273910475e-05
+    },
+    "sec": {
+     "obs": 6,
+     "exp": 0.6549944196428571,
+     "p": 0.00027655294414468664,
+     "se": 1.269204971981178e-06
+    }
+   },
+   "12m": {
+    "largest": {
+     "obs": 16,
+     "exp": 10.432864867304266,
+     "p": 0.07124771242225826,
+     "se": 0.0002173177675714956
+    },
+    "cell": {
+     "obs": 18,
+     "exp": 11.533894696849721,
+     "p": 0.05232143528855024,
+     "se": 0.0001715950538180552
+    },
+    "sec": {
+     "obs": 2,
+     "exp": 1.1010298295454546,
+     "p": 0.2998898882630338,
+     "se": 0.0002514661415219572
+    }
+   }
+  },
+  "full": {
+   "7m": {
+    "largest": {
+     "obs": 18,
+     "exp": 13.195726490218862,
+     "p": 0.12580134699795137,
+     "se": 0.0002693736279458508
+    },
+    "cell": {
+     "obs": 24,
+     "exp": 13.719722025933148,
+     "p": 0.00888097531433722,
+     "se": 3.10009188534281e-05
+    },
+    "sec": {
+     "obs": 6,
+     "exp": 0.5239955357142857,
+     "p": 0.0001151253422216591,
+     "se": 5.895081402287624e-07
+    }
+   },
+   "12m": {
+    "largest": {
+     "obs": 14,
+     "exp": 8.912464094495819,
+     "p": 0.07530241686018684,
+     "se": 0.0001884474394609602
+    },
+    "cell": {
+     "obs": 16,
+     "exp": 9.40181068540491,
+     "p": 0.03522399273503495,
+     "se": 0.00010471310510984585
+    },
+    "sec": {
+     "obs": 2,
+     "exp": 0.4893465909090909,
+     "p": 0.09569240292815916,
+     "se": 0.00013914565050383355
+    }
+   }
+  }
+ },
+ "phase_centre": {
+  "primary": {
+   "n_blocks": 31,
+   "n_windows": 35,
+   "bands": {
+    "n_45": {
+     "point": 1.2546624708151457,
+     "lo95": 1.17851627708813,
+     "hi95": 1.3370021976268138,
+     "lo68": 1.2154693102296275,
+     "hi68": 1.2958968237444066,
+     "median": 1.2547588164343135,
+     "p_le1": 0.0,
+     "n_finite": 20000,
+     "events_cen": 2414,
+     "events_ctrl": 19702
+    },
+    "n_ge5": {
+     "point": 1.5778616352201258,
+     "lo95": 0.9201159420289854,
+     "hi95": 2.419756838373668,
+     "lo68": 1.2122118380062306,
+     "hi68": 1.9718918918918917,
+     "median": 1.5661176470588236,
+     "p_le1": 0.0465,
+     "n_finite": 20000,
+     "events_cen": 49,
+     "events_ctrl": 318
+    },
+    "n_ge5.25": {
+     "point": 2.56,
+     "lo95": 0.8302702702702702,
+     "hi95": 5.170897006942056,
+     "lo68": 1.5405309734513273,
+     "hi68": 3.713406593406594,
+     "median": 2.5004651162790696,
+     "p_le1": 0.0447,
+     "n_finite": 20000,
+     "events_cen": 22,
+     "events_ctrl": 88
+    },
+    "n_ge5.5": {
+     "point": 3.5200000000000005,
+     "lo95": 0.5688888888888889,
+     "hi95": 8.665043478260834,
+     "lo68": 1.536,
+     "hi68": 5.722352941176471,
+     "median": 3.3210810810810814,
+     "p_le1": 0.0772,
+     "n_finite": 20000,
+     "events_cen": 11,
+     "events_ctrl": 32
+    }
+   }
+  },
+  "all_selected": {
+   "n_blocks": 43,
+   "n_windows": 48,
+   "bands": {
+    "n_45": {
+     "point": 1.2856515340201518,
+     "lo95": 1.2188852626983997,
+     "hi95": 1.358898245114669,
+     "lo68": 1.2508603210678513,
+     "hi68": 1.3219692347379624,
+     "median": 1.2859667715845253,
+     "p_le1": 0.0,
+     "n_finite": 20000,
+     "events_cen": 3327,
+     "events_ctrl": 26499
+    },
+    "n_ge5": {
+     "point": 1.543013698630137,
+     "lo95": 1.0113513849984437,
+     "hi95": 2.192564705882353,
+     "lo68": 1.2534439834024895,
+     "hi68": 1.8516775599128539,
+     "median": 1.5381069958847737,
+     "p_le1": 0.022,
+     "n_finite": 20000,
+     "events_cen": 66,
+     "events_ctrl": 438
+    },
+    "n_ge5.25": {
+     "point": 2.4380952380952383,
+     "lo95": 1.1294117647058823,
+     "hi95": 4.276043956043956,
+     "lo68": 1.6842105263157894,
+     "hi68": 3.272577319587629,
+     "median": 2.398558558558558,
+     "p_le1": 0.0145,
+     "n_finite": 20000,
+     "events_cen": 30,
+     "events_ctrl": 126
+    },
+    "n_ge5.5": {
+     "point": 3.1507692307692308,
+     "lo95": 0.64,
+     "hi95": 7.5298080495355695,
+     "lo68": 1.4985365853658537,
+     "hi68": 4.988717948717948,
+     "median": 2.9866666666666672,
+     "p_le1": 0.0702,
+     "n_finite": 20000,
+     "events_cen": 12,
+     "events_ctrl": 39
+    }
+   }
+  },
+  "additional_46_73": {
+   "n_blocks": 19,
+   "n_windows": 35,
+   "bands": {
+    "n_45": {
+     "point": 1.220639253921153,
+     "lo95": 1.1237941396229862,
+     "hi95": 1.3135200737469248,
+     "lo68": 1.1692405603614395,
+     "hi68": 1.2687604573055062,
+     "median": 1.219108761955586,
+     "p_le1": 0.0,
+     "n_finite": 20000,
+     "events_cen": 5624,
+     "events_ctrl": 47180
+    },
+    "n_ge5": {
+     "point": 1.3692176386913228,
+     "lo95": 1.1268161981104161,
+     "hi95": 1.6436604692210648,
+     "lo68": 1.2460530421216849,
+     "hi68": 1.5029677419354839,
+     "median": 1.370952084180102,
+     "p_le1": 0.00115,
+     "n_finite": 20000,
+     "events_cen": 94,
+     "events_ctrl": 703
+    },
+    "n_ge5.25": {
+     "point": 0.9309090909090909,
+     "lo95": 0.5560180995475114,
+     "hi95": 1.3473961446826919,
+     "lo68": 0.7366906474820144,
+     "hi68": 1.1327433628318586,
+     "median": 0.9266968325791856,
+     "p_le1": 0.64445,
+     "n_finite": 20000,
+     "events_cen": 19,
+     "events_ctrl": 209
+    },
+    "n_ge5.5": {
+     "point": 0.579622641509434,
+     "lo95": 0.0,
+     "hi95": 1.6605405405405405,
+     "lo68": 0.2226086956521739,
+     "hi68": 1.003921568627451,
+     "median": 0.5585454545454546,
+     "p_le1": 0.8387,
+     "n_finite": 20000,
+     "events_cen": 3,
+     "events_ctrl": 53
+    }
+   }
+  }
+ },
+ "extra_field_rule": {
+  "fires": true,
+  "lo95": 0.9201159420289854,
+  "hi95": 2.419756838373668,
+  "ratio": 2.6298390538020273
+ },
+ "joint_sim_inputs": {
+  "n_windows": 405,
+  "n_7m": 215,
+  "screen": {
+   "whole": {
+    "pre": 1.0,
+    "full": 0.9543147208121827
+   },
+   "narrow": {
+    "pre": 1.0,
+    "full": 0.9543147208121827
+   }
+  },
+  "x_window": {
+   "pre": 0.0034965034965034965,
+   "full": 0.006993006993006993
+  },
+  "x_cell": {
+   "pre": 0.04895104895104895,
+   "full": 0.027972027972027972
+  },
+  "a_nested_windows": 381
+ },
+ "family_factor1": {
+  "p_each": {
+   "largest | pre": 0.04841485793017244,
+   "nearest | pre": 0.42929279021080263,
+   "any | pre": 0.015959847764311808,
+   "every | pre": 0.004372119029649276,
+   "largest | full": 0.03167837700550255,
+   "nearest | full": 0.3973826442483675,
+   "any | full": 0.0059650213643549456,
+   "every | full": 0.0012459462659740097
+  },
+  "p_each_sim_tail": {
+   "largest | pre": 0.040147,
+   "nearest | pre": 0.425868,
+   "any | pre": 0.011975,
+   "every | pre": 0.004087,
+   "largest | full": 0.025643,
+   "nearest | full": 0.392774,
+   "any | full": 0.004275,
+   "every | full": 0.001021
+  },
+  "min_reading": "every | full",
+  "min_p": 0.0012459462659740097,
+  "family_p": 0.001678,
+  "family_p_se": 4.092901557575017e-05,
+  "family_p_empirical": 0.001854,
+  "bonferroni": 0.009967570127792078,
+  "nsim": 1000000,
+  "sim_mean": {
+   "largest | pre": 25.548755,
+   "nearest | pre": 24.740791,
+   "any | pre": 25.675511,
+   "every | pre": 27.326284,
+   "largest | full": 22.108792,
+   "nearest | full": 21.409804,
+   "any | full": 22.362775,
+   "every | full": 23.125266
+  }
+ },
+ "pc_grid": [
+  {
+   "factor": 0.9,
+   "main_p": 0.02400014866271141,
+   "alt_p": 0.015531538234079293,
+   "main_exp": 24.034425303825103,
+   "alt_exp": 20.788617935692795,
+   "family_min_p": 0.00041426442047719567,
+   "family_min_reading": "every | full",
+   "family_p": 0.0006,
+   "family_p_empirical": 0.0007,
+   "nsim": 100000
+  },
+  {
+   "factor": 0.92,
+   "main_p": 0.027876032449444955,
+   "alt_p": 0.01808232765436683,
+   "main_exp": 24.336682202414455,
+   "alt_exp": 21.052532465497173,
+   "family_min_p": 0.0005221950904209491,
+   "family_min_reading": "every | full",
+   "family_p": 0.00074,
+   "family_p_empirical": 0.00081,
+   "nsim": 100000
+  },
+  {
+   "factor": 1.0,
+   "main_p": 0.048386329870135435,
+   "alt_p": 0.03176984489080626,
+   "main_exp": 25.54570979677186,
+   "alt_exp": 22.10819058471468,
+   "family_min_p": 0.0012459462659740097,
+   "family_min_reading": "every | full",
+   "family_p": 0.0017,
+   "family_p_empirical": 0.00169,
+   "nsim": 100000
+  },
+  {
+   "factor": 1.1,
+   "main_p": 0.08740226187007971,
+   "alt_p": 0.05857759481458494,
+   "main_exp": 27.056994289718624,
+   "alt_exp": 23.42776323373657,
+   "family_min_p": 0.0032815100602230046,
+   "family_min_reading": "every | full",
+   "family_p": 0.0045,
+   "family_p_empirical": 0.00449,
+   "nsim": 100000
+  },
+  {
+   "factor": 1.2,
+   "main_p": 0.14337128774009875,
+   "alt_p": 0.09855680764321878,
+   "main_exp": 28.56827878266538,
+   "alt_exp": 24.747335882758453,
+   "family_min_p": 0.007671892943891952,
+   "family_min_reading": "every | full",
+   "family_p": 0.01007,
+   "family_p_empirical": 0.0105,
+   "nsim": 100000
+  },
+  {
+   "factor": 1.212,
+   "main_p": 0.1512516129978458,
+   "alt_p": 0.10431889894021462,
+   "main_exp": 28.749632921818993,
+   "alt_exp": 24.90568460064108,
+   "family_min_p": 0.008432310135380774,
+   "family_min_reading": "every | full",
+   "family_p": 0.01099,
+   "family_p_empirical": 0.01148,
+   "nsim": 100000
+  },
+  {
+   "factor": 1.255,
+   "main_p": 0.18146177393994903,
+   "alt_p": 0.1267002730751701,
+   "main_exp": 29.399485253786096,
+   "alt_exp": 25.473100839720487,
+   "family_min_p": 0.011686384028350033,
+   "family_min_reading": "every | full",
+   "family_p": 0.01541,
+   "family_p_empirical": 0.01546,
+   "nsim": 100000
+  },
+  {
+   "factor": 1.3,
+   "main_p": 0.21620422977514583,
+   "alt_p": 0.15300088376259613,
+   "main_exp": 30.079563275612138,
+   "alt_exp": 26.066908531780342,
+   "family_min_p": 0.01612090001580534,
+   "family_min_reading": "every | full",
+   "family_p": 0.02144,
+   "family_p_empirical": 0.02135,
+   "nsim": 100000
+  },
+  {
+   "factor": 1.4,
+   "main_p": 0.3030786641848009,
+   "alt_p": 0.22135612797214274,
+   "main_exp": 31.590847768558895,
+   "alt_exp": 27.38648118080222,
+   "family_min_p": 0.03079204171582105,
+   "family_min_reading": "every | full",
+   "family_p": 0.03634,
+   "family_p_empirical": 0.03634,
+   "nsim": 100000
+  },
+  {
+   "factor": 1.5,
+   "main_p": 0.39893913860693386,
+   "alt_p": 0.3011523040257871,
+   "main_exp": 33.10213226150566,
+   "alt_exp": 28.706053829824114,
+   "family_min_p": 0.05401103877863568,
+   "family_min_reading": "every | full",
+   "family_p": 0.06416,
+   "family_p_empirical": 0.06416,
+   "nsim": 100000
+  },
+  {
+   "factor": 1.578,
+   "main_p": 0.47597023321794724,
+   "alt_p": 0.36881456657165895,
+   "main_exp": 34.28093416600413,
+   "alt_exp": 29.735320496061185,
+   "family_min_p": 0.07938445169975596,
+   "family_min_reading": "every | full",
+   "family_p": 0.09511,
+   "family_p_empirical": 0.09511,
+   "nsim": 100000
+  },
+  {
+   "factor": 1.6,
+   "main_p": 0.49759261895747664,
+   "alt_p": 0.3884171382315749,
+   "main_exp": 34.61341675445242,
+   "alt_exp": 30.025626478846,
+   "family_min_p": 0.0878055275360824,
+   "family_min_reading": "every | full",
+   "family_p": 0.10479,
+   "family_p_empirical": 0.10479,
+   "nsim": 100000
+  },
+  {
+   "factor": 1.7,
+   "main_p": 0.5929703643295392,
+   "alt_p": 0.4784135985312951,
+   "main_exp": 36.12470124739918,
+   "alt_exp": 31.345199127867886,
+   "family_min_p": 0.13340418885729477,
+   "family_min_reading": "every | full",
+   "family_p": 0.16184,
+   "family_p_empirical": 0.16184,
+   "nsim": 100000
+  },
+  {
+   "factor": 1.8,
+   "main_p": 0.6801517473982549,
+   "alt_p": 0.5664562795254248,
+   "main_exp": 37.63598574034594,
+   "alt_exp": 32.66477177688977,
+   "family_min_p": 0.19085114547643822,
+   "family_min_reading": "every | full",
+   "family_p": 0.2294,
+   "family_p_empirical": 0.23085,
+   "nsim": 100000
+  },
+  {
+   "factor": 1.9,
+   "main_p": 0.7559240947462931,
+   "alt_p": 0.6485874197886605,
+   "main_exp": 39.147270233292694,
+   "alt_exp": 33.98434442591166,
+   "family_min_p": 0.25885947553024946,
+   "family_min_reading": "every | full",
+   "family_p": 0.31256,
+   "family_p_empirical": 0.31408,
+   "nsim": 100000
+  },
+  {
+   "factor": 1.972,
+   "main_p": 0.8025512037348037,
+   "alt_p": 0.7024275165087263,
+   "main_exp": 40.235395068214366,
+   "alt_exp": 34.93443673320741,
+   "family_min_p": 0.31300879136374604,
+   "family_min_reading": "every | full",
+   "family_p": 0.37728,
+   "family_p_empirical": 0.37728,
+   "nsim": 100000
+  },
+  {
+   "factor": 2.0,
+   "main_p": 0.8188607130484913,
+   "alt_p": 0.7219852838650075,
+   "main_exp": 40.65855472623946,
+   "alt_exp": 35.303917074933544,
+   "family_min_p": 0.334947134187517,
+   "family_min_reading": "every | full",
+   "family_p": 0.40292,
+   "family_p_empirical": 0.40292,
+   "nsim": 100000
+  },
+  {
+   "factor": 2.1,
+   "main_p": 0.8690439426199713,
+   "alt_p": 0.7850832391371777,
+   "main_exp": 42.169839219186215,
+   "alt_exp": 36.62348972395543,
+   "family_min_p": 0.4158084156964333,
+   "family_min_reading": "every | full",
+   "family_p": 0.49404,
+   "family_p_empirical": 0.49834,
+   "nsim": 100000
+  },
+  {
+   "factor": 2.2,
+   "main_p": 0.9076117097553504,
+   "alt_p": 0.8374562520514403,
+   "main_exp": 43.68112371213298,
+   "alt_exp": 37.943062372977316,
+   "family_min_p": 0.49781145172310026,
+   "family_min_reading": "every | full",
+   "family_p": 0.57649,
+   "family_p_empirical": 0.58595,
+   "nsim": 100000
+  },
+  {
+   "factor": 2.3,
+   "main_p": 0.9362842574271507,
+   "alt_p": 0.8795673966192006,
+   "main_exp": 45.19240820507974,
+   "alt_exp": 39.262635021999195,
+   "family_min_p": 0.577495126813649,
+   "family_min_reading": "every | full",
+   "family_p": 0.66468,
+   "family_p_empirical": 0.66468,
+   "nsim": 100000
+  },
+  {
+   "factor": 2.4,
+   "main_p": 0.9569708289483495,
+   "alt_p": 0.9124657254540381,
+   "main_exp": 46.703692698026494,
+   "alt_exp": 40.58220767102109,
+   "family_min_p": 0.6519629224219875,
+   "family_min_reading": "every | full",
+   "family_p": 0.74389,
+   "family_p_empirical": 0.73187,
+   "nsim": 100000
+  },
+  {
+   "factor": 2.42,
+   "main_p": 0.9603140499249041,
+   "alt_p": 0.9180562956553325,
+   "main_exp": 47.00594959661585,
+   "alt_exp": 40.84612220082546,
+   "family_min_p": 0.6660306871856585,
+   "family_min_reading": "every | full",
+   "family_p": 0.75835,
+   "family_p_empirical": 0.74675,
+   "nsim": 100000
+  }
+ ],
+ "pc_supported": {
+  "lo": 0.9201159420289854,
+  "hi": 2.419756838373668,
+  "main_p_range": [
+   0.027876032449444955,
+   0.9603140499249041
+  ],
+  "alt_p_range": [
+   0.01808232765436683,
+   0.9180562956553325
+  ],
+  "family_p_range": [
+   0.00074,
+   0.75835
+  ]
+ },
+ "family_factor_drawn": {
+  "n_ge5": {
+   "p_each": {
+    "largest | pre": 0.47174384616402976,
+    "nearest | pre": 0.833126992412818,
+    "any | pre": 0.3452385939850103,
+    "every | pre": 0.24791767467075945,
+    "largest | full": 0.39115542636803147,
+    "nearest | full": 0.8059557602678454,
+    "any | full": 0.23470414054444202,
+    "every | full": 0.14745591696845106
+   },
+   "p_each_sim_tail": {
+    "largest | pre": 0.472415,
+    "nearest | pre": 0.843083,
+    "any | pre": 0.340725,
+    "every | pre": 0.242801,
+    "largest | full": 0.388341,
+    "nearest | full": 0.81527,
+    "any | full": 0.226589,
+    "every | full": 0.139502
+   },
+   "min_reading": "every | full",
+   "min_p": 0.14745591696845106,
+   "family_p": 0.176948,
+   "family_p_se": 0.00038162469167494915,
+   "family_p_empirical": 0.177659,
+   "bonferroni": 1.0,
+   "nsim": 1000000,
+   "sim_mean": {
+    "largest | pre": 34.430544,
+    "nearest | pre": 33.424448,
+    "any | pre": 34.597698,
+    "every | pre": 36.769084,
+    "largest | full": 29.856744,
+    "nearest | full": 28.978884,
+    "any | full": 30.190563,
+    "every | full": 31.191916
+   },
+   "exp_each": {
+    "largest | pre": 34.480007286537656,
+    "nearest | pre": 33.48253851390717,
+    "any | pre": 34.64870825480762,
+    "every | pre": 36.84182084231722,
+    "largest | full": 29.909140479153365,
+    "nearest | full": 29.039126207626083,
+    "any | full": 30.246542415693302,
+    "every | full": 31.258748225313116
+   }
+  },
+  "n_45": {
+   "p_each": {
+    "largest | pre": 0.183125146553989,
+    "nearest | pre": 0.7001473895205893,
+    "any | pre": 0.08526565524361779,
+    "every | pre": 0.034983004190976205,
+    "largest | full": 0.1278818859508755,
+    "nearest | full": 0.6567968756932829,
+    "any | full": 0.03845744871869282,
+    "every | full": 0.012146623463692961
+   },
+   "p_each_sim_tail": {
+    "largest | pre": 0.167535,
+    "nearest | pre": 0.709567,
+    "any | pre": 0.072465,
+    "every | pre": 0.032003,
+    "largest | full": 0.11445,
+    "nearest | full": 0.663119,
+    "any | full": 0.031229,
+    "every | full": 0.009858
+   },
+   "min_reading": "every | full",
+   "min_p": 0.012146623463692961,
+   "family_p": 0.016061,
+   "family_p_se": 0.00012571015980818734,
+   "family_p_empirical": 0.016461,
+   "bonferroni": 0.09717298770954369,
+   "nsim": 1000000,
+   "sim_mean": {
+    "largest | pre": 29.387848,
+    "nearest | pre": 28.493864,
+    "any | pre": 29.532508,
+    "every | pre": 31.409398,
+    "largest | full": 25.45885,
+    "nearest | full": 24.682079,
+    "any | full": 25.747833,
+    "every | full": 26.612977
+   },
+   "exp_each": {
+    "largest | pre": 29.4111712731521,
+    "nearest | pre": 28.517924383504216,
+    "any | pre": 29.556213899814768,
+    "every | pre": 31.44176804642948,
+    "largest | full": 25.483304445728017,
+    "nearest | full": 24.707282572135576,
+    "any | full": 25.773389699053357,
+    "every | full": 26.643645459029376
+   }
+  }
+ },
+ "levels": {
+  "pre": {
+   "5.25": {
+    "all": {
+     "obs": 13,
+     "exp": 6.482492404530312,
+     "p": 0.01819140985018167
+    },
+    "7m": {
+     "obs": 6,
+     "exp": 3.897409707788154,
+     "p": 0.20491986747757943
+    },
+    "12m": {
+     "obs": 7,
+     "exp": 2.5850826967421585,
+     "p": 0.018895771930648782
+    },
+    "combined_level": {
+     "obs": 13,
+     "exp": 12.82371474446359,
+     "p": 0.4768379324229134,
+     "factor_point": 2.56
+    },
+    "combined_T5": {
+     "obs": 13,
+     "exp": 8.788157941647697,
+     "p": 0.14198361864197007,
+     "factor_point": 1.5778616352201258
+    }
+   },
+   "5.50": {
+    "all": {
+     "obs": 6,
+     "exp": 1.4365789564814184,
+     "p": 0.0048174171427188255
+    },
+    "7m": {
+     "obs": 2,
+     "exp": 0.8771892606251259,
+     "p": 0.2248965961836885
+    },
+    "12m": {
+     "obs": 4,
+     "exp": 0.5593896958562926,
+     "p": 0.0033596325266068696
+    },
+    "combined_level": {
+     "obs": 6,
+     "exp": 3.7674870274580514,
+     "p": 0.23397134061921912,
+     "factor_point": 3.5200000000000005
+    },
+    "combined_T5": {
+     "obs": 6,
+     "exp": 1.9554883216448955,
+     "p": 0.022820081969311568,
+     "factor_point": 1.5778616352201258
+    }
+   }
+  },
+  "full": {
+   "5.25": {
+    "all": {
+     "obs": 10,
+     "exp": 5.979294118556643,
+     "p": 0.08792689084817254
+    },
+    "7m": {
+     "obs": 5,
+     "exp": 3.6386029094836956,
+     "p": 0.30498917985129226
+    },
+    "12m": {
+     "obs": 5,
+     "exp": 2.340691209072948,
+     "p": 0.09288008918858506
+    },
+    "combined_level": {
+     "obs": 10,
+     "exp": 11.899428717097134,
+     "p": 0.6361809881438443,
+     "factor_point": 2.56
+    },
+    "combined_T5": {
+     "obs": 10,
+     "exp": 8.13185234585493,
+     "p": 0.3160557866736407,
+     "factor_point": 1.5778616352201258
+    }
+   },
+   "5.50": {
+    "all": {
+     "obs": 4,
+     "exp": 1.233866241461767,
+     "p": 0.04169647605569492
+    },
+    "7m": {
+     "obs": 2,
+     "exp": 0.7591009175575949,
+     "p": 0.18245339014909712
+    },
+    "12m": {
+     "obs": 2,
+     "exp": 0.4747653239041721,
+     "p": 0.08687409748962517
+    },
+    "combined_level": {
+     "obs": 4,
+     "exp": 3.2509844790469065,
+     "p": 0.38957559244442835,
+     "factor_point": 3.5200000000000005
+    },
+    "combined_T5": {
+     "obs": 4,
+     "exp": 1.6829193624998762,
+     "p": 0.10471697872698474,
+     "factor_point": 1.5778616352201258
+    }
+   }
+  }
+ },
+ "additional": {
+  "main": {
+   "obs": 32,
+   "exp": 22.1081905847147
+  },
+  "reserved": {
+   "obs": 5,
+   "exp": 3.916447554382606,
+   "p": 0.35
+  },
+  "added_later": {
+   "obs": 7,
+   "exp": 4.5,
+   "p": 0.17
+  },
+  "pooled_full_mask": {
+   "obs": 44,
+   "exp": 30.524638139097306,
+   "p": 0.014373031482429953
+  },
+  "decision": "separate: the freeze (section 3) fixes the comparison's window set as the main-sample windows read at the star; the additional observations are not on that basis, their expectations use other estimators (hold-out: effective share; added later: grid share x the control-to-star step) and no pre-inspection reading exists for them; the pooled full-mask figure is reported for information only"
+ },
+ "clustering": {
+  "pre": {
+   "star_k": 5,
+   "star_n": 35,
+   "ctrl_k": 13,
+   "ctrl_n": 286,
+   "p_uniform_fisher": 0.034617094136814935,
+   "p_uniform_binomial": 0.02019143100986881,
+   "exp_uniform": 1.590909090909091,
+   "model_a": {
+    "prior_strength": 10000.0,
+    "exp": 1.5909590686434978,
+    "p": 0.02026
+   },
+   "model_b": {
+    "beta": 0.0022646443075930596,
+    "exp": 0.8519711640963002,
+    "exp_lo95": 0.3504672708250844,
+    "exp_hi95": 2.018677632346207,
+    "p": 0.006475,
+    "star_n45_over_ctrl": 0.5359260982418336
+   },
+   "model_c": {
+    "gamma": 0.24266100950824143,
+    "exp": 0.8455794522807712,
+    "exp_lo95": 0.40307229872344547,
+    "exp_hi95": 1.5548887247335075,
+    "p": 0.0032025,
+    "star_pw_over_ctrl": 0.5256576392748646
+   },
+   "n_reread": 10
+  },
+  "full": {
+   "star_k": 4,
+   "star_n": 32,
+   "ctrl_k": 8,
+   "ctrl_n": 286,
+   "p_uniform_fisher": 0.02358987058457438,
+   "p_uniform_binomial": 0.011782674647974726,
+   "exp_uniform": 0.8951048951048951,
+   "model_a": {
+    "prior_strength": 10000.0,
+    "exp": 0.8950209946819588,
+    "p": 0.0119675
+   },
+   "model_b": {
+    "beta": 0.0013803842646028853,
+    "exp": 0.4749224947798365,
+    "exp_lo95": 0.1601786178044019,
+    "exp_hi95": 1.2012387924144647,
+    "p": 0.0042975,
+    "star_n45_over_ctrl": 0.5325502978231059
+   },
+   "model_c": {
+    "gamma": 0.1479108388168207,
+    "exp": 0.4736824146420596,
+    "exp_lo95": 0.18738380815351502,
+    "exp_hi95": 0.9261979245852151,
+    "p": 0.0023625,
+    "star_pw_over_ctrl": 0.5253990566540532
+   },
+   "n_reread": 10
+  }
+ }
+}

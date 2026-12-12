@@ -1,0 +1,74 @@
+{
+ "reproduction_greedy": {
+  "observed": 569,
+  "null_mean": 554.22575,
+  "null_sd": 13.100831536108691,
+  "p_ge_obs": 0.13825
+ },
+ "published": {
+  "observed": 569,
+  "null_mean": 554.2,
+  "null_sd": 13.1,
+  "z": 1.13,
+  "p_ge_obs": 0.13825,
+  "excess_pct": 2.7
+ },
+ "population": {
+  "n_windows": 3027,
+  "n_stars": 133,
+  "n_class_A_fine": 726,
+  "n_class_B": 2301,
+  "n_peak_ge_5": 109,
+  "n_peak_gt_5": 109,
+  "median_peak_snr": 2.9069137573242188,
+  "n_eligible_cross_star_pairs": 4470989,
+  "input": "occupancy_windows.csv (md5 6bfb854eac137ed9f9ee13757b9602cb): one row per searched window of the host extract (3,027 *_result.json), its peak = the largest per-channel statistic at the star, whatever its value",
+  "statistic": "greedy: sort peaks by sky frequency; walk forward, absorbing every later peak within 5 MHz of the GROUP HEAD; count groups holding >= 2 distinct stars (a count of groups, not of pairs)",
+  "null": "each window's peak redrawn uniformly on that window's own channel grid (keeps every window, its star and its tuning; randomises only the position in the window); 4000 draws, seed 20260926"
+ },
+ "pairs_all_windows": {
+  "observed": 1366,
+  "null_mean": 1217.207,
+  "null_sd": 37.22429517129908,
+  "p_ge_obs": 0.0
+ },
+ "coincident_windows_all": {
+  "observed": 1514,
+  "null_mean": 1424.472,
+  "p_ge_obs": 0.0005
+ },
+ "candidates_30": {
+  "label": "unattributed, census + archival tail (30)",
+  "n_events": 30,
+  "n_stars": 19,
+  "n_unordered_pairs": 435,
+  "n_cross_star_pairs": 411,
+  "n_cross_star_pairs_windows_overlap": 64,
+  "observed": 0,
+  "observed_pairs": [],
+  "null_mean": 0.29767,
+  "null_sd": 0.545401293636163,
+  "p_ge_obs": 1.0,
+  "p_se": 0.0,
+  "ndraw": 200000,
+  "seed": 37004,
+  "rule": "unordered pairs of crossings toward different stars with |f_sky,a - f_sky,b| < 5 MHz; null: each crossing redrawn uniformly on its own window's channel grid"
+ },
+ "candidates_28": {
+  "label": "unattributed, census (28)",
+  "n_events": 28,
+  "n_stars": 19,
+  "n_unordered_pairs": 378,
+  "n_cross_star_pairs": 363,
+  "n_cross_star_pairs_windows_overlap": 54,
+  "observed": 0,
+  "observed_pairs": [],
+  "null_mean": 0.249685,
+  "null_sd": 0.49935198084617627,
+  "p_ge_obs": 1.0,
+  "p_se": 0.0,
+  "ndraw": 200000,
+  "seed": 37005,
+  "rule": "unordered pairs of crossings toward different stars with |f_sky,a - f_sky,b| < 5 MHz; null: each crossing redrawn uniformly on its own window's channel grid"
+ }
+}

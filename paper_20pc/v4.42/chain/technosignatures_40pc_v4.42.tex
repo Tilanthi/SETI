@@ -1,0 +1,486 @@
+\documentclass[twocolumn]{openjournal}
+
+\ifdefined\pdftrailerid
+  \pdftrailerid{alma-narrowband-carrier-search-40pc}
+\fi
+
+\ifdefined\pdfsuppressptexinfo
+  \pdfsuppressptexinfo=-1
+\fi
+
+\makeatletter
+\AtBeginDocument{%
+  \renewcommand{\theHtable}{\thesection.\arabic{table}}%
+  \renewcommand{\theHfigure}{\thesection.\arabic{figure}}%
+  \renewcommand{\theHequation}{\thesection.\arabic{equation}}%
+}
+\makeatother
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdfauthor={Glenn J. White, Robin Dey},pdftitle={An Archival ALMA Search for Unresolved Spectral-Carrier Technosignatures toward Stars within 40 pc}}
+\usepackage{array}
+
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{booktabs}
+\usepackage{rotating}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\end@rotdblfloat}{\vbox to \textheight}%
+  {\hsize\textwidth\linewidth\textwidth\vbox to \textheight}%
+  {}{\ClassError{technosignatures}{rotating's \string\end@rotdblfloat\space
+      could not be patched: the sideways ledger would print off the page}{}}
+\makeatother
+
+\submitted{}
+\journalinfo{}
+\makeatletter
+\renewenvironment{bottompar}{\setbox\z@\vbox\bgroup}{\egroup}
+\long\def\frontmatter@title@above{%
+  \vspace*{-\headsep}\vspace*{\headheight}%
+  \footnotesize
+  {\footnotesize\textsc{\@journalinfo}}\par
+  \par\vspace*{-\baselineskip}\vspace*{0.625in}%
+}%
+\makeatother
+
+\makeatletter
+\def\@pvlt{<}\def\@pvgt{>}\def\@pveq{=}
+\def\@pvfirst#1#2\@nil{%
+  \def\@pvA{#1}%
+  \ifx\@pvA\@pvlt <#2%
+  \else\ifx\@pvA\@pvgt >#2%
+  \else\ifx\@pvA\@pveq =#2%
+  \else =#1#2\fi\fi\fi}
+\DeclareRobustCommand{\pv}[1]{p\,\expandafter\@pvfirst#1\@nil}
+\makeatother
+\shorttitle{An ALMA Archival Technosignature Search within 40\,pc}
+\shortauthors{White \& Dey}
+
+\input{numbers/survey_numbers}
+\input{numbers/survey_numbers_round8}
+\input{numbers/survey_numbers_round9}
+\input{numbers/survey_numbers_round10}
+\input{numbers/survey_numbers_round11}
+\input{numbers/survey_numbers_round12}
+\input{numbers/survey_numbers_round13}
+\input{numbers/survey_numbers_pointing}
+\input{numbers/survey_numbers_round15}
+\input{numbers/survey_numbers_round16}
+\input{numbers/survey_numbers_round17}
+\input{numbers/survey_numbers_recurrence}
+\input{numbers/survey_numbers_round14}
+\input{numbers/survey_numbers_localnull}
+\input{numbers/survey_numbers_round18}
+\input{numbers/survey_numbers_round19}
+\input{numbers/survey_numbers_round20}
+\input{numbers/survey_numbers_round21}
+\input{numbers/survey_numbers_round22}
+\input{numbers/survey_numbers_round23}
+\input{numbers/survey_numbers_round24}
+\input{numbers/survey_numbers_round25}
+\input{numbers/survey_numbers_round26}
+\input{numbers/survey_numbers_hd23484}
+\input{numbers/survey_numbers_bpicctrl}
+\input{numbers/survey_numbers_round27}
+\input{numbers/survey_numbers_round28}
+\input{numbers/survey_numbers_round29}
+\input{numbers/survey_numbers_round30}
+\input{numbers/survey_numbers_round31}
+\input{numbers/survey_numbers_round32}
+\input{numbers/survey_numbers_round33}
+\input{numbers/survey_numbers_round34}
+\input{numbers/survey_numbers_round35}
+\input{numbers/survey_numbers_round36}
+\input{numbers/survey_numbers_round37}
+\input{numbers/survey_numbers_round38}
+\input{numbers/survey_numbers_round39}
+\input{numbers/survey_numbers_round40}
+\input{numbers/survey_numbers_round41}
+\input{numbers/survey_numbers_round42}
+\input{numbers/survey_numbers_round43}
+\input{numbers/survey_numbers_round44}
+\input{numbers/survey_numbers_round45}
+\input{numbers/survey_numbers_round46}
+\input{numbers/survey_numbers_round47}
+\input{numbers/survey_numbers_round48}
+\input{numbers/survey_numbers_round49}
+\input{numbers/survey_numbers_round50}
+\input{numbers/survey_numbers_round1280}
+\input{numbers/survey_numbers_round51}
+\input{numbers/survey_numbers_round52}
+\input{numbers/survey_numbers_round53}
+\input{numbers/survey_numbers_round54}
+\input{numbers/survey_numbers_round55}
+\input{numbers/survey_numbers_round56}
+\input{numbers/survey_numbers_round57}
+\input{numbers/survey_numbers_round58}
+\input{numbers/survey_numbers_round59}
+\input{numbers/survey_numbers_round60}
+\input{numbers/survey_numbers_round61}
+\input{numbers/survey_numbers_round62}
+\input{numbers/survey_numbers_round63}
+\input{numbers/survey_numbers_round64}
+\input{numbers/survey_numbers_round75}
+\input{numbers/survey_numbers_round80}
+\input{numbers/survey_numbers_round81}
+\input{ledger_legend_v403}
+\input{numbers/survey_numbers_round77}
+\input{numbers/survey_numbers_round78}
+\input{numbers/survey_numbers_round79}
+\input{numbers/survey_numbers_round66}
+\input{numbers/survey_numbers_round67}
+\input{numbers/survey_numbers_round68}
+\input{numbers/survey_numbers_round69}
+\input{numbers/survey_numbers_round70}
+\input{numbers/survey_numbers_round71}
+\input{numbers/survey_numbers_round73}
+\input{numbers/survey_numbers_round74}
+\input{peff_range_v372}
+\input{numbers/survey_numbers_round82}
+\input{numbers/survey_numbers_round83}
+\input{numbers/survey_numbers_round84}
+\input{numbers/survey_numbers_round85}
+\input{numbers/survey_numbers_round86}
+\input{numbers/survey_numbers_round87}
+\input{numbers/survey_numbers_round89}
+\input{numbers/survey_numbers_round90}
+\input{numbers/survey_numbers_round91}
+\input{numbers/survey_numbers_round92}
+\input{numbers/survey_numbers_round94}
+\input{numbers/survey_numbers_round95}
+\input{numbers/survey_numbers_round96}
+\input{numbers/survey_numbers_round97}
+\input{numbers/survey_numbers_round98}
+\input{numbers/survey_numbers_round99}
+\input{numbers/survey_numbers_round100}
+\input{numbers/survey_numbers_round101}
+\input{numbers/survey_numbers_round102}
+\input{regen_count}
+\input{numbers/survey_numbers_round104}
+\input{numbers/survey_numbers_round65}
+\input{numbers/survey_numbers_round72}
+\input{numbers/survey_numbers_round110}
+\input{numbers/survey_numbers_round111}
+\input{numbers/survey_numbers_round120}
+\input{numbers/survey_numbers_round130}
+\input{numbers/survey_numbers_round135}
+\input{numbers/survey_numbers_round140}
+\input{numbers/survey_numbers_round170}
+\input{numbers/survey_numbers_round160}
+\input{numbers/survey_numbers_round175}
+\input{numbers/survey_numbers_round180}
+\input{numbers/survey_numbers_round185}
+\input{numbers/survey_numbers_round190}
+\input{numbers/survey_numbers_round191}
+\input{numbers/survey_numbers_round1270}
+\input{numbers/survey_numbers_round2900}
+\input{numbers/survey_numbers_round1300}
+\input{numbers/survey_numbers_round3010}
+\input{numbers/survey_numbers_round195}
+\input{numbers/survey_numbers_round200}
+\input{numbers/survey_numbers_round205}
+\input{numbers/survey_numbers_round210}
+\input{numbers/survey_numbers_round220}
+\input{numbers/survey_numbers_round230}
+\input{numbers/survey_numbers_round330}
+\input{numbers/survey_numbers_round250}
+\input{numbers/survey_numbers_round260}
+\input{numbers/survey_numbers_round270}
+\input{numbers/survey_numbers_round300}
+\input{numbers/survey_numbers_round310}
+\input{numbers/survey_numbers_round311}
+\input{numbers/survey_numbers_round3110}
+\input{numbers/survey_numbers_round3420}
+\input{numbers/survey_numbers_round3120}
+\input{numbers/survey_numbers_round3130}
+\input{numbers/survey_numbers_round3400}
+\input{numbers/survey_numbers_round3401}
+\input{numbers/survey_numbers_round3620}
+\input{numbers/survey_numbers_round3340}
+\input{numbers/survey_numbers_round3220}
+\input{numbers/survey_numbers_round3440}
+\input{numbers/survey_numbers_round3540}
+\input{numbers/survey_numbers_round3520}
+\input{numbers/survey_numbers_round3530}
+\input{numbers/survey_numbers_round3640}
+\input{numbers/survey_numbers_round3660}
+\input{numbers/survey_numbers_round3560}
+\input{numbers/survey_numbers_round3210}
+\input{numbers/survey_numbers_round3460}
+\input{numbers/survey_numbers_round980}
+\input{numbers/survey_numbers_round981}
+\input{numbers/survey_numbers_round982}
+\input{numbers/survey_numbers_round986}
+\input{numbers/survey_numbers_round990}
+\input{numbers/survey_numbers_round340}
+\input{numbers/survey_numbers_round350}
+\input{numbers/survey_numbers_round410}
+\input{numbers/survey_numbers_round420}
+\input{numbers/survey_numbers_round421}
+\input{numbers/survey_numbers_round440}
+\input{numbers/survey_numbers_round450}
+\input{numbers/survey_numbers_round460}
+\input{numbers/survey_numbers_round510}
+\input{numbers/survey_numbers_round520}
+\input{numbers/survey_numbers_round530}
+\input{numbers/survey_numbers_round540}
+\input{numbers/survey_numbers_round550}
+\input{numbers/survey_numbers_round560}
+\input{numbers/survey_numbers_round570}
+\input{numbers/survey_numbers_round600}
+\input{numbers/survey_numbers_round620}
+\input{numbers/survey_numbers_round630}
+\input{numbers/survey_numbers_round640}
+\input{numbers/survey_numbers_round953}
+\input{numbers/survey_numbers_round950}
+\input{numbers/survey_numbers_round951}
+\input{numbers/survey_numbers_round952}
+\input{numbers/survey_numbers_round960}
+\input{numbers/survey_numbers_round961}
+\input{numbers/survey_numbers_round962}
+\input{numbers/survey_numbers_round971}
+\input{numbers/survey_numbers_round972}
+\input{numbers/survey_numbers_round660}
+\input{numbers/survey_numbers_round700}
+\input{numbers/survey_numbers_round730}
+\input{numbers/survey_numbers_round680}
+\input{numbers/survey_numbers_round720}
+\input{numbers/survey_numbers_round721}
+\input{numbers/survey_numbers_round740}
+\input{numbers/survey_numbers_round750}
+\input{numbers/survey_numbers_round790}
+\input{numbers/survey_numbers_round2870}
+\input{numbers/survey_numbers_round800}
+\input{numbers/survey_numbers_round810}
+\input{numbers/survey_numbers_round803}
+\input{numbers/survey_numbers_round805}
+\input{numbers/survey_numbers_round806}
+\input{numbers/survey_numbers_round820}
+\input{numbers/survey_numbers_round830}
+\input{numbers/survey_numbers_round840}
+\input{numbers/survey_numbers_round850}
+\input{numbers/survey_numbers_round870}
+\input{numbers/survey_numbers_round900}
+\input{numbers/survey_numbers_round901}
+\input{numbers/survey_numbers_round902}
+\input{numbers/survey_numbers_round930}
+\input{numbers/survey_numbers_round910}
+\input{numbers/survey_numbers_round920}
+\input{numbers/survey_numbers_round991}
+\input{numbers/survey_numbers_round994}
+\input{numbers/survey_numbers_round2820}
+\input{numbers/survey_numbers_round2810}
+
+\input{numbers/survey_numbers_round992}
+
+\input{numbers/survey_numbers_round2935}
+
+\input{numbers/survey_numbers_round3710}
+
+\input{numbers/survey_numbers_round3720}
+
+\input{numbers/survey_numbers_round3730}
+
+\input{numbers/survey_numbers_round3740}
+
+\input{numbers/survey_numbers_round3750}
+
+\input{numbers/survey_numbers_round3760}
+\input{numbers/survey_numbers_round3770}
+
+\input{numbers/survey_numbers_round3775}
+\input{numbers/survey_numbers_round3960}
+\input{numbers/survey_numbers_round3780}
+
+\input{numbers/survey_numbers_round3810}
+\input{numbers/survey_numbers_round3811}
+\input{numbers/survey_numbers_round3812}
+\input{numbers/survey_numbers_round3813}
+\input{numbers/survey_numbers_round3814}
+\input{numbers/survey_numbers_round3820}
+\input{numbers/survey_numbers_round3821}
+\input{numbers/survey_numbers_round3830}
+\input{numbers/survey_numbers_round3841}
+\input{numbers/survey_numbers_round3842}
+\input{numbers/survey_numbers_round3843}
+\input{numbers/survey_numbers_round3844}
+\input{numbers/survey_numbers_round3845}
+\input{numbers/survey_numbers_round3846}
+\input{numbers/survey_numbers_round3848}
+\input{numbers/survey_numbers_round3850}
+\input{numbers/survey_numbers_round3930}% r39 T3 (t3_r39.py): metadata and checks
+\input{numbers/survey_numbers_round3940}
+\input{numbers/survey_numbers_round3941}
+\input{numbers/survey_numbers_round3942}
+\input{numbers/survey_numbers_round3943}
+\input{numbers/survey_numbers_round3950}
+\input{numbers/survey_numbers_round3910}
+\input{numbers/survey_numbers_round3911}
+\input{numbers/survey_numbers_round3912}
+\input{numbers/survey_numbers_round3913}
+\input{numbers/survey_numbers_round3914}
+\input{numbers/survey_numbers_round3915}
+\input{numbers/survey_numbers_round3920}
+\input{numbers/survey_numbers_round3975}
+\input{numbers/survey_numbers_round3976}
+\input{numbers/survey_numbers_round3980}
+\input{numbers/survey_numbers_round3981}
+\input{numbers/survey_numbers_round3983}
+\input{numbers/survey_numbers_round3984}
+\input{numbers/survey_numbers_round3985}
+\input{numbers/survey_numbers_round3986}
+\input{numbers/survey_numbers_round3987}
+\input{numbers/survey_numbers_round3990}
+\input{numbers/survey_numbers_round4010}
+\input{numbers/survey_numbers_round4011}% r40-R1 pc_r40.py: the phase-centre test above the trigger (\Va)
+\input{numbers/survey_numbers_round4020}
+\input{numbers/survey_numbers_round4021}% r40-R2b r2b_r40.py: per-window coarse-window calibration (\VbCo)
+\input{numbers/survey_numbers_round4030}
+\input{numbers/survey_numbers_round4031}
+\input{numbers/survey_numbers_round4032}
+\input{numbers/survey_numbers_round4033}
+\input{numbers/survey_numbers_round4034}
+\input{numbers/survey_numbers_round4035}
+\input{numbers/survey_numbers_round4036}
+\input{numbers/survey_numbers_round4037}
+\input{numbers/survey_numbers_round4080}
+\input{numbers/survey_numbers_round4085}
+\input{numbers/survey_numbers_round4072}% c4_r40.py: the early-cycle frame fallback (C4)
+\input{numbers/survey_numbers_round4073}% r1fill_r40.py: R1 final products (validation, new crossings, mosaic check, blocks not processed, projects)
+\input{numbers/survey_numbers_round4120}% r41-K2 k2_r41.py: surplus statistics, beta Pic blocks, stacks at the star, drift intervals, eps Eri
+\input{numbers/survey_numbers_round4121}% r41-K2b k2b_r41.py: the Proxima stacked limit calibrated on its own 25-block stack
+\input{numbers/survey_numbers_round4110}% r41-K1 k1_r41.py: coarse windows (T>=6 upper limits), coarse multiple on one basis, visibility tie by N
+\input{numbers/survey_numbers_round4130}% r41-K3 k3_r41.py: population definition, best-window bootstrap, lower bracket, calibration status, coverage, forecast
+\input{numbers/survey_numbers_round4140}% r41-K4 k4_r41.py: typical limit, eps Eri beam, alpha Cen A/B, sky fraction, calibration exposure, end-to-end test
+\input{numbers/survey_numbers_round4188}% r41-H3 h3_r41.py: the ALMA data statement (every project as an ADS/JAO.ALMA# tag)
+\input{numbers/survey_numbers_round4189}% r41-F1 f1_r41.py: population bound and lower bracket to three figures
+\input{numbers/survey_numbers_round4187}% r41-F2 f2_r41.py: print-precision values (rho_N, kappa, repeat null s.d.), field leaders, refresh blocks
+
+\input{numbers/survey_numbers_round4210}
+\input{numbers/survey_numbers_round4220}
+\input{numbers/survey_numbers_round4230}
+\input{numbers/survey_numbers_round4240}
+\input{numbers/survey_numbers_round4250}
+\input{numbers/survey_numbers_round4260}
+\input{numbers/survey_numbers_round4270}
+
+\input{numbers/survey_numbers_round103}
+
+\setlength{\emergencystretch}{1.2em}
+
+
+\usepackage{enumitem}
+
+
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setcounter{dbltopnumber}{3}
+\extrafloats{80}
+\newcommand{\GlennHumanChecks}{\textbf{[Authors: name any human checks performed, or delete this sentence]}}
+\newcommand{\GlennDOI}{\textbf{[Authors: data-deposit DOI to be reserved]}}
+\newcommand{\GlennDeyAffil}{OpenKalki, P73 CIT Road, Entally, Kolkata 700014, West Bengal, India}
+\begin{document}
+
+\newcommand{\PaperTitle}{An Archival ALMA Search for Unresolved
+Spectral-Carrier Technosignatures toward Stars within 40\,pc
+at \SurvFreqLoA--\SurvFreqHiA\,GHz}
+\title{\PaperTitle}
+
+\author{Glenn J. White\altaffilmark{1,2} and Robin Dey\altaffilmark{3}}
+\altaffiltext{1}{School of Physical Sciences, The Open University, Walton Hall, Milton Keynes, MK7 6AA, UK; glenn.white@open.ac.uk}
+\altaffiltext{2}{RAL Space, STFC Rutherford Appleton Laboratory, Harwell Campus, Didcot, OX11 0QX, UK}
+\altaffiltext{3}{\GlennDeyAffil; openkalki@proton.me; ORCID 0009-0008-5169-2461}
+
+\input{sections42/abstract}%
+\input{sections42/01_intro}%
+\input{sections42/02_sample}%
+\input{sections42/03_method}%
+\input{sections42/04_results}%
+\input{sections42/05_discussion}%
+\input{sections42/06_conclusions}%
+\input{sections42/07_backmatter}%
+\begin{thebibliography}{99}
+\bibitem[Akeson et al.(2013)]{NEA2013} Akeson R.~L., et al., 2013, PASP, 125, 989
+\bibitem[Akeson et al.(2021)]{Akeson2021} Akeson R., Beichman C., Kervella P., Fomalont E., Benedict G.~F., 2021, AJ, 162, 14
+\bibitem[Astropy Collaboration et al.(2022)]{Astropy2022} Astropy Collaboration, 2022, ApJ, 935, 167
+\bibitem[Backus \& Project Phoenix Team(2002)]{Backus2002} Backus P.~R., Project Phoenix Team, 2002, in Stanimirovi\'{c} S., Altschuler D., Goldsmith P., Salter C., eds, ASP Conf. Ser. Vol. 278, Single-Dish Radio Astronomy: Techniques and Applications. Astron. Soc. Pac., San Francisco, p.~525
+\bibitem[Bond et al.(2017)]{Bond2017} Bond H.~E., et al., 2017, ApJ, 840, 70
+\bibitem[Brady et al.(2004)]{Brady2004} Brady P.~R., Creighton J.~D.~E., Wiseman A.~G., 2004, Classical and Quantum Gravity, 21, S1775
+\bibitem[Burton et al.(2022)]{Burton2022} Burton K., MacGregor M.~A., Osten R.~A., 2022, ApJ, 939, L6
+\bibitem[Carpenter et al.(2022)]{Carpenter2023} Carpenter J., Brogan C., Iono D., Mroczkowski T., 2022, The ALMA2030 Wideband Sensitivity Upgrade, ALMA Memo 621 (arXiv:2211.00195)
+\bibitem[CASA Team(2022)]{CASA2022} CASA Team, 2022, PASP, 134, 114501
+\bibitem[Chen et al.(2022)]{Chen2022} Chen T.~X., et al., 2022, ApJS, 260, 5
+\bibitem[Choza et al.(2024)]{Choza2024} Choza C., et al., 2024, AJ, 167, 10
+\bibitem[Cocconi \& Morrison(1959)]{CocconiMorrison1959} Cocconi G., Morrison P., 1959, Nature, 184, 844
+\bibitem[Cortes et al.(2026)]{ALMAHandbook} Cortes P.~C., et al., 2026, ALMA Cycle~13 Technical Handbook, ALMA Doc. 13.3, ver. 1.0, doi:10.5281/zenodo.18793803
+\bibitem[Czech et al.(2021)]{Czech2021} Czech D.~J., et al., 2021, PASP, 133, 064502
+\bibitem[Daley et al.(2019)]{Daley2019} Daley C., Hughes A.~M., Carter E.~S., et al., 2019, ApJ, 875, 87
+\bibitem[Dent et al.(2014)]{Dent2014} Dent W. R. F., et al., 2014, Science, 343, 1490
+\bibitem[Drake(1961)]{Drake1960} Drake F.~D., 1961, Physics Today, 14, 40
+\bibitem[Enriquez et al.(2017)]{Enriquez2017} Enriquez J.~E., et al., 2017, ApJ, 849, 104
+\bibitem[Gaia Collaboration et al.(2016)]{GaiaMission2016} Gaia Collaboration, Prusti T., et al., 2016, A\&A, 595, A1
+\bibitem[Gaia Collaboration et al.(2023)]{GaiaDR3} Gaia Collaboration, Vallenari A., et al., 2023, A\&A, 674, A1
+\bibitem[Gaia Collaboration et al.(2026)]{GaiaDR4} Gaia Collaboration, Brown A.~G.~A., Vallenari A., et al., 2026, Gaia Data Release 4: Content and properties, A\&A, in press (arXiv:2612.06191)
+\bibitem[Garrett(2026)]{BRaTs2026} Garrett M.~A., 2026, MNRAS, 549, stag991
+\bibitem[Ginsburg et al.(2019)]{Ginsburg2019} Ginsburg A., et al., 2019, AJ, 157, 98
+\bibitem[Harris et al.(2020)]{Harris2020} Harris C.~R., et al., 2020, Nature, 585, 357
+\bibitem[Heller \& Pudritz(2016)]{Heller2016} Heller R., Pudritz R.~E., 2016, Astrobiology, 16, 259
+\bibitem[Jacobson-Bell et al.(2025)]{GLOBULAR2025} Jacobson-Bell B., et al., 2025, AJ, 169, 206
+\bibitem[Johnson et al.(2023)]{LOFARdualsite2023} Johnson O.~A., et al., 2023, AJ, 166, 193
+\bibitem[Kaltenegger \& Faherty(2021)]{Kaltenegger2021} Kaltenegger L., Faherty J.~K., 2021, Nature, 594, 505
+\bibitem[Kopparapu et al.(2014)]{Kopparapu2014} Kopparapu R.~K., Ramirez R.~M., SchottelKotte J., Kasting J.~F., Domagal-Goldman S., Eymet V., 2014, ApJ, 787, L29
+\bibitem[Kral et al.(2020)]{Kral2020} Kral Q., Matr\`a L., Kennedy G.~M., Marino S., Wyatt M.~C., 2020, MNRAS, 497, 2811
+\bibitem[Li et al.(2026)]{FAST3IATLAS2025} Li J.-K., Tao Z.-Z., Zhang T.-J., 2026, ApJ, 1006, 163
+\bibitem[Liseau et al.(2016)]{Liseau2016} Liseau R., De la Luz V., O'Gorman E., Bertone E., Chavez M., Tapia F., 2016, A\&A, 594, A109
+\bibitem[Ma et al.(2023)]{Ma2023} Ma P.~X., et al., 2023, Nature Astronomy, 7, 492
+\bibitem[MacGregor et al.(2016)]{MacGregor2016} MacGregor M.~A., Lawler S.~M., Wilner D.~J., et al., 2016, ApJ, 828, 113
+\bibitem[Manunza et al.(2025)]{SRT2025} Manunza L., et al., 2025, Acta Astronautica, 233, 155
+\bibitem[Margot et al.(2023)]{Margot2023} Margot J.-L., et al., 2023, AJ, 166, 206
+\bibitem[Marino et al.(2017a)]{Marino2017a} Marino S., Wyatt M.~C., Pani\'c O., et al., 2017a, MNRAS, 465, 2595
+\bibitem[Marino et al.(2017b)]{Marino2017b} Marino S., Wyatt M.~C., Kennedy G.~M., et al., 2017b, MNRAS, 469, 3518
+\bibitem[Mason et al.(2025)]{Mason2025} Mason L.~A., Garrett M.~A., Wandia K., Siemion A.~P.~V., 2025, MNRAS, 536, 2127
+\bibitem[Mason et al.(2026)]{Mason2026} Mason L.~A., Garrett M.~A., Sheikh S.~Z., Wandia K., Richards A.~M.~S., Gajjar V., Tremblay C.~D., Siemion A.~P.~V., 2026, Millimetre/Sub-Millimetre SETI: Expanding the Radio Technosignature Parameter Space with ALMA2040, ALMA2040 White Paper (arXiv:2610.22266)
+\bibitem[Matrà et al.(2017)]{Matra2017} Matrà L., et al., 2017, MNRAS, 464, 1415
+\bibitem[Matthews et al.(2018)]{Matthews2018} Matthews L.~D., et al., 2018, PASP, 130, 015002
+\bibitem[Mauersberger et al.(1996)]{Mauersberger1996} Mauersberger R., Wilson T.~L., Rood R.~T., Bania T.~M., Hein H., Linhart A., 1996, A\&A, 306, 141
+\bibitem[M\"uller et al.(2005)]{CDMS2005} M\"uller H.~S.~P., Schl\"oder F., Stutzki J., Winnewisser G., 2005, J. Mol. Struct., 742, 215
+\bibitem[Pardo et al.(2025)]{AnomalyParkesGBT2025} Pardo S., Poznanski D., Croft S., Siemion A.~P.~V., Lebofsky M., 2025, AJ, 170, 12
+\bibitem[Pecaut \& Mamajek(2013)]{Pecaut2013} Pecaut M.~J., Mamajek E.~E., 2013, ApJS, 208, 9
+\bibitem[Pickett et al.(1998)]{Pickett1998} Pickett H.~M., Poynter R.~L., Cohen E.~A., Delitsky M.~L., Pearson J.~C., M\"uller H.~S.~P., 1998, J. Quant. Spectrosc. Radiat. Transfer, 60, 883
+\bibitem[Price et al.(2020)]{Price2020} Price D.~C., et al., 2020, AJ, 159, 86
+\bibitem[Privon et al.(2026)]{ALMAPropGuide} Privon G., et al., 2026, ALMA Cycle~13 Proposer's Guide, ALMA Doc. 13.2, ver. 1.0, doi:10.5281/zenodo.18793859
+\bibitem[Remijan et al.(2007)]{Splatalogue2007} Remijan A.~J., Markwick-Kemper A., ALMA Working Group on Spectral Line Frequencies, 2007, in American Astronomical Society Meeting Abstracts 211, 132.11
+\bibitem[Richards et al.(2022)]{Richards2022} Richards A.~M.~S., Moravec E., Etoka S., Fomalont E.~B., P\'erez-S\'anchez A.~F., Toribio M.~C., Laing R.~A., 2022, Self-calibration and improving image fidelity for ALMA and other radio interferometers, ALMA Memo 620
+\bibitem[Sheikh(2020)]{Sheikh2020} Sheikh S.~Z., 2020, International Journal of Astrobiology, 19, 237
+\bibitem[Sheikh et al.(2021)]{Sheikh2021} Sheikh S.~Z., et al., 2021, Nature Astronomy, 5, 1153
+\bibitem[Sheikh et al.(2025)]{EarthDetectingEarth2025} Sheikh S.~Z., Huston M.~J., Fan P., Wright J.~T., Beatty T., Martini C., Kopparapu R., Frank A., 2025, AJ, 169, 118
+\bibitem[Steffes \& DeBoer(1994)]{Steffes1994} Steffes P.~G., DeBoer D.~R., 1994, Icarus, 107, 215
+\bibitem[Stephens et al.(2002)]{CloudSat2002} Stephens G.~L., et al., 2002, Bull. Am. Meteorol. Soc., 83, 1771
+\bibitem[Su et al.(2016)]{Su2016} Su K.~Y.~L., Rieke G.~H., Defr\`ere D., et al., 2016, ApJ, 818, 45
+\bibitem[Tarter(2001)]{Tarter2001} Tarter J., 2001, ARA\&A, 39, 511
+\bibitem[Tremblay \& Tingay(2024)]{Tremblay2024} Tremblay C.~D., Tingay S.~J., 2024, ApJ, 972, 76
+\bibitem[van Leeuwen(2007)]{vanLeeuwen2007} van Leeuwen F., 2007, A\&A, 474, 653
+\bibitem[Vidal et al.(2026)]{SETIreview2025} Vidal C., et al., 2026, The Search for Technosignatures: a Review of Possibilities, preprint (arXiv:2605.21093)
+\bibitem[Virtanen et al.(2020)]{Virtanen2020} Virtanen P., et al., 2020, Nature Methods, 17, 261
+\bibitem[Wehr et al.(2023)]{EarthCARE2023} Wehr T., et al., 2023, Atmos. Meas. Tech., 16, 3581
+\bibitem[Wenger et al.(2000)]{SIMBAD2000} Wenger M., et al., 2000, A\&AS, 143, 9
+\bibitem[White(2026)]{White2026ASTRA} White G.~J., 2026, RAS Techniques and Instruments, 5, rzag088 (\href{https://arxiv.org/abs/2610.36144}{arXiv:2610.36144})
+\bibitem[White \& Dey(2026)]{SIdeposit} White G.~J., Dey R., 2026, Data and code for an Archival ALMA Search for Technosignatures toward Stars within 40 pc. Zenodo, \GlennDOI{}
+\bibitem[Wright et al.(2018)]{Wright2018} Wright J.~T., Kanodia S., Lubar E., 2018, AJ, 156, 260
+\bibitem[Zhang et al.(2020)]{Zhang2020} Zhang Z.-S., et al., 2020, ApJ, 891, 174
+\end{thebibliography}
+
+\end{document}
+
+

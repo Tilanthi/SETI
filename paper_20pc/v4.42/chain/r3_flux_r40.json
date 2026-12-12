@@ -1,0 +1,418 @@
+{
+ "generated_by": "r3_flux_r40.py",
+ "round": 4035,
+ "macros": {
+  "VcContTauCetRatio": {
+   "value": "0.91",
+   "meaning": "tau Cet: our continuum at the star / published (MacGregor et al. 2016)"
+  },
+  "VcContTauCetErr": {
+   "value": "0.08",
+   "meaning": "... its 1 sigma"
+  },
+  "VcContSixtyOneVirRatio": {
+   "value": "1.02",
+   "meaning": "61 Vir: our continuum at the star / published (Marino et al. 2017b)"
+  },
+  "VcContSixtyOneVirErr": {
+   "value": "0.10",
+   "meaning": "... its 1 sigma"
+  },
+  "VcContEtaCrvRatio": {
+   "value": "0.77",
+   "meaning": "eta Crv: our continuum at the star / published (Marino et al. 2017a)"
+  },
+  "VcContEtaCrvErr": {
+   "value": "0.12",
+   "meaning": "... its 1 sigma"
+  },
+  "VcContHdSixNineRatio": {
+   "value": "1.90",
+   "meaning": "HD 69830: our continuum at the star / published (Kral et al. 2020)"
+  },
+  "VcContHdSixNineErr": {
+   "value": "0.44",
+   "meaning": "... its 1 sigma"
+  },
+  "VcContAuMicRatio": {
+   "value": "1.21",
+   "meaning": "AU Mic: our continuum at the star / published (Daley et al. 2019)"
+  },
+  "VcContAuMicErr": {
+   "value": "0.07",
+   "meaning": "... its 1 sigma"
+  },
+  "VcContFomalRatio": {
+   "value": "0.96",
+   "meaning": "Fomalhaut: our continuum at the star / published (Su et al. 2016)"
+  },
+  "VcContFomalErr": {
+   "value": "0.03",
+   "meaning": "... its 1 sigma"
+  },
+  "VcContEpsEriRatio": {
+   "value": "0.98",
+   "meaning": "epsilon Eri: our continuum at the star / published (Burton et al. 2022)"
+  },
+  "VcContEpsEriErr": {
+   "value": "0.28",
+   "meaning": "... its 1 sigma"
+  },
+  "VcContACenARatio": {
+   "value": "0.56",
+   "meaning": "alpha Cen A: our continuum at the star / published (Liseau et al. 2016)"
+  },
+  "VcContACenAErr": {
+   "value": "0.04",
+   "meaning": "... its 1 sigma"
+  },
+  "VcContBetaPicRatio": {
+   "value": "11.24",
+   "meaning": "beta Pic: our continuum at the star / published (Matra et al. 2019) -- NOT comparable, not in the median"
+  },
+  "VcContBetaPicErr": {
+   "value": "2.83",
+   "meaning": "... its 1 sigma"
+  },
+  "VcContN": {
+   "value": "8",
+   "meaning": "stars compared (table rows; the median runs over them)"
+  },
+  "VcContNWord": {
+   "value": "eight",
+   "meaning": "... in words"
+  },
+  "VcContNMain": {
+   "value": "6",
+   "meaning": "of them in the main sample"
+  },
+  "VcContNMainWord": {
+   "value": "six",
+   "meaning": "... in words"
+  },
+  "VcContMedMain": {
+   "value": "1.00",
+   "meaning": "median ratio, main-sample stars"
+  },
+  "VcContMedAll": {
+   "value": "0.97",
+   "meaning": "median ratio, all stars compared"
+  },
+  "VcContLo": {
+   "value": "0.56",
+   "meaning": "lowest ratio"
+  },
+  "VcContHi": {
+   "value": "1.90",
+   "meaning": "highest ratio"
+  },
+  "VcContScale": {
+   "value": "1.00",
+   "meaning": "factor applied to the limits (1 unless the median is below 0.9)"
+  },
+  "VcContBetaPicOurs": {
+   "value": "1.02",
+   "meaning": "beta Pic: our reading at the star (mJy), disc included"
+  },
+  "VcContACenSelf": {
+   "value": "0.95",
+   "meaning": "alpha Cen A Band 6 after phase self-calibration / published"
+  },
+  "VcContACenThree": {
+   "value": "0.97",
+   "meaning": "alpha Cen A Band 3 block (the block of its limits) / published"
+  },
+  "VcContACenNine": {
+   "value": "0.45",
+   "meaning": "alpha Cen A Band 9 block / published"
+  },
+  "VcContCalN": {
+   "value": "4",
+   "meaning": "best windows on the delivered calibration"
+  },
+  "VcContCalNWord": {
+   "value": "four",
+   "meaning": "... in words"
+  },
+  "VcContCalNDet": {
+   "value": "2",
+   "meaning": "... in which the continuum at the star is detected (S/N >= 5)"
+  },
+  "VcContCalNDetWord": {
+   "value": "two",
+   "meaning": "... in words"
+  },
+  "VcContCalNCmp": {
+   "value": "2",
+   "meaning": "... with a published value to compare"
+  },
+  "VcContCalSnrMax": {
+   "value": "1.3",
+   "meaning": "largest S/N among the undetected ones"
+  }
+ },
+ "rows": [
+  {
+   "key": "tauCet",
+   "star": "tau Cet",
+   "set": "main",
+   "blocks": "A002_X9707f1_Xa89",
+   "calibration": "recalibrated",
+   "ours_mJy": 0.5828734881294828,
+   "ours_err_mJy": 0.04030704064040154,
+   "ours_GHz": 225.05394456074725,
+   "published_mJy": 0.69,
+   "published_err_mJy": 0.035,
+   "published_GHz": 234.0,
+   "nu2_scale": 1.0810815514626027,
+   "ratio": 0.9132373548600582,
+   "ratio_err": 0.07832057444282405,
+   "reference": "MacGregor et al. 2016",
+   "bibkey": "MacGregor2016",
+   "what": "unresolved central source (joint visibility model fit; 12 m 2014 Dec + ACA 2014 Jul)",
+   "note": "same 12 m block as MacGregor et al. 2016 (2014 Dec)",
+   "comparable": true,
+   "source_detail": "ApJ 828 113; arXiv:1607.02513 Sec. 4.2 + Table 2 (F_cen 0.69 +0.02 -0.05 mJy); mean frequency 234 GHz (Sec. 2)"
+  },
+  {
+   "key": "61Vir",
+   "star": "61 Vir",
+   "set": "main",
+   "blocks": "A002_X9db5ce_X224b",
+   "calibration": "delivered",
+   "ours_mJy": 0.3831829625474554,
+   "ours_err_mJy": 0.03392403909409248,
+   "ours_GHz": 340.971221828387,
+   "published_mJy": 0.374,
+   "published_err_mJy": 0.016,
+   "published_GHz": 340.971221828387,
+   "nu2_scale": 1.0,
+   "ratio": 1.0245533757953351,
+   "ratio_err": 0.10074098810204987,
+   "reference": "Marino et al. 2017b",
+   "bibkey": "Marino2017b",
+   "what": "stellar emission at the centre of the 0.86 mm ALMA image (same block)",
+   "note": "same 12 m block as Marino et al. 2017 (2015 Apr)",
+   "comparable": true,
+   "source_detail": "MNRAS 469 3518; arXiv:1705.01944 Sec. 3.1 (374 +- 16 uJy)"
+  },
+  {
+   "key": "etaCrv",
+   "star": "eta Crv",
+   "set": "main",
+   "blocks": "A002_X11e10bc_X12662;A002_X122b6ff_X1041e",
+   "calibration": "mixed",
+   "ours_mJy": 0.210249136560486,
+   "ours_err_mJy": 0.028807637361216748,
+   "ours_GHz": 350.7861898498343,
+   "published_mJy": 0.258,
+   "published_err_mJy": 0.02,
+   "published_GHz": 341.66,
+   "nu2_scale": 0.9486440751692348,
+   "ratio": 0.7730682081688077,
+   "ratio_err": 0.12170073539016595,
+   "reference": "Marino et al. 2017a",
+   "bibkey": "Marino2017a",
+   "what": "peak at the stellar location of the 0.88 mm image (2013-2014 blocks)",
+   "note": "12 m blocks of 2024; the published value is from 2013-14 data",
+   "comparable": true,
+   "source_detail": "MNRAS 465 2595; arXiv:1611.01168 Sec. 3 (258 +- 20 uJy/beam); spws 335.744 337.644 347.455 345.798 GHz (mean 341.66)"
+  },
+  {
+   "key": "HD69830",
+   "star": "HD 69830",
+   "set": "main",
+   "blocks": "A002_Xcbb583_Xb78;A002_Xcbc47c_Xd4",
+   "calibration": "recalibrated",
+   "ours_mJy": 0.09433728576932938,
+   "ours_err_mJy": 0.011083991988559992,
+   "ours_GHz": 235.47235392427933,
+   "published_mJy": 0.05,
+   "published_err_mJy": 0.01,
+   "published_GHz": 236.06,
+   "nu2_scale": 1.0049974388268694,
+   "ratio": 1.89617461168109,
+   "ratio_err": 0.43983346025780834,
+   "reference": "Kral et al. 2020",
+   "bibkey": "Kral2020",
+   "what": "continuum flux at 1.27 mm (unresolved; consistent with the photosphere)",
+   "note": "12 m blocks of 2018",
+   "comparable": true,
+   "source_detail": "MNRAS 497 2811; arXiv:2005.05841 Table 2 (0.05 +- 0.01 mJy at 1.27 mm)"
+  },
+  {
+   "key": "AUMic",
+   "star": "AU Mic",
+   "set": "main",
+   "blocks": "A002_X7d80c7_X15c6",
+   "calibration": "recalibrated",
+   "ours_mJy": 0.7570752955423407,
+   "ours_err_mJy": 0.022865247240525962,
+   "ours_GHz": 221.35509248389982,
+   "published_mJy": 0.63,
+   "published_err_mJy": 0.03,
+   "published_GHz": 222.1,
+   "nu2_scale": 1.00674175502145,
+   "ratio": 1.2098084312979032,
+   "ratio_err": 0.06822010110256015,
+   "reference": "Daley et al. 2019",
+   "bibkey": "Daley2019",
+   "what": "peak intensity of the naturally weighted image of the same block (star and disc within the beam)",
+   "note": "same 12 m block as Daley et al. 2019 (2014 Mar 26); star and disc within the beam on both sides",
+   "comparable": true,
+   "source_detail": "ApJ 875 87; arXiv:1904.00027 Table 1 (2014 Mar 26: peak 630 uJy/beam rms 30; beam 1.27 x 0.74 arcsec); spws 228.5 213.5 216.0 230.54 GHz (Sec. 2; mean 222.1). Their model stellar flux for that date is 390 +- 20 uJy (Table 3)"
+  },
+  {
+   "key": "Fomalhaut",
+   "star": "Fomalhaut",
+   "set": "bright",
+   "blocks": "A002_X828760_X119f;A002_X828760_Xe46",
+   "calibration": "not catalogued",
+   "ours_mJy": 1.7212422305139958,
+   "ours_err_mJy": 0.03794554946948351,
+   "ours_GHz": 344.59155371442193,
+   "published_mJy": 1.789,
+   "published_err_mJy": 0.037,
+   "published_GHz": 344.6,
+   "nu2_scale": 1.0000490226124266,
+   "ratio": 0.9621725043626354,
+   "ratio_err": 0.02908474911686164,
+   "reference": "Su et al. 2016",
+   "bibkey": "Su2016",
+   "what": "central point source at 870 um (ALMA Cycle 1)",
+   "note": "T5 bright-star products (Cycle 1, 12 m)",
+   "comparable": true,
+   "source_detail": "quoted in MacGregor et al. 2017 ApJ 842 8 (arXiv:1705.05867 Sec. 4.3)"
+  },
+  {
+   "key": "epsEri",
+   "star": "epsilon Eri",
+   "set": "main",
+   "blocks": "A002_Xba4d35_Xbb59;A002_Xba839d_X26d2;A002_Xba9cdb_X1a87;A002_Xbaedce_Xa06b",
+   "calibration": "delivered",
+   "ours_mJy": 0.869,
+   "ours_err_mJy": 0.241,
+   "ours_GHz": 238.74646394048736,
+   "published_mJy": 0.787,
+   "published_err_mJy": 0.045,
+   "published_GHz": 225.40786315789475,
+   "nu2_scale": 0.8913827552339909,
+   "ratio": 0.9842587221071639,
+   "ratio_err": 0.2787060829004871,
+   "reference": "Burton et al. 2022",
+   "bibkey": "Burton2022",
+   "what": "flare-excluded quiescent point-source fit to the visibilities (uvmodelfit), all their data (2015 12 m + 2016 ACA), 1.33 mm",
+   "note": "our four 2016 ACA blocks (229.5-248.0 GHz, 16 windows); their value is dominated by the 2015 12 m blocks; unscaled ratio 1.10",
+   "comparable": true,
+   "source_detail": "r8inputs/epseri_scale_v408.json; stack_v408/windows.json (window centres)"
+  },
+  {
+   "key": "aCenA",
+   "star": "alpha Cen A",
+   "set": "bright",
+   "blocks": "A002_X973763_X9c",
+   "calibration": "delivered",
+   "ours_mJy": 7.666154684632524,
+   "ours_err_mJy": 0.4798623067192263,
+   "ours_GHz": 233.0,
+   "published_mJy": 13.58,
+   "published_err_mJy": 0.08,
+   "published_GHz": 233.0,
+   "nu2_scale": 1.0,
+   "ratio": 0.564518018014177,
+   "ratio_err": 0.035492103724205096,
+   "reference": "Liseau et al. 2016",
+   "bibkey": "Liseau2016",
+   "what": "flux density after phase self-calibration, the same block",
+   "note": "Band 6 block as delivered",
+   "comparable": true,
+   "source_detail": "T5 continuum fit (r39inputs/I/acen_posfit_r39.json); Liseau et al. 2016 Table 2"
+  }
+ ],
+ "excluded": [
+  {
+   "key": "betaPic",
+   "star": "beta Pic",
+   "set": "main",
+   "blocks": "A002_Xd9668b_Xa9df",
+   "calibration": "recalibrated",
+   "ours_mJy": 1.0163525658426886,
+   "ours_err_mJy": 0.029177332727468985,
+   "ours_GHz": 239.68545064408633,
+   "published_mJy": 0.08,
+   "published_err_mJy": 0.02,
+   "published_GHz": 225.4,
+   "nu2_scale": 0.8843506079859832,
+   "ratio": 11.235150119138696,
+   "ratio_err": 2.827245613908389,
+   "reference": "Matra et al. 2019",
+   "bibkey": "Matra2019",
+   "what": "stellar point source of a model fit separate from the disc",
+   "note": "12 m block of 2019; the reading at the star includes the edge-on disc within the beam",
+   "comparable": false,
+   "source_detail": "AJ 157 135; arXiv:1902.04081 (80 +- 20 uJy at 1.33 mm); not comparable: the reading at the star includes the bright edge-on disc within the beam"
+  }
+ ],
+ "delivered_best_windows": [
+  {
+   "system": "61 Vir",
+   "eb": "A002_X9db5ce_X224b",
+   "star": "61 Vir",
+   "c_mJy": 0.3831829625474554,
+   "err_mJy": 0.03392403909409248,
+   "snr": 11.295322514062976,
+   "detected": true,
+   "ratio": 1.0245533757953351,
+   "ratio_err": 0.10074098810204987,
+   "ref": "Marino et al. 2017b"
+  },
+  {
+   "system": "HD 10647",
+   "eb": "A002_Xb3d48f_X26f7",
+   "star": "HD 10647",
+   "c_mJy": 0.08719815087375812,
+   "err_mJy": 0.09722414868757126,
+   "snr": 0.8968774944378112,
+   "detected": false,
+   "ratio": null,
+   "ratio_err": null,
+   "ref": ""
+  },
+  {
+   "system": "HD 207129 Gaia DR3 6564091190988411520",
+   "eb": "A002_Xb28642_Xcff3",
+   "star": "HD 207129",
+   "c_mJy": 0.05472909049024866,
+   "err_mJy": 0.04210779447962231,
+   "snr": 1.2997377603506237,
+   "detected": false,
+   "ratio": null,
+   "ratio_err": null,
+   "ref": ""
+  },
+  {
+   "system": "eta Crv",
+   "eb": "A002_X11e10bc_X12662",
+   "star": "eta Crv",
+   "c_mJy": 0.21030105794764029,
+   "err_mJy": 0.032329553311264685,
+   "snr": 6.504916907539346,
+   "detected": true,
+   "ratio": 0.7730682081688077,
+   "ratio_err": 0.12170073539016595,
+   "ref": "Marino et al. 2017a"
+  }
+ ],
+ "median_main": 1.0044060489512496,
+ "median_all": 0.9732156132348997,
+ "scale_applied": 1.0,
+ "acen_all_bands": {
+  "3": 0.9674124355768926,
+  "4": 0.8226601189023913,
+  "6": 0.564518018014177,
+  "7": 0.8938873071440254,
+  "8": 0.8207490794210103,
+  "9": 0.44937947493873703
+ },
+ "error_inflation": 1.1248461034372874
+}

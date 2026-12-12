@@ -1,0 +1,116 @@
+\section{Discussion}\label{sec:discussion}
+
+\subsection{How many of these systems could host a transmitter?}\label{sec:nondet}
+
+Under the model of \S\ref{sec:occmodel} (Eq.~\ref{eq:occ}), the 95\,per cent
+upper limit on the occurrence probability of a continuous transmitter of $10^{15}$\,W is \SqFPrimFifteen\,per cent in
+the primary model, and \SqFSecFifteen\,per cent in the secondary model that combines epochs at a fixed stellar-frame
+frequency (Fig.~\ref{fig:limits}b). For $10^{16}$\,W the primary bound is \SqFPrimSixteen\,per cent. With a uniform
+prior on the occurrence probability, the 95\,per cent bound at $10^{15}$\,W is \SqFBayPrimFifteen\,per cent.
+
+These bounds rest on the coherence of the limit-setting EBs, and if every unverified EB suffered the largest loss we
+allow, the primary bound at $10^{15}$\,W would be \SqFPrimFifteenCohAdv\,per cent, a range of systematic outcomes rather than
+a confidence interval. \WdSixOcc. Even with perfect sensitivity,
+\SqNSys{} systems could not push the bound below \SqFloor\,per cent.
+
+The bound is the 95\,per cent upper limit on the occurrence probability under the adopted model. It is not the
+fraction of these systems that host transmitters. It holds only for a transmitter at the observed star, aimed at
+Earth and on while ALMA observed, at a frequency within the band of that star's most sensitive spectral window (for the secondary model, the
+whole band searched toward it) and outside the line mask, with a drift within the searched range. Each system was searched over a median of only \SqBandSearchMed\,GHz
+(\KdBandLo--\KdBandHi\,GHz), and its most sensitive window over a median of \SqBandBestMed\,GHz. For a transmitter free to sit anywhere between \SurvFreqLoA{} and
+\SurvFreqHiA\,GHz the survey gives no useful limit. The bound says nothing about civilisations or habitable planets,
+and it describes the stars ALMA happened to observe, not nearby stars in general.
+
+\subsection{How strong is that?}\label{sec:howstrong}
+
+The Arecibo planetary radar had an EIRP of about $\AroEirp$\,W \citep{EarthDetectingEarth2025}, so the median upper
+limit is about \WdAroMult{} times larger: an Arecibo-like transmitter would have been seen only from a star much
+closer than most of ours. However, a transmitter built for these frequencies need not be large. A \BenchDiam\,m dish
+radiating \BenchPowerMW\,MW at \BenchFreqGHz\,GHz has an EIRP of $\SqBenchEirpLo$--$\SqBenchEirpHi$\,W, close to the median upper limit. Such a beam is narrow, \KdSkyTheta\,arcsec wide at half
+power, so our limits constrain only transmitters aimed at the Solar System, or beams that swept across it while
+ALMA watched.
+
+These limits rest on little telescope time: the median system had \XeExpMedH\,h of fine-channel data read at
+the star. The coverage is also patchy, since an upper limit of $10^{15}$\,W or better is reached by at least one
+system over only \KcCovULFifteen\,GHz of sky frequency.
+
+\subsection{Millimetre and centimetre limits compared}\label{sec:centimetre}
+
+The first part of the fourth question is how these limits compare with centimetre-wave searches of the same
+stars. Breakthrough Listen searched \VcCmListed{} of our stars for narrowband signals at centimetre wavelengths
+\citep{Price2020}. Of these, \VcCmCarrierLim{} have a comparable carrier limit from our fine-channel windows
+(Fig.~\ref{fig:multiband}); \WdCmNLow{} have only low-resolution windows, whose limits are on unresolved
+spectral excess and are not comparable. \SqCmNBright{} of the \SqCmNRow{} stars, in \SqCmNBrightSys{} systems, are bright stars without a Gaia parallax. For the stars with a comparable limit the centimetre limits are lower by a median factor of
+$\QgMbRatioMed$, mainly because their channels of a few hertz are so much narrower than ours. The millimetre limits
+are still a second constraint on the same stars, at frequencies no centimetre receiver covers.
+
+Different searches use very different channel widths, and a limit holds only for a signal narrower than the
+channel that set it. In Fig.~\ref{fig:context}a the other searches are rescaled to a common detection threshold, an
+arithmetic convention that does not equalise their false-alarm rates. On the figure of merit of
+\citet{Enriquez2017}, where lower is better, centimetre-wave searches do far better than ours, because our few stars, narrow
+total bandwidth and wide channels keep millimetre searches well behind on this measure.
+
+\phantomsection\label{sec:etz}%
+Some of our stars deserve particular attention. \QgEtzN{} lie in an Earth Transit Zone
+\citep{Kaltenegger2021,Heller2016}, and \QgHzNSys{} systems host a known planet in the habitable zone
+\citep{Kopparapu2014}, and Table~\ref{tab:persys} marks those with fine-channel data. Toward the nearest of these
+stars, Proxima Centauri, Luyten's Star, Wolf~359 and Wolf~28, only low-resolution windows exist.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/t4_multiband_r39.pdf}
+\caption{The same stars at centimetre and millimetre wavelengths. Open circles are the limits of \citet{Price2020}
+for each receiver, scaled to the star's distance. Filled symbols are our upper limits: blue, the carrier search;
+grey, the best low-resolution window (a limit on unresolved spectral excess, not comparable); diamonds, bright stars with Hipparcos astrometry. Lines join the
+limits for one star; the dotted line marks the Arecibo planetary radar.}
+\label{fig:multiband}
+\end{figure}
+
+\subsection{What a dedicated programme could do}\label{sec:programme}
+
+Suppose a dedicated ALMA programme observed the \QgFcNSys{} planet hosts within
+\QgFcDmaxPc\,pc that ALMA reaches well, \QgFcEpochs{} times each, for \QgFcHours\,h on source in all. With the
+\QgFcWsuChanKHz\,kHz channels of the Wideband Sensitivity Upgrade \citep{Carpenter2023}, and a detection threshold
+raised to keep the same false-alarm rate over the many more trial tracks, its median single-epoch upper limit would
+be $\KcFcWsuMed$\,W, about \KcFcGain{} times deeper than this survey's median. Most of the gain comes from nearer
+stars, finer channels and longer visits. This is a forecast: it scales the noise from this survey's own 12\,m data,
+but it leaves out phase errors and assumes that the injection calibration carries over to finer channels.
+
+Channels of a hertz or so are possible in principle too, because ALMA's phasing system records the summed signal of the
+array as raw voltages \citep{Matthews2018}, which can be channelised offline to any resolution, and narrowband
+searches with the phased array have been proposed for ALMA's next decades \citep{Mason2026}, although that route needs new
+observations of one target at a time.
+
+Such a programme would remove the obstacles that limit this survey, by repeating each tuning at separated
+epochs. It would favour the M~dwarfs that host most nearby habitable-zone planets over the dusty discs this archive
+favours. It would tune away from bright molecular lines, measure coherence in every EB on a check source, and
+place its targets a little away from the phase centre.
+
+\subsection{What limits these answers}\label{sec:limitsconc}
+
+\emph{Repeat coverage.} A candidate becomes a testable claim only when the star is observed a second time at the same
+frequency in a separate epoch, and \XeNoRepLim{} of the \PaNSysLimitFine{} systems with a limit have no such pair of
+windows. Even where a repeat exists, one EB measures a carrier's drift too poorly to say where it will be in the
+next, so no test here follows a drifting carrier from one epoch to the next.
+
+\emph{Molecular lines.} A line that fills the primary beam raises the star and its controls together, whereas a
+carrier raises only the star, so the control positions help. However, they cannot settle the matter, because extended emission that
+peaks at the star can pass the visibility test, and lines outside the mask, such as methanol toward $\beta$~Pic, may
+explain individual candidates.
+
+\emph{The phase centre.} The surplus of weak candidates is of the size of the excess of noise peaks near the 7\,m
+phase centre in fields with no star, but the above-threshold factor is poorly measured and the clustering of
+secondary peaks is unexplained. In this sample the array also fixes the correlator, so we cannot tell whether the
+7\,m antennas or their correlator are responsible.
+
+\emph{The transmitter model.} Every limit assumes a carrier that is on throughout the EB, narrower than one
+channel, with a constant drift. A carrier on for a fraction of the EB needs correspondingly more power, and the recovery of intermittent
+carriers was not calibrated. Emission as wide as the widest line in these fields needs about
+\ScNBroadRatio{} times the power of a one-channel carrier.
+
+\emph{Coherence.} \SqCohNUnv{} systems have limits whose coherence could not be measured. Their limits could be
+weaker by up to the factors of Table~\ref{tab:syst}.
+
+No candidate in this survey justifies a claim, or a follow-up aimed at it alone. A 12\,m repeat toward one
+candidate would test that candidate only, and a non-detection could mean variability, or emission resolved out,
+as easily as an instrumental origin, which is why we prefer the programme above.

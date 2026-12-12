@@ -1,0 +1,66 @@
+{
+ "eb": "A002_X11e10bc_X12662",
+ "system": "eta Crv",
+ "version": "p2_selfcal r42 v1",
+ "attempts": [
+  {
+   "kind": "cont",
+   "source": "star",
+   "beam_arcsec": [
+    0.644152820110321,
+    0.5411158204078674
+   ],
+   "peak_before_Jy": 0.00023098134261090308,
+   "rms_before_Jy": 3.1238281209562046e-05,
+   "snr_before": 7.394175789037959,
+   "peak_pix": [
+    235,
+    236
+   ],
+   "offset_from_pred_arcsec": 0.06429700552051452,
+   "status": "S/N < 10"
+  },
+  {
+   "kind": "cont",
+   "source": "background",
+   "status": "no peak with S/N >= 10 in the image (rms 3.12e-05 Jy)",
+   "fov_radius_arcsec": 16.655656264105602
+  },
+  {
+   "kind": "chk",
+   "source": "check",
+   "status": "no check-source data in this block"
+  }
+ ],
+ "line_flags": {
+  "cont": 187
+ },
+ "cont_ms": "/dev/shm/p2/eb/A002_X11e10bc_X12662/sc/cont_all.ms",
+ "chk_ms": null,
+ "geom": {
+  "nfield": 1,
+  "fmean_GHz": 350.34288188168944,
+  "bmax_m": 500.1874452822589,
+  "beam_est_arcsec": 0.3528740733920678,
+  "dish_m": 12.0,
+  "pb_fwhm_arcsec": 16.620716236853724,
+  "spw_GHz": [
+   343.3451307830566,
+   345.7951351775879,
+   355.17813078305664,
+   357.05313078305664
+  ]
+ },
+ "star_offset_from_nearest_field_arcsec": 0.029898293154783432,
+ "app_minus_bary_arcsec": 0.013487640948266714,
+ "imaging": {
+  "cell_arcsec": 0.07057481467841356,
+  "imsize": 472,
+  "mosaic": false,
+  "fov_radius_arcsec": 16.655656264105602
+ },
+ "background_candidates": [],
+ "verified": false,
+ "reason": "star: S/N < 10; background: no peak with S/N >= 10 in the image (rms 3.12e-05 Jy); check: no check-source data in this block",
+ "seconds": 37
+}

@@ -1,0 +1,13 @@
+r42-P2 SLOT (integrator)
+1. make: run `python3 p2_r42.py` (round 4220, \Pb, 84 macros; ~1 s; reads only r42inputs/P2/) anywhere after the
+   window-table steps; it writes numbers/survey_numbers_round4220.tex and p2_r42.json.  \input{numbers/survey_numbers_round4220}
+   in the main tex next to the other r42 rounds.  Drives: `python3 p2_r42.py --drive 1|2|4` must exit 1 and write nothing.
+2. S1 rerun with the coherence table:  python3 s1_r42.py --handoff <P1 dir> --coherence r42inputs/P2/a1/p2_coherence.csv --rescale-cvis
+   (per-window rows: eb, key, C at that window's frequency [blank if unverified], status validated|unverified).
+3. Deposit (zdeposit.py): (a) CODE_REQUIREMENTS = 'numpy==2.2.6\nscipy==1.15.3\npandas==2.3.3\n' — code/injection_campaign/r2_fit.py
+   imports pandas (found when the A5 clean environment ran the deposit's programs); README sentence 'Python 3 with numpy and scipy'
+   -> 'numpy, scipy and pandas'. (b) deposit r42inputs/P2/code/ (lean calibration chain incl. the four P2 fixes, self-cal rule,
+   visibility injector, A2 driver, A5 driver), r42inputs/P2/a1/a1_blocks_result.csv (per-EB coherence table), a2/a2_summary.json,
+   a5/a5_windows.csv (per-window regeneration catalogue).
+4. A2 changes no limit (all four |P90_vis/P90_pred - 1| <= 0.10). A1 changes limits only for verified EBs (51 Eri; tier-3:
+   alpha Cen A/B, Sirius A/B, gam Lep; all <= 1 per cent); unverified EBs keep nominal with the freeze's one-sided range.

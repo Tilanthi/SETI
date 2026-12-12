@@ -1,0 +1,178 @@
+        if os.environ.get('P2_CONT') == '1':
+            # ======================================================== P2 r42 LEAN LEGACY (scriptForCalibration blocks)
+            # The record replays the script on a full import (peak 4.5-6.5 x raw). Here: only the TARGET-scan BDFs are
+            # fetched (asdm_fetch), imported lazily in BDF batches (a scan never split across batches), and the record's
+            # own replay list (same filters: flagdata/applycal/split/os.system/assignments; solves skipped, tables from
+            # calibration.tgz) is executed on each batch; the script's final split (".ms.split.cal") is replaced by the
+            # P2 products (channel/time-averaged continuum copy of the target field per spw; full resolution for the
+            # spws in P2_FULL_FREQS) read from the CORRECTED column the script's last applycal wrote. Calibration
+            # content is the record's.
+            import asdm_fetch as _AF, math as _m
+            from casatools import table as _tbl
+            from casatasks import concat as _concat
+            ASDMD = f'{WORK}/asdm_{EB}'
+            shutil.rmtree(ASDMD, ignore_errors=True); os.makedirs(ASDMD, exist_ok=True)
+            F = _AF.Fetcher(asdm_fname, ASDMD, mirror=os.environ.get('R1_MIRROR') or None)
+            F.head(); F.tail()
+            _fx = open(f'{ASDMD}/Field.xml').read(); _fid = {}
+            for _m2 in re.finditer(r'<row>(.*?)</row>', _fx, re.S):
+                _r = _m2.group(1)
+                _id = int(re.search(r'<fieldId>\s*Field_(\d+)\s*</fieldId>', _r).group(1))
+                _nm = re.search(r'<fieldName>\s*(.*?)\s*</fieldName>', _r).group(1)
+                _rd = [float(x) for x in re.search(r'<referenceDir>\s*(.*?)\s*</referenceDir>', _r, re.S).group(1).split()[3:5]]
+                _fid[_id] = (_nm, _rd)
+            F.plan([str(i) for i in _fid])                  # all fields; then keep TARGET rows near the star
+            _sr = os.environ.get('R1_STAR_RADEC'); _rad = float(os.environ.get('R1_FIELD_RADIUS_ARCSEC', '0') or 0)
+            def _sep(rd):
+                _sa, _sd = [_m.radians(float(x)) for x in _sr.split(',')]
+                return _m.degrees(_m.acos(max(-1, min(1, _m.sin(_sd) * _m.sin(rd[1]) + _m.cos(_sd) * _m.cos(rd[1]) * _m.cos(rd[0] - _sa))))) * 3600
+            _tids = sorted({int(r['fid'].replace('Field_', '')) for r in F.rows if 'OBSERVE_TARGET' in r['intent']})
+            if _sr and _rad > 0:
+                _tids = [i for i in _tids if _sep(_fid[i][1]) <= _rad]
+            TNAMES = sorted({_fid[i][0] for i in _tids})
+            pl = F.plan([str(i) for i in _tids])
+            log(f'  P2 LEAN LEGACY plan: target field ids {_tids} names {TNAMES}; {pl["n_keep"]} of {pl["n_rows"]} BDFs, scans {pl["scans"]}, kept frac {pl["kept_frac"]}')
+            if not pl['n_keep']:
+                rec['errors'].append(f'{EB}: no TARGET BDF near the star (legacy)'); continue
+            for tgz in glob.glob(f'{CALSRC}/uid___{EB}.calibration.tgz'):
+                marker = f'{CALDIR}/.extracted_{os.path.basename(tgz)}'
+                if not os.path.exists(marker):
+                    with tarfile.open(tgz) as tf:
+                        tf.extractall(CALDIR)
+                    open(marker, 'w').write('ok')
+            stmts = parse_statements(script_path)
+            _SKIP = ('gencal(', 'gaincal(', 'bandpass(', 'setjy(', 'fluxscale(', 'plotms(', 'plotcal(', 'es.',
+                     'importasdm(', 'listobs(', 'flagmanager(')
+            _KEEP = ('flagdata(', 'applycal(', 'split(', 'os.system(', 'flagcmd(')   # flagcmd: online flags (record R29-5)
+            _are = re.compile(r'^\w+\s*=\s*(tsysspwmap\(|[\{\[])')
+            replay_stmts = [s for s in stmts if (s.startswith(_KEEP) or _are.match(s)) and not s.startswith(_SKIP)
+                            and not (s.startswith('flagcmd(') and "action='apply'" not in s.replace('"', "'"))]
+            _cs = list(glob.glob(f'{CALDIR}/uid___{EB}*'))
+            for _sub in list(_cs):
+                if os.path.isdir(_sub) and os.path.basename(_sub) == f'uid___{EB}.calibration':
+                    _cs.extend(glob.glob(f'{_sub}/uid___{EB}*'))
+            for tbl_path in [p for p in _cs if not os.path.basename(p).endswith('flagversions')]:
+                lp = f'{WORK}/{os.path.basename(tbl_path)}'
+                if not os.path.exists(lp):
+                    os.symlink(tbl_path, lp)
+            for _cand in (os.path.dirname(os.path.abspath(__file__)),):
+                if _cand not in sys.path:
+                    sys.path.insert(0, _cand)
+            from _tsysspwmap_legacy import tsysspwmap as _legacy_tsysspwmap
+            _full = [float(x) for x in os.environ.get('P2_FULL_FREQS', '').split(',') if x.strip()]
+            _nch = int(os.environ.get('P2_NCH', '128'))
+            BATCH = float(os.environ.get('P2_BATCH_GB', '4')) * 1e9
+            off = F.first_bdf_off; b = 0; parts = {}; spwinfo = {}; _carry = set(); _tl = time.time()
+            MSL = f'{WORK}/uid___{EB}.ms'
+            while True:
+                before = set(F.kept_bdf)
+                st, off = F.stream(off, BATCH)
+                newb = (F.kept_bdf - before) | _carry
+                scans_b = sorted({r['scan'] for r in F.rows if r['bdf'] in newb})
+                _wbs = {}
+                for r in F.rows:
+                    if r['bdf'] in F.want_bdf:
+                        _wbs.setdefault(r['scan'], set()).add(r['bdf'])
+                _have = set(F.kept_bdf)
+                _inc = [x for x in scans_b if not _wbs.get(x, set()) <= _have]
+                _carry = {r['bdf'] for r in F.rows if r['bdf'] in newb and r['scan'] in _inc}
+                scans_b = [x for x in scans_b if x not in _inc]
+                log(f'  P2 LEGACY batch {b}: {len(newb)} BDFs, import scans {scans_b}, carry {len(_carry)}, stream {st}; {F.stats["bytes_kept"]/1e9:.2f} GB kept, {time.time()-_tl:.0f}s')
+                if scans_b:
+                    for p_ in glob.glob(f'{WORK}/uid___{EB}.ms*'):
+                        if not os.path.islink(p_):
+                            shutil.rmtree(p_, ignore_errors=True)
+                    importasdm(asdm=ASDMD, vis=MSL,
+                               asis='SBSummary ExecBlock Antenna Station Receiver Source CalAtmosphere CalWVR CalPointing',
+                               bdfflags=True, lazy=True, process_caldevice=False, with_pointing_correction=True,
+                               ocorr_mode='ca', flagbackup=False, overwrite=True, scans='0:' + ','.join(str(s) for s in scans_b))
+                    _ns = {'flagdata': flagdata, 'applycal': applycal, 'split': split, 'os': os,
+                           'flagcmd': __import__('casatasks').flagcmd,
+                           'tsysspwmap': _legacy_tsysspwmap, 'True': True, 'False': False}
+                    cwd_before = os.getcwd(); os.chdir(WORK); okc = 0; final_split = None
+                    try:
+                        for stmt in replay_stmts:
+                            py = re.sub(r'(?<=[=,\[\s])T(?=[,\)\s])', 'True', stmt)
+                            py = re.sub(r'(?<=[=,\[\s])F(?=[,\)\s])', 'False', py)
+                            if py.startswith('split('):
+                                _mo = re.search(r"outputvis\s*=\s*'([^']+)'", py)
+                                if _mo and _mo.group(1).endswith('.ms.split.cal'):
+                                    final_split = py; continue          # replaced by the P2 products below
+                                if _mo:
+                                    shutil.rmtree(_mo.group(1), ignore_errors=True); shutil.rmtree(_mo.group(1) + '.flagversions', ignore_errors=True)
+                            if py.startswith('os.system(') and ('.ms.split.cal' in py):
+                                continue
+                            try:
+                                exec(py, _ns); okc += 1
+                            except Exception as e:
+                                log(f'  legacy replay statement skipped ({str(e)[:120]}): {py[:100]}')
+                    finally:
+                        os.chdir(cwd_before)
+                    SPL = f'{WORK}/uid___{EB}.ms.split'
+                    log(f'  P2 LEGACY batch {b}: {okc}/{len(replay_stmts)} statements; final split replaced: {bool(final_split)}; ms.split exists {os.path.exists(SPL)}')
+                    if not os.path.exists(SPL + '/table.dat'):
+                        rec['errors'].append(f'{EB}: legacy replay produced no .ms.split'); break
+                    _t = _tbl(); _t.open(SPL + '/SPECTRAL_WINDOW')
+                    for i in range(_t.nrows()):
+                        fr = _t.getcell('CHAN_FREQ', i); cw = abs(float(_t.getcell('CHAN_WIDTH', i)[0]))
+                        spwinfo[i] = dict(orig=i, nch=len(fr), cw=cw, lo=float(fr.min()), hi=float(fr.max()))
+                    _t.close()
+                    _t = _tbl(); _t.open(SPL + '/FIELD'); _fn = list(_t.getcol('NAME')); _t.close()
+                    _tf = ','.join(str(k) for k, n in enumerate(_fn) if n in TNAMES)
+                    for i, v in spwinfo.items():
+                        if v['nch'] < 8:
+                            continue
+                        cb = max(1, v['nch'] // _nch)
+                        outp = f'{WORK}/{EB}_spw{i}_cont_b{b}.ms'
+                        shutil.rmtree(outp, ignore_errors=True)
+                        try:
+                            mstransform(vis=SPL, outputvis=outp, field=_tf, spw=str(i), datacolumn='corrected', keepflags=False,
+                                        antenna='*&*', reindex=True, chanaverage=cb > 1, chanbin=cb, timeaverage=True,
+                                        timebin=os.environ.get('P2_TIMEBIN', '20s'))
+                            parts.setdefault((i, 'cont'), []).append(outp)
+                        except Exception as e:
+                            log(f'  P2 LEGACY cont spw{i} batch {b} failed: {e}')
+                        if any(v['lo'] / 1e9 - 0.02 <= f <= v['hi'] / 1e9 for f in _full):
+                            outp = f'{WORK}/{EB}_spw{i}_b{b}.ms'
+                            shutil.rmtree(outp, ignore_errors=True)
+                            mstransform(vis=SPL, outputvis=outp, field=_tf, spw=str(i), datacolumn='corrected', keepflags=False,
+                                        antenna='*&*', reindex=True)
+                            parts.setdefault(i, []).append(outp)
+                    for p_ in glob.glob(f'{WORK}/uid___{EB}.ms*'):
+                        if not os.path.islink(p_):
+                            shutil.rmtree(p_, ignore_errors=True)
+                    for bd in newb - _carry:
+                        try:
+                            os.remove(f'{ASDMD}/ASDMBinary/{bd}')
+                        except OSError:
+                            pass
+                b += 1
+                if st == 'end' or (not scans_b and not _carry):
+                    break
+            shutil.rmtree(ASDMD, ignore_errors=True)
+            cont_list, spw_list = [], []
+            for key, ps in sorted(parts.items(), key=lambda kv: str(kv[0])):
+                i, kind = (key if isinstance(key, tuple) else (key, 'search'))
+                out = f'{PROD}/{EB}_spw{i}_{kind}.ms'
+                shutil.rmtree(out, ignore_errors=True)
+                if len(ps) == 1:
+                    shutil.move(ps[0], out)
+                else:
+                    _concat(vis=ps, concatvis=out, copypointing=False)
+                    for p in ps:
+                        shutil.rmtree(p, ignore_errors=True)
+                v = spwinfo[i]
+                d_ = dict(eb=EB, ms=out, kind=kind, spw=i, spw_orig=v['orig'], n_chan_orig=v['nch'], chanwidth_Hz=v['cw'],
+                          freq_lo_GHz=v['lo'] / 1e9, freq_hi_GHz=v['hi'] / 1e9)
+                (cont_list if kind == 'cont' else spw_list).append(d_)
+            json.dump(dict(cont_list=cont_list, check_names=[], check_ids=[], target_field=TNAMES, callib=None,
+                           callib_chk=None, legacy_lean=True, legacy_script=script_path,
+                           legacy_caltables=sorted(os.path.basename(p) for p in glob.glob(f'{CALDIR}/**/*', recursive=True))[:200]),
+                      open(f'{LOGD}/cont_list.json', 'w'), indent=1)
+            json.dump(dict(spw_list=[dict(e, n_chan=e['n_chan_orig']) for e in spw_list], lean=True, legacy_lean=True, fetch=F.stats, batches=b),
+                      open(f'{LOGD}/spw_list.json', 'w'), indent=1)
+            log(f'  P2 LEAN LEGACY done: {len(cont_list)} cont MS, {len(spw_list)} full-res MS, {time.time()-_tl:.0f}s')
+            processed.append(dict(eb=EB, ms=None, spws=None, target_field=TNAMES))
+            rec['ebs'][EB] = dict(ms=None, ok=True, legacy_lean=True)
+            save()
+            continue
