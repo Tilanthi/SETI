@@ -1,0 +1,36 @@
+%% r42-P2 (p2_r42.py, round 4220): WP-A1/A2/A5
+\providecommand{\PbAOneTested}{}\renewcommand{\PbAOneTested}{66}% limit-setting execution blocks tested by one round of phase-only self-calibration
+\providecommand{\PbAOneTierOne}{}\renewcommand{\PbAOneTierOne}{19}% of them: best-window blocks of the systems at or below 1e15 W (incl. eps Eri)
+\providecommand{\PbAOneTierOneTwo}{}\renewcommand{\PbAOneTierOneTwo}{44}% of them: best-window blocks of the systems in the system table (tiers 1-2)
+\providecommand{\PbAOneTierOneVer}{}\renewcommand{\PbAOneTierOneVer}{0}% tier-1 blocks with measured coherence
+\providecommand{\PbAOneVerified}{}\renewcommand{\PbAOneVerified}{5}% blocks whose residual coherence was measured (a compact source with S/N >= 10 that self-calibrates)
+\providecommand{\PbAOneUnverified}{}\renewcommand{\PbAOneUnverified}{61}% blocks flagged coherence not verified
+\providecommand{\PbAOneVerCheck}{}\renewcommand{\PbAOneVerCheck}{2}% verified on the check source
+\providecommand{\PbAOneVerStar}{}\renewcommand{\PbAOneVerStar}{2}% verified on the star or disc
+\providecommand{\PbAOneVerBkg}{}\renewcommand{\PbAOneVerBkg}{1}% verified on a background source
+\providecommand{\PbAOneUnvFaint}{}\renewcommand{\PbAOneUnvFaint}{52}% unverified: star below S/N 10 at the star position
+\providecommand{\PbAOneUnvExtended}{}\renewcommand{\PbAOneUnvExtended}{5}% unverified: the emission at the star is extended (disc, > 1.5 beams)
+\providecommand{\PbAOneUnvSolfail}{}\renewcommand{\PbAOneUnvSolfail}{4}% unverified: > 20 per cent of the per-scan solutions fail minsnr 3
+\providecommand{\PbAOneCMin}{}\renewcommand{\PbAOneCMin}{0.93}% smallest measured amplitude coherence C
+\providecommand{\PbAOneCMax}{}\renewcommand{\PbAOneCMax}{0.99}% largest measured amplitude coherence C
+\providecommand{\PbAOneVerList}{}\renewcommand{\PbAOneVerList}{51 Eri (0.93), alpha Cen A (0.98), Sirius A (0.98), alf CMa B (0.99), gam Lep (0.98)}% verified systems (C)
+\providecommand{\PbAOnePhaseMax}{}\renewcommand{\PbAOnePhaseMax}{17}% largest median antenna phase correction r.m.s. (deg) among verified blocks
+\providecommand{\PbAOneTThreeStars}{}\renewcommand{\PbAOneTThreeStars}{23}% coarse-limit stars whose best coarse-window block was tested (tier 3)
+\providecommand{\PbAOneTThreeVer}{}\renewcommand{\PbAOneTThreeVer}{5}% of them with measured coherence
+\providecommand{\PbAOneTThreeList}{}\renewcommand{\PbAOneTThreeList}{Sirius A (0.98), alf CMa B (0.99), alpha Cen A (0.99), alpha Cen B (0.99), gam Lep (0.98)}% tier-3 stars with measured coherence (C at the window)
+\providecommand{\PbAOneTThreeMaxChange}{}\renewcommand{\PbAOneTThreeMaxChange}{0.8}% largest change of a verified coarse limit (per cent)
+\providecommand{\PbATwoNCorr}{}\renewcommand{\PbATwoNCorr}{0}% configurations whose P90 differs from the prediction by more than 10 per cent (limits corrected)
+\providecommand{\PbATwoMinN}{}\renewcommand{\PbATwoMinN}{203}% fewest scored carriers at one power in one configuration
+\providecommand{\PbATwoRatioMin}{}\renewcommand{\PbATwoRatioMin}{0.98}% smallest P90 ratio
+\providecommand{\PbATwoRatioMax}{}\renewcommand{\PbATwoRatioMax}{1.04}% largest P90 ratio
+\providecommand{\PbAFiveNEB}{}\renewcommand{\PbAFiveNEB}{6}% blocks regenerated from archive identifiers in a clean environment
+\providecommand{\PbAFiveNWin}{}\renewcommand{\PbAFiveNWin}{24}% spectral windows regenerated
+\providecommand{\PbAFivePtrigOK}{}\renewcommand{\PbAFivePtrigOK}{24}% windows whose trigger power agrees within 5 per cent
+\providecommand{\PbAFivePtrigMaxDev}{}\renewcommand{\PbAFivePtrigMaxDev}{1.0}% largest trigger-power difference (per cent)
+\providecommand{\PbAFiveCtrlOK}{}\renewcommand{\PbAFiveCtrlOK}{16}% windows whose 99th-percentile control T agrees within 0.1
+\providecommand{\PbAFiveCtrlMaxDiff}{}\renewcommand{\PbAFiveCtrlMaxDiff}{0.22}% largest 99th-percentile control T difference
+\providecommand{\PbAFiveNUL}{}\renewcommand{\PbAFiveNUL}{8}% fine windows with a regenerated limit
+\providecommand{\PbAFiveULOK}{}\renewcommand{\PbAFiveULOK}{8}% of them within tolerance
+\providecommand{\PbAFiveULLo}{}\renewcommand{\PbAFiveULLo}{0.98}% smallest regenerated / main-run limit
+\providecommand{\PbAFiveULHi}{}\renewcommand{\PbAFiveULHi}{1.02}% largest regenerated / main-run limit
+% retired by retire_macros.py (unreferenced): PbAFiveCrossDchBPic, PbAFiveCrossDchVir, PbAFiveCrossTBPic, PbAFiveCrossTVir, PbATwoFEpsEriEle, PbATwoFEpsEriFif, PbATwoFEpsEriNin, PbATwoFEpsEriSev, PbATwoFEpsEriThi, PbATwoFFiftyOneEriEle, PbATwoFFiftyOneEriFif, PbATwoFFiftyOneEriNin, PbATwoFFiftyOneEriSev, PbATwoFFiftyOneEriThi, PbATwoFLupusEle, PbATwoFLupusFif, PbATwoFLupusNin, PbATwoFLupusSev, PbATwoFLupusThi, PbATwoFTauCetEle, PbATwoFTauCetFif, PbATwoFTauCetNin, PbATwoFTauCetSev, PbATwoFTauCetThi, PbATwoNEpsEri, PbATwoNFiftyOneEri, PbATwoNLupus, PbATwoNTauCet, PbATwoRatioEpsEri, PbATwoRatioFiftyOneEri, PbATwoRatioLupus, PbATwoRatioTauCet, PbMedAll, PbMedAllAdverse, PbMedAllFavourable, PbMedUnverified, PbMedUnverifiedAdverse, PbMedValidated, PbNAll, PbNAllAdverse, PbNAllFavourable, PbNLeAll, PbNLeAllAdverse, PbNLeAllFavourable, PbNLeUnverified, PbNLeUnverifiedAdverse, PbNLeValidated, PbNUnverified, PbNUnverifiedAdverse, PbNValidated
