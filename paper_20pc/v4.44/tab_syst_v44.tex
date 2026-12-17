@@ -1,0 +1,23 @@
+%
+\begin{table*}
+\centering
+\footnotesize
+\caption{Corrections and uncertainties of the upper limits. Corrections are applied to every limit; the
+uncertainties are not. Power factors multiply a limit.}
+\label{tab:syst}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\hline
+Effect & Correction applied & Uncertainty (power factor) & Basis \\
+\hline
+Coherence (antenna phases) & measured in the EB that sets each limit, otherwise estimated from the phase scatter on the calibrator \citep[Eq.~3]{Richards2022} & measured value $\pm\ZlCohSigmaK$ times its error (at most one); estimates from no loss to the lowest coherence measured in the same array and band; median limit $\ZlMedULFavThree$ to $\ZlMedULAdvThree$\,W & measured for \ZlNCohMeas{} of the \ZlNSys{} systems \\
+Flux scale at the star & none & $\pm\ZlFluxSigPct$\,per cent (one standard deviation) & continuum against published values \\
+Primary beam and pointing & Gaussian beam of half-power width \RingPbCoef\,$\lambda/D$ for wavelength $\lambda$ and dish diameter $D$ \citep{CASA2022} & ALMA's model in \textsc{casa} raises the $\epsilon$~Eri limit by \ZlEpsShiftPct\,per cent; pointing up to $\pm\PtUncMaxPct$\,per cent &
+\PtSigmaOff\,arcsec pointing \citep{ALMAHandbook} \\
+Extracted spectrum and visibilities & $c_{\rm vis}=\SqCvis$ & $\times\SqCvisLo$--$\times\SqCvisHi$ (90 per cent interval) & carriers
+injected both ways in \SqCvisNWin{} windows; \PbATwoRatioMin--\PbATwoRatioMax{} in four deep configurations \\
+Finite number of injections & none & typically $\pm\VbRelUncPct$\,per cent (90 per cent interval); choosing the lowest window limit
+biases it low by \KcBsBiasMedPct\,per cent & resampling the injections \\
+\hline
+\end{tabular}
+\end{table*}

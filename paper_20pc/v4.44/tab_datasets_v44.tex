@@ -1,0 +1,23 @@
+%
+\begin{table*}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{The data. Hours are on-source time, with each EB counted once. Candidates are features above the
+detection threshold at the star away from the lines of the short list (Section~\ref{sec:mask}); the number in
+brackets counts all such features.}
+\label{tab:datasets}
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+Data set & EBs & Spectral windows & Stars / systems & Hours & Candidates \\
+ & & (fine / low-res.) & & & \\
+\hline
+Main sample & \NEB & \NWinA{} / \NWinB & \NStars{} / \NSystems & \StTelHours & \ZvNMain{} (\ZvNCand) \\
+Further EBs toward the same stars & \ZlTabFurEB & \ZlTabFurFine{} / \ZlTabFurCoarse & \ZlTabFurStars{} / \ZlTabFurSys & -- & -- \\
+Control stars beyond 40\,pc & \OosNBlock & \OosNFine{} / \TdsOosCoarse & \OosNStar{} / -- & \TdsOosTelHours & \TdsOosUnattrSky{} (\OosNCross) \\
+Bright stars without a Gaia parallax & \QhNEbSearched & \QhNWinA{} / \QhNWinB & \QhNStarsNum{} / \QhNSysNum & \ZlTabBrightHours & \VcBrCross{} (\VcBrCross) \\
+\hline
+\multicolumn{6}{@{}l}{\parbox{0.9\textwidth}{\ZiEBTotalsLine}} \\
+\hline
+\end{tabular}
+\end{table*}

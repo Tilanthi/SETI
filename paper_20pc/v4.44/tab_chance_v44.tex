@@ -1,0 +1,32 @@
+%
+\begin{table*}
+\centering
+\footnotesize
+\caption{Comparison of the candidates with noise. $N$ is the number of windows whose feature passes the detection threshold $T$ at the star and lies near no line of the short or the full line list; $\bar N$ is the number expected from noise alone, estimated from the 512 control positions of each window, and $P$ is the chance of at least $N$ from noise alone. $\bar N_{\rm all}$ takes the noise at each position from all control positions; $\bar N$ leaves out the control positions within one synthesized beam of the position tested, the estimate we adopt. $\bar N$ is given to 0.1 and $P$ to two significant figures. The last three rows give the smallest $P$ of the four ways of counting with both line lists (both arrays together), the chance that noise alone gives one as small, and the main count with each array's expectation scaled by the rate measured near the phase centre of fields without a star.}
+\label{tab:chance}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrcrrrrr@{}}
+\hline
+ & \multicolumn{5}{c}{Short line list} & & \multicolumn{5}{c}{Full line list} \\
+\cline{2-6}\cline{8-12}
+Way of counting & $N$ & $\bar N_{\rm all}$ & $P$ & $\bar N$ & $P$ & & $N$ & $\bar N_{\rm all}$ & $P$ & $\bar N$ & $P$ \\
+\hline
+\multicolumn{12}{@{}l}{\emph{Detection threshold $T\ge5$}} \\
+Largest feature in each window, both arrays & \ZnLrgOrigObs & \ZnLrgOrigExpRec & \ZnLrgOrigPRec & \ZnLrgOrigExp & \ZnLrgOrigP & & \ZnLrgExpObs & \ZnLrgExpExpRec & \ZnLrgExpPRec & \ZnLrgExpExp & \ZnLrgExpP \\
+\quad 7\,m windows & \ZnSevOrigObs & \ZnSevOrigExpRec & \ZnSevOrigPRec & \ZnSevOrigExp & \ZnSevOrigP & & \ZnSevExpObs & \ZnSevExpExpRec & \ZnSevExpPRec & \ZnSevExpExp & \ZnSevExpP \\
+\quad 12\,m windows & \ZnTwlOrigObs & \ZnTwlOrigExpRec & \ZnTwlOrigPRec & \ZnTwlOrigExp & \ZnTwlOrigP & & \ZnTwlExpObs & \ZnTwlExpExpRec & \ZnTwlExpPRec & \ZnTwlExpExp & \ZnTwlExpP \\
+Largest feature, mosaic pointing nearest the star & \ZnNearOrigObs & \ZnNearOrigExpRec & \ZnNearOrigPRec & \ZnNearOrigExp & \ZnNearOrigP & & \ZnNearExpObs & \ZnNearExpExpRec & \ZnNearExpPRec & \ZnNearExpExp & \ZnNearExpP \\
+Any feature in a window & \ZnAnyOrigObs & \ZnAnyOrigExpRec & \ZnAnyOrigPRec & \ZnAnyOrigExp & \ZnAnyOrigP & & \ZnAnyExpObs & \ZnAnyExpExpRec & \ZnAnyExpPRec & \ZnAnyExpExp & \ZnAnyExpP \\
+Every feature in a window & \ZnEveryOrigObs & \ZnEveryOrigExpRec & \ZnEveryOrigPRec & \ZnEveryOrigExp & \ZnEveryOrigP & & \ZnEveryExpObs & \ZnEveryExpExpRec & \ZnEveryExpPRec & \ZnEveryExpExp & \ZnEveryExpP \\
+\multicolumn{12}{@{}l}{\emph{Raised thresholds, largest feature in each window}} \\
+$T\ge5.25$, both arrays & \ZnLvQBothOrigObs & \ZnLvQBothOrigExpRec & \ZnLvQBothOrigPRec & \ZnLvQBothOrigExp & \ZnLvQBothOrigP & & \ZnLvQBothExpObs & \ZnLvQBothExpExpRec & \ZnLvQBothExpPRec & \ZnLvQBothExpExp & \ZnLvQBothExpP \\
+$T\ge5.25$, 12\,m windows & \ZnLvQTwlOrigObs & \ZnLvQTwlOrigExpRec & \ZnLvQTwlOrigPRec & \ZnLvQTwlOrigExp & \ZnLvQTwlOrigP & & \ZnLvQTwlExpObs & \ZnLvQTwlExpExpRec & \ZnLvQTwlExpPRec & \ZnLvQTwlExpExp & \ZnLvQTwlExpP \\
+$T\ge5.5$, both arrays & \ZnLvHBothOrigObs & \ZnLvHBothOrigExpRec & \ZnLvHBothOrigPRec & \ZnLvHBothOrigExp & \ZnLvHBothOrigP & & \ZnLvHBothExpObs & \ZnLvHBothExpExpRec & \ZnLvHBothExpPRec & \ZnLvHBothExpExp & \ZnLvHBothExpP \\
+$T\ge5.5$, 12\,m windows & \ZnLvHTwlOrigObs & \ZnLvHTwlOrigExpRec & \ZnLvHTwlOrigPRec & \ZnLvHTwlOrigExp & \ZnLvHTwlOrigP & & \ZnLvHTwlExpObs & \ZnLvHTwlExpExpRec & \ZnLvHTwlExpPRec & \ZnLvHTwlExpExp & \ZnLvHTwlExpP \\
+\hline
+\multicolumn{12}{@{}l}{Smallest of the eight $P$ above: \ZnMinPRec\ (all positions); \ZnMinP\ (adopted; \ZnMinRule, \ZnMinListPaper\ list)} \\
+\multicolumn{12}{@{}l}{Chance that noise alone gives so small a smallest $P$: \ZnFamPRec\ (all positions); \ZnFamP\ (adopted)} \\
+Each array scaled by the rate in fields without a star & \ZnLrgOrigObs & \ZnOwnOrigExpRec & \ZnOwnOrigPRec & \ZnOwnOrigExp & \ZnOwnOrigP & & \ZnLrgExpObs & \ZnOwnExpExpRec & \ZnOwnExpPRec & \ZnOwnExpExp & \ZnOwnExpP \\
+\hline
+\end{tabular}
+\end{table*}
