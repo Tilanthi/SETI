@@ -1,0 +1,77 @@
+%
+\clearpage
+
+\begin{table*}
+\centering
+\caption{Features near a line of the short list. $\Delta v$ is the offset from the line in the star's frame
+(Section~\ref{sec:drift}) and $v_{\rm LSR}$ the velocity in the kinematic local standard of rest, both in
+km\,s$^{-1}$. $T_{\rm rep}$ is the reading at the same frequency in other sessions, with a dash where there is none.
+The last column gives the likely origin. Disc means emission from a known circumstellar disc, and returns means seen
+again at the same frequency in another session. Not seen again and no repeat mean, respectively, that later data show
+nothing and that the star was never observed again.}
+\label{tab:nearline}
+\scriptsize
+\input{tab_nearline_v45}
+\end{table*}
+
+\begin{table*}
+\centering
+\caption{The candidates, outside the short line list. $\nu_\star$ is the frequency in the star's frame at the first
+integration of the EB. $\dot\nu$ is the range of drift rates (observatory frame) that give $T$ within one of its
+largest value, and $T_0$ is the value at zero drift. $\Delta v$ is the offset from the nearest line of the full list,
+with a dash where none lies within \SsFarKms\,km\,s$^{-1}$. $T_{\rm rep}$ is the reading at the same frequency in the
+star's frame in other sessions, with a dash where there is none. $p_w$ is the chance that noise puts a feature at least
+as strong in that window, measured at the off-star positions. $^{a}$Drift range including zero. $^{b}$Best drift at the edge of
+the searched range.}
+\label{tab:candidates}
+\scriptsize
+\input{tab_candidates_body_v45}
+\end{table*}
+
+\begin{table*}
+\centering
+\caption{Upper limits of the carrier search, system by system, in order of upper limit (UL), with the 5--95\,per cent
+range of each limit from the finite number of injections. RA and Dec are ICRS, epoch J2016.0. $\nu$ and $\Delta\nu$
+are the frequency and channel width of the most sensitive window, and $t_{\rm on}$ the on-source time of that window's
+EB. $C$ is its coherence, measured by self-calibration (s) or transferred from the phase calibrator (t), or estimated (e).
+$q$ is the detection probability at $10^{15}$\,W in the occurrence model. Rep.\ marks a system whose most sensitive
+window was observed again at its frequency in a separate session more than a day (d) or a year (yr) later. A
+habitable-zone planet is one inside the optimistic habitable zone of \citet{Kopparapu2014}.}
+\label{tab:persys}
+\scriptsize
+\input{tab_persys_v45_a}
+\end{table*}
+
+\begin{table*}
+\centering
+\scriptsize
+\textbf{Table~\ref{tab:persys}} (continued).\par\smallskip
+\input{tab_persys_v45_b}
+\end{table*}
+
+\begin{table}
+\centering
+\caption{Limits of the low-resolution windows towards stars without a fine-channel limit. Each applies to a steady
+tone within one channel of width $\Delta\nu$ at frequency $\nu$. $C$ is the coherence of the EB that sets the limit,
+measured by self-calibration (s) or transferred from the phase calibrator (t). The stacked Proxima Centauri limit sums
+its EBs in the star's frame. Vega is not listed, because its best window has fine channels. Its limit is $\RiVegaUL$\,W at
+\RiVegaNuGHz\,GHz, with $C=\RiVegaC$\,\RiVegaCFlag.}
+\label{tab:coarse}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Star & $\nu$ & $\Delta\nu$ & $C$ & UL \\
+ & (GHz) & (MHz) & & (W) \\
+\hline
+$\alpha$~Cen~A & \RlCoACenANuGHz & \RlCoACenAChanMHz & \RlCoACenAC\,s & $\RlCoACenAUL$ \\
+$\alpha$~Cen~B & \RlCoACenBNuGHz & \RlCoACenBChanMHz & \RlCoACenBC\,s & $\RlCoACenBUL$ \\
+Proxima Centauri & \RlCoProxNuGHz & \RlCoProxChanMHz & \RlCoProxC\,t & $\RlCoProxUL$ \\
+\quad stacked & & & & $\RlCoProxStackUL$ \\
+Sirius~A & \RlCoSiriusNuGHz & \RlCoSiriusChanMHz & \RlCoSiriusC\,s & $\RlCoSiriusUL$ \\
+Barnard's Star & \RlCoBarnNuGHz & \RlCoBarnChanMHz & \RlCoBarnC\,t & $\RlCoBarnUL$ \\
+Wolf~359 & \RlCoWolfNuGHz & \RlCoWolfChanMHz & \RlCoWolfC\,t & $\RlCoWolfUL$ \\
+Fomalhaut & \RlCoFomNuGHz & \RlCoFomChanMHz & \RlCoFomC\,t & $\RlCoFomUL$ \\
+\hline
+\end{tabular}
+\end{table}

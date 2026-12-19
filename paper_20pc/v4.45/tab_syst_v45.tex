@@ -1,0 +1,22 @@
+%
+\begin{table*}
+\centering
+\footnotesize
+\caption{Corrections and uncertainties of the upper limits. The corrections are applied to every limit, but the
+uncertainties are not, and power factors multiply a limit.}
+\label{tab:syst}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\hline
+Effect & Correction applied & Uncertainty & Basis \\
+\hline
+Coherence (antenna phases) & measured in the EB that sets each limit, by self-calibration (\RlNCohClsSelf) or by transfer from the phase calibrator (\RlNCohClsTrans) & self-calibration, $\pm\RlCohSigmaK$ times its error. Transfer, up to $+\RlCohTransBias$ in coherence & transfer below self-calibration in all \RlCohTransNPairs{} EBs with both \\
+Absolute flux scale & none & \RqFluxNomPct\,per cent, common to a band & ALMA calibration accuracy \citep{ALMAPropGuide} \\
+Reading at the star & none & \RlExtrScatPct\,per cent for each star, independent & continuum of \RlFluxNKept{} stars against published values \\
+Correlator response & Hann lag window, with channel averaging where used & up to \RlRespRhoPct\,per cent (7\,m, fine channels) & noise correlation between neighbouring channels \\
+Primary beam and position & Gaussian beam of half-power width \RingPbCoef\,$\lambda/D$ for wavelength $\lambda$ and dish diameter $D$ & pointing up to $\pm\PtUncMaxPct$\,per cent & \PtSigmaOff\,arcsec pointing \citep{ALMAHandbook} \\
+Extracted spectrum and visibilities & $c_{\rm vis}=\SqCvis$ & $\times\SqCvisLo$ to $\times\SqCvisHi$ (90 per cent interval) & carriers injected both ways in \SqCvisNWin{} windows \\
+Finite number of injections & none & typically $\pm\VbRelUncPct$\,per cent (90 per cent interval) & resampling the injections \\
+\hline
+\end{tabular}
+\end{table*}

@@ -1,0 +1,23 @@
+%
+\begin{table*}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{The data. Hours are on-source time, with each EB counted once. Candidates are features at the star above
+the detection threshold and away from the short line list (Section~\ref{sec:mask}), and the number in brackets counts
+all features at the star above that threshold.}
+\label{tab:datasets}
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+Data set & EBs & Spectral windows & Stars / systems & Hours & Candidates \\
+ & & (fine / low-res.) & & & \\
+\hline
+Main sample & \NEB & \NWinA{} / \NWinB & \NStars{} / \NSystems & \StTelHours & \RnMainShortObs{} (\ZvNCand) \\
+Further EBs toward the same stars & \RlTabFurEB & \RlTabFurFine{} / \RlTabFurCoarse & \RlTabFurStars{} / \RlTabFurSys & \RiFurHours & -- \\
+Distant comparison stars & \OosNBlock & \OosNFine{} / \TdsOosCoarse & \OosNStar{} / -- & \TdsOosTelHours & \TdsOosUnattrSky{} (\OosNCross) \\
+Bright stars without a Gaia parallax & \QhNEbSearched & \QhNWinA{} / \QhNWinB & \QhNStarsNum{} / \QhNSysNum & \RlTabBrightHours & \VcBrCross{} (\VcBrCross) \\
+\hline
+\multicolumn{6}{@{}l}{\parbox{0.95\textwidth}{Of the \NSystems{} main-sample systems, \RnNSysSearched{} have fine-channel windows and \RnNSysLim{} of these give an upper limit. The \RnNSysOcc{} with secure astrometry set the medians and the occurrence limit, and the other \YpHierLowOnly{} systems have low-resolution windows only.}} \\
+\hline
+\end{tabular}
+\end{table*}

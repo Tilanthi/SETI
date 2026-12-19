@@ -1,0 +1,25 @@
+%
+\begin{table*}
+\centering
+\footnotesize
+\caption{The candidates compared with noise. $N$ is the number found at the stars and $\bar N$ the number expected from
+noise alone, measured at the off-star positions of each window, with the range from the uncertainty of the noise scaling in brackets (the estimate from all off-star positions,
+Section~\ref{sec:candidates}, is lower). $P$ is the chance of at least $N$ from noise alone, except in
+the last two rows, where it is instead the share of noise-only surveys that give a feature at least as strong anywhere, or a
+smallest probability at least as small, out of \RnTryN{} trials in which each survey is repeated with random line
+identifications. The $T\ge\RqThrH$ row was
+chosen after inspecting the data, whereas the other ways of counting were fixed before the search.}
+\label{tab:chance}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Test & $N$ & $\bar N$ & $P$ \\
+\hline
+Largest feature in each window & \RnMainShortObs & \RnMainShortExp\ (\RnMainShortExpLo--\RnMainShortExpHi) & \RnMainShortP \\
+Features with $T\ge5.5$ & \RnTfhShortObs & \RnTfhShortExp & \RnTfhShortP \\
+Largest feature, HD~14055 left out & \RnExHdShortObs & \RnExHdShortExp & \RnExHdShortP \\
+Strongest feature (\RnVirStar, $T=\RnVirT$) & 1 & -- & \RnVirSurv \\
+Smallest $P$ of eight ways of counting (\RnSmallP) & -- & -- & \RnTryK/\RnTryN \\
+\hline
+\end{tabular}
+\end{table*}
