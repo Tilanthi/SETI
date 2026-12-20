@@ -1,0 +1,34 @@
+%
+\begin{table*}
+\centering
+\footnotesize
+\caption{The candidates compared with noise. $N$ is the number found at the stars and $\bar N$ the number expected
+from noise alone, measured at the off-star positions of each window, with its uncertainty in brackets. $P$ is the chance of at least $N$ from noise
+alone. The first row uses our adopted noise estimate and the second takes the noise from all off-star positions, each
+corrected by its accuracy in simulated noise (Section~\ref{sec:mask}). In that simulation the adopted estimate gives
+\KwNsimSev{} of the false-alarm rate at the star in 7\,m windows and \KwNsimTwl{} in 12\,m windows. The threshold of the rows at $T\ge\RqThrH$ was chosen after the data had been inspected.}
+\label{tab:chance}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Count & $N$ & $\bar N$ & $P$ \\
+\hline
+Largest feature in each window, away from the short list & & & \\
+\quad adopted noise estimate, corrected & \KnMainShortObs & \KnUoneB\ (\KnUoneBLo--\KnUoneBHi) & \KnUoneBP \\
+\quad noise from all positions, corrected & \KnMainShortObs & \KnUoneA\ (\KnUoneALo--\KnUoneAHi) & \KnUoneAP \\
+\quad away from the full list as well & \KnMainFullObs & \KnMainFullExp & \KnMainFullP \\
+\quad HD~14055 left out & \KnExHdShortObs & \KnExHdShortExp & \KnExHdShortP \\
+Peaks with $T\ge\RqThrH$, away from the short list & \KnTailShortObs & \KnTailShortExp & \KnTailShortP \\
+\quad away from the full list as well & \KnTailFullObs & \KnTailFullExp & \KnTailFullP \\
+Features at distant comparison stars & \VcCsObs & \VcCsExp & -- \\
+\hline
+\multicolumn{4}{@{}l}{\emph{Survey-wide checks$^{a}$}} \\
+Strongest feature anywhere (\KnVirStar, $T=\KnVirT$) & 1 & -- & \KnVirSurv \\
+Smallest of the eight counting probabilities (\KnSmallP) & -- & -- & \KnTryFrac \\
+\hline
+\multicolumn{4}{@{}p{0.9\textwidth}@{}}{$^{a}$Here $P$ is the share of the noise-only copies of the survey in
+which the strongest feature anywhere is at least as strong, or the smallest of the eight counting probabilities
+(Section~\ref{sec:mask}) is at least as small. The copies reach seven peaks above
+$T=\RqThrH$ in \KwHighSurvUL, too few to test them.} \\
+\end{tabular}
+\end{table*}

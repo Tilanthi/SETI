@@ -1,0 +1,146 @@
+\section{Results}\label{sec:results}
+
+\subsection{Did ALMA record a carrier?}\label{sec:candidates}
+
+We found no convincing carrier. In \KwNWinThr{} fine-channel windows of the main sample the largest feature at the
+star reached the detection threshold, and most of these features are candidates, away from the CO transitions that
+account for the rest. The \KnMainShortObs{} candidates (Table~\ref{tab:candidates}) compare with \KwExpMainText{} expected from noise, depending on
+how the noise at the star is estimated (Table~\ref{tab:chance}), and the distant comparison stars, too, give as many
+features as noise predicts.
+
+The strongest feature, towards 61~Vir (Fig.~\ref{fig:event}), exceeds all the off-star positions of its window, which
+are worth about \KnVirNeff{} independent ones, so its chance within that window cannot be measured. However,
+\KwVirSurvPct\,per cent of the noise-only copies of the survey hold a feature at least as strong somewhere.
+
+The only excess is among the strongest features. Above $T=\RqThrH$, a threshold we chose after looking at the data,
+the drift search found \KwHighObsWord{} peaks where noise predicts \KnTailShortExp, and \KwHighFullObsWord{} of them lie
+away from every line of the full list, where noise predicts \KnTailFullExp{} (Table~\ref{tab:chance}). \KwContSentence
+
+Every peak that could be tested, all but the one towards \KnMatchMissing, drifts faster than \KnDriftMin\,kHz\,s$^{-1}$,
+but noise maxima in the same windows often drift as fast ($P=\KnMatchP$ that all would). Each peak appears to build up
+over many integrations, as an injected tone does, rather than from a few bright integrations joined into a false track
+\citep{Myburgh2026}. These peaks may be lines missing from our lists, noise with longer tails at the star than at the
+off-star positions, or real signals, and they are the first thing a deeper search should look at.
+
+No candidate returned when its star was observed again. All but \KwRepMissWord{} of the \KvRepN{} candidates away from every line of the full list were
+observed again in another session, and none recurred at its frequency in the star's frame. For \KvRepK{} of them the
+later data were deep enough to recover nine in ten steady tones of the original strength. In addition, deeper later
+data on 61~Vir show nothing at the feature's frequency.
+
+We found no sign of interference: no two candidates share a track in sky frequency, coincidences in receiver
+frequency are no more common than chance, and none falls on a telluric or image-sideband frequency. \KwVisFitResult
+
+\input{tab_chance_v46}
+
+All the features near a line of the short list lie close to a CO transition (Table~\ref{tab:nearline}). Most come
+from discs known to emit CO, towards $\beta$~Pic and \ZqTwaName{} \citep{Dent2014,Czekala2021}, or return at the same
+frequency in other sessions, which suggests line emission, and the rest may also be weak lines. The circumstellar CO of
+$\beta$~Pic \citep{Dent2014,Matra2017} is recovered in two rotational transitions in every one of its EBs, and spectra
+from several sessions are shown in Fig.~\ref{fig:betapic}, which illustrates what a source fixed in the star's frame
+looks like in the repeat test.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/event_crossings.pdf}
+\caption{The strongest feature, towards 61~Vir on \EvADate. (a)~The dynamic spectrum at the star against the offset
+from the feature's frequency, with the best trial drift dashed (\EvADrift\,Hz\,s$^{-1}$, observatory frame), and (b)~the
+same rows shifted by that drift. (c)~The summed spectrum at the star (orange) and at off-star positions (grey), with
+the detection threshold dashed. (d)~$T$ at the \NCtrl{} off-star positions, with the solid line marking its value at
+the star, $T_\star$, where $S/\sigma$ is the signal-to-noise ratio of a channel.}
+\label{fig:event}
+\end{figure*}
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/bpic_spectra_r38.pdf}
+\caption{CO(1--0) and CO(2--1) towards $\beta$~Pic. The summed spectrum at the star in each EB is coloured by session
+and plotted against velocity in the star's frame. The off-star positions are shown in grey.}
+\label{fig:betapic}
+\end{figure}
+
+\subsection{How powerful a transmitter would we have seen?}\label{sec:res-sens}
+
+In the median system, a continuous carrier aimed at the Earth would have been recovered nine times in ten in its most
+sensitive window if its EIRP exceeded $\KlMedUL$\,W. That is about \KlMedOverArecibo{} times the power of the Arecibo
+planetary radar, $\KlAreciboEirp$\,W \citep{EarthDetectingEarth2025}, and Table~\ref{tab:syst} gives
+its range when all the uncertainties are combined.
+
+Some \KlNLeFifteen{} systems have limits of $10^{15}$\,W or less (Fig.~\ref{fig:limits}a, Table~\ref{tab:persys}), from a
+median of only \KwTMedWord{} of fine-channel data per system.
+
+\KwBeamSentence
+
+In particular, the deepest limit, $\KlEpsULFin$\,W towards $\epsilon$~Eri, is \KwEeAroWord{} the Arecibo power, even though the star
+lies between the pointings of a 12\,m mosaic, where the primary beam passes only \KdEeResp{} of its signal.
+
+A transmitter built for these frequencies need not be large: a \BenchDiam\,m dish radiating \BenchPowerMW\,MW at
+\BenchFreqGHz\,GHz has an EIRP of $\KlBenchEirp$\,W, for a typical aperture efficiency, and \KwBenchFracWord{} of the
+systems have limits below that.
+
+The low-resolution windows of the main sample hold no feature at the detection threshold. $\alpha$~Cen~A and B were
+observed together in a Band~3 EB with coarse channels, and they are far enough apart that each spectrum is free of the
+other star. For a tone within one channel, the limit is $\KlCoACenAUL$\,W towards A and $\KlCoACenBUL$\,W towards B
+(Table~\ref{tab:coarse}), from an EB whose coherence was measured by self-calibration.
+
+For Proxima Centauri, the sum of all its EBs in the star's frame gives $\KlCoProxStackUL$\,W for an emitter fixed in
+that frame. Table~\ref{tab:coarse} lists \KwCoarseTabClause.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/occ_limits_v46.pdf}
+\caption{(a)~Cumulative number of systems with an upper limit below a given EIRP, for the \KoNSys{} systems with a limit. (b)~The 95\,per cent upper limit on the probability $f$ that a system hosts a transmitter in the slice of
+frequency searched towards it (Section~\ref{sec:nondet}). Open symbols show \citet{Price2020}, whose bounds refer to
+each receiver's band and to a different sample of stars. The dotted line marks the floor for \KoNSys{} systems, and the shaded bands show the range of limits
+from the best-case to the worst-case coherence.}
+\label{fig:limits}
+\end{figure*}
+
+\subsection{How many of these systems could host one?}\label{sec:nondet}
+
+\phantomsection\label{sec:occmodel}%
+At $10^{15}$\,W, no more than about one system in \KwOccOneInWord{} (\KoFninefive\,per cent) can host a transmitter
+aimed at the Earth and on while ALMA was watching, at 95 per cent confidence (Fig.~\ref{fig:limits}b). This nominal
+bound on a probability $f$ shared by all systems rests on the following assumptions. Each system hosts, independently
+and with probability $f$, a transmitter of EIRP $E$ at the star that is aimed at the Earth, on throughout the EB that
+sets the system's limit, and drifting as in the injections. Its frequency is equally likely anywhere in the unmasked
+channels of the system's most sensitive window, and only the observed star is counted, unlike occurrence limits that
+include every star in a telescope's field \citep*{MasonBycatch2026}.
+
+Let $q_i(E)$ be the probability that such a transmitter in system $i$ would have given a feature at the limit
+threshold, in a slice of frequency whose median width is \KoSliceMedGHz\,GHz.
+The probability of finding none is then
+\begin{equation}
+L_0(f,E)=\prod_{i=1}^{N}\left[1-f\,q_i(E)\right],
+\label{eq:occ}
+\end{equation}
+and the 95\,per cent upper limit $f_{95}(E)$ is the value of $f$ for which equation~(\ref{eq:occ}) gives 0.05. The
+bound also inherits the limit threshold and the measured recovery curves, and the values of $q_i(E)$ are given in the
+data deposit.
+
+At $10^{16}$\,W the bound falls to \KoFninefiveSixteen\,per cent, close to the floor of \KoFloorPct\,per cent that
+this number of systems would allow even with perfect sensitivity. The bound is therefore set by the size of the sample, and
+mostly by its A to K stars, since \KwMdwarfFracWord{} of its M~dwarfs have any chance of detection at this power. The
+bound describes the stars and frequencies that this archive happened to cover, not the Galaxy at large.
+
+\subsection{How do the limits compare with centimetre-wave searches?}\label{sec:centimetre}
+
+Centimetre-wave searches of the same stars go much deeper, and many of our stars were searched for narrowband
+signals by Breakthrough Listen alone \citep{Price2020}. For the \KoBLNStars{} main-sample stars that also
+have a carrier limit from our fine-channel windows (Fig.~\ref{fig:multiband}), its limits are lower by a median factor
+of $\KoBLRatioMed$.
+
+Most of the difference comes from its channels, which are $\KoBLChanRatioMed$ times narrower than ours. For a tone
+narrower than a channel the threshold power scales as the square root of the channel width, which accounts for a
+factor of about \KoBLSqrtChanMed. The rest probably comes from differences in system sensitivity, integration time and the
+criteria for a detection. Our limits are much shallower, but they cover frequencies that no centimetre receiver
+reaches.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/t4_multiband_r39.pdf}
+\caption{The same stars at centimetre and millimetre wavelengths, where open circles are the limits of \citet{Price2020} for
+each receiver, scaled to the star's distance. Filled symbols are our upper limits, blue for fine-channel windows and
+grey for the best low-resolution window, with diamonds for bright stars with Hipparcos astrometry. Lines join the limits
+for one star, and the dotted line marks the Arecibo planetary radar.}
+\label{fig:multiband}
+\end{figure}

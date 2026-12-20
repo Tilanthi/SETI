@@ -1,0 +1,26 @@
+%
+\begin{table*}
+\centering
+\footnotesize
+\caption{Corrections and uncertainties of the upper limits. The correction in the second column is applied to every
+limit, and the product of the last two, $K$ in Eq.~(\ref{eq:ul}), is close to one. The uncertainties in the third
+column are not applied, and combined they give a 68 per cent range of $\KlMedRangeLo$--$\KlMedRangeHi$\,W for the median limit
+(Section~\ref{sec:res-sens}). $^{a}$For HD~69830 we read \KlHDsixnineOurs\,mJy, close to the \KlHDsixninePhot\,mJy expected from its photosphere,
+against $\KlHDsixninePub\pm\KlHDsixninePubErr$\,mJy at \KlHDsixninePubGHz\,GHz from \citet{Kral2020}.}
+\label{tab:syst}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\hline
+Effect & Correction applied & Uncertainty & Basis \\
+\hline
+Coherence (antenna phases), $\eta_{\rm coh}$ & measured in the EB that sets each limit, by self-calibration (\KlNCohClsSelf) or by transfer from the phase calibrator (\KlNCohClsTrans) & \KwCohCell & self-calibration against transfer in \KlPairN{} EBs (median offset \KlPairDeltaMed, not applied) \\
+Absolute flux scale & none & \RqFluxNomPct\,per cent, common to a band & ALMA calibration accuracy \citep{ALMAPropGuide} \\
+Reading at the star & none & \KlExtrScatPct\,per cent for each star, independent & continuum of \KlFluxNKept{} stars against published values, mean ratio \KlFluxMeanRatio{}$^{a}$ \\
+Correlator response & Hann lag window, with channel averaging where used & up to \KlRespRhoPct\,per cent (7\,m, fine channels) & noise correlation between neighbouring channels \\
+Primary beam and pointing, $A$ & Gaussian beam of half-power width \RingPbCoef\,$\lambda/D$ for wavelength $\lambda$ and dish diameter $D$ & pointing up to $\pm\PtUncMaxPct$\,per cent & \PtSigmaOff\,arcsec pointing \citep{ALMAHandbook} \\
+Finite number of injections & none & typically $\pm\VbRelUncPct$\,per cent (90 per cent interval) & resampling the injections \\
+Injection into the spectrum rather than the visibilities, $c_{\rm vis}$ & $\times\SqCvis$ & $\times\SqCvisLo$ to $\times\SqCvisHi$ (90 per cent interval) & carriers injected both ways in \KwCvisNWin{} windows \\
+Drift within one integration, $\eta_{\rm smear}$ & \KwSmearCell & -- & drift rate and integration time \\
+\hline
+\end{tabular}
+\end{table*}

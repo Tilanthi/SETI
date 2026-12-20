@@ -1,0 +1,77 @@
+%
+\clearpage
+
+\begin{table*}
+\centering
+\caption{Features near a line of the short list. $\Delta v$ is the offset from the line in the star's frame
+(Section~\ref{sec:drift}) and $v_{\rm LSR}$ the velocity in the kinematic local standard of rest, both in
+km\,s$^{-1}$. $T_{\rm rep}$ is the reading at the same frequency in other sessions, with a dash where there is none.
+The last column gives the likely origin. Disc means CO known in the star's disc that is seen again in another session, and returns means
+seen again at the same frequency ($T_{\rm rep}\ge\StageNullTrig$). Not seen again and no repeat mean, respectively, that
+later data show nothing and that the star was never observed again.}
+\label{tab:nearline}
+\scriptsize
+\input{tab_nearline_v46}
+\end{table*}
+
+\begin{table*}
+\centering
+\caption{The candidates, outside the short line list. $\nu_\star$ is the frequency in the star's frame at the first
+integration of the EB. $\dot\nu$ is the range of drift rates (observatory frame) that give $T$ within one of its
+largest value, and $T_0$ is the value at zero drift. $\Delta v$ is the offset from the nearest line of the full list,
+with a dash where none lies within \SsFarKms\,km\,s$^{-1}$. $T_{\rm rep}$ is the reading at the same frequency in the
+star's frame in other sessions, with a dash where there is none. HD~61005, one of the peaks above $T=\RqThrH$, has no repeat observation. $^{a}$Drift range including zero, as for a
+line (\KvDriftNUncWord{} candidates). $^{b}$Best drift
+at the first or last trial of the grid, which can lie up to one step beyond the nominal maximum drift
+(Section~\ref{sec:drift}). $^{c}$The data of this EB cannot fix whether the star lies at its apparent or its barycentric position,
+and the reading at the barycentric position differs. For HD~10647 it falls below the detection threshold.}
+\label{tab:candidates}
+\scriptsize
+\input{tab_candidates_v46}
+\end{table*}
+
+\begin{table*}
+\centering
+\caption{Upper limits of the carrier search, system by system, in order of upper limit (UL), with the 5--95\,per cent
+range of each limit from the finite number of injections. $\nu$ and $\Delta\nu$ are the frequency and channel width
+of the most sensitive window, $\theta_{\rm b}$ the synthesised-beam width of its EB, $\bar\sigma$ the noise of one channel
+of its EB-averaged spectrum at the star and $m_w$ its injection multiple (Eq.~\ref{eq:ul}). $t_{\rm on}$ is the
+on-source time of that EB, and $C$ its coherence, measured by self-calibration (s) or transferred from the phase
+calibrator (t). Positions are given in the data deposit.
+$q$ is the detection probability at $10^{15}$\,W (Section~\ref{sec:nondet}). The largest feature outside the full line
+list in any window that sets a limit has $T=\KvZeroTmax$, towards \KvZeroTmaxStar, and the stronger features towards
+61~Vir and HD~23484 lie in other EBs. Rep.\ marks a system whose most sensitive
+window was observed again at its frequency in a separate session more than a day (d) or a year (yr) later. A
+habitable-zone planet is one inside the optimistic habitable zone of \citet{Kopparapu2014}.}
+\label{tab:persys}
+\scriptsize
+\input{tab_persys_v46_a}
+\end{table*}
+
+\begin{table*}
+\centering
+\scriptsize
+\textbf{Table~\ref{tab:persys}} (continued).\par\smallskip
+\input{tab_persys_v46_b}
+\end{table*}
+
+\begin{table}
+\centering
+\caption{Limits of the low-resolution windows for every main-sample system without fine channels, followed by the
+bright stars. Each applies to a steady tone within one channel of width $\Delta\nu$ at frequency $\nu$. $C$ is the
+coherence of the EB that sets the limit, measured by self-calibration (s), transferred from the phase calibrator (t) or
+estimated from the calibrator (e). The stacked Proxima Centauri limit sums its EBs in the star's frame. Vega is not
+listed, because its best window has fine channels and gives a carrier limit of $\RiVegaUL$\,W. Two features towards Vega are not
+candidates: one does not return in later sessions, and the other lies in a window too noisy to give a limit.}
+\label{tab:coarse}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Star & $\nu$ & $\Delta\nu$ & $C$ & UL \\
+ & (GHz) & (MHz) & & (W) \\
+\hline
+\csname @@input\endcsname tab_coarse_v46.tex 
+\hline
+\end{tabular}
+\end{table}

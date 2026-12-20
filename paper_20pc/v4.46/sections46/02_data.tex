@@ -1,0 +1,68 @@
+\section{Stars and data}\label{sec:sample}
+
+\subsection{The stars}\label{sec:stars}
+
+A star enters the sample if Gaia~DR3 places it within 40\,pc \citep{GaiaDR3} and a public ALMA execution block (EB,
+one continuous observation) covered its position. The exact cuts on parallax, brightness and primary-beam response
+are given with Table~\ref{tab:datasets}. Systems rather than stars are counted, so that a bound group counts once
+however many of its stars were observed.
+
+Of the Gaia stars that meet these cuts, \YpHierSystems{} systems have such data, and in \KnNSysSearched{} of them at least
+one spectral window has channels fine enough to follow a drifting carrier, and all of these are searched and counted,
+\KnNSysLim{} of them giving an upper limit.
+
+\KwAstromSentence{} One M~dwarf, \YeLupName, lies by chance in fields aimed
+at the Lupus clouds and is called the Lupus star below.
+
+The archive did not choose the stars at random, and most of them, \PctDiscProposal\,per cent, were targets of
+debris-disc or planet-formation proposals. The sample is compared in Fig.~\ref{fig:selection} with all the Gaia stars
+that meet the same cuts. The nearest stars are over-represented by up to a factor of \SfTopRatio, and the A~stars,
+which host bright debris discs, are also favoured. In contrast, the M~dwarfs, the commonest stars in the volume, are
+under-represented, probably because few of them have discs bright enough to attract a proposal.
+
+Some of the most interesting nearby stars are too bright for a Gaia~DR3 parallax, and \RqBrightNWord{} of them were
+searched with other astrometry: the orbit of \citet{Akeson2021} for $\alpha$~Cen~A and B, the orbit of \citet{Bond2017},
+anchored on Gaia's position of Sirius~B, for Sirius~A, and Hipparcos positions \citep{vanLeeuwen2007} for Vega and
+Fomalhaut. These bright stars have their own limits but take no part in the counts.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/selection_r38.pdf}
+\caption{How the archive selected the sample. Each bar is the share of a class among the searched stars divided by
+its share among the \SfCensusN{} Gaia~DR3 stars within 40\,pc with $G<\SfCensusGLim$, so that a bar of one means no
+bias. The numbers give the counts of searched and Gaia stars. \KiSelDenClause{} Colour classes are bins in Gaia
+BP$-$RP colour (mag). The planet-host bar is the exception to the Gaia baseline: it compares the planet hosts among
+the searched stars with those among the \KwSelPlanetBase{} stars covered by public ALMA EBs.}
+\label{fig:selection}
+\end{figure}
+
+\subsection{The observations}\label{sec:datasets}
+
+Table~\ref{tab:datasets} summarises the data, and for each system one set of EBs, the main sample, is used to test the
+features against noise. Further EBs of the same stars, taken at other epochs, are used only to tighten the upper
+limits and to check whether features return, and more distant stars observed by the same kinds of programme act as
+distant comparison stars.
+
+The spectral windows fall naturally into two groups, with no window of intermediate channel width. The fine-channel windows of the 7\,m (Atacama Compact Array) and 12\,m arrays can follow a
+drifting carrier, and they give every limit quoted below unless stated otherwise. The others, with channels several MHz wide,
+are called low-resolution windows, and they can only limit an unresolved excess in a
+single channel. Barnard's Star, Wolf~359, Proxima Centauri, Sirius~A and $\alpha$~Cen~A and B were observed only in such
+windows.
+
+The fine-channel windows span \KlCovNuLo--\KlCovNuHi\,GHz (Fig.~\ref{fig:coverage}), but together they
+cover only \KlCovFineGHz\,GHz of sky frequency, in separate intervals that are crowded around the carbon monoxide lines
+targeted by most programmes. A transmitter between these intervals was never observable here, whatever its power, and
+the median system was searched over only \KlCovMedSys\,GHz in all its fine-channel windows together.
+
+The calibrated visibilities were taken as produced by ALMA's pipeline or by the calibration scripts delivered with the
+data.
+
+\input{tab_datasets_v46}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\textwidth]{figures/coverage_r42.pdf}
+\caption{Frequency coverage, given as the number of systems observed at each sky frequency in each ALMA band, with
+fine-channel windows in blue and low-resolution windows in grey. The curves change only at window edges.}
+\label{fig:coverage}
+\end{figure*}

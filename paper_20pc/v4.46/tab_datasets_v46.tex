@@ -1,0 +1,26 @@
+%
+\begin{table*}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{The data. A star enters the sample if its Gaia~DR3 parallax is at least 25\,mas and measured to better than
+\PlxAdqlPct\,per cent, if $G<\SfCensusGLim$, and if the primary-beam response of a public EB at its position is at
+least \BmFloorResp. The \SfCensusN{} Gaia stars that pass the first two cuts form the comparison sample of
+Fig.~\ref{fig:selection}. The main-sample EBs were observed between \ZqObsFirstYear{} and \ZqObsLastYear. Hours are
+on-source time, with each EB counted once. Candidates are windows whose largest feature at the
+star reaches the detection threshold away from the short line list (Section~\ref{sec:mask}), and \KwTabOneNote.}
+\label{tab:datasets}
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+Data set & EBs & Spectral windows & Stars / systems & Hours & Candidates \\
+ & & (fine / low-res.) & & & \\
+\hline
+Main sample & \NEB & \NWinA{} / \NWinB & \NStars{} / \NSystems & \StTelHours & \KnMainShortObs{} (\KwNWinThr) \\
+Further EBs towards the same stars & \KlTabFurEB & \KlTabFurFine{} / \KlTabFurCoarse & \KlTabFurStars{} / \KlTabFurSys & \KiFurHours & -- \\
+Distant comparison stars & \OosNBlock & \OosNFine{} / \TdsOosCoarse & \OosNStar{} / -- & \TdsOosTelHours & \TdsOosUnattrSky{} (\OosNCross) \\
+Bright stars without a Gaia parallax & \QhNEbSearched & \QhNWinA{} / \QhNWinB & \QhNStarsNum{} / \QhNSysNum & \KlTabBrightHours & \VcBrCross{} (\VcBrCross) \\
+\hline
+\multicolumn{6}{@{}l}{\parbox{0.95\textwidth}{Of the \NSystems{} main-sample systems, \KnNSysSearched{} have fine-channel windows, and the other \YpHierLowOnly{} have low-resolution windows only. The \KoNSys{} systems with an upper limit set the medians and the occurrence bound.}} \\
+\hline
+\end{tabular}
+\end{table*}
