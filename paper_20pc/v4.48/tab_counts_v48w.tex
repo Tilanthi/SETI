@@ -1,0 +1,27 @@
+%
+\begin{table}[t]
+\centering
+\caption{Features compared with noise. $N$ is the number found and $\bar N$ the number expected from noise alone, with
+its range in brackets. $P$ is the chance of at least $N$ from noise if the windows are independent, and for the
+noise-only copies it is the share of copies with at least $N$, which cannot be measured much below \KnSurvBound.}
+\label{tab:chance}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{0.42\columnwidth}rlr@{}}
+\hline
+Count & $N$ & $\bar N$ & $P$ \\
+\hline
+\multicolumn{4}{@{}l}{\emph{Unmatched features at the stars}} \\
+$T\ge\StageNullTrig$ & \JnThrAObs & \JnThrAExp\ (\JnThrAExpLo--\JnThrAExpHi) & \JnThrAP \\
+$T\ge\RqThrH$ (strong peaks) & \JnThrCObs & \JnThrCExp\ (\JnThrCExpLo--\JnThrCExpHi) & \JnThrCP \\
+$T\ge\StageNullTrig$, away from the full list & \JnFullAObs & \JnFullAExp & \JnFullAP \\
+$T\ge\RqThrH$, away from the full list & \JnFullCObs & \JnFullCExp\ (\JnFullCExpLo--\JnFullCExpHi) & \JnFullCP \\
+\multicolumn{4}{@{}l}{\emph{Controls}} \\
+Comparison stars, $T\ge\StageNullTrig$ & \GnCsObs & \GnCsExp & -- \\
+Comparison stars, $T\ge\RqThrH$ & \GnCsTailObs & \GnCsTailExp & -- \\
+Star-free phase centres, $T\ge\StageNullTrig$ & \JnPcAObs & \JnPcAExp & -- \\
+Star-free phase centres, $T\ge\RqThrH$ & \JnPcCObs & \JnPcCExp & -- \\
+Noise-only copies, at least \JnThrCObs{} strong peaks & -- & -- & \JnCopFrac \\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,186 @@
+\section{Results}\label{sec:results}
+
+\begin{table*}[t]
+\centering
+\caption{Features near a line of the short list. $\Delta v$ is the offset from the line in the star's frame, Rate the
+best-fitting trial drift, $T_0$ the value at zero drift and Off the share of off-star positions that also reach the
+detection threshold at that frequency. $T_{\rm rep}$ is the repeat reading, with a dash where the star was not
+observed again. The last column gives the likely origin. ``Not seen again'' means that the star was observed again
+without the feature returning, ``drifts'' marks features that are strongest far from zero drift,
+and ``extended'' marks emission spread across the field.}
+\label{tab:nearline}
+\scriptsize
+\input{tab_nearline_v48}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\caption{The strong peaks. $\nu_\star$ is the frequency in the star's frame at the first integration of the EB, Rate the
+best-fitting trial drift in the observatory frame and $T_0$ the value at zero drift. $\Delta v$ is the offset from the
+nearest line of the full list and PC the distance of the star from the phase centre in synthesised beams. $N_{\rm rep}$
+is the number of EBs from other sessions, Rec.\ the share of steady tones of the original strength that they recover at
+the original frequency and $T_{\rm rep}$ their combined reading there. $N_{\rm orb}$ is the number of those EBs that
+recover at least half of such tones anywhere in the range that an orbit allows, and $T_{\rm orb}$ the largest value in
+that range. $^{a}$At the end of the searched range of rates, and doubling the range does not raise $T$.}
+\label{tab:peaks}
+\scriptsize
+\input{tab_peaks_v48}
+\end{table*}
+
+\subsection{Did ALMA record a signal?}\label{sec:candidates}
+
+We found no signal that we can identify as a transmitter. In \KwNWinThr{} fine-channel windows of the main sample,
+the largest feature at the star reached the detection threshold (Table~\ref{tab:chance}). \GwNearNCap{} of these features lie near a CO transition (Table~\ref{tab:nearline}). The other \JnThrAObs{} are unmatched features, slightly
+fewer than the \JwNbarRound{} that noise predicts.
+
+The features on CO lines are what one would expect, since most lie towards stars whose discs are known to emit CO,
+$\beta$~Pic and \ZqTwaName{} \citep{Dent2014,Czekala2021}, or return at the same frequency in other sessions. The circumstellar CO of
+$\beta$~Pic \citep{Dent2014,Matra2017} is detected at the star in every EB that covers it, and Fig.~\ref{fig:lines}
+shows one of them. Its two features in 7\,m data return only weakly in the deeper 12\,m data, because the disc is resolved there and little of its emission falls on the star. \JxCOoffset
+
+The strongest unmatched feature, towards 61~Vir (Fig.~\ref{fig:event}), is what a survey of this size should produce.
+It beats every off-star position in its window, but a feature at least as strong is seen somewhere in \JwVirPct\,per
+cent of the noise-only copies of the survey.
+
+The strongest features tell the same story: \JwStrongNWord{} strong peaks were found where noise predicts about
+\JwStrongExpWord{} (Table~\ref{tab:chance}), and \JvWideVetoNWord{} of them also lie away from every line of the full
+list. The seventh, towards \JvWideVetoStar, lies inside the band masked around a line of SO (Table~\ref{tab:peaks}).
+\JxSurveyLevel
+
+Vega, which lies outside the counts, has two features of its own. The first, in a fine-channel window, does not return in the \GvVegaNOtherWord{} other EBs that cover it. The second lies in a low-resolution window
+where nearly all the off-star positions also reach the detection threshold, so that window gives no limit.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/occ_limits_v48.pdf}
+\caption{(a)~Cumulative number of systems with an upper limit below a given EIRP, for the \GoNSys{} systems with a
+limit. (b)~The 95\,per cent upper limit on the probability $f$ that a system hosts a transmitter in the slice of
+frequency searched towards it. Open symbols show \citet{Price2020}, whose bounds refer to each receiver's band and to a
+different sample of stars. The dotted line marks the floor for \GoNSys{} systems, and the shaded bands show the range
+from the best-case to the worst-case coherence.}
+\label{fig:limits}
+\end{figure*}
+
+\subsubsection{What could the strong peaks be?}\label{sec:peaks-what}
+
+Although the strong peaks are consistent with noise, they mark the stars most worth a second look, so we asked what
+else they could be. The explanations we considered are listed in Table~\ref{tab:hypo}, with the test of each and its outcome.
+
+\begin{table*}[t]
+\centering
+\caption{Possible explanations of the strong peaks, the test applied to each and its outcome.}
+\label{tab:hypo}
+\footnotesize
+\input{tab_hypo_v48w}
+\end{table*}
+
+Lines and interference can be ruled out: gas keeps its frequency in the star's frame, so that a line drifts only with
+the Earth's rotation and is strongest at zero drift, whereas the peaks are strongest at trial drifts of
+\GvDriftMinK--\GvDriftMaxK\,kHz\,s$^{-1}$ and weak at zero drift. \JxEdgeResult{} Interference would repeat its track
+from star to star, but each peak has its own track in sky and receiver frequency, and none falls on a telluric or
+image-sideband frequency.
+
+An artefact at the phase centre is harder to rule out, because \JxPhaseResult
+
+The distant comparison stars limit any extra noise at the stellar positions, since near them we found no strong peak, where noise predicts about \GwCsTailExpWord. \JxTailBound
+
+A steady source at the star would have returned when the star was observed again. None of the unmatched features away
+from the full list did, and for \GvRepK{} of them the repeat data were deep enough to have seen a steady source of
+the same strength. Six of the seven stars with strong peaks were observed again (Table~\ref{tab:peaks}). At five of them the repeat EBs recover every injected steady tone of the original strength at the original frequency, and none
+shows anything there. The single repeat towards HD~23484 recovers only \JxHdRec\,per cent of such tones, and HD~61005
+was never observed again at the frequency of its peak, so a steady source at these two stars is barely tested.
+
+A transmitter on an orbiting planet would instead have moved in frequency between sessions. \JxOrbitResult
+
+\subsection{How powerful a transmitter would we have seen?}\label{sec:res-sens}
+
+\begin{table*}[t]
+\centering
+\caption{Upper limits of the carrier search, system by system, in order of upper limit (UL), with the 5--95\,per cent
+range of each limit from the finite number of injections. $\nu$ and $\Delta\nu$ are the frequency and channel width of
+the most sensitive window, $\theta_{\rm b}$ the synthesised-beam width of its EB, $\bar\sigma$ the noise of one channel
+of its EB-averaged spectrum at the star, $A$ the primary-beam response at the star and $m_w$ the injection multiple
+(Eq.~\ref{eq:ul}). $t_{\rm on}$ is the on-source time of that EB and $C$ its coherence. $q$ is the detection
+probability at $10^{15}$\,W. Rep.\ marks a system whose most sensitive window was observed again at its frequency more
+than a day (d) or a year (yr) later. Planets are those inside the optimistic habitable zone of \citet{Kopparapu2014}.}
+\label{tab:persys}
+\scriptsize
+\input{tab_persys_v48_a}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\textbf{Table~\ref{tab:persys}} (continued).\par\smallskip
+\input{tab_persys_v48_b}
+\end{table*}
+
+In the median system, a continuous carrier aimed at the Earth would have been recovered nine times in ten in its most
+sensitive window if its EIRP exceeded $\JlMedUL$\,W (Table~\ref{tab:persys}). That is about \GwMedOverAreciboRound{}
+times the $\JlAreciboEirp$\,W of the Arecibo planetary radar \citep{EarthDetectingEarth2025}.
+
+Limits of $10^{15}$\,W or less are reached in \JlNLeFifteen{} systems (Fig.~\ref{fig:limits}a). In the median
+system the limit comes from a single observation with about \GoTonMedMin\,min on source.
+
+The deepest carrier limit, $\JlEpsULFin$\,W towards $\epsilon$~Eri, is \KwEeAroWord{} the Arecibo power, even though the star
+lies between the pointings of a 12\,m mosaic, where the primary beam passes only \GwEeRespWord{} of its signal. Vega,
+outside the main sample, has a carrier limit of $\RiVegaUL$\,W.
+
+As a hypothetical benchmark, take a \BenchDiam\,m dish radiating \BenchPowerMW\,MW near the middle of Band~6. With an
+aperture efficiency of \JxBenchEff{} its EIRP would be $\JlBenchEirp$\,W, and \KwBenchFracWord{} of the systems have
+limits below that.
+
+The limits hardly depend on the drift, since carriers with accelerations below \JlDrPhysA\,m\,s$^{-2}$, the range expected
+from the spin and orbit of an Earth-like planet, are recovered as often as the rest. For them the median limit stays at $\JlDrMedUL$\,W.
+
+No feature at the detection threshold is seen in the low-resolution windows of the main sample. Among them, $\alpha$~Cen~A and B were observed together in a Band~3 EB with
+coarse channels, whose coherence was measured by self-calibration. \JxAcen
+
+For a tone within one channel the limits are $\JlCoACenAUL$\,W towards $\alpha$~Cen~A and $\JlCoACenBUL$\,W towards B
+(Table~\ref{tab:coarse}, which lists every system with only low-resolution windows).
+For Proxima Centauri, whose EBs are combined in the star's frame, the limit is $\JlCoProxStackUL$\,W for an emitter that
+keeps one frequency in that frame.
+
+\begin{table}[t]
+\centering
+\caption{Limits of the low-resolution windows for every main-sample system without fine channels, followed by the
+bright stars. Each applies to a steady tone within one channel of width $\Delta\nu$ at frequency $\nu$, and $C$ is the
+coherence of the EB that sets the limit. Vega is not listed, because its best window has fine channels.}
+\label{tab:coarse}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Star & $\nu$ & $\Delta\nu$ & $C$ & UL \\
+ & (GHz) & (MHz) & & (W) \\
+\hline
+\csname @@input\endcsname tab_coarse_v48.tex
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{How common could such transmitters be?}\label{sec:nondet}
+
+For the transmitter of Section~\ref{sec:occmodel} with an EIRP of $10^{15}$\,W, the upper limit on $f$ is about
+\GoFninefive\,per cent (Fig.~\ref{fig:limits}b). At this power the sample is worth about \GoNeffFifteen{}
+perfectly sensitive systems.
+
+At ten times that power almost every system contributes, and the bound falls to
+\JoFninefiveSixteen\,per cent. Even with perfect sensitivity the sample could not take it below \GoFloorPct\,per cent,
+so at the higher power the bound is set by the number of systems.
+
+\subsection{How do the limits compare with centimetre-wave searches?}\label{sec:centimetre}
+
+Centimetre-wave searches of the same stars go much deeper. Breakthrough Listen \citep{Price2020} has searched many of
+our stars for narrowband signals, and the two searches are compared in Fig.~\ref{fig:multiband} for the stars they share. \JxBLSentence{} In exchange, our limits cover frequencies that no centimetre
+receiver reaches.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig8_bl_threshold_r48.pdf}
+\caption{The same stars at centimetre and millimetre wavelengths, compared at one detection threshold, S/N\,\JlBLCommonSnr.
+Open circles are the thresholds of \citet{Price2020} for each receiver, scaled to the star's distance. Filled circles
+are ours: the EIRP of a steady tone, within one channel of the window that sets the star's limit, that just reaches
+$T=\StageNullTrig$ at the star. Lines join one star, and the dotted line marks the Arecibo planetary radar.}
+\label{fig:multiband}
+\end{figure}

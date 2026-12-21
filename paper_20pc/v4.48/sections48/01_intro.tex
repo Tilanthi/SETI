@@ -1,0 +1,61 @@
+\section{Introduction}\label{sec:intro}
+
+The Atacama Large Millimeter/submillimeter Array (ALMA) has spent thousands of hours observing dusty discs and forming
+planets, and many of those fields contain a nearby star. Had one of these stars hosted a transmitter beamed towards us,
+at a frequency and a time that ALMA happened to observe, the archive would hold a record of it. The public data are
+therefore a free, if haphazard, search for technosignatures, the detectable imprints of technology
+\citep{Sheikh2020,SETIreview2025}, in a part of the spectrum that has hardly been explored.
+
+There are good physical reasons to look for narrowband carriers at millimetre wavelengths. A carrier much narrower
+than any natural line concentrates a transmitter's power where the noise is least, and at millimetre wavelengths a
+dish of a given size has far more gain than at centimetre wavelengths. Such a carrier is hardly broadened by the
+interplanetary plasma, and broadening in the wind of the transmitter's own star falls steeply with frequency, so that
+it is negligible at ALMA's channel widths \citep{GajjarBrown2026}. \citet{Mason2026} argue that directed signals at
+high data rates are best sent at millimetre and submillimetre wavelengths, where antenna gain and usable bandwidth are
+larger. A transmitter on the ground of an Earth-like planet would then be limited to the atmospheric windows between
+the oxygen and water lines, which is also where ALMA's receiver bands lie \citep{ALMAHandbook}. The Earth itself already radiates in these windows, through the
+cloud-profiling radars of meteorological satellites \citep{CloudSat2002,EarthCARE2023}. The high gain has a price, however,
+since receivers are noisier than at centimetre wavelengths, and the narrow beam must be pointed at the Earth while
+ALMA is watching. Every limit is therefore given as an equivalent isotropic radiated power (EIRP), the power that an
+antenna radiating equally in all directions would need to produce the same flux at the Earth.
+
+Since the proposals of \citet{CocconiMorrison1959} and \citet{Drake1960}, almost all searches for artificial radio
+signals have been made at centimetre wavelengths. Breakthrough Listen and others have searched many nearby stars there
+for drifting carriers \citep{Tarter2001,Enriquez2017,Price2020,Margot2023}, and by 2018 all searches together had
+covered about \HaystackFrac{} of the space of transmitter properties defined by \citet{Wright2018}.
+
+The millimetre band has received far less attention: \citet{Steffes1994} and \citet{Mauersberger1996} observed a few
+dozen stars at single millimetre frequencies in narrow bands, with no allowance for drift, and four of their stars,
+$\tau$~Cet, $\epsilon$~Eri, HD~69830 and Vega, are also searched here. ALMA data have been searched in Band~3 towards
+distant stars in calibrator fields \citep{Mason2025}, and the Karl G. Jansky Very Large Array (VLA) has searched at
+higher centimetre frequencies towards stars more distant than \YwMybDminPc\,pc \citep{Myburgh2026}. As far as we know,
+this is the first millimetre search of stars within 40\,pc in which the data are summed along trial drift rates.
+
+The stars are those that ALMA happened to observe, and many were targeted because they host debris discs, which say
+nothing about technology. What the archive offers is depth towards individual nearby stars, including $\alpha$~Cen,
+Sirius, Vega and Fomalhaut, at almost no cost. Fig.~\ref{fig:context} places the survey among earlier searches.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/eirp_context_a.pdf}\\
+{\footnotesize (a)}\\[4pt]
+\includegraphics[width=\columnwidth]{figures/eirp_context_b.pdf}\\
+{\footnotesize (b)}
+\caption{This survey among published technosignature searches. (a)~Minimum detectable EIRP against distance. Small
+symbols are the systems of this survey, blue where the most sensitive window has fine channels and grey where it has
+only low-resolution channels. Filled symbols mark the power that just reaches the detection threshold, S/N\,\StageNullTrig, and
+open symbols the power at which nine in ten injected carriers are found. Large symbols are other searches, rescaled to S/N\,\StageNullTrig{} from the thresholds
+given in the legend. (b)~Channel width against frequency.}
+\label{fig:context}
+\end{figure}
+
+We ask four simple questions of these data.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0pt,topsep=2pt]
+\item Did ALMA record a narrowband signal from any of these stars?
+\item If not, how powerful would a transmitter aimed at the Earth have had to be for us to detect it, star by star?
+\item What does that say about how common such transmitters can be in these systems?
+\item How do these millimetre limits compare with centimetre-wave searches of the same stars?
+\end{enumerate}
+The stars and the data are described in Section~\ref{sec:sample}, and the search in Section~\ref{sec:method}. Section~\ref{sec:results}
+answers the four questions in turn, Section~\ref{sec:discussion} discusses what the answers do and do not exclude, and
+Section~\ref{sec:conclusions} summarises them.
