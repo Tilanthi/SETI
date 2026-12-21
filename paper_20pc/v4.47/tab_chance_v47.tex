@@ -1,0 +1,40 @@
+%
+\begin{table*}
+\centering
+\footnotesize
+\caption{The features compared with noise. $N$ is the number found and $\bar N$ the number expected from noise alone,
+from the false-alarm rates measured at the off-star positions of each window, with its 95 per cent range in brackets.
+$P$ is the chance of at least $N$ from noise, averaged over the uncertainty in $\bar N$. For the strong peaks the lower value
+of $P$ uses the noise estimate of Section~\ref{sec:mask}, and the upper value assumes that the share of features near
+lines is the same at $T\ge\RqThrH$ as at $T\ge\StageNullTrig$. In simulated noise the false-alarm rates are \KwNsimSev{} of the true rate in 7\,m windows and \KwNsimTwl{} in
+12\,m windows, and they are divided by these factors. $T=\RqThrH$ was chosen after inspection (Section~\ref{sec:plan}).}
+\label{tab:chance}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\hline
+Count & $N$ & $\bar N$ & $P$ \\
+\hline
+\multicolumn{4}{@{}l}{\emph{Unmatched features (largest feature in each window, away from the short list)}} \\
+\quad $T\ge\StageNullTrig$ & \GnThrAObs & \GnThrAExp\ (\GnThrAExpLo--\GnThrAExpHi) & \GnThrAP \\
+\quad $T\ge5.25$ & \GnThrBObs & \GnThrBExp\ (\GnThrBExpLo--\GnThrBExpHi) & \GnThrBP \\
+\quad $T\ge\RqThrH$ (strong peaks) & \GnThrCObs & \GnThrCExp\ (\GnThrCExpLo--\GnThrCExpHi) & \GnTailPLow--\GnTailPHigh \\
+\quad $T\ge5.75$ & \GnThrDObs & \GnThrDExp\ (\GnThrDExpLo--\GnThrDExpHi) & \GnThrDP \\
+\multicolumn{4}{@{}l}{\emph{Variants}} \\
+\quad $T\ge\StageNullTrig$, away from the full list as well & \KnMainFullObs & \KnMainFullExp & \KnMainFullP \\
+\quad $T\ge\StageNullTrig$, without HD~14055, which has the most features & \KnExHdShortObs & \KnExHdShortExp & \KnExHdShortP \\
+\quad $T\ge\RqThrH$, away from the full list as well & \GnTailFullObs & \GnTailFullExp\ (\GnTailFullExpLo--\GnTailFullExpHi) & \GnTailFullPLow--\GnTailFullPHigh \\
+\multicolumn{4}{@{}l}{\emph{Controls}} \\
+\quad distant comparison stars, $T\ge\StageNullTrig$ & \GnCsObs & \GnCsExp & -- \\
+\quad distant comparison stars, $T\ge\RqThrH$ & \GnCsTailObs & \GnCsTailExp & -- \\
+\quad distant comparison stars, $T\ge\RqThrH$, if heavier noise at the stars made the excess & -- & \GnCsTailIf & -- \\
+\quad comparable strong peaks drifting faster than most noise maxima$^{b}$ & \GvDriftNComp & -- & \GvDriftPfisher \\
+\hline
+\multicolumn{4}{@{}l}{\emph{Comparison with the noise-only copies of the survey$^{a}$}} \\
+Strongest feature anywhere (\KnVirStar, $T=\KnVirT$) & 1 & -- & \KnVirSurv \\
+At least \GnThrCObs{} strong peaks (off-star positions as stars) & -- & -- & $<$\KnSurvBound \\
+\hline
+\multicolumn{4}{@{}p{0.9\textwidth}@{}}{$^{a}$Here $P$ is the share of the \NCtrl{} copies in which the quantity is at
+least as extreme as at the stars. Because neighbouring positions share noise, the copies are worth about
+\KnNsurvEff{} independent surveys and cannot measure shares much below \KnSurvBound. $^{b}$Chance that noise maxima would drift as fast in all the windows that can be compared. The window of \GvDriftExcl{} has too few off-star spectra for the comparison.} \\
+\end{tabular}
+\end{table*}
