@@ -1,0 +1,28 @@
+%
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{The data. A star enters the sample if its Gaia~DR3 parallax is at least 25\,mas and measured to better than
+\PlxAdqlPct\,per cent, if $G<\SfCensusGLim$, and if the primary-beam response of a public EB at its position is at
+least \BmFloorResp. The \SfCensusN{} Gaia stars that pass the first two cuts form the comparison sample of
+Fig.~\ref{fig:selection}. The EBs used in the counts were observed between \ZqObsFirstYear{} and \ZqObsLastYear. Hours are
+on-source time, with each EB counted once. The last column gives the number of windows whose strongest feature at the
+star lies away from the main molecular lines, and in brackets the number whose strongest feature reaches the detection
+threshold at all.}
+\label{tab:datasets}
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+Data set & EBs & Spectral windows & Stars / systems & Hours & Features \\
+ & & (fine / low-res.) & & & \\
+\hline
+EBs used in the counts & \NEB & \NWinA{} / \NWinB & \NStars{} / \NSystems & \StTelHours & \KnMainShortObs{} (\KwNWinThr) \\
+Other observations of the same stars & \JlTabFurEB & \JlTabFurFine{} / \JlTabFurCoarse & \JlTabFurStars{} / \JlTabFurSys & \KiFurHours & -- \\
+Comparison stars beyond 40\,pc & \OosNBlock & \OosNFine{} / \TdsOosCoarse & \OosNStar{} / -- & \TdsOosTelHours & \GwCompObs{} (\OosNCross) \\
+Bright stars without a Gaia parallax & \QhNEbSearched & \QhNWinA{} / \QhNWinB & \JoBrNStars{} / \JoBrNSysNew & \JlTabBrightHours & \GwBrightObs{} (\VcBrCross) \\
+\hline
+\multicolumn{6}{@{}p{0.95\textwidth}@{}}{\rule{0pt}{2.7ex}Of the \NSystems{} systems, \KnNSysSearched{} have fine-channel
+windows, and the other \YpHierLowOnly{} have low-resolution windows only. All the fine-channel systems except \YpNoLimitName, which has no fine-channel window outside the bands masked around molecular lines, give an upper limit. Among the bright stars only Vega adds a new system. The median system's most sensitive window is \UoBwFullMed\,GHz wide. The \GoNSys{} systems with an upper limit set
+the medians and the occurrence bound.\rule[-1.2ex]{0pt}{0pt}} \\
+\hline
+\end{tabular}
+\end{table*}

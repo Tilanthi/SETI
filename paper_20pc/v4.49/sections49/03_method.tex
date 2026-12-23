@@ -1,0 +1,271 @@
+\section{How we searched}\label{sec:method}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/pipeline_v49.pdf}
+\caption{\UfCapPipeline}
+\label{fig:pipeline}
+\end{figure*}
+
+We look for a tone much narrower than an ALMA channel, coming from the star, whose frequency slides slowly, as that of
+a transmitter on a rotating or orbiting body must. Such a tone should be absent from the blank sky around the star
+\citep{Sheikh2021}. Broadband leakage from a whole planet \citep{BRaTs2026} is a different kind of signal and is not
+covered by this search. Two things make the search harder at millimetre than at centimetre wavelengths: the drift grows
+with frequency, so that a wide range of drift rates has to be tried, and the sky is crowded with molecular lines that
+can mimic a carrier \citep{Mason2025}.
+
+The search has four steps, shown in Fig.~\ref{fig:pipeline}, and each has its own subsection below. We first form
+the spectrum at the star in every integration, and the same spectrum at several hundred positions of blank sky around
+it (Section~\ref{sec:search}). We then add these spectra along tracks of trial drift and keep the strongest track
+(Section~\ref{sec:drift}). Anything strong at the star is compared with the blank sky, which gives the noise, and with
+catalogues of molecular lines, and the strongest features are checked against other observations of the same star
+(Section~\ref{sec:vet}). Finally, synthetic carriers injected into the data show how strong a signal must be to be
+found, which gives an upper limit for each star and a bound on how common transmitters could be
+(Section~\ref{sec:sensitivity}).
+
+\subsection{The spectrum at the star}\label{sec:search}
+
+We start from the calibrated visibilities produced by ALMA's pipeline or by the calibration scripts delivered with the
+data, with the observatory's flags applied. Rather than make images, we phase the visibilities of every integration and
+channel to the star's position and average them in total intensity, which gives the amplitude of the dirty map at the
+star in every integration and channel, using the integrations as delivered, \UlItimeShort{} or \UlItimeLong\,s long. The position is taken
+from Gaia~DR3 (ICRS, epoch J2016.0) and carried forward for proper motion and parallax to the middle of the EB.
+
+In a mosaic, each pointing's spectrum at the star is divided by that pointing's primary-beam response relative to the
+pointing nearest the star, and weighted by the square of that ratio. The spectrum, its noise and the injected carriers are thus
+all in the flux density seen by the nearest pointing, and towards $\epsilon$~Eri a carrier passed through each
+pointing's own primary-beam response is recovered with the amplitude that Eq.~(\ref{eq:ul}) assumes.
+The continuum is removed by a running median along frequency.
+
+The same spectra are formed at several hundred \emph{blank-sky positions} around the star. In 7\,m windows they lie
+between \GnInnerSev{} and about \GnOuterSev{} synthesised beams from the star, and in 12\,m windows more than
+\GnInnerTwl{} beams away, so that none of them shares the star's beam. They play the part of the off-source position of
+a single-dish observer: the scatter across them gives the noise of one channel in one integration, $\sigma(t,\nu)$, used in Eq.~(\ref{eq:stat}) below. For
+each position the noise is estimated from the others, excluding its neighbours.
+
+In EBs taken before 2017 the phase centre may not include the star's parallax, so we place each star in the frame
+that the stars detected in the continuum indicate, or at its apparent position where none is detected. The resulting loss of signal is a few per cent at most,
+larger only for TWA~7 and 51~Eri, whose limits allow for it through the factor $K$ of Section~\ref{sec:sensitivity}.
+
+The search is run on the topocentric frequencies delivered by ALMA, but features are compared with lines, and with other
+observations, at the frequency in the star's frame, $\nu_\star=\nu_{\rm topo}(1-v_{\rm bary}/c)(1+v_{\rm sys}/c)$.
+Here $v_{\rm bary}$ is the observatory's velocity towards the star relative to the barycentre of the Solar System, and
+$v_{\rm sys}$ is the star's heliocentric radial velocity from SIMBAD \citep{SIMBAD2000}. For a drifting feature,
+$\nu_\star$ is quoted at the first integration of its EB.
+
+\subsection{Searching in drift}\label{sec:drift}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/event_crossings.pdf}
+\caption{The strongest peak, towards 61~Vir on \EvADate. (a)~The dynamic spectrum at the star against the offset
+from the peak's frequency, with the best-fitting trial drift dashed (\EvADrift\,Hz\,s$^{-1}$, observatory frame),
+and (b)~the same rows shifted by that drift. For display, each row averages \UlEvIntPerRow{} integrations of
+\UlEvTint\,s, whereas the search uses the single integrations. (c)~The search statistic $T$ along the best-fitting drift,
+against start frequency, at the star (orange) and at blank-sky positions (grey), with the detection threshold dashed. (d)~$T$ at the \NCtrl{} blank-sky positions, where its
+value at the star is marked by the solid line and the largest blank-sky value by the dotted line. $S/\sigma$ is the signal-to-noise ratio of a channel.}
+\label{fig:event}
+\end{figure*}
+
+A carrier from an accelerating transmitter drifts in frequency, so that over a long observation its power is spread
+across many channels. Each integration's spectrum is therefore shifted along a trial drift before the integrations
+are added. The search statistic at sky position $\mathbf{x}$ is
+\begin{equation}
+T(\mathbf{x},\nu)=\max_{\dot\nu}\;
+\frac{\sum_{t} I\!\left(\mathbf{x},t,\nu+\dot\nu t\right)
+       \big/\sigma^{2}(t,\nu+\dot\nu t)}
+     {\left[\sum_{t}1\big/\sigma^{2}(t,\nu+\dot\nu t)\right]^{1/2}},
+\label{eq:stat}
+\end{equation}
+where $I$ is the spectrum in integration $t$ and channel $\nu$, $\dot\nu$ is the trial drift rate and $\sigma(t,\nu)$
+is the noise of one channel in one integration. In words, $T$ is the signal-to-noise ratio of the best straight track
+through the dynamic spectrum that starts in channel $\nu$, found by trying every drift rate. A run of neighbouring start
+channels whose value reaches $T=\StageNullTrig$, the detection threshold, is one \emph{feature}, placed at its
+largest value. The search is shown at work in Fig.~\ref{fig:event}, on the strongest feature found away from the
+molecular lines.
+
+The range of drift is set by an acceleration $a$, because $\dot\nu=\nu a/c$ then means the same physics in every band.
+The largest drift tried in a window is \KvGridCoef\,Hz\,s$^{-1}$ per GHz of its median frequency, rounded up at the
+positive end to a whole number of trial steps, which corresponds to
+an acceleration of about \GwGridAccelRound\,m\,s$^{-2}$, roughly that of a transmitter orbiting a solar-type star at a
+few hundredths of an au. Successive trial drifts differ by half a channel over the length of the EB. The grid includes zero drift, for a transmitter that corrects for its own motion, and covers the Earth's rotation, the
+spin of an Earth-like planet and the orbits of every known habitable-zone planet in the sample. Even at
+the largest drift a tone moves by at most \UlItimeSweepMaxPct\,per cent of a channel within one integration in the windows
+that set limits or hold peaks.
+
+\subsection{Telling signals from noise and gas}\label{sec:vet}
+
+The false-alarm rate of each window, the chance that noise alone would put a feature at the star, is also given by the
+blank-sky positions. Because the number of trial tracks differs greatly between windows, this rate is measured window by
+window. In addition, it is corrected slightly upwards for a small bias found in simulated noise. Where the blank-sky features of a window were recorded
+without their frequencies, each is assigned to a line at random in proportion to the star's other windows, and these
+windows supply about a sixth of the expected peaks.
+
+At these wavelengths the commonest false positive is line emission from a disc or a molecular cloud. Gas keeps its
+frequency in the star's frame, so in the search it lies near the zero-drift track and is strongest there (Fig.~\ref{fig:lines}).
+Thus every feature is compared, in the star's frame, with the main transitions of \WdPreNSpecies{} common species
+(CO, $^{13}$CO, C$^{18}$O, HCN, HCO$^+$, CS, CN, SiO and H$_2$CO), which we call the \emph{main molecular lines}, and
+with a longer list that adds SO, [C\,\textsc{i}], the hydrogen recombination lines, other species with upper-level
+energies below \McEuMax\,K in the Cologne Database for Molecular Spectroscopy (CDMS) and Jet Propulsion Laboratory
+(JPL) catalogues \citep{Pickett1998,CDMS2005}, and catalogued atmospheric lines. A feature lies on a line if it is
+within \MaskHalfKms\,km\,s$^{-1}$ of a listed transition. The bands around the longer list are left out of the upper
+limits, which removes a median of \JlMaskFracMedPct\,per cent of a system's most sensitive window.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/lines_example_v49.pdf}
+\caption{CO(1--0) towards $\beta$~Pic in one observation, plotted against velocity in the star's frame. (a)~The dynamic
+spectrum at the star in units of its noise, where the line is a vertical stripe at the star's velocity and the sloping
+line on the right shows the steepest drift searched. Each row averages \UlLineFigIntPerRow{} integrations. (b)~The
+search statistic $T$, which reaches \JfLineT{} on the line. The shaded band, also marked by dashed lines in (a), is the
+$\pm$\MaskHalfKms\,km\,s$^{-1}$ within which a feature counts as lying on the line.}
+\label{fig:lines}
+\end{figure}
+
+We count, in each window, only the strongest feature at the star, and ignore the window if that feature lies on one of
+the main molecular lines. Each blank-sky position is counted in exactly the same way, so that the comparison is like
+for like. In \UnExclWin{} windows the star shows real line emission, which is always its strongest feature there, and
+these windows are left out of both counts. The number expected from noise, $\bar N$, is the sum over the windows of the
+chance that noise alone gives a feature away from the lines. If the windows are independent, these chances also give
+$P$, the chance that noise produces at least the number found. Two ranges are quoted for $\bar N$, one from drawing the
+observations again at random and one from alternative noise estimates.
+
+We use three thresholds. A track with $T\ge\StageNullTrig$ is a feature, and how the features away from the main
+molecular lines would be counted was decided before the search, together with the sample, the extraction and the drift
+range. The strongest features away from these lines, with $T\ge\RqThrH$, are called \emph{peaks}. The upper limits use
+$T=\QgCleanT$, which no feature away from the longer line list reaches in any window that sets a limit. The peak and limit
+thresholds, the longer line list and the noise estimate were chosen after we had seen the data, so the chances quoted
+for the peaks are a guide only.
+
+For questions about the survey as a whole, such as how strong the strongest feature anywhere should be,
+blank-sky surveys are made. Each takes one blank-sky position, the same one in every window, and treats it as the star,
+with the same line veto, so windows that share an observation also share the position and keep their correlations. The random
+line assignment is repeated for each position, and the positions, not the repeated draws, are the independent sample.
+
+Every feature away from the longer line list is measured again in the other observations of its star, at its frequency
+in the star's frame, since a source fixed in that frame, such as a line or a beacon that corrects for its planet's
+motion, should appear again. Steady tones of the original strength injected into those observations show whether they
+were deep enough to see it. In contrast, a transmitter on an orbiting planet would have moved in frequency between
+observations. For each peak the other observations are therefore also searched over an interval of frequency
+in the star's frame, with the observatory's motion removed at each integration. The half-width of the interval is the largest Doppler
+shift on a circular orbit around a star of the catalogue mass whose acceleration equals the peak's best-fitting drift. A repeat counts as found when the largest value in the interval exceeds that at
+95\,per cent of blank-sky positions searched in the same way.
+
+Three further tests ask whether a peak could come from the instrument, or from somewhere other than the star.
+Interference would tend to appear towards more than one star at the same sky or receiver frequency, so the track of
+each peak is compared with those of all the other features, in sky frequency and in the baseband frequency of the
+receiver, and with telluric lines and image-sideband frequencies. An artefact of the correlator or of the calibration
+would be strongest at the phase centre, where most of the stars lie but no blank-sky position does. The same search is therefore
+run at the phase centres of \UnPcWin{} windows from \UnPcEb{} observations of fields that contain no
+nearby star, and the signal along each peak's track is divided among the antennas, since a fault in one antenna's
+electronics would be concentrated there. Finally, a point source fitted to the visibilities along the track shows
+whether the signal comes from the star.
+
+\subsection{Setting a limit}\label{sec:sensitivity}
+
+The sensitivity is measured by experiment: synthetic carriers are added to the dynamic spectrum at the star and the
+unchanged search is run on the result, so that each window keeps its own noise and time sampling. Each carrier is assigned a
+constant drift drawn uniformly within $\pm$\GwGridAccelRound\,m\,s$^{-2}$ and a start drawn uniformly over the
+channels outside the longer line list. It is given the spectral response of ALMA's correlators, which leaves on
+average \KwPeakWord{} of a tone's power in its peak channel, and it moves from channel to channel between integrations
+as a real one would. Each fine-channel window is given its own injections, several thousand in each system's
+most sensitive window.
+
+An injected carrier is recovered if a feature away from the longer line list reaches $T=\QgCleanT$ within
+\GvRecTolCh{} channels of the carrier's start. The upper limit of a window is the EIRP at which nine in ten injected
+carriers are recovered, so that a carrier of that power would, nine times in ten, have given a feature stronger than any
+found in that window \citep{Brady2004}. This is followed through for \JfLimSys{} in Fig.~\ref{fig:limit}, where a carrier at
+the limit power is barely visible in the dynamic spectrum but the sum along its track reaches $T=\JfLimCarrierT$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/limit_example_v48.pdf}
+\caption{\JxCapLimitEx{} For display, each row in (a) averages \UlLimFigIntPerRow{} integrations.}
+\label{fig:limit}
+\end{figure}
+
+For a window at distance $d$ with channel width $\Delta\nu$ the limit is
+\begin{equation}
+\mathrm{UL}=\frac{K\,m_w}{A\,\eta_{\rm coh}}\;E_{\rm trig},
+\qquad E_{\rm trig}=4\pi d^{2}\,\StageNullTrig\,\bar\sigma\,\Delta\nu .
+\label{eq:ul}
+\end{equation}
+The limit is thus the power of a steady tone that would just reach the detection threshold if all of it fell in one
+channel, multiplied
+by the extra power that the injections need for nine detections in ten, and corrected for the signal lost in the
+primary beam and to phase errors. Here $\bar\sigma$ is the noise of one channel of the spectrum averaged over the whole
+EB. The multiple $m_w$, measured by the injections in each window, carries the step from the detection threshold to
+$T=\QgCleanT$ and to nine recoveries in ten. It is typically about \RqKapWord, because only part of a carrier's
+power falls in its peak channel and that channel must clear the higher threshold among many trial tracks, and it is
+about two where the correlator averaged two or more channels, because without averaging a tone's power is shared among
+three neighbouring channels. $A$ is the
+primary-beam response at the star of the pointing nearest to it, so dividing by $A$ once converts the limit to the
+flux density of the star's transmitter, and $\eta_{\rm coh}$ is the coherence.
+
+Carriers added instead to the calibrated visibilities of a subset of windows, and passed through the whole extraction
+and search, need about \UlKCvis{} times the power of those added to the spectra at the star, a factor carried by $K$
+(\UlKMin--\UlKMax) together with the losses from position described in Section~\ref{sec:search}.
+
+Towards $\epsilon$~Eri, which lies at the centre of a regular hexagon of six pointings, on the steep side of their
+beams, the limit depends on the width of the primary beam: a beam 5 per cent narrower
+or wider would change it by about \UlEpsBeamFivePct\,per cent, whereas a pointing error of 1 arcsec matters much less.
+
+However, a real carrier, unlike an injected one, suffers the phase errors left after calibration, and these can lower its
+amplitude at the star considerably. In a Band~6 EB of $\alpha$~Cen, for example, one round of phase self-calibration
+raises the peak of $\alpha$~Cen~A from \VcAcenDirty{} to \VcAcenSelf\,mJy, although this EB sets no limit and the
+Band~\UlAcenLimEbBand{} EB that does keeps \UlAcenLimC{} of the signal. The coherence $\eta_{\rm coh}$ ($C$ in
+the tables) of the EB that sets each limit is therefore measured separately, the fraction of a point source's amplitude that
+survives these phase errors.
+
+Where a compact source in the field is bright enough, it is found directly by phase
+self-calibration (s in the tables). Elsewhere it is transferred from the phase calibrator (t): the antenna phases are
+solved on alternate calibrator scans and tested on the others, and the loss is scaled to the star's separation and
+frequency \citep{Richards2022}. For the few low-resolution limits where neither is possible,
+the coherence is estimated from the phase scatter of the calibrator scans (e). The median coherence of the limits is
+\JlCohLimitMed.
+
+In the \UwCohNPairWord{} observations where both methods could be used, the transferred coherence was always the
+lower (see the table of limits in Section~\ref{sec:res-sens}), so the limits that use it are
+conservative, and those with the lowest coherence could be up to \UlCohMaxGain{} times deeper.
+
+For the flux scale we rely on ALMA's calibration \citep{ALMAPropGuide}. Our continuum flux densities of $\tau$~Cet,
+61~Vir, $\eta$~Crv and HD~69830 were compared with published values \citep{MacGregor2016,Marino2017a,Marino2017b,Kral2020},
+giving an error-weighted mean ratio of \JlFluxFourMean, which does not change when HD~69830, whose published flux
+density lies below its photosphere, is left out. No correction is applied, and the offset from unity enters the uncertainty of the flux scale.
+
+\GwUncSentences
+
+Each limit applies to a transmitter at the star. Because the search averages the visibilities with their data
+weights, a transmitter away from the star is seen through the naturally weighted beam, whose width is given in
+the table of limits in Section~\ref{sec:res-sens}. Averaged over position angle, its response falls to nine-tenths about a fifth of a beam width from the star, and at one
+astronomical unit it is at least nine-tenths for all but \UwOneAuLowWord{} of the limits. A system's limit is that of the most
+sensitive window in any EB towards the star, although a window in which most blank-sky positions also exceed
+$T=\QgCleanT$ cannot set a limit. Low-resolution windows are treated in the same way, and their limits apply to a steady
+tone within one channel. For Proxima Centauri, whose EBs are combined in the star's frame, tones are injected at one
+fixed frequency into every EB before they are combined. All the limits assume a carrier that is on throughout the EB,
+narrower than one channel and drifting at a constant rate.
+
+
+\begin{table*}[t]
+\centering
+\caption{\UvCapNearline}
+\label{tab:nearline}
+\footnotesize
+\input{tab_nearline_v49}
+\end{table*}
+
+Combined, the limits give a bound on how common transmitters could be. Every system is given the same
+probability $f$ of hosting a transmitter, independently of the others. The transmitter has an EIRP $E$, lies at the
+star, is beamed at the Earth and is on throughout the EB that sets the system's limit.
+Its frequency is equally likely to be anywhere in the slice searched, the unmasked channels of the most sensitive
+window of that EB, and its drift rate is drawn as in the injections. Only the observed star in each
+field is counted, not every star in the field as in \citet*{MasonBycatch2026}. If
+$q_i(E)$ is the probability that such a transmitter in system $i$ would have been recovered, found from the same
+recovery curves, $A$, $\eta_{\rm coh}$ and $K$ as the limits,
+the probability of finding none in $N$ systems is
+\begin{equation}
+L_0(f,E)=\prod_{i=1}^{N}\left[1-f\,q_i(E)\right],
+\label{eq:occ}
+\end{equation}
+and the 95\,per cent upper limit, $f_{95}(E)$, is the value of $f$ at which $L_0$ falls to 0.05. Here $f$ is a
+probability shared by all the systems, not a count of the systems that host one.

@@ -1,0 +1,17 @@
+%
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{0.40\columnwidth}P{0.57\columnwidth}@{}}
+\hline
+Explanation (test) & Outcome \\
+\hline
+Noise, count defined in advance (features with $T\ge\StageNullTrig$ away from the main lines) & \UnThrAObs{} features where \UnThrAExp{} (\UnThrAExpLo--\UnThrAExpHi{} on resampling) are expected, after a \UwCorrPct\,per cent correction from simulated noise \\
+Chance, peaks (expected number from noise; blank-sky surveys) & \UnThrCObs{} peaks where noise predicts \UnThrCExp{} (\UnThrCExpLo--\UnThrCExpHi{} on resampling, \UnRangeExpLo--\UnRangeExpHi{} over noise estimates), $P=\UnThrCP$ (\UnPBootLo--\UnRangePHi) for independent windows. Against the longer line list \JvWideVetoNWord{} peaks remain where \UnFullCExp{} are expected. Blank-sky surveys: \UnCopSets{} of the \NCtrl{} positions give \UnThrCObs{} or more peaks \\
+Molecular lines (drift rate, $T$ at zero drift) & Strongest at \GvDriftMinK--\GvDriftMaxK\,kHz\,s$^{-1}$, weak at zero drift. None of the \UvCoNobsNum{} windows with a feature on a CO line holds another feature with $T\ge\RqThrH$ away from the longer line list (strongest \UvCoAwayMax) \\
+Interference (tracks in sky and receiver frequency, telluric and image-sideband frequencies) & No shared track or coincidence; interference that occurs once not excluded \\
+Artefact at the phase centre (star-free phase centres, signal antenna by antenna) & \UnPcAObs{} features where \UnPcAExp{} expected, \UnPcCObs{} peak where \UnPcCExp; no peak carried by one antenna; a tone common to all antennas possible \\
+Signal away from the star (point source fitted along the track) & No displacement in the \JvVisStrongNWord{} fitted (\JvVisStrongMissing{} not fitted); only a large one could be seen \\
+Extra noise at the stars (comparison stars) & \GnCsObs{} features where \GnCsExp{} expected, no peak where \GnCsTailExp{} expected \\
+Steady or orbiting transmitter (other observations, at the original frequency and over orbital intervals of half-width \UvOrbHalfLo--\UvOrbHalfHi\,MHz) & No significant recurrence in six stars with coverage; five sensitive fixed-frequency tests. Over the intervals, \UvOrbNabove{} of \UvOrbNobs{} observations exceed the repeat level where noise predicts \UvOrbNoiseExp, all too shallow to have seen the peak \\
+
+\hline
+\end{tabular}
