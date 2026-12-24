@@ -1,0 +1,25 @@
+%
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{The data. The observations used for the counts were made between \ZqObsFirstYear{} and \ZqObsLastYear. Hours are
+on-source time, with each EB counted once. The last column gives the number of windows whose strongest feature at the
+star reaches the detection threshold and lies away from the common lines (Section~\ref{sec:vet}), and in brackets the
+number whose strongest feature reaches the threshold at all. Other observations exclude the windows with no spectrum at the star, and comparison stars are not grouped into systems.}
+\label{tab:datasets}
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+Data set & EBs & Spectral windows & Stars / systems & Hours & Features \\
+ & & (fine / low-res.) & & & \\
+\hline
+Observations used for the counts & \NEB & \NWinA{} / \NWinB & \NStars{} / \NSystems & \StTelHours & \KnMainShortObs{} (\KwNWinThr) \\
+Other observations of the same stars & \JlTabFurEB & \WvOwStarWin{} / \JlTabFurCoarse & \JlTabFurStars{} / \JlTabFurSys & \KiFurHours & \WvOwStarFeat{} (\WwOwStarAny) \\
+Comparison stars beyond 40\,pc & \OosNBlock & \OosNFine{} / \TdsOosCoarse & \OosNStar{} / -- & \TdsOosTelHours & \GwCompObs{} (\OosNCross) \\
+Bright stars without a Gaia parallax & \QhNEbSearched & \QhNWinA{} / \QhNWinB & \JoBrNStars{} / \JoBrNSysNew & \JlTabBrightHours & \GwBrightObs{} (\VcBrCross) \\
+\hline
+\multicolumn{6}{@{}p{0.95\textwidth}@{}}{\rule{0pt}{2.7ex}Of the \NSystems{} systems, \KnNSysSearched{} have fine-channel
+windows, and the other \YpHierLowOnly{} have low-resolution windows only. All the fine-channel systems except \YpNoLimitName, which has no fine-channel window outside the bands masked around molecular lines and so has no limit, give an upper limit. Among the bright stars only Vega adds a new system. The \GoNSys{} systems with an upper limit set
+the medians and the occurrence bound.\rule[-1.2ex]{0pt}{0pt}} \\
+\hline
+\end{tabular}
+\end{table*}

@@ -1,0 +1,16 @@
+%
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}P{0.22\columnwidth}P{0.35\columnwidth}P{0.37\columnwidth}@{}}
+\hline
+Explanation & Test & Verdict \\
+\hline
+Noise & Number of features and peaks against blank sky & Features as expected; peaks within the blank-sky range \\
+Molecular line & Frequency against the common lines and all lines & Six clear; HD~161868 ambiguous \\
+Interference & Tracks in sky and receiver frequency; telluric and image-sideband frequencies & None found; a single burst possible \\
+Artefact at the phase centre & Control sets; signal antenna by antenna & One star-free peak (\WnSfOnePeakExp{} expected), none in the other controls or on one antenna, too few to decide \\
+Signal away from the star & Point source fitted along the track & No displacement seen \\
+Noise prediction too high where a star is at the phase centre & Control sets at the phase centre & Fewer features than predicted, cause unknown \\
+Steady transmitter & Later observations at the original frequency & Not seen again (Table~\ref{tab:peaks}) \\
+Orbiting transmitter & Later observations over each orbital interval & Not seen again (Table~\ref{tab:peaks}) \\
+\hline
+\end{tabular}

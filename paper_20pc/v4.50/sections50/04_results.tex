@@ -1,0 +1,277 @@
+\section{Results}\label{sec:results}
+
+\subsection{Did ALMA record a signal?}\label{sec:candidates}
+
+\begin{table*}[t]
+\centering
+\caption{Features on CO lines, one row per star. $N$ is the number of observations, one spectral window each, whose
+strongest feature lies on the line. The other columns describe the strongest feature towards each star: $\Delta v$ is
+its velocity relative to the star (radio convention, positive away from us), $v_{\rm LSR}$ its velocity in the local
+standard of rest, Drift the best-fitting trial drift and $T_0$ the value of $T$ at zero drift at the start of the
+track. $^{a}$\,Gaia DR3 6015967739554000768, whose radial velocity is not known, so that $\Delta v$ is relative to
+zero. $^{b}$\,In one of the four windows the strongest feature lies within the CO band but at
+$\Delta v=\WvNlLupusDv$\,km\,s$^{-1}$, with $T=\WvNlLupusT$, and no line is seen at the star. $^{c}$\,$\Delta v$ is relative to the catalogue velocity of the
+binary, $v_{\rm LSR}=\WvNlTwaStarV$\,km\,s$^{-1}$, which differs from the disc centre, $v_{\rm LSR}=\WvNlTwaDiscV$\,km\,s$^{-1}$
+\citep{Czekala2021}. The feature lies \WvNlTwaBlue\,km\,s$^{-1}$ on the blue side of the disc centre.}
+\label{tab:nearline}
+\footnotesize
+\input{tab_nearline_v50}
+\end{table*}
+
+
+No signal that we can identify as a transmitter. The strong signals come from gas, apart from one feature on the CO
+line of TWA~3A whose origin is unclear, and the weak ones match noise as measured on blank sky. In \KwNWinThr{} fine-channel
+windows of the observations used for the counts, the strongest feature at the star reached the detection threshold,
+and \UvCoNobsNum{} of these lie on CO lines (Table~\ref{tab:nearline}). No feature away from the common lines
+reaches the limit threshold in any fine-channel window, including those of the other observations.
+
+In the windows whose blank-sky features have known frequencies we found \WnFeatObs{} features away from the
+common lines, where noise predicts \WnFeatExp{} (bootstrap range \WnFeatExpLo--\WnFeatExpHi), and as many or more would arise by
+chance \WwFeatPWord. The same holds with the alternative noise estimate (\WnFeatNoiseHi{} expected) and over all the windows
+(\WnAllFeatObs{} found, \WnBrAllFeatExp--\WnBrNoneFeatExp{} expected).
+
+At the phase centre the prediction holds for fields without a star, but observations with a star there read lower
+than predicted, by an amount noise gives about one time in \WwMtCalInvWord. Three control sets
+are counted window by window as the stars are: the other observations of the same stars, the comparison stars and
+fields with no star at the phase centre. Together they give \WnBpObs{} features where \WnBpExp{} are expected. The first
+two alone give \WnBmObs{} where \WnBmExp{} are expected and hold no peak where about \WwCtlPeakExpWord{} were expected.
+The star-free fields alone match the prediction exactly. If the prediction is lowered by either ratio, with the chance
+averaged over the ratio's bootstrap uncertainty, the features at the stars would arise
+by chance \WwCalFeatPLoPct--\WwCalFeatPHiPct\,per cent of the time. The six peaks would arise
+\WwCalPeakPLoPct--\WwCalPeakPHiPct\,per cent of the time, and because none recurred where tested we treat them as
+targets for re-observation, not detections.
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/cofeat_v49.pdf}
+\caption{\WfCapCofeat}
+\label{fig:cofeat}
+\end{figure*}
+
+\subsubsection{Emission on CO lines}\label{sec:co}
+
+Most features on CO lines are emission from gas that can be seen at the star. In \UvCoNline{} of the \UvCoNobsNum{}
+windows the line reaches the detection threshold at the star at zero drift. The other five are the two towards TWA~3A and one each
+towards HIP~10679, HR~1010 and the Lupus star. The circumstellar CO of $\beta$~Pic
+\citep{Dent2014,Matra2017} is detected at the star in every EB that covers it, and Fig.~\ref{fig:lines} shows one of
+them. Its features in 7\,m data return only weakly in the deeper 12\,m data, because the disc is resolved there and
+little of its emission falls on the star. Towards HD~48370 and the Lupus star the CO comes from clouds in the line of
+sight, and it returns at the same velocity whenever these stars are observed again. Towards HD~285968 the line is \UvHdTwoEightFiveWidthLo--\UvHdTwoEightFiveWidthHi\,km\,s$^{-1}$ wide, far broader than
+a carrier (Fig.~\ref{fig:cofeat}). It lies at $v_{\rm LSR}=\UvHdTwoEightFiveVlsr$\,km\,s$^{-1}$, where the Galactic CO
+survey of \citet{Dame2001} shows the Taurus clouds at this position, and the archive image shows CO in a strip and
+patches that extend well beyond the star, as expected for a cloud partly resolved out by the interferometer. The line
+returns in all three observations, as expected for a cloud far behind the star. Towards HD~139084 the line covers two channels, about \UvHdOneThreeNineWidth\,km\,s$^{-1}$, and lies at
+$v_{\rm LSR}=\UvHdOneThreeNineVlsr$\,km\,s$^{-1}$, the velocity of the strongest CO in the same survey at this position
+close to the Galactic plane. The line is narrower than in that survey, as expected when an interferometer resolves out
+the smooth part of the emission, which also leaves the channel on its low-velocity side negative.
+\citet{CroninColtsmann2023} searched this observation near the velocity of the companion HD~139084~B, far from this
+line.
+
+In the archive image these channels show extended positive and negative structure across the field, as expected for
+a cloud partly resolved out (Fig.~\ref{fig:cofeat}). On a ring of
+positions just over a beam from the star, \UvHdOneThreeNineRingHit{} of \UvHdOneThreeNineRingN{} reach the detection
+threshold at this velocity, where a point source at the star would give much less, so the emission is spread
+over the field.
+
+Towards TWA~3A the feature lies on the broad CO line of the star's disc \citep{Czekala2021}, which in the archive
+image peaks within one beam of the star and is resolved. Because the disc is resolved, the emission seen at the star in each
+channel changes as the baselines rotate during the observation, so a sloping track can gather more of it than a fixed
+one. We passed
+the disc image, and separately a smooth source with the observed line, through the same observation with noise added.
+Both give a drift of the observed sign, within a factor of two of it, in \WwTwaDriftModelWord{} of the
+trials, against \WwTwaDriftNoiseWord{} with noise alone. Only \WvTwaExtImageWord{} of \WvTwaExtN{} disc-image trials, and none with the smooth source or with noise alone,
+matches both the observed $T$ of \UvTwaT{} and its large rise above the value at zero drift, which is low because the broad
+disc line spreads over many channels. The disc model thus reproduces the drift but rarely the strength (with match criteria taken from the feature
+itself).
+
+An observation of TWA~3A \WwTwaRepDaysWord{} days earlier, in the same line, does not decide the matter either. Along the
+drifting track it gives $T=\WvTwaRepTrackT$, where a source of the same strength would give about \WvTwaRepTrackExp,
+but a tone anywhere in the orbital interval would have been recovered there only about half the time, and a weaker
+feature, with $T=\WvTwaRepMatchT$, lies close by at a smaller drift of the same sign. The origin of the
+feature is therefore unclear, and a new observation would decide (Section~\ref{sec:next}). Because it lies on the CO line, it
+is neither counted as a peak nor used in the limit for this star, and a transmitter within \MaskHalfKms\,km\,s$^{-1}$
+of a CO line could not be recognised by this search.
+
+The three remaining features, towards HIP~10679, HR~1010 and the
+Lupus star, are strongest far from zero drift, have no line at the star and are as weak as noise features.
+
+\keepheading\subsubsection{The peaks}\label{sec:peaks}
+
+\begin{table}[t]
+\centering
+\caption{\WvCapPeaks{} The drifting feature on the CO line of TWA~3A (Section~\ref{sec:co}) is not listed because
+it lies on a common line.}
+\label{tab:peaks}
+\footnotesize
+\resizebox{\columnwidth}{!}{\input{tab_peaks_v50}}
+\end{table}
+
+
+
+
+We do not regard any of the peaks as a detection (Table~\ref{tab:peaks}). In the windows with known blank-sky
+frequencies there are \WwPeakObsWord{} peaks (seven in all windows), where noise predicts \WnPeakExp{} (\WnPeakExpLo--\WnPeakExpHi), or \WnPeakNoiseHi{}
+with the alternative noise estimate. Six or more peaks appear in \WnTailK{} of the \WnTailN{} blank-sky surveys, about one in \WwTailOddsWord. Neighbouring
+surveys share blank-sky positions and so are not independent, and allowing for this puts the 95 per cent range of that
+count at \WnTailLo--\WnTailHi.
+
+No peak is hidden in the \WvCoLineWin{} windows dominated by CO, where the strongest other feature away from the lines
+has $T=\WvCoAwayMax$. The strongest peak, towards 61~Vir (Fig.~\ref{fig:event}),
+beats every blank-sky position in its own window, yet \WwVirShareWord{} of the blank-sky surveys hold a feature at
+least as strong somewhere.
+
+The other windows add a seventh peak, towards HD~172555. With them noise predicts \WxLfAllPkExpLo--\WxLfAllPkExpHi{}
+peaks, and seven or more would occur by chance \WwLfAllPkPLoPct--\WwLfAllPkPHiPct\,per cent of the time, a Poisson
+estimate because their blank-sky features cannot be tested against lines.
+
+The other explanations are listed in Table~\ref{tab:hypo}. A large drift does not by itself rule out gas, as the
+TWA~3A disc shows. The peaks are set apart from gas by their frequencies. All seven lie away from the common lines, and
+six away from all lines. The exception, towards HD~161868, lies within the band of an SO line at \WwSoLineFreq\,GHz and could be SO emission or a carrier. We
+found no shared track in sky or receiver frequency and no coincidence with the telluric or image-sideband frequencies
+tested, although interference that occurs only once remains possible.
+
+\begin{table}[t]
+\centering
+\caption{Explanations of the peaks, the test applied to each, and the verdict.}
+\label{tab:hypo}
+\scriptsize
+\input{tab_hypo_v50w}
+\end{table}
+
+Most stars sit within a tenth of the synthesised beam of the phase centre, and noise should put \WnPcExpPct\,per cent of
+the expected peaks there, so finding all six counted peaks there tells us nothing about their origin (a \WwPcAllNearPPct\,per cent chance). The star-free fields, with one peak (Table~\ref{tab:hypo}), are too few to tell an artefact from noise. No peak is carried by a single antenna.
+
+We found no convincing recurrence of any peak. Six of the seven stars with peaks were observed again, and towards four
+of them the later observations recovered every steady tone of the original strength at the original frequency in the
+star's frame. No later observation reaches its star's repeat threshold anywhere in the orbital interval, which includes
+the original frequency. Three of the \WvRepN{} later observations, one towards HD~14055 and two towards HD~10647, pass
+their single-observation level, close to the \WvRepExp{} expected.
+
+Towards five stars, four of the six counted peaks and HD~172555, the later observations would have recovered a
+persistent carrier of the original strength anywhere in its orbital interval, for the slowest circular orbit consistent with
+its drift, with a probability of \WwRepRecTab{} or more (Table~\ref{tab:peaks}). Two peaks, towards HD~14055 and
+HD~161868, lie at the edge of the drift grid, so their true orbital intervals can be wider. Towards HD~23484 the one
+later observation is shallower. It recovers a carrier of the original strength with a probability of only
+\WvInjPHdTwoThree{} over the interval, and a steady tone at the original frequency only a fifth of the time
+(Table~\ref{tab:peaks}). HD~61005 was not observed again at the frequency of its peak.
+
+Vega, outside the counts, has one feature above the peak threshold in a fine-channel window, at \WvVegaFreq\,GHz with
+$T=\WvVegaT$ and a best-fitting drift of \WvVegaDrift\,Hz\,s$^{-1}$, weaker than the strongest blank-sky position in the
+same window. \WwVegaOtherNWordCap{} other observations cover the frequency of this feature and would have seen a steady tone of the
+same flux, but none shows it. Vega's second feature lies in
+a low-resolution window where nearly all the blank-sky positions also reach the detection threshold, so that window
+gives no limit.
+
+\begin{table}[t]
+\centering
+\caption{Limits towards $\epsilon$~Eri, $\tau$~Cet, TRAPPIST-1, Vega and the $\alpha$~Cen system (Proxima Centauri
+and $\alpha$~Cen~A and B), with the range of each (Section~\ref{sec:sensitivity}). Proxima Centauri and $\alpha$~Cen~A and B were observed only with low spectral resolution, and their limits refer to a tone within one channel. Vega, outside the counts, appears only here.}
+\label{tab:nearby}
+\scriptsize
+\input{tab_nearby_v50w}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/occ_limits_v50.pdf}
+\caption{\WfCapLimits}
+\label{fig:limits}
+\end{figure*}
+
+\begin{table}[tb]
+\centering
+\caption{Limits of the low-resolution windows for every system without fine channels, followed by the bright stars other than Vega (Table~\ref{tab:nearby}).
+Each applies to a steady tone within one channel of width $\Delta\nu$ at frequency $\nu$, and $C$ is the coherence of
+the EB that sets the limit. The range of each limit is defined in Section~\ref{sec:sensitivity}.}
+\label{tab:coarse}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrrr@{}}
+\hline
+Star & $\nu$ & $\Delta\nu$ & $C$ & UL & Range \\
+ & (GHz) & (MHz) & & (W) & (W) \\
+\hline
+\csname @@input\endcsname tab_coarse_v50w.tex
+\hline
+\end{tabular}}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\caption{Upper limits of the carrier search, in order of upper limit (UL). $d$ is the distance, $\nu$ and $\Delta\nu$
+the frequency and channel width of the most sensitive window, $\bar\sigma$ the noise of one channel of its
+EB-averaged spectrum at the star and $t_{\rm on}$ the on-source time of its EB. $m_w$, $K$, $A$ and $C$ are the
+injection multiple, correction, primary-beam response and coherence of Eq.~(\ref{eq:ul}), with the coherence method
+(s, t or e). The range of each limit is defined in
+Section~\ref{sec:sensitivity}, and $q$ is the detection probability at
+$10^{15}$\,W. $^{\dagger}$\,Known planet in the optimistic habitable zone \citep{Kopparapu2014}. $^{\ddagger}$\,In the zone from which the Earth is seen to transit the Sun. $^{\ast}$\,Observed with the 7\,m array, the
+others with the 12\,m array.}
+\label{tab:persys}
+\scriptsize
+\input{tab_persys_v50w_a}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\textbf{Table~\ref{tab:persys}} (continued).\par\smallskip
+\input{tab_persys_v50w_b}
+\end{table*}
+
+\keepheading\subsection{How powerful a transmitter would we have seen?}
+
+\label{sec:res-sens}
+
+In the median system, a continuous carrier at the star's position, aimed at the Earth, would have been recovered nine
+times in ten in its most sensitive window if its EIRP exceeded $\JlMedUL$\,W (Fig.~\ref{fig:limits}a), about
+\GwMedOverAreciboRound{} times the $\JlAreciboEirp$\,W of the Arecibo planetary radar \citep{EarthDetectingEarth2025}.
+Limits for the nearest and best-known systems are collected in Table~\ref{tab:nearby}, and those of the
+low-resolution windows in Table~\ref{tab:coarse}.
+
+The deepest carrier limit, towards
+$\epsilon$~Eri, is \KwEeAroWord{} the Arecibo power. Vega, a bright star outside the counts, has a carrier limit of
+$\WlVegaUL$\,W in a Band~\WlVegaBand{} window at \WlVegaNuGHz\,GHz. Drift makes little difference, since
+carriers with the accelerations of an Earth-like planet's spin and orbit are recovered as often as the rest.
+
+Apart from the Vega window described above, no feature at the detection threshold is seen in
+the low-resolution windows. $\alpha$~Cen~A and B were observed together in one Band~3 EB,
+and for a tone within one channel their limits are $\JlCoACenAUL$\,W and $\JlCoACenBUL$\,W.
+
+Every carrier limit is listed in Table~\ref{tab:persys}. Limits of $10^{15}$\,W or less are reached in \JlNLeFifteen{}
+systems, and in the median system the limit comes from a single observation with about \GoTonMedMin\,min on source.
+
+A \BenchDiam\,m dish with an aperture efficiency of \JoBenchEta{} radiating a megawatt at \BenchFreqGHz\,GHz would have an EIRP of $\JlBenchEirp$\,W, and
+\KwBenchFracWord{} of the systems have limits below that.
+
+\subsection{How common could such transmitters be?}\label{sec:occ}
+
+We can say little, because we searched so little of the spectrum. Suppose that every system had a $10^{15}$\,W transmitter beamed at the Earth, at a random frequency within Band~6. Only the
+\WwBandSixNSysWord{} systems whose slice lies in Band~6 then contribute, each with probability $q_i$ times the share of the
+band covered by its slice. We would then expect \WpBandSixExp{} (\WpBandSixNum) in the whole survey, and
+\WpAllBandExp{} if the frequency were anywhere in ALMA's bands, to which every system contributes. Finding nothing is
+therefore no surprise.
+
+What the data do bound is the probability $f$ of Eq.~(\ref{eq:occ}), for a transmitter whose frequency lies in the
+slice searched towards each star. At $10^{15}$\,W the 95\,per cent upper limit on $f$ is \WpFninefive\,per cent
+(Fig.~\ref{fig:limits}b). Since each star was searched over a different slice, $f$ describes this survey's coverage rather than a
+population of transmitters.
+
+Across the shaded coherence uncertainty the bound runs from \WpFninefiveCohUp{} to \WpFninefiveCohDown\,per cent. At
+this power the detection probabilities $q_i$ add up to about \WpNeff, so the sample is worth as many perfectly
+sensitive systems.
+
+\subsection{How do the limits compare with centimetre-wave searches?}\label{sec:cm}
+
+Centimetre-wave searches of the same stars go much deeper. Breakthrough Listen \citep{Price2020} has searched many of
+our stars for narrowband signals, and the two searches are compared in Fig.~\ref{fig:multiband} for the stars they
+share. \WwBLSentence{} The overall factor applies to a steady tone, since Breakthrough Listen's very narrow channels
+lose sensitivity faster to a drifting one. In exchange, our limits cover frequencies that no centimetre receiver reaches.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]{figures/fig8_bl_threshold_r48.pdf}
+\caption{\WfCapMultiband}
+\label{fig:multiband}
+\end{figure}
+
