@@ -1,0 +1,61 @@
+\section{The stars and the observations}\label{sec:sample}
+
+\input{tab_datasets_v52w}
+
+\subsection{The stars}
+
+A star enters the sample if Gaia~DR3 places it within 40\,pc \citep{GaiaDR3}, with a parallax measured to better
+than \PlxAdqlPct\,per cent, and if a public ALMA execution block (EB, one continuous observation) covered its position
+with a primary-beam response of at least \BmFloorResp. Systems rather than stars are counted, so that a bound group counts once however many
+of its stars were observed.
+
+Of the Gaia stars brighter than $G=\SfCensusGLim$ that meet these cuts, \YpHierSystems{} systems have such data, and we search the
+\KnNSysSearched{} in which at least one spectral window has channels fine enough to follow a drifting carrier. One M~dwarf, \YeLupName, lies by chance in fields aimed at
+the Lupus clouds, and we call it the Lupus star.
+
+The stars were not chosen at random: \GwDiscProposalWord{} were targets of debris-disc or planet-formation proposals. The sample is compared in Fig.~\ref{fig:selection} with the \JoHostGaiaDen{} Gaia stars that meet the same parallax and brightness cuts.
+
+The nearest stars are over-represented by up to a factor of about
+\GwTopRatioWord, and the A~stars, which host bright debris discs, are also strongly over-represented. The M~dwarfs, the commonest stars in the
+volume, are under-represented, probably because few of them have discs bright enough to attract a proposal. Planet
+hosts are about \WwHostRatioWord{} times over-represented.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{figures/selection_v52.pdf}
+\caption{\HfCapSelection}
+\label{fig:selection}
+\end{figure}
+
+Some of the most interesting nearby stars are too bright for a Gaia~DR3 parallax. For \RqBrightNWord{} of them we took positions
+from the orbit of \citet{Akeson2021} for $\alpha$~Cen~A and B, from the orbit of \citet{Bond2017}, anchored on Gaia's
+position of Sirius~B, for Sirius~A, and from Hipparcos \citep{vanLeeuwen2007} for Vega and Fomalhaut. They have
+their own limits but are not used in the counts or the coverage results. Except for Vega, each
+belongs to a system already in the sample: $\alpha$~Cen through Proxima Centauri, Sirius through Sirius~B, and
+Fomalhaut through Fomalhaut~C (\JoFomCName; \citealt{Mamajek2013}).
+
+\subsection{The observations}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/coverage_v51.pdf}
+\caption{\QrCapCoverage}
+\label{fig:coverage}
+\end{figure*}
+
+Table~\ref{tab:datasets} summarises the data. Before the search we set aside about \QlHoldFrac{} of the observations then available, chosen by their archive
+identifiers (the rule is given in the data deposit). These, with observations released later, are used to look for repeats. The rest are compared with the
+blank sky. Where one of the other observations is more sensitive, it sets the system's limit. Comparison stars beyond
+40\,pc, observed by the same kinds of programme, test the analysis on similar data. So do public
+single-pointing observations of extragalactic fields with no nearby star, from both arrays, selected before they were searched.
+
+The spectral windows fall into two groups. Fine-channel windows, with channels no wider than \HlFineMaxMHz\,MHz, can
+follow a drifting carrier, and they give every limit quoted below unless stated otherwise. They come from both the
+12\,m array and the 7\,m Atacama Compact Array. The other windows have coarser channels and can only limit an unresolved signal in a single channel. Among the systems observed only in such windows are Barnard's
+Star, Wolf~359 and Proxima Centauri, and the bright stars Sirius~A, Fomalhaut and $\alpha$~Cen~A and B also have only
+low-resolution data.
+
+The fine-channel windows lie almost all in Bands~6 and 7 (Fig.~\ref{fig:coverage}), and together they cover only
+\JlCovFineGHz\,GHz of sky frequency, in separate intervals crowded around the carbon monoxide (CO) lines that most
+programmes targeted. Once the bands around molecular lines are left out (Section~\ref{sec:vet}), the median system has
+\QlCovWidthMed\,GHz searched, \QlCovSliceMed\,GHz of it in the most sensitive window, which sets the limit.

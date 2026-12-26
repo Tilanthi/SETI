@@ -1,0 +1,40 @@
+\section*{Acknowledgements}
+We thank the principal investigators and teams whose ALMA observations made this work possible. This work has made use of
+data from the European Space Agency (ESA) mission {\it Gaia} (\url{https://www.cosmos.esa.int/gaia};
+\citealt{GaiaMission2016,GaiaDR3}), processed by the {\it Gaia} Data Processing and Analysis Consortium
+(DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national
+institutions, in particular the institutions participating in the {\it Gaia} Multilateral Agreement. It has also made
+use of the ESA {\it Hipparcos} mission \citep{vanLeeuwen2007}, the SIMBAD database, operated at CDS, Strasbourg,
+France \citep{SIMBAD2000}, the NASA Exoplanet Archive, which is operated by the California Institute of Technology,
+under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program
+\citep{NEA2013}, NASA's Astrophysics Data System, the Splatalogue line database \citep{Splatalogue2007} and the
+Breakthrough Listen open data archive \citep{Price2020}. The analysis used \textsc{casa} \ZqVerCasa{}
+\citep{CASA2022}, \textsc{numpy} \ZqVerNumpy{} \citep{Harris2020}, \textsc{scipy} \ZqVerScipy{} \citep{Virtanen2020},
+\textsc{astropy} \ZqVerAstropy{} \citep{Astropy2022}, \textsc{astroquery} \ZqVerAstroquery{} \citep{Ginsburg2019},
+\textsc{pandas} \ZqVerPandas{} and \textsc{matplotlib} \ZqVerMatplotlib{}.
+
+{\scriptsize\raggedright\input{alma_ack_w49}\par}
+
+\emph{Use of generative artificial intelligence.} Large language models (Anthropic Claude), working through the
+ASTRA framework \citep{White2026ASTRA}, wrote the code for archive retrieval, calibration, the search, the injections
+and the statistical tests, and drafted the text. The authors designed the analysis, made the scientific decisions and
+are responsible for the content. The analysis was tested by recovering synthetic carriers added to the spectra and to the calibrated
+visibilities, by comparing continuum flux densities with published values, by running the same search on blank sky
+and on fields without a nearby star, and by recomputing the main results with code written separately by another session of the same language model,
+which did not reuse the original code.
+
+\emph{Author contributions.} G.J.W.\ conceived the survey, defined the sample and led the writing. R.D.\ directed
+the model-written pipeline and ran the retrieval, calibration, search and injection campaigns. Both authors designed
+the vetting and the statistical tests.
+
+\emph{Funding.} This work received no dedicated funding and used only public archival data.
+
+\emph{Competing interests.} The authors declare no competing interests.
+
+
+\emph{Data availability.} All observations used here are public in the ALMA Science Archive. The data deposit on Zenodo
+\citep[doi:10.5281/zenodo.XXXXXXX]{SIdeposit} lists the ALMA projects and EBs used, and holds the calibration
+products, the star positions, the search configuration, the line list, the injection parameters, the per-window
+limits and frequency coverage, the blank-sky counts of every window, the simulated orbits, the complete list of features, the corrections and uncertainties of the limits, the detection probabilities
+$q_i(E)$, the low-resolution limits of every system, the data behind every figure and the code that reproduces every
+table and figure.
