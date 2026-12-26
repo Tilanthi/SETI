@@ -1,0 +1,75 @@
+\section{The stars and the observations}\label{sec:sample}
+
+\input{tab_datasets_v53w}
+
+\subsection{The stars}\label{sec:stars}
+
+A star enters the sample if Gaia~DR3 places it within 40\,pc \citep{GaiaDR3}, with a parallax measured to better than
+\PlxAdqlPct\,per cent. A public ALMA execution block (EB, one continuous observation) must also have covered its position
+with a primary-beam response of at least \PlBeamFloor. Beyond that offset the Gaussian model of the primary beam no longer describes
+the true beam well. Systems rather than stars are counted, so that a bound group counts once
+however many of its stars were observed. One M~dwarf, \YeLupName, lies by chance in fields aimed at the Lupus clouds, and
+we call it the Lupus star.
+
+Of the Gaia stars brighter than $G=\SfCensusGLim$ that meet these cuts, \PlNSysData{} systems have ALMA data. Of these,
+\PlNSysFine{} have at least one spectral window with channels fine enough to follow a drifting carrier, and the other
+\PlNSysLowOnly{} were observed only with coarser channels. Every one of them has a limit except \YpNoLimitName, whose fine-channel windows
+lie entirely within the bands left out around molecular lines. The fine-channel systems with a limit set the medians quoted below, and those with only
+coarser channels add to the expected number of detections in Band~6.
+
+The stars were not chosen at random, since \GwDiscProposalWord{} were targets of debris-disc or planet-formation
+proposals. Fig.~\ref{fig:selection} compares the sample with the Gaia stars that meet the same parallax and brightness
+cuts. The nearest stars are over-represented by up to a factor of about \GwTopRatioWord, and the A~stars,
+which host bright debris discs, are also strongly over-represented. The M~dwarfs, the commonest stars in the volume, are
+under-represented, probably because few of them have discs bright enough to attract a proposal. Planet hosts are about
+\WwHostRatioWord{} times over-represented.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{figures/selection_v52.pdf}
+\caption{How the archive selected the sample. Each bar is the share of a class among the stars with ALMA data divided by
+its share among the Gaia~DR3 stars within 40\,pc with $G<\SfCensusGLim$, counting a star only where its class is known.
+Every row counts stars, so the totals differ between rows. The stars with ALMA data include those with only
+low-resolution windows. The numbers give the stars with ALMA data and the Gaia stars in each class.
+Colour classes are bins in Gaia BP$-$RP colour.}
+\label{fig:selection}
+\end{figure}
+
+Some of the most interesting nearby stars are too bright for a Gaia~DR3 parallax. For \RqBrightNWord{} of them the positions come from other sources, the orbit of \citet{Akeson2021} for $\alpha$~Cen~A and B and from Hipparcos
+\citep{vanLeeuwen2007} for Vega and Fomalhaut. The position of Sirius~A comes from the orbit of \citet{Bond2017}, anchored
+on Gaia's position of Sirius~B. These stars
+have their own limits but are not part of the statistical sample. Except for Vega, each belongs to a system already in
+the sample, $\alpha$~Cen through Proxima Centauri, Sirius through Sirius~B and Fomalhaut through Fomalhaut~C
+(\JoFomCName; \citealt{Mamajek2013}).
+
+\subsection{The observations}\label{sec:obs}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/coverage_v51.pdf}
+\caption{Frequency coverage. The number of systems observed at each sky frequency in each ALMA band, with fine-channel
+windows in blue and low-resolution windows in grey. Every window is counted, including those that set no limit, and so
+are the frequencies of molecular lines that the limits leave out.}
+\label{fig:coverage}
+\end{figure*}
+
+Table~\ref{tab:datasets} summarises the data, and since a real transmitter should be seen again, part of the data was
+kept for testing repeats. Before searching the full sample we kept back every EB whose archive identifier, in the form uid://A002/\allowbreak X\ldots/\allowbreak X\ldots, gives a
+SHA-256 hash with its first eight hexadecimal digits divisible by \PlHoldMod. The \PwHoldExempt{} EBs already analysed when the rule
+was fixed were not eligible, and the rule kept back \PwHoldN{} of \PwHoldTot{} EBs, leaving at least one in every system. These EBs, and those released later, take no part in defining the features. At their phase centres they belong to the first of the three control
+samples below. They are searched with the same fixed procedure and contribute to the limits and to the coverage.
+
+The three control samples show what the search finds in data like ours. Two are the other observations of the same
+stars and more distant comparison stars observed by the same kinds of programme. The third is a set of public
+single-pointing observations of extragalactic fields with no nearby star, from
+both arrays, selected before they were searched.
+
+The spectral windows fall into two groups. Fine-channel windows, with channels no wider than \HlFineMaxMHz\,MHz, can
+follow a drifting carrier, and they set every limit quoted below unless stated otherwise. They come from both the 12\,m array and the 7\,m Atacama Compact Array, whereas the other windows have much coarser
+channels. Among the systems observed
+only in such windows are Barnard's Star, Wolf~359 and Proxima Centauri, and the bright stars Sirius~A, Fomalhaut and
+$\alpha$~Cen~A and B also have only low-resolution data.
+
+The fine-channel windows lie almost all in Bands~6 and 7 (Fig.~\ref{fig:coverage}) and cover only \JlCovFineGHz\,GHz of sky frequency, in separate intervals around the carbon monoxide (CO) lines that most
+programmes targeted. Once the bands around molecular lines are left out, the median system has \PlCovWidthMed\,GHz
+searched, \QlCovSliceMed\,GHz of it in the most sensitive window.
