@@ -1,0 +1,120 @@
+\section{How faint a transmitter we could have seen}\label{sec:limits}
+
+\subsection{Limits star by star}\label{sec:res-sens}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/occ_limits_v53.pdf}
+\caption{Number of systems with a 90 per cent limit at or below a given EIRP, for the \PlNSysLim{} fine-channel systems
+with a limit. Dotted lines mark the Arecibo planetary radar and $10^{15}$\,W.}
+\label{fig:limits}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{Limits of the fine-channel systems, in order of limit (UL). The columns $d$ to $C$ are the inputs of
+Eq.~(\ref{eq:ul}): distance, frequency and channel width of the most sensitive window, noise of one channel of its
+EB-averaged spectrum, injected multiple, remaining small corrections (close to one), primary-beam response and coherence with its method (t transferred,
+s self-calibrated, e predicted). All is the width searched in all windows, Band~6 the effective width in Band~6 at
+$10^{15}$\,W and $q$ the mean chance of recovering a $10^{15}$\,W carrier over All. $^{\dagger}$\,Known planet in the
+optimistic habitable zone \citep{Kopparapu2014}. $^{\ddagger}$\,In the zone from which the Earth is seen to transit the
+Sun. $^{\ast}$\,Observed with the 7\,m array, the others with the 12\,m array. $^{\S}$\,On source for about a minute, in
+effect a limit on a steady carrier. $^{\flat}$\,Coherence below \AwLowCohCut. The limit may be too high by up to a factor $1/C$.}
+\label{tab:persys}
+\scriptsize
+\input{tab_persys_v54w_a}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\textbf{Table~\ref{tab:persys}} (continued).\par\smallskip
+{\renewcommand{\arraystretch}{0.97}\input{tab_persys_v54w_b}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Limits from coarse windows, for every system without fine channels and for the bright stars other than Vega. The
+columns are as in Table~\ref{tab:persys}, for the window that sets the limit. Every window that sets a limit in this table
+has \PlAcSixChanMHz\,MHz channels. $^{a}$\,Only \AlVmaNSearched{} of the \AlVmaNArchive{} windows of its single observation was extracted.
+$^{\flat}$\,Coherence below \AwLowCohCut. The limit may be too high by up to a factor $1/C$.}
+\label{tab:coarse}
+\footnotesize
+\csname @@input\endcsname tab_coarse_v54w.tex
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Limits towards the nearest and best-known systems, from Tables~\ref{tab:persys} and~\ref{tab:coarse}. Vega, which
+is outside the statistical sample, appears only here.}
+\label{tab:nearby}
+\footnotesize
+\input{tab_nearby_v54w}
+\end{table}
+
+Consider a \BenchDiam\,m dish with an aperture efficiency of \JoBenchEta, radiating a megawatt at \BenchFreqGHz\,GHz.
+Its EIRP is $\JlBenchEirp$\,W, and \KwBenchFracWord{} of the fine-channel systems have limits below that. The median
+limit is $\PlMedLim$\,W (Fig.~\ref{fig:limits}), about \PwMedOverArecibo{} times the EIRP of the Arecibo planetary radar
+\citep{EarthDetectingEarth2025}. Table~\ref{tab:persys} lists the fine-channel limits with their inputs, Table~\ref{tab:coarse} those from coarse
+windows and Table~\ref{tab:nearby} those of the nearest and best-known systems.
+
+The deepest fine-channel limit, towards $\epsilon$~Eri, comes from a mosaic of six pointings arranged around the star, each
+\AeEpsOffLo--\AeEpsOffHi\,arcsec from it. The star lies at about a quarter of the peak response of each pointing, and the
+combined spectrum is referred to the nearest one, where the response is \AeEpsA. The limit therefore includes a correction
+by a factor of \AeEpsCorr. A small pointing error moves the star towards some pointings and
+away from others, so the combined response hardly changes. The main uncertainties are the width of the primary beam, to
+which the response is sensitive this far from the pointing centres, the transferred coherence and the flux scale. Together
+they make the limit uncertain by about \AeEpsSigLimPct\,per cent, so we quote it as about $\AeEpsLimText$\,W. This is \KwEeAroWord{} the
+EIRP of the Arecibo radar.
+
+Proxima Centauri and $\alpha$~Cen~A and B were observed only with coarse channels. In the Band~3 observation of
+$\alpha$~Cen the limits for a steady carrier are $\JlCoACenAUL$\,W towards A and $\JlCoACenBUL$\,W towards B. Both are
+below the Arecibo radar EIRP. A shorter Band~6 observation of $\alpha$~Cen~A, with only two phase-calibrator scans, gives a
+limit about ten times higher. Vega has a limit of $\WlVegaUL$\,W in a Band~\WlVegaBand{} window, and its strongest features
+are matched by blank sky.
+
+\subsection{How much of the spectrum we searched}\label{sec:occ}\label{sec:occmodel}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/coverage_v54.pdf}
+\caption{Frequency coverage. The number of systems observed at each sky frequency in each ALMA band, with fine-channel
+windows in blue and coarse windows in grey. Every window is counted, including those that set no limit, and so are the
+frequencies of molecular lines that the limits leave out.}
+\label{fig:coverage}
+\end{figure*}
+
+The limits apply only where we looked. The fine-channel windows lie almost all in Band~6 and Band~7 and cover
+\JlCovFineGHz\,GHz of sky frequency, crowded around the CO lines that most programmes targeted (Fig.~\ref{fig:coverage}).
+Once the bands around molecular lines are left out, the median system has \PlCovWidthMed\,GHz searched, \QlCovSliceMed\,GHz
+of it in its most sensitive window.
+
+To turn the limits into coverage we need, for each system $i$, the chance $q_i(\nu,E)$ of recovering a carrier of EIRP $E$
+at each searched frequency $\nu$. The injections into each window give one recovery curve, fitted against the carrier's
+power in units of the noise of the channel where it starts. Applied to the noise of each channel, this curve gives the
+chance of recovery at every frequency of the window outside the line bands, averaged over the searched drifts. Frequencies
+are compared on a common grid in the star's frame, and where windows overlap the one with the larger chance is kept. The
+effective width $W_i(E)=\int q_i\,d\nu$ is the band within which system $i$ would have caught a transmitter. 
+
+How likely were we to intercept a transmitter whose frequency we did not know? Suppose that every system held one continuous
+transmitter of $10^{15}$\,W beamed at the Earth, at an independent random frequency in the \PlBSixGHz\,GHz of Band~6.
+System $i$ would then detect it with probability $W_i/B$, counting only the part of $W_i$ inside the band of width $B$. The
+fine-channel systems together give \PlBSixIntSum\,GHz of effective width in Band~6. We would therefore expect
+\PlCovExpSix{} detections, with a \PlCovNonePct\,per cent chance of finding none. The systems observed
+only with coarse channels, searched for a steady excess in one channel, add \AlLowOnlyBSixInt\,GHz. With them we would
+expect \PwCovExpSixAll{} detections, nearly two-thirds of them from the coarse-channel systems. Even in that extreme case we
+would have a \AlCovNonePctAll\,per cent chance of finding nothing, so the archive cannot yet test it.
+
+A different question is what fraction of systems can host a transmitter within the frequencies that we searched. For
+independent systems with a common hosting probability $f$ and one carrier uniformly distributed over each host's own
+searched intervals, the chance of finding none in $N$ systems is
+\begin{equation}
+L_0(f,E)=\prod_{i=1}^{N}\left[1-f\,q_i(E)\right],
+\end{equation}
+where $q_i(E)$ is the mean of $q_i(\nu,E)$ over the searched frequencies of system $i$. For carriers of $10^{15}$\,W the
+probability of no detections falls to one in twenty at a hosting probability of \PlFNinetyFive\,per cent for the
+fine-channel sample. For the
+combined sample the same point is reached at \AlFNinetyFiveAll\,per cent. Both figures rest almost entirely on the
+\AlPopFineNHi{} nearer or more deeply observed systems, \AlPopAllNHi{} in the combined sample, whose chance of recovering
+such a carrier is one half or more. Like the expected number of detections, they take the measured recovery chances as exact
+and apply only to the kind of transmitter described at the start of Section~\ref{sec:discussion}.
