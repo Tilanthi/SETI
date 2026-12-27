@@ -1,0 +1,28 @@
+{
+ "processed_first_pass": 484,
+ "recorded_main": 407,
+ "recorded_reserved": 77,
+ "raw_hash_hits": 101,
+ "kept_guard1_published": 24,
+ "kept_guard2_last_block": 0,
+ "reproduction_mismatches": 0,
+ "mismatches": [],
+ "systems_first_pass": 85,
+ "systems_main": 85,
+ "set_counts": {
+  "main sample": 407,
+  "distant comparison star": 47,
+  "later archival": 115,
+  "reserved": 77,
+  "searched last": 8,
+  "other": 13,
+  "bright star": 24,
+  "eps Eri Band 6": 8
+ },
+ "unresolved_project": 0,
+ "n_codes": 88,
+ "ext_doc": "Archive-mining campaign 2026-09-21/22: public in-scope execution blocks the frozen survey never searched, searched with the frozen pipeline AFTER the statistic and the line mask were fixed. This is a PROSPECTIVE extension sample and is not part of the frozen science sample.",
+ "rule": "main = EBs processed in the first archive pass minus those with sha256(uid)[:8] mod 5 == 0 (guards: EBs in the earlier published catalogue stay; a system never loses all its EBs)",
+ "target_statistic_used": false,
+ "why_not": "the rule reads only the EB identifier, membership of the earlier published list and the system name; the first-pass work list was the archive query at the time; the 115 later blocks were missed by a stale progenitor map, not by any measurement; eps Eri Band 6 fails the primary-beam response cut"
+}

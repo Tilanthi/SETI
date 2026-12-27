@@ -1,0 +1,117 @@
+{
+ "AzBlN": {
+  "value": "19",
+  "meaning": "stars shared with Breakthrough Listen (Price et al. 2020)",
+  "source": "<deposit>/SETI/referee_r53/results/Z/bl_Z.json"
+ },
+ "AzBlSnr": {
+  "value": "5",
+  "meaning": "nominal S/N of the comparison (both searches)",
+  "source": "r48 l48_bl / r53 z_r53"
+ },
+ "AzBlRatio": {
+  "value": "3.0\\times10^{3}",
+  "meaning": "median ratio of our EIRP threshold (steady unresolved carrier, ALMA response) to the lowest BL threshold per star at nominal S/N 5 (= r53 PzBlRatio)",
+  "source": "<deposit>/SETI/referee_r53/results/Z/bl_Z.json"
+ },
+ "AzBlRatioWord": {
+  "value": "3,000",
+  "meaning": "same, in words for the conclusions (\"about 3,000\")",
+  "source": "<deposit>/SETI/referee_r53/results/Z/bl_Z.json"
+ },
+ "AzBlLoGHz": {
+  "value": "1.1",
+  "meaning": "lowest frequency of the BL receivers used (Price 2020)",
+  "source": "Price 2020 Table 1"
+ },
+ "AzBlHiGHz": {
+  "value": "3.45",
+  "meaning": "highest frequency of the BL receivers used (Price 2020)",
+  "source": "Price 2020 Table 1"
+ },
+ "AzBlNL": {
+  "value": "12",
+  "meaning": "shared stars whose lowest BL threshold is at Green Bank L band (1.1-1.9 GHz)",
+  "source": "bl_gain_Z.json"
+ },
+ "AzBlNS": {
+  "value": "2",
+  "meaning": "shared stars whose lowest BL threshold is at Green Bank S band (1.8-2.8 GHz)",
+  "source": "bl_gain_Z.json"
+ },
+ "AzBlNP": {
+  "value": "5",
+  "meaning": "shared stars whose lowest BL threshold is at Parkes 10-cm (2.6-3.45 GHz)",
+  "source": "bl_gain_Z.json"
+ },
+ "AzGainRefGHz": {
+  "value": "230",
+  "meaning": "reference ALMA frequency for the gain sentence (GHz)",
+  "source": "paper"
+ },
+ "AzGainMed": {
+  "value": "2.4\\times10^{4}",
+  "meaning": "median over the 19 stars of the gain ratio of a fixed dish, 230 GHz vs the centre of the BL band used",
+  "source": "bl_gain_Z.json"
+ },
+ "AzGainMin": {
+  "value": "5.8\\times10^{3}",
+  "meaning": "smallest such ratio (Parkes 10-cm, centre 3.0 GHz)",
+  "source": "bl_gain_Z.json"
+ },
+ "AzGainMax": {
+  "value": "2.4\\times10^{4}",
+  "meaning": "largest such ratio (GBT L band, centre 1.5 GHz)",
+  "source": "bl_gain_Z.json"
+ },
+ "AzGainL": {
+  "value": "2.4\\times10^{4}",
+  "meaning": "gain ratio 230 GHz / 1.5 GHz",
+  "source": "bl_gain_Z.json"
+ },
+ "AzGainS": {
+  "value": "1.0\\times10^{4}",
+  "meaning": "gain ratio 230 GHz / 2.3 GHz",
+  "source": "bl_gain_Z.json"
+ },
+ "AzGainP": {
+  "value": "5.8\\times10^{3}",
+  "meaning": "gain ratio 230 GHz / 3.0 GHz",
+  "source": "bl_gain_Z.json"
+ },
+ "AzGainOverRatio": {
+  "value": "9",
+  "meaning": "median over stars of (gain ratio at the star's ALMA window frequency) / (EIRP threshold ratio)",
+  "source": "bl_gain_Z.json"
+ },
+ "AzGainNAbove": {
+  "value": "18",
+  "meaning": "stars where the fixed-dish gain ratio exceeds the EIRP threshold ratio",
+  "source": "bl_gain_Z.json"
+ },
+ "AzBlChanHz": {
+  "value": "2.79",
+  "meaning": "BL fine channel width (Hz)",
+  "source": "Price 2020"
+ },
+ "AzBlSincMean": {
+  "value": "0.77",
+  "meaning": "mean peak-channel share of a tone in BL fine channels (unwindowed FFT, sinc^2) over a uniform offset",
+  "source": "bl_gain_Z.json"
+ },
+ "AzBlSincHalf": {
+  "value": "0.41",
+  "meaning": "peak-channel share of a tone halfway between two BL channels",
+  "source": "bl_gain_Z.json"
+ },
+ "AzOurPeakMed": {
+  "value": "0.47",
+  "meaning": "median peak-channel share used on our side for the 19 stars",
+  "source": "<deposit>/SETI/referee_r53/results/Z/bl_Z.json"
+ },
+ "AzBlRatioOffset": {
+  "value": "2.3\\times10^{3}",
+  "meaning": "POSTHOC diagnostic: median ratio if the BL thresholds were averaged over tone offsets like ours",
+  "source": "bl_gain_Z.json"
+ }
+}

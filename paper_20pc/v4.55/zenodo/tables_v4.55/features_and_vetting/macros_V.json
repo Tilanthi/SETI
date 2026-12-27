@@ -1,0 +1,432 @@
+{
+ "BvOrbN": {
+  "value": "400",
+  "meaning": "accepted orbits per feature (first N survivors; o52_trans.py l.47, l.81, l.115)",
+  "source": "o52_trans.py"
+ },
+ "BvOrbSeed": {
+  "value": "5220",
+  "meaning": "seed (per star: seed + sum of character codes of the name; o52_trans.py l.53)",
+  "source": "o52_trans.py"
+ },
+ "BvOrbPmin": {
+  "value": "0.5",
+  "meaning": "shortest orbit drawn (days; o52_trans.py l.89)",
+  "source": "o52_trans.py"
+ },
+ "BvOrbMarginPct": {
+  "value": "20",
+  "meaning": "widest orbit drawn = 1.2 x radius where the circular acceleration equals the measured one minus half a step (o52_trans.py l.79, l.90)",
+  "source": "o52_trans.py"
+ },
+ "BvOrbMassPct": {
+  "value": "10",
+  "meaning": "stellar mass spread: lognormal, sigma 0.10 in ln M about the catalogue mass (peaks7.csv M_msun; o52_trans.py l.84)",
+  "source": "o52_trans.py"
+ },
+ "BvOrbStraightCh": {
+  "value": "one",
+  "meaning": "straightness: max deviation from a least-squares line over the discovery integrations < 1 channel (o52_trans.py l.102-106)",
+  "source": "o52_trans.py"
+ },
+ "BvOrbAssocCh": {
+  "value": "2",
+  "meaning": "found = strongest feature in the searched range within +-2 channels of the injected path (o53_orbit.py l.63, l.280-290; o52_sum.py l.58)",
+  "source": "o53_orbit.py"
+ },
+ "BvOrbFalseWord": {
+  "value": "one time in twenty",
+  "meaning": "threshold T_fw: noise passes it in at least one of the star's other observations 5 % of the time (o52_sum.py l.45-51)",
+  "source": "o52_sum.py"
+ },
+ "BvOrbTolHzLo": {
+  "value": "28",
+  "meaning": "slope acceptance: +- half the trial step (Hz/s), smallest (o52_trans.py l.65, l.99)",
+  "source": "framecheck"
+ },
+ "BvOrbTolHzHi": {
+  "value": "75",
+  "meaning": "... largest",
+  "source": "framecheck"
+ },
+ "BvOrbTolPctLo": {
+  "value": "0.8",
+  "meaning": "slope acceptance as per cent of the measured slope, smallest",
+  "source": "framecheck"
+ },
+ "BvOrbTolPctHi": {
+  "value": "5.3",
+  "meaning": "... largest (HD 23484)",
+  "source": "framecheck"
+ },
+ "BvOrbObsPctLo": {
+  "value": "0.5",
+  "meaning": "observatory acceleration term in the data-frame slope, per cent of the slope, smallest (included; o52_trans.py l.74-77, l.98; o53_orbit.py l.127, l.230)",
+  "source": "framecheck"
+ },
+ "BvOrbObsPctHi": {
+  "value": "1.3",
+  "meaning": "... largest",
+  "source": "framecheck"
+ },
+ "BvOrbObsHalfLo": {
+  "value": "0.26",
+  "meaning": "observatory term / half step, smallest",
+  "source": "framecheck"
+ },
+ "BvOrbObsHalfHi": {
+  "value": "1.16",
+  "meaning": "... largest",
+  "source": "framecheck"
+ },
+ "BvOrbInsideWithoutLo": {
+  "value": "175",
+  "meaning": "stored orbits that would stay inside the tolerance if the observatory term were dropped, smallest (of 400)",
+  "source": "framecheck"
+ },
+ "BvOrbInsideWithoutHi": {
+  "value": "347",
+  "meaning": "... largest",
+  "source": "framecheck"
+ },
+ "BvOrbFrameVerdict": {
+  "value": "intended frame",
+  "meaning": "C55-ORB verdict: data channels topocentric (MS MEAS_FREQ_REF=5, raw CHAN_FREQ; search de-drifts on the raw grid); model slope includes the observatory term; later epochs converted per integration",
+  "source": "V55-1"
+ },
+ "BvOrbPkeptLo": {
+  "value": "0.6",
+  "meaning": "shortest period among accepted orbits (days)",
+  "source": "trans summary"
+ },
+ "BvOrbPkeptHi": {
+  "value": "5.0",
+  "meaning": "longest period among accepted orbits (days)",
+  "source": "trans summary"
+ },
+ "BvOrbPmedLo": {
+  "value": "2.5",
+  "meaning": "median period of accepted orbits, smallest (days)",
+  "source": "trans summary"
+ },
+ "BvOrbPmedHi": {
+  "value": "3.2",
+  "meaning": "... largest",
+  "source": "trans summary"
+ },
+ "BvOrbKeptPermilLo": {
+  "value": "1.6",
+  "meaning": "drawn orbits kept (per thousand), smallest",
+  "source": "trans summary"
+ },
+ "BvOrbKeptPermilHi": {
+  "value": "14.6",
+  "meaning": "... largest",
+  "source": "trans summary"
+ },
+ "BvOrbStraightPctLo": {
+  "value": "76",
+  "meaning": "slope-matched orbits that are also straight (%), smallest",
+  "source": "trans summary"
+ },
+ "BvOrbStraightPctHi": {
+  "value": "97",
+  "meaning": "... largest",
+  "source": "trans summary"
+ },
+ "BvOrbHalfLo": {
+  "value": "299",
+  "meaning": "searched half-width at later epochs (MHz), smallest",
+  "source": "sum_o53"
+ },
+ "BvOrbHalfHi": {
+  "value": "483",
+  "meaning": "... largest",
+  "source": "sum_o53"
+ },
+ "BvOrbAmpLo": {
+  "value": "0.92",
+  "meaning": "adopted strength / measured strength, smallest (threshold strength, r53 V53-2)",
+  "source": "amp_scale"
+ },
+ "BvOrbAmpHi": {
+  "value": "1.04",
+  "meaning": "... largest",
+  "source": "amp_scale"
+ },
+ "BvOrbOutGridPctLo": {
+  "value": "12",
+  "meaning": "(carrier, later observation) pairs drifting faster than that window's largest trial slope (%), smallest",
+  "source": "post_o53"
+ },
+ "BvOrbOutGridPctHi": {
+  "value": "30",
+  "meaning": "... largest",
+  "source": "post_o53"
+ },
+ "BvRepVir": {
+  "value": "96",
+  "meaning": "61 Vir: carriers found again (%), unchanged",
+  "source": "sum_o53"
+ },
+ "BvTfwVir": {
+  "value": "5.37",
+  "meaning": "61 Vir: repeat threshold",
+  "source": "sum_o53"
+ },
+ "BvRepHdTwoThree": {
+  "value": "51",
+  "meaning": "HD 23484: carriers found again (%), unchanged",
+  "source": "sum_o53"
+ },
+ "BvTfwHdTwoThree": {
+  "value": "4.61",
+  "meaning": "HD 23484: repeat threshold",
+  "source": "sum_o53"
+ },
+ "BvRepHdOneFour": {
+  "value": "100",
+  "meaning": "HD 14055: carriers found again (%), unchanged",
+  "source": "sum_o53"
+ },
+ "BvTfwHdOneFour": {
+  "value": "5.86",
+  "meaning": "HD 14055: repeat threshold",
+  "source": "sum_o53"
+ },
+ "BvRepHdOneSevenTwo": {
+  "value": "75",
+  "meaning": "HD 172555: carriers found again (%), unchanged",
+  "source": "sum_o53"
+ },
+ "BvTfwHdOneSevenTwo": {
+  "value": "5.37",
+  "meaning": "HD 172555: repeat threshold",
+  "source": "sum_o53"
+ },
+ "BvRepHdOneZeroSix": {
+  "value": "86",
+  "meaning": "HD 10647: carriers found again (%), unchanged",
+  "source": "sum_o53"
+ },
+ "BvTfwHdOneZeroSix": {
+  "value": "5.43",
+  "meaning": "HD 10647: repeat threshold",
+  "source": "sum_o53"
+ },
+ "BvRepLo": {
+  "value": "75",
+  "meaning": "four stars other than HD 23484: lowest (%)",
+  "source": "sum_o53"
+ },
+ "BvRepHi": {
+  "value": "100",
+  "meaning": "... highest",
+  "source": "sum_o53"
+ },
+ "BvNsimWord": {
+  "value": "five",
+  "meaning": "features simulated (stars observed again)",
+  "source": "table7_v54"
+ },
+ "BvNobsTot": {
+  "value": "46",
+  "meaning": "later observations searched in total",
+  "source": "sum_o53"
+ },
+ "BvTwaNkept": {
+  "value": "two",
+  "meaning": "Table 2 N for TWA 3A: unchanged (both observations have their strongest CO-band feature on the disc line)",
+  "source": "cofeat_v49"
+ },
+ "BvTwaFirstDate": {
+  "value": "2018 October 27",
+  "meaning": "counted feature: A002_Xd40be0_X749c (srcspec times)",
+  "source": "hyd srcspec"
+ },
+ "BvTwaSecDate": {
+  "value": "2018 October 16",
+  "meaning": "second Table 2 observation: A002_Xd3607d_X6487 (srcspec times)",
+  "source": "hyd srcspec"
+ },
+ "BvTwaSecDays": {
+  "value": "11",
+  "meaning": "interval (days)",
+  "source": "hyd srcspec"
+ },
+ "BvTwaSecT": {
+  "value": "5.5",
+  "meaning": "second: T",
+  "source": "cofeat_v49"
+ },
+ "BvTwaSecTzero": {
+  "value": "3.9",
+  "meaning": "second: T at zero drift",
+  "source": "cofeat_v49"
+ },
+ "BvTwaSecSlope": {
+  "value": "+92",
+  "meaning": "second: slope of the trial path with the largest T (Hz/s)",
+  "source": "cofeat_v49"
+ },
+ "BvTwaSecDv": {
+  "value": "+1.3",
+  "meaning": "second: velocity relative to the binary catalogue velocity (radio, km/s)",
+  "source": "cofeat_v49"
+ },
+ "BvTwaSecVlsr": {
+  "value": "$-$2.7",
+  "meaning": "second: vLSR (LSRK, radio, km/s)",
+  "source": "cofeat_v49"
+ },
+ "BvTwaFirstVlsr": {
+  "value": "$-$1.3",
+  "meaning": "first: vLSR",
+  "source": "cofeat_v49"
+ },
+ "BvTwaFirstSlope": {
+  "value": "+492",
+  "meaning": "first: slope",
+  "source": "cofeat_v49"
+ },
+ "BvTwaSep": {
+  "value": "1.4",
+  "meaning": "velocity separation of the two features (km/s)",
+  "source": "cofeat_v49"
+ },
+ "BvTwaDiscCentre": {
+  "value": "+1.2",
+  "meaning": "disc systemic velocity vLSRK (Czekala et al. 2021)",
+  "source": "literature"
+ },
+ "BvTwaDiscLo": {
+  "value": "$-$7",
+  "meaning": "disc CO profile in our zero-drift spectra at the star: blue end (vLSR, km/s; narrower of the two observations)",
+  "source": "V55-3"
+ },
+ "BvTwaDiscHi": {
+  "value": "+9",
+  "meaning": "... red end",
+  "source": "V55-3"
+ },
+ "BvTwaHornBlue": {
+  "value": "$-$3.5",
+  "meaning": "blue peak of the double-peaked profile (bin centre, vLSR)",
+  "source": "V55-3"
+ },
+ "BvTwaHornRed": {
+  "value": "+5.5",
+  "meaning": "red peak (bin centre, vLSR)",
+  "source": "V55-3"
+ },
+ "BvTwaMatchWord": {
+  "value": "both",
+  "meaning": "features inside the disc profile",
+  "source": "V55-3"
+ },
+ "BvTwaCatOffset": {
+  "value": "5.2",
+  "meaning": "disc systemic minus the binary catalogue velocity used for Delta v (km/s) -- FLAG for Table 2 note c",
+  "source": "cofeat_v49 + Czekala"
+ },
+ "BvVegaEb": {
+  "value": "A002_Xb6d0c2_Xddd",
+  "meaning": "Vega feature: execution block (7 m array, six-field mosaic)",
+  "source": "gas_v50 / srcspec"
+ },
+ "BvVegaDate": {
+  "value": "2016 August 16",
+  "meaning": "date (srcspec times 01:11 UTC)",
+  "source": "hyd srcspec"
+ },
+ "BvVegaT": {
+  "value": "5.67",
+  "meaning": "T of the feature",
+  "source": "gas_v50"
+ },
+ "BvVegaFreq": {
+  "value": "230.703",
+  "meaning": "star-frame frequency (GHz)",
+  "source": "gas_v50"
+ },
+ "BvVegaSlope": {
+  "value": "$-$2496",
+  "meaning": "slope of the trial path with the largest T (Hz/s)",
+  "source": "gas_v50"
+ },
+ "BvVegaAccel": {
+  "value": "3.2",
+  "meaning": "implied line-of-sight acceleration (m s^-2)",
+  "source": "D c / nu"
+ },
+ "BvVegaCoMHz": {
+  "value": "158",
+  "meaning": "offset from CO(2-1), nearest molecular line (MHz), outside the line band",
+  "source": "gas_v50"
+ },
+ "BvVegaTellMHz": {
+  "value": "575",
+  "meaning": "offset (topocentric) from the nearest selected telluric line, O3 231.2815 GHz (MHz)",
+  "source": "calib_telluric_cols_r15"
+ },
+ "BvVegaBlankFive": {
+  "value": "40",
+  "meaning": "blank-sky positions of that window with maximum T >= 5 (of 512)",
+  "source": "r55-N br_out"
+ },
+ "BvVegaBlankFiveHalf": {
+  "value": "10",
+  "meaning": "... >= 5.5",
+  "source": "r55-N br_out"
+ },
+ "BvVegaBlankAbove": {
+  "value": "3",
+  "meaning": "... >= the feature T",
+  "source": "r55-N br_out"
+ },
+ "BvVegaBlankMax": {
+  "value": "6.11",
+  "meaning": "strongest blank-sky position",
+  "source": "r55-N br_out"
+ },
+ "BvVegaNother": {
+  "value": "11",
+  "meaning": "other Vega observations covering the frequency (2016 Aug 14 - Sep 17)",
+  "source": "gas_v50"
+ },
+ "BvVegaNotherWord": {
+  "value": "eleven",
+  "meaning": "... in words",
+  "source": "gas_v50"
+ },
+ "BvVegaOtherTmax": {
+  "value": "4.2",
+  "meaning": "largest T at the feature frequency (fixed in the star frame, +-2 ch) in the other observations",
+  "source": "gas_v50"
+ },
+ "BvVegaOtherExpLo": {
+  "value": "4.0",
+  "meaning": "T expected there for a steady carrier of the feature flux, smallest",
+  "source": "gas_v50"
+ },
+ "BvVegaOtherExpHi": {
+  "value": "7.0",
+  "meaning": "... largest",
+  "source": "gas_v50"
+ },
+ "BvVegaOtherExpMed": {
+  "value": "5.4",
+  "meaning": "... median",
+  "source": "gas_v50"
+ },
+ "BvVegaOrbit": {
+  "value": "not tested",
+  "meaning": "no orbit/repeat simulation exists in the record for Vega",
+  "source": "record search"
+ },
+ "BvVegaInstr": {
+  "value": "none",
+  "meaning": "single-antenna / shared-path / point-source checks done for the six strongest: none in the record for Vega",
+  "source": "record search"
+ }
+}

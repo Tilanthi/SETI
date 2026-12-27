@@ -1,0 +1,133 @@
+\section{How faint a transmitter we could have seen}\label{sec:limits}
+
+\subsection{Limits star by star}\label{sec:res-sens}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/occ_limits_v55.pdf}
+\caption{Number of systems with a 90 per cent limit at or below a given EIRP, in the fine-channel sample
+(\PlNSysLim{} systems). Dotted lines mark the Arecibo planetary radar and $10^{15}$\,W.}
+\label{fig:limits}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{Limits of the fine-channel systems, in order of limit (UL). $d$ is the distance, and $\nu$ and $\Delta\nu$ the
+frequency and channel width of the most sensitive window. All is the width searched in all fine-channel windows, Band~6 the
+effective width in Band~6 at $10^{15}$\,W and $q$ the mean chance of recovering a $10^{15}$\,W carrier over All. Band~6$^{c}$
+and $q^{c}$ are the same quantities over all windows, coarse included. The
+other columns are the inputs of Eq.~(\ref{eq:ul}): the noise $\bar\sigma$ of one channel, the multiple $m_w$, the small
+corrections $K$, the primary-beam response $A$ and the coherence $C$, transferred (t), self-calibrated (s) or predicted
+(e). $^{\dagger}$\,Known planet in the
+optimistic habitable zone \citep{Kopparapu2014}. $^{\ddagger}$\,In the zone from which the Earth is seen to transit the
+Sun. $^{\ast}$\,Observed with the 7\,m array, the others with the 12\,m array. $^{\S}$\,On source for about a minute, in
+effect a limit on a steady carrier. $^{\flat}$\,Coherence below \AwLowCohCut. The limit may be too high by up to a factor $1/C$.}
+\label{tab:persys}
+\scriptsize
+\input{tab_persys_v55w_a}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\textbf{Table~\ref{tab:persys}} (continued).\par\smallskip
+{\renewcommand{\arraystretch}{0.97}\input{tab_persys_v55w_b}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Limits from coarse windows, for every system without a fine-channel limit and for the bright stars other than
+Vega. The columns are as in Table~\ref{tab:persys}, for the window that sets the limit, and every such window has
+\PlAcSixChanMHz\,MHz channels. $^{\flat}$\,Coherence below \AwLowCohCut. The limit may be too high by up to a factor
+$1/C$.}
+\label{tab:coarse}
+\footnotesize
+\csname @@input\endcsname tab_coarse_v55w.tex
+\end{table*}
+
+\begin{table}[t]
+\centering
+\caption{Limits towards the nearest and best-known systems, from Tables~\ref{tab:persys} and~\ref{tab:coarse}. Vega, which
+is outside the statistical sample, appears only here.}
+\label{tab:nearby}
+\footnotesize
+\input{tab_nearby_v55w}
+\end{table}
+
+Consider a \BenchDiam\,m dish with an aperture efficiency of \JoBenchEta, radiating a megawatt at \BenchFreqGHz\,GHz.
+Its EIRP is $\JlBenchEirp$\,W, and \KwBenchFracWord{} of the fine-channel systems have limits below that. The median
+limit is $\PlMedLim$\,W (Fig.~\ref{fig:limits}), about \PwMedOverArecibo{} times the EIRP of the Arecibo planetary radar
+\citep{EarthDetectingEarth2025}. Table~\ref{tab:persys} lists the fine-channel limits with their inputs, Table~\ref{tab:coarse} those from coarse
+windows and Table~\ref{tab:nearby} those of the nearest and best-known systems.
+
+The deepest fine-channel limit, towards $\epsilon$~Eri, comes from a mosaic of six pointings arranged around the star, each
+\AeEpsOffLo--\AeEpsOffHi\,arcsec from it. The star lies at about a quarter of the peak response of each pointing, and the
+combined spectrum is referred to the nearest one, where the response is \AeEpsA. The limit therefore includes a correction
+by a factor of \AeEpsCorr. A small pointing error moves the star towards some pointings and
+away from others, so the combined response hardly changes. The width of the primary beam, to which the response is
+sensitive this far from the pointing centres, and the relative pointing accuracy of 0.6\,arcsec \citep{ALMAHandbook}, with
+an assumed 5 per cent uncertainty in the beam width, make the limit uncertain by about \BxEpsSigBeamPct\,per cent, and
+\BxEpsSigRandPct\,per cent with the flux scale. We therefore quote the $\JlULEpsEri$\,W of Table~\ref{tab:persys} as
+about $\BxEpsLimText$\,W. Its transferred coherence is close to one, so the
+bias from it is below \BxEpsCohBoundPct\,per cent. This is \KwEeAroWord{} the
+EIRP of the Arecibo radar.
+
+Proxima Centauri and $\alpha$~Cen~A and B were observed only with coarse channels. In the Band~3 observation of
+$\alpha$~Cen the limits for a steady carrier are $\JlCoACenAUL$\,W towards A and $\JlCoACenBUL$\,W towards B. Both are
+below the Arecibo radar EIRP, and neither star shows a feature in any of its windows. A shorter Band~6 observation of $\alpha$~Cen~A, with only two phase-calibrator scans, gives a
+limit about ten times higher. Vega has a limit of $\WlVegaUL$\,W in a Band~\WlVegaBand{} window. Another Vega window,
+at \BbVtwoNu\,GHz, sets no limit, because most of its blank-sky positions exceed $T=\QgCleanT$ with no carrier added (their median is
+$T=\BbVtwoCtrlMed$).
+
+\subsection{How much of the spectrum we searched}\label{sec:occ}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/coverage_v55.pdf}
+\caption{Frequency coverage. The number of systems observed at each sky frequency in each ALMA band, with fine-channel
+windows in blue and coarse windows in grey. Every window is counted, including those that set no limit, and so are the
+frequencies of molecular lines that the limits leave out.}
+\label{fig:coverage}
+\end{figure*}
+
+The limits apply only where we looked. The fine-channel windows lie almost all in Band~6 and Band~7 and cover
+\JlCovFineGHz\,GHz of sky frequency, crowded around the CO lines that most programmes targeted (Fig.~\ref{fig:coverage}).
+Once the bands around molecular lines are left out, the median system of the fine-channel sample has
+\PlCovWidthMed\,GHz searched, \QlCovSliceMed\,GHz of it in its most sensitive window. Over all \BlAllNSys{} systems with
+limits, coarse windows included, the median is \BlAllWidthMed\,GHz, most of it searched less deeply.
+
+To turn the limits into coverage we need, for each system $i$, the chance $q_i(\nu,E)$ of recovering a carrier of EIRP $E$
+at each searched frequency $\nu$. The injections into each window give one recovery curve, fitted against the carrier's
+power in units of the noise of the channel where it starts. Applied to the noise of each channel, this curve gives the
+chance of recovery at every frequency of the window outside the line bands, averaged over the searched drifts. Frequencies
+are compared on a common grid in the star's frame. At each frequency a system is credited only with its single most
+sensitive window, and further observations of the same frequency receive no credit. We call this a best-window calculation.
+This makes the hosting-fraction limits given below conservative, and it may overstate the chance of missing every
+transmitter. The effective width $W_i(E)=\int q_i\,d\nu$ is the band within which system $i$ would have caught a
+transmitter.
+
+How easily could we have missed a transmitter in every system? Suppose that each system transmitted continuously towards
+the Earth at $10^{15}$\,W, at an independently chosen frequency uniform across the \PlBSixGHz\,GHz of Band~6. System $i$
+would then detect it with probability $W_i/B$, counting only the part of $W_i$ inside the band of width $B$. In the
+fine-channel sample we would expect \BlFineExp{} detections, with at most a \BlFineNonePct\,per cent chance of finding none. With
+all \BlAllNSys{} systems, coarse windows included, we would expect about \BwAllExpWord{} detections, nearly three-quarters of
+them from coarse windows, and the chance of finding none falls to at most \BlAllNonePct\,per cent. Of these
+detections, \BlTabFiveExpAdded{} come from the coarse windows of the fine-channel systems, which add \BlTabFiveBSixAdded\,GHz
+of effective width in Band~6 (the last two columns of Table~\ref{tab:persys}). Most possible
+frequencies were never observed, so on this best-window count the archive does not yet rule out this case.
+
+Now suppose that a transmitter, if present, always lies somewhere in the spectrum that we searched for its own star, with
+every searched frequency equally likely. For independent systems with a common hosting probability $f$, the chance of
+finding none in $N$ systems is
+\begin{equation}
+L_0(f,E)=\prod_{i=1}^{N}\left[1-f\,q_i(E)\right],
+\end{equation}
+where $q_i(E)$ is the mean of $q_i(\nu,E)$ over the searched frequencies of system $i$. Under this much stronger
+assumption, a hosting fraction of \BlFineFNinetyFive\,per cent in the fine-channel sample would leave only a 5 per cent
+chance of finding nothing for carriers of $10^{15}$\,W. Including the coarse-channel windows leaves that fraction at
+\BlAllFNinetyFive\,per cent, because they add much spectrum searched less deeply. Both figures rest mostly on the
+systems whose chance of recovering such a carrier is one half or more, \BlFineNQHalf{} in the fine-channel sample and,
+because $q_i$ is then averaged over the shallower coarse spectrum as well,
+\BlAllNQHalf{} in all systems. They say nothing
+about frequencies that ALMA did not record, and they apply only to the kind of transmitter described in
+Section~\ref{sec:excl}.

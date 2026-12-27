@@ -1,0 +1,610 @@
+{
+ "L54_0": {
+  "fine": {
+   "n_sys": 60,
+   "lam6": 0.5513515625000001,
+   "P6": 0.5710019291327654,
+   "n95": 0.05559605510280418,
+   "f95": 0.12026081363564584,
+   "sumI": 53.88390000000001,
+   "sumI6": 35.286500000000004
+  },
+  "combined": {
+   "n_sys": 82,
+   "lam6": 1.4783299311510865,
+   "P6": 0.2150730736440312,
+   "n95": 0.01893932082172954,
+   "f95": 0.07876163289878008,
+   "sumI": 158.17527469712192,
+   "sumI6": 94.61311559366953,
+   "n_lowonly_B6": 11,
+   "lowonly_sumI6": 59.326615593669544
+  }
+ },
+ "C54_12": {
+  "n_windows_differing": {
+   "HD 33793": 74
+  },
+  "gate_median_q": 0.8995147901694724,
+  "HD33793_old": {
+   "W": 6.9110000000000005,
+   "W6": 6.9110000000000005,
+   "I": 6.747676647054353,
+   "I6": 6.747676647054353,
+   "Iout": 0.0
+  },
+  "HD33793_new": {
+   "W": 6.9110000000000005,
+   "W6": 6.9110000000000005,
+   "I": 6.739900104337952,
+   "I6": 6.739900104337952,
+   "Iout": 0.0
+  },
+  "combined_old": {
+   "n_sys": 82,
+   "lam6": 1.4783299311510865,
+   "P6": 0.2150730736440312,
+   "n95": 0.01893932082172954,
+   "f95": 0.07876163289878008,
+   "sumI": 158.17527469712192,
+   "sumI6": 94.61311559366953,
+   "n_lowonly_B6": 11,
+   "lowonly_sumI6": 59.326615593669544
+  },
+  "combined_new": {
+   "n_sys": 82,
+   "lam6": 1.4782084226711427,
+   "P6": 0.2151022868679912,
+   "n95": 0.01894025200189682,
+   "f95": 0.07876406267523076,
+   "sumI": 158.1674981544055,
+   "sumI6": 94.60533905095313,
+   "n_lowonly_B6": 11,
+   "lowonly_sumI6": 59.318839050953144
+  },
+  "changed_systems": {
+   "HD 33793": [
+    6.747676647054353,
+    6.739900104337952
+   ]
+  },
+  "printed_old": [
+   "6.75",
+   "1.5",
+   "22",
+   "8",
+   "59.3"
+  ],
+  "printed_new": [
+   "6.74",
+   "1.5",
+   "22",
+   "8",
+   "59.3"
+  ]
+ },
+ "kernel": {
+  "per_N": {
+   "1": {
+    "sum_centre": 1.0,
+    "sum_half": 0.9999244724036692,
+    "max_abs_sum_dev": 7.552759633078221e-05,
+    "peak_centre": 0.5,
+    "peak_half": 0.42441318157885755,
+    "peak_mean_uniform": 0.4741440082919647,
+    "n_chan_deposited": 15,
+    "fwhm_over_spacing": 2.0
+   },
+   "2": {
+    "sum_centre": 1.0000917920314467,
+    "sum_half": 1.000091792031447,
+    "max_abs_sum_dev": 9.17920314469356e-05,
+    "peak_centre": 0.8488263631577151,
+    "peak_half": 0.5092958178931251,
+    "peak_mean_uniform": 0.7259433675887161,
+    "n_chan_deposited": 15,
+    "fwhm_over_spacing": 1.1560000000000001
+   },
+   "4": {
+    "sum_centre": 1.000091792031447,
+    "sum_half": 1.0000917920314467,
+    "max_abs_sum_dev": 9.17920314469356e-05,
+    "peak_centre": 1.0185916357862501,
+    "peak_half": 0.5012117572906919,
+    "peak_mean_uniform": 0.8634313948827171,
+    "n_chan_deposited": 15,
+    "fwhm_over_spacing": 0.9922999999999997
+   }
+  },
+  "N_fine_main": {
+   "4": 1,
+   "1": 274,
+   "2": 114
+  },
+  "N_other_obs": {
+   "1": 68,
+   "2": 13,
+   "-1": 4
+  },
+  "N_coarse_lowonly": {
+   "1": 528
+  },
+  "offset_distribution": "U(-1/2,1/2) channel, r2_inj.py line 284",
+  "deposit": "r2_inj.py profile(): w_k = sum_{i<N} G(N(k-frac) - i + (N-1)/2), k=-7..7, G = Hann lag window (NLAG 1024) transform; same G as inject_vis_v401.resp",
+  "motion": "tone placed at x0 + drift*dt/chanw at each retained integration centre (r2_inj.py line 240); within-integration sweep not in the injection, applied as eta_smear (smear_r15.py, 90th percentile of |drift|) in E_unit",
+  "limit_window_N_fine": {
+   "4": 1,
+   "1": 45,
+   "2": 14
+  },
+  "limit_window_N_coarse": {
+   "1": 22
+  },
+  "limit_window_N_all": {
+   "4": 1,
+   "1": 67,
+   "2": 14
+  },
+  "mean_peak_limit_windows": 0.5218815499595899,
+  "median_peak_limit_windows": 0.4741440082919647,
+  "fig10": {
+   "median_ratio_record": 2992.638023458887,
+   "median_ratio_exact_N": 2966.4824323996704,
+   "n_stars": 19,
+   "note": "51 Eri limit window N=4: exact mean peak 0.863 vs 0.73 used"
+  },
+  "within_integration": {
+   "fine_max_dx": 0.2286378750256861,
+   "fine_median_dx": 0.05696628591893706,
+   "fine_n_gt_025": 0,
+   "fine_gt_025": [],
+   "coarse_max_dx": 0.0016159007693049318,
+   "t_int_counts": {
+    "6.05": 186,
+    "10.08": 185,
+    "6.14": 8,
+    "2.02": 6,
+    "6.0": 4
+   },
+   "eta_smear_min_coverage": 0.9979465909
+  }
+ },
+ "width_binned": {
+  "n_windows": 18,
+  "share_B6": 0.8167064333222696,
+  "other_obs_share_B6": 0.03411021686673111,
+  "gate_frac": 1.0,
+  "gate_max": 2.884881717402088e-06,
+  "max_abs_z": 2.934,
+  "n_bins_abs_z_gt3": 0,
+  "n_bins": 72,
+  "n_windows_p_lt_001": 0,
+  "expected_p_lt_001": 0.18,
+  "base": {
+   "lam6": 0.5513496785044237,
+   "P6": 0.5710030247345665,
+   "sumI": 53.88391090362899,
+   "n95": 0.05559604385271585,
+   "f95": 0.12026076793014126,
+   "lam6_all": 1.4782065386755663,
+   "P6_all": 0.2151026995924338,
+   "f95_all": 0.07876403929566286
+  },
+  "binned": {
+   "lam6": 0.5515708170881667,
+   "P6": 0.5708719533479831,
+   "sumI": 53.898063772988536,
+   "n95": 0.055581445117798965,
+   "f95": 0.12024706675302801,
+   "lam6_all": 1.4784276772593092,
+   "P6_all": 0.21505332365592897,
+   "f95_all": 0.07875818782130256
+  },
+  "dlam6_pct": 0.04010859031291503,
+  "max_abs_dq_bin": 0.053099999999999925
+ },
+ "width_cv": {
+  "n_windows": 389,
+  "cv": {
+   "lam6": 0.5512452674192384,
+   "P6": 0.5710647936008383,
+   "sumI": 53.863856184477505,
+   "n95": 0.05561674350410325,
+   "f95": 0.12033675152759879,
+   "lam6_all": 1.478102127590381,
+   "P6_all": 0.21512596855828914,
+   "f95_all": 0.07879676406267377
+  },
+  "in_sample_halves": {
+   "lam6": 0.5513052062116935,
+   "P6": 0.5710290605434434,
+   "sumI": 53.89153235906616,
+   "n95": 0.05558818134162814,
+   "f95": 0.12025343662417104,
+   "lam6_all": 1.478162066382836,
+   "P6_all": 0.215112507548842,
+   "f95_all": 0.0787607773648154
+  },
+  "base": {
+   "lam6": 0.5513496785044237,
+   "P6": 0.5710030247345665,
+   "sumI": 53.88391090362899,
+   "n95": 0.05559604385271585,
+   "f95": 0.12026076793014126,
+   "lam6_all": 1.4782065386755663,
+   "P6_all": 0.2151026995924338,
+   "f95_all": 0.07876403929566286
+  },
+  "dlam6_pct": -0.018937362123538914,
+  "optimism_pct": 0.010873343681616632
+ },
+ "width_material": {
+  "binned": false,
+  "cv": false,
+  "printed_base": [
+   "0.55",
+   "57",
+   "12",
+   "1.5",
+   "22",
+   "8"
+  ],
+  "printed_binned": [
+   "0.55",
+   "57",
+   "12",
+   "1.5",
+   "22",
+   "8"
+  ],
+  "printed_cv": [
+   "0.55",
+   "57",
+   "12",
+   "1.5",
+   "22",
+   "8"
+  ]
+ },
+ "vma": {
+  "system": "Wolf 28",
+  "eb": "A002_X9f2ff8_X25b0",
+  "window": "223.133-224.867 GHz",
+  "chan_MHz": 15.625,
+  "ul_W": 525630000000000.0,
+  "width_B6": 1.735,
+  "intq_B6": 1.734999935917391,
+  "archive_windows": 4,
+  "unsearched": "225.00-227.00 GHz (31.2 MHz);239.00-241.00 GHz (31.2 MHz);241.00-243.00 GHz (31.2 MHz)",
+  "est_extra_GHz": 4.809999822341585,
+  "unsearched_windows": [
+   [
+    225.0,
+    227.0
+   ],
+   [
+    239.0,
+    241.0
+   ],
+   [
+    241.0,
+    243.0
+   ]
+  ],
+  "est_lam6_all": 1.5533646698952301,
+  "est_P6_all": 0.19848553651778708,
+  "gaps": [
+   [
+    "2MASS J05241914-1601153 551040",
+    "A002_Xcf749a_X4871",
+    1,
+    "345.10-346.90 GHz (0.977 MHz)"
+   ],
+   [
+    "HD 33793",
+    "A002_Xc8b2b0_X9c35",
+    3,
+    "225.00-227.00 GHz (31.2 MHz);239.00-241.00 GHz (31.2 MHz);241.00-243.00 GHz (31.2 MHz)"
+   ],
+   [
+    "Wolf 28",
+    "A002_X9f2ff8_X25b0",
+    3,
+    "225.00-227.00 GHz (31.2 MHz);239.00-241.00 GHz (31.2 MHz);241.00-243.00 GHz (31.2 MHz)"
+   ]
+  ],
+  "width_ratio_scan": [
+   [
+    "BD05 1668",
+    100,
+    6.667,
+    1.75,
+    0.038
+   ],
+   [
+    "CD-23 14742",
+    16,
+    6.847,
+    1.844,
+    0.232
+   ],
+   [
+    "CD-38 10980",
+    4,
+    6.832,
+    1.844,
+    0.926
+   ],
+   [
+    "GJ 581",
+    36,
+    6.874,
+    1.844,
+    0.104
+   ],
+   [
+    "GJ 674",
+    80,
+    6.917,
+    1.844,
+    0.047
+   ],
+   [
+    "HD 33793",
+    85,
+    6.911,
+    1.844,
+    0.044
+   ],
+   [
+    "NAME Barnards star",
+    12,
+    6.926,
+    1.844,
+    0.313
+   ],
+   [
+    "Proxima Cen",
+    100,
+    6.92,
+    1.844,
+    0.038
+   ],
+   [
+    "WD0346-011",
+    4,
+    6.837,
+    1.844,
+    0.927
+   ],
+   [
+    "WD2039-202",
+    4,
+    6.844,
+    1.844,
+    0.928
+   ],
+   [
+    "Wolf 28",
+    1,
+    1.735,
+    1.75,
+    0.991
+   ],
+   [
+    "Wolf 359",
+    12,
+    6.863,
+    1.844,
+    0.31
+   ],
+   [
+    "eta Cru",
+    4,
+    6.53,
+    1.75,
+    0.933
+   ],
+   [
+    "gam Lep",
+    4,
+    6.879,
+    1.844,
+    0.933
+   ],
+   [
+    "gam Vir",
+    8,
+    6.901,
+    1.844,
+    0.468
+   ]
+  ]
+ },
+ "coarse": {
+  "n_windows": 528,
+  "max_abs_shift": {
+   "1": 474,
+   "0": 54
+  },
+  "n_zero_shift": 54,
+  "n_one_shift": 474,
+  "max_dmax_span_over_chan": 0.7359064576483583,
+  "median_dmax_span_over_chan": 0.6756684541620825
+ },
+ "pop": {
+  "fine": {
+   "n": 60,
+   "n_hi": 23,
+   "n_lo": 30,
+   "share_hi": 0.9335816858773829,
+   "f95": 0.12026076793014126,
+   "f95_hi_only": 0.12791758140245035,
+   "logshare_hi_at_f95": 0.9362855226876837
+  },
+  "combined": {
+   "n": 82,
+   "n_hi": 37,
+   "n_lo": 37,
+   "share_hi": 0.9486008202806692,
+   "f95": 0.07876403929566286,
+   "f95_hi_only": 0.08274451518104167,
+   "logshare_hi_at_f95": 0.9499538148568025
+  },
+  "eq3_needed_for_eq4": false,
+  "note": "Eq. 4 (occ_r43.f95) solves prod(1 - f q_i) = 0.05 over the per-system mean q_i = int q / width; the per-GHz n95 (Eq. 3) does not enter"
+ },
+ "loop1": {
+  "K": [
+   {
+    "system": "G 272-61A",
+    "K": 1.001,
+    "overlay_R": 1.0,
+    "K_without_R": 1.001
+   },
+   {
+    "system": "Proxima Cen",
+    "K": 1.001,
+    "overlay_R": 1.0005,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "alf CMa B",
+    "K": 1.016,
+    "overlay_R": 1.0,
+    "K_without_R": 1.016
+   },
+   {
+    "system": "LSR J18353259",
+    "K": 1.0,
+    "overlay_R": 1.0,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "NAME Barnards star",
+    "K": 0.903,
+    "overlay_R": 0.9028,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "Wolf 359",
+    "K": 1.0,
+    "overlay_R": 1.0,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "gam Lep",
+    "K": 1.002,
+    "overlay_R": 1.0,
+    "K_without_R": 1.002
+   },
+   {
+    "system": "CD-23 14742",
+    "K": 1.001,
+    "overlay_R": 1.0007,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "chi01 Ori",
+    "K": 1.0,
+    "overlay_R": 1.0,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "Wolf 28",
+    "K": 0.999,
+    "overlay_R": 0.9994,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "HD 33793",
+    "K": 1.001,
+    "overlay_R": 1.0003,
+    "K_without_R": 1.001
+   },
+   {
+    "system": "BD05 1668",
+    "K": 1.001,
+    "overlay_R": 1.0007,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "GJ 674",
+    "K": 1.0,
+    "overlay_R": 1.0005,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "gam Vir",
+    "K": 1.0,
+    "overlay_R": 1.0,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "LP 349-25",
+    "K": 1.015,
+    "overlay_R": 1.0,
+    "K_without_R": 1.015
+   },
+   {
+    "system": "GJ 581",
+    "K": 1.0,
+    "overlay_R": 0.9997,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "CD-38 10980",
+    "K": 1.001,
+    "overlay_R": 1.0007,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "eta Cru",
+    "K": 0.998,
+    "overlay_R": 0.9977,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "WD0346-011",
+    "K": 1.003,
+    "overlay_R": 1.0032,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "WD2039-202",
+    "K": 0.999,
+    "overlay_R": 0.9993,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "HR 2562",
+    "K": 0.998,
+    "overlay_R": 0.9981,
+    "K_without_R": 1.0
+   },
+   {
+    "system": "2MASS J05241914-1601153 551040",
+    "K": 0.989,
+    "overlay_R": 1.0,
+    "K_without_R": 0.989
+   }
+  ],
+  "coarse_groups": {
+   "low22": 532,
+   "fine60": 724,
+   "other:HIP10679": 2
+  },
+  "coarse_limit_windows_low22": 528,
+  "coarse_note": "1,256 = 532 windows of the 22 low-resolution-only systems + 724 low-resolution windows of the 60 fine-channel systems (no injections, no limits, not compared); 528 of the 22-system windows set limits and are compared (the other 4 are G 272-61B read at its companion position, response < 0.5)",
+  "q_near_half": [
+   [
+    "gam Lep",
+    0.5022
+   ]
+  ],
+  "n_gt_half": 37,
+  "n_ge_half_printed": 37,
+  "n_fine_gt_half": 23,
+  "n_fine_ge_half_printed": 23
+ }
+}

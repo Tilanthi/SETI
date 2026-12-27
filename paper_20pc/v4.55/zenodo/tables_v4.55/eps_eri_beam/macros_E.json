@@ -1,0 +1,202 @@
+{
+ "BxRandTypPct": {
+  "value": "5",
+  "meaning": "typical (median) random 1-sigma uncertainty of a limit, flux scale + primary beam, all Table 5+6 limits, per cent",
+  "source": "E55-1"
+ },
+ "BxRandTypFinePct": {
+  "value": "5",
+  "meaning": "same, fine-channel limits only, per cent",
+  "source": "E55-1"
+ },
+ "BxRandTypStatPct": {
+  "value": "5",
+  "meaning": "variant incl. 2 per cent injection statistics (not quoted), per cent",
+  "source": "E55-1 variant"
+ },
+ "BxFluxSigBandSixSevenPct": {
+  "value": "5",
+  "meaning": "flux-scale 1 sigma, Bands 6-8 (half the Handbook 10 per cent 2-sigma), per cent",
+  "source": "Cortes et al. 2026"
+ },
+ "BxFluxSigBandThreePct": {
+  "value": "2.5",
+  "meaning": "flux-scale 1 sigma, Bands 3-5 (half the Handbook 5 per cent 2-sigma), per cent",
+  "source": "Cortes et al. 2026"
+ },
+ "BxBeamMedPct": {
+  "value": "0.3",
+  "meaning": "median primary-beam term, per cent",
+  "source": "E55-1"
+ },
+ "BxNRandAboveSix": {
+  "value": "5",
+  "meaning": "limits whose random term exceeds 6 per cent (far from the pointing centre)",
+  "source": "E55-1"
+ },
+ "BxRandAboveSixList": {
+  "value": "eps Eri 15, LP 736-15 13, TWA 7 9, Lupus star 9, HD 139084 8",
+  "meaning": "those limits with their random term (per cent)",
+  "source": "E55-1"
+ },
+ "BxNLimits": {
+  "value": "86",
+  "meaning": "limits in Tables 5 and 6 (fine 60, coarse 22, bright 4)",
+  "source": "tables54"
+ },
+ "BxContMean": {
+  "value": "0.93",
+  "meaning": "error-weighted mean ratio ours/published, four reference stars",
+  "source": "continuum_check.csv"
+ },
+ "BxContSE": {
+  "value": "0.05",
+  "meaning": "its standard error",
+  "source": "continuum_check.csv"
+ },
+ "BxContNsig": {
+  "value": "1.2",
+  "meaning": "offset from one in standard errors",
+  "source": "E55-2"
+ },
+ "BxContOffPct": {
+  "value": "7",
+  "meaning": "if the offset were a calibration error, limits too low by this much (per cent, 1/mean - 1)",
+  "source": "E55-2"
+ },
+ "BxContBandSixMean": {
+  "value": "0.94",
+  "meaning": "Band 6 mean ratio (tau Cet, HD 69830)",
+  "source": "E55-2"
+ },
+ "BxContBandSixSE": {
+  "value": "0.08",
+  "meaning": "its standard error",
+  "source": "E55-2"
+ },
+ "BxContBandSevenMean": {
+  "value": "0.92",
+  "meaning": "Band 7 mean ratio (61 Vir, eta Crv)",
+  "source": "E55-2"
+ },
+ "BxContBandSevenSE": {
+  "value": "0.08",
+  "meaning": "its standard error",
+  "source": "E55-2"
+ },
+ "BxContRatioList": {
+  "value": "0.91, 1.02, 0.77, 1.90",
+  "meaning": "ratios tau Cet, 61 Vir, eta Crv, HD 69830",
+  "source": "continuum_check.csv"
+ },
+ "BxCohRatioList": {
+  "value": "1.15, 1.18, 3.78",
+  "meaning": "self-calibrated / transferred coherence (alpha Cen A Band 3, gam Lep Band 6, 51 Eri Band 6)",
+  "source": "rawa_coherence_eb.csv"
+ },
+ "BxCohRatioMax": {
+  "value": "3.8",
+  "meaning": "51 Eri factor, rounded",
+  "source": "rawa_coherence_eb.csv"
+ },
+ "BxNTransfer": {
+  "value": "74",
+  "meaning": "limits (Tables 5+6) whose coherence is transferred",
+  "source": "tables54"
+ },
+ "BxNSelf": {
+  "value": "6",
+  "meaning": "limits with self-calibrated coherence",
+  "source": "tables54"
+ },
+ "BxNPredicted": {
+  "value": "6",
+  "meaning": "limits with predicted coherence",
+  "source": "tables54"
+ },
+ "BxNTransferBandSeven": {
+  "value": "28",
+  "meaning": "transferred-coherence limits in Band 7 (untested band)",
+  "source": "tables54"
+ },
+ "BxNFineBandSeven": {
+  "value": "26",
+  "meaning": "fine-channel limits in Band 7",
+  "source": "tables54"
+ },
+ "BxNCohGeNine": {
+  "value": "48",
+  "meaning": "non-self-calibrated limits with coherence >= 0.9 (coherence bias at most 11 per cent)",
+  "source": "E55-3"
+ },
+ "BxNNonSelf": {
+  "value": "80",
+  "meaning": "non-self-calibrated limits",
+  "source": "E55-3"
+ },
+ "BxCohBoundMedPct": {
+  "value": "6",
+  "meaning": "median of 1/C - 1 over non-self-calibrated limits, per cent",
+  "source": "E55-3"
+ },
+ "BxNFineNonSelf": {
+  "value": "59",
+  "meaning": "fine-channel limits not self-calibrated",
+  "source": "tables54"
+ },
+ "BxNFineCohGeNine": {
+  "value": "37",
+  "meaning": "of which coherence >= 0.9 (bias at most 11 per cent)",
+  "source": "E55-3"
+ },
+ "BxFiftyOneEriPhaseRms": {
+  "value": "96",
+  "meaning": "51 Eri: phase scatter at the target in the transfer test (deg)",
+  "source": "rawa_coherence_eb.csv"
+ },
+ "BxNLowC": {
+  "value": "6",
+  "meaning": "limits with coherence below 0.6",
+  "source": "tables54"
+ },
+ "BxLowCList": {
+  "value": "LP 353-51 0.24, UCAC2 20312880 0.30, van Maanen's Star 0.50, HD 172555 0.51, WD 2039-202 0.51, TWA 7 0.58",
+  "meaning": "those systems and coherences",
+  "source": "tables54"
+ },
+ "BxLowCFactorMax": {
+  "value": "4.2",
+  "meaning": "largest 1/C (LP 353-51)",
+  "source": "tables54"
+ },
+ "BxEpsSigRandPct": {
+  "value": "15",
+  "meaning": "eps Eri random 1-sigma (flux scale + beam width/pointing), per cent",
+  "source": "E55-4"
+ },
+ "BxEpsSigBeamPct": {
+  "value": "14",
+  "meaning": "eps Eri beam term, per cent",
+  "source": "r54 E54-1"
+ },
+ "BxEpsLimText": {
+  "value": "4\\times10^{13}",
+  "meaning": "eps Eri limit as quoted (two-figure rule)",
+  "source": "E55-4"
+ },
+ "BxEpsLimLo": {
+  "value": "3.1",
+  "meaning": "eps Eri 68 per cent range, low (1e13 W)",
+  "source": "E55-4"
+ },
+ "BxEpsLimHi": {
+  "value": "4.2",
+  "meaning": "eps Eri 68 per cent range, high (1e13 W)",
+  "source": "E55-4"
+ },
+ "BxEpsCohBoundPct": {
+  "value": "2",
+  "meaning": "eps Eri: largest coherence bias (true coherence <= 1), per cent",
+  "source": "E55-4"
+ }
+}
