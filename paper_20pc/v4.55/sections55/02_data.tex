@@ -1,0 +1,54 @@
+\section{The stars and the observations}\label{sec:sample}
+
+\input{tab_datasets_v55w}
+
+A star enters the sample if Gaia~DR3 places it within 40\,pc with a parallax measured to better than \PlxAdqlPct\,per cent
+\citep{GaiaDR3}. A public ALMA execution block (EB, one continuous observation) must also have covered its position with a
+primary-beam response of at least \PlBeamFloor. Further from the pointing centre the Gaussian model of the primary beam no
+longer describes the true beam well. We count systems rather than stars, so that a bound group counts once however many of
+its stars were observed. One M~dwarf, \YeLupName, lies by chance in fields aimed at the Lupus clouds, and we call it the
+Lupus star.
+
+Of the Gaia stars brighter than $G=\SfCensusGLim$ that meet these cuts, \PlNSysData{} systems have ALMA data
+(Table~\ref{tab:datasets}). Of these, \PlNSysFine{} have at least one spectral window with channels fine enough to follow a
+drifting carrier, and the other \PlNSysLowOnly{} were observed only with coarse channels. \YpNoLimitName{} has
+only a coarse-channel limit, because its fine-channel windows lie entirely within the bands left out around molecular lines.
+Unless we say otherwise, a median refers to the \BlFineNSys{} systems with a fine-channel limit, which we call the
+fine-channel sample.
+
+The stars were not chosen at random, since \GwDiscProposalWord{} were targets of debris-disc or planet-formation proposals.
+Fig.~\ref{fig:selection} compares the sample with the Gaia stars that meet the same cuts. The nearest stars are
+over-represented by up to a factor of about \GwTopRatioWord, and so are the A~stars, which host bright debris discs. The
+M~dwarfs, the commonest stars in the volume, are under-represented, probably because few of them have discs bright enough to
+attract a proposal. Planet hosts are about \WwHostRatioWord{} times over-represented.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{figures/selection_v52.pdf}
+\caption{How the archive selected the sample. Each bar is the share of a class among the stars with ALMA data divided by
+its share among the Gaia~DR3 stars within 40\,pc with $G<\SfCensusGLim$, counting a star only where its class is known.
+Every row counts stars, including those with only coarse channels. The numbers give the stars with ALMA data and the Gaia
+stars in each class. Colour classes are bins in Gaia BP$-$RP colour.}
+\label{fig:selection}
+\end{figure}
+
+Some of the most interesting nearby stars are too bright for a Gaia~DR3 parallax. For \RqBrightNWord{} of them the
+positions come from the orbit of \citet{Akeson2021} for $\alpha$~Cen~A and B, from Hipparcos \citep{vanLeeuwen2007} for Vega
+and Fomalhaut, and from the orbit of \citet{Bond2017} for Sirius~A, anchored on Gaia's position of Sirius~B. These stars
+have their own limits but are not part of the statistical sample. Except for Vega, each belongs to a system already in the
+sample, $\alpha$~Cen through Proxima Centauri, Sirius through Sirius~B and Fomalhaut through Fomalhaut~C
+(\JoFomCName; \citealt{Mamajek2013}).
+
+The spectral windows are of two kinds. Fine-channel windows, with channels no wider than \HlFineMaxMHz\,MHz, come from both
+the 12\,m array and the 7\,m Atacama Compact Array and can follow a drifting carrier. The other windows have channels too
+coarse to follow one, and we search them for a steady excess in one channel. Barnard's Star, Wolf~359, Proxima Centauri and the bright
+stars Sirius~A, Fomalhaut and $\alpha$~Cen~A and B have only such data.
+
+Before the search we set aside \PwHoldN{} of the \PwHoldTot{} observations of the stars within 40\,pc that we had at the time, chosen without reference to their
+contents, to test whether features recur, and the observations used to develop the search were not eligible. These
+\PwHoldN{} and \AlFurLaterN{} later observations of the same stars (Table~\ref{tab:datasets}) take no part in choosing
+features, but they add to the limits and the coverage.
+
+Three control samples show what the search finds in data like ours. They are the other observations of the same stars,
+more distant comparison stars observed by similar programmes, and public single-pointing observations of extragalactic
+fields with no nearby star.
