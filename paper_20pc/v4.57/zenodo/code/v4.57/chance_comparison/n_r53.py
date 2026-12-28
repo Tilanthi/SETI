@@ -1,0 +1,909 @@
+#!/usr/bin/env python3
+r"""r52-N generator (prefix \Qn, run 5230) — rules_r52 N52-0, ESTIM, RULE, ALL386, CTL.
+  N52-0   reproduce v4.51 (287 windows 32/30.27 P 0.403; 6/2.93; 28/512; controls like-for-like 13/17.5; star-free 3/3.0, 1/0.4)
+  ESTIM   the two noise estimates: star readings identical? raw blank-sky rates, simulated factors, alternative counts; the 99 windows
+  RULE    completeness of the one counting rule (all off-line star tracks T>=5.5 / T>=6 in all 405 windows)
+  CTL     counts-table rows (stars, other observations, comparison stars, fields without a nearby star)
+  ALL386  N52_MODE=go (X's 99-window rerun, X52 file in N52_XFILE) | fallback (no line test, both sides) | none (not yet)
+Outputs results/N/{survey_numbers_round5230.tex, macros_N.json, n_r52.json, n_r52.log (stdout), n50lib.log, counts_table_n52.csv,
+perwindow_all386_n52.csv}.
+Run: cd code/N && PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 N_CHAIN=<work>/SETI/r51build/i51/chain N52_MODE=none python3 n_r52.py > ../../results/N/n_r52.log"""
+import collections
+import contextlib
+import csv
+import io
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+R52 = '<work>/SETI/review_r52'
+R53 = '<work>/SETI/review_r53'
+OUT = os.environ.get('N53_OUT', R53 + '/results/N/repro52')   # r52 machinery outputs (N53-0); r53 outputs -> OUT53
+OUT53 = R53 + '/results/N'
+TMP = R53 + '/tmpN'
+os.makedirs(OUT, exist_ok=True)
+os.environ['N50_OUT'] = TMP + '/n50out'
+os.environ['N50LIB_TMP'] = TMP + '/n49lib_out'
+os.environ.setdefault('N_CHAIN', '<work>/SETI/r51build/i51/chain')
+MODE = os.environ.get('N52_MODE', 'none')
+
+import numpy as np                       # noqa: E402
+from scipy.stats import poisson          # noqa: E402
+
+_buf = io.StringIO()
+with contextlib.redirect_stdout(_buf):
+    import n50lib as N                   # noqa: E402  (the whole r50/r51 analysis, unchanged)
+open(os.path.join(OUT, 'n50lib.log'), 'w').write(_buf.getvalue())
+L, NC = N.L, N.NC
+REC = collections.OrderedDict(mode=MODE)
+
+# ================================================================ N52-0 reproduction of v4.51
+f5, p55 = N.TAB['sub|pre|5.00'], N.TAB['sub|pre|5.50']
+tail = N.TAIL['sub']
+
+
+def ctl_rate(f, cv, arr, th):            # control recipe of n51_ctl6c (all-positions noise, line share bracketed)
+    Rr = L.R(arr, th, 'R_record')
+    return 0.5 * (min(1, f * (1 - cv) / Rr) + min(1, f / Rr))
+
+
+CTLC = {}
+for th in (5.0, 5.5):
+    ratio = {}
+    for arr in ('7m', '12m'):
+        ws = [w for w in N.SUB if w['array'] == arr]
+        ratio[arr] = sum(ctl_rate(float((w['vrec_'] >= th).mean()), w['cov']['pre'], arr, th) for w in ws) / \
+            sum(L.wrate(w, th, 'pre', 'B') for w in ws)
+    eo = {'7m': 0.0, '12m': 0.0}
+    for r in N.OWR:
+        eo[r['array']] += ctl_rate(float(r['ctrl_frac_%.2f' % th]), float(r['cov_short']), r['array'], th)
+    ecs = N.cs_['e5'] if th == 5.0 else N.cs_['e55']
+    other_like = eo['7m'] / ratio['7m'] + eo['12m'] / ratio['12m']
+    comp_like = ecs / ratio['12m']                       # comparison stars: all 12 m windows
+    ow = N.ow_
+    other_obs = ow['f5'] if th == 5.0 else ow['f55']
+    comp_obs = N.cs_['f5'] if th == 5.0 else N.cs_['f55']
+    CTLC['%.2f' % th] = dict(ratio=ratio, other_obs=other_obs, other_like=other_like, comp_obs=comp_obs, comp_like=comp_like,
+                             obs=other_obs + comp_obs, like=other_like + comp_like,
+                             P_le_like=float(poisson.cdf(other_obs + comp_obs, other_like + comp_like)))
+sf = N.TOT['starfree']
+SF = dict(obs=int(sf[0]), exp=float(sf[1]), pk_obs=int(sf[2]), pk_exp=float(sf[3]), windows=N.L14['n_windows']['starfree'],
+          ebs=N.L14['n_ebs']['starfree'])
+SFW = N.SFW
+SF['windows_7m'] = sum(1 for w in SFW if w['arr'] == '7m')
+SF['windows_12m'] = sum(1 for w in SFW if w['arr'] == '12m')
+SF['ebs_7m'] = len({w['eb'] for w in SFW if w['arr'] == '7m'})
+SF['ebs_12m'] = len({w['eb'] for w in SFW if w['arr'] == '12m'})
+chk = [(f5['found'], 32), (p55['found'], 6), (tail['K'], 28), (CTLC['5.00']['obs'], 13), (SF['obs'], 3), (SF['pk_obs'], 1)]
+chkf = [(f5['exp'], 30.271), (f5['P'], 0.403), (p55['exp'], 2.934), (CTLC['5.00']['like'], 17.5), (SF['exp'], 3.0), (SF['pk_exp'], 0.4)]
+bad = [c for c in chk if c[0] != c[1]] + [c for c in chkf if abs(c[0] - c[1]) > (0.05 if c[1] in (17.5, 3.0, 0.4) else 0.005)]
+print('N52-0: v4.51 reproduction: counts %s; values %s; mismatches %s' % (chk, [(round(a, 4), b) for a, b in chkf], bad))
+assert not bad, 'v4.51 numbers not reproduced -> STOP (URGENT)'
+REC['n52_0'] = dict(feat=dict(f5), peak=dict(p55), tail=dict(tail), controls=CTLC, starfree=SF)
+print('CTL rows: other obs %d vs %.2f (peaks %d vs %.2f); comparison stars %d vs %.2f (peaks %d vs %.2f); both %d vs %.2f P(<=) %.3f; '
+      'star-free %d vs %.2f (peaks %d vs %.2f), %d windows (%d 7 m, %d 12 m) in %d observations'
+      % (CTLC['5.00']['other_obs'], CTLC['5.00']['other_like'], CTLC['5.50']['other_obs'], CTLC['5.50']['other_like'],
+         CTLC['5.00']['comp_obs'], CTLC['5.00']['comp_like'], CTLC['5.50']['comp_obs'], CTLC['5.50']['comp_like'],
+         CTLC['5.00']['obs'], CTLC['5.00']['like'], CTLC['5.00']['P_le_like'], SF['obs'], SF['exp'], SF['pk_obs'], SF['pk_exp'],
+         SF['windows'], SF['windows_7m'], SF['windows_12m'], SF['ebs']))
+
+Q1 = {}
+for mk in ('pre', 'full'):
+    for th in (5.0, 5.5):
+        t_ = N.TAB['sub|%s|%.2f' % (mk, th)]
+        Q1['%s|%.2f' % (mk, th)] = dict(found=t_['found'], exp=t_['exp'], P=t_['P'], alt_exp=float(sum(L.wrate(w, th, mk, 'A') for w in N.SUB)))
+    c, _ = N.survey_counts('sub', 5.5, mk)
+    Q1['%s|tailK' % mk] = int((c >= Q1['%s|5.50' % mk]['found']).sum())
+    print('Q1 %s list (287 windows): features %d vs %.2f P %.3f (all-positions %.2f); strongest %d vs %.2f P %.3f (all-positions %.2f); '
+          'blank-sky surveys with >= that many strongest %d of 512' % (mk, Q1[mk + '|5.00']['found'], Q1[mk + '|5.00']['exp'],
+          Q1[mk + '|5.00']['P'], Q1[mk + '|5.00']['alt_exp'], Q1[mk + '|5.50']['found'], Q1[mk + '|5.50']['exp'], Q1[mk + '|5.50']['P'],
+          Q1[mk + '|5.50']['alt_exp'], Q1[mk + '|tailK']))
+REC['q1'] = Q1
+
+# ================================================================ ESTIM
+# (a) the star's reading under both noise estimates (same extraction): identical unless a blank-sky position lies within a beam
+same, diffw = 0, []
+for w in N.LOB:
+    d = json.load(open(os.path.join(NC.LOBO, NC.ST['windows'][L._SI[w['key']]]['lobo_file'])))
+    dT = d['max_lobo'][0][0] - d['max_rec'][0][0]
+    if d['n_excl'][0] == 0 and abs(dT) < 1e-6:
+        same += 1
+    else:
+        diffw.append(dict(star=w['star'], eb=w['eb'], lo=w['lo'], n_excl=d['n_excl'][0], dT=dT, in_sub=w['k'] in N.INSUB))
+# (b) raw blank-sky rates (off-line, T>=5 / 5.5) in the 287 windows, both estimates, and the simulated factors
+raw = {}
+for th in (5.0, 5.5):
+    raw['%.2f' % th] = dict(
+        lobo=float(sum(((w['T'] >= th) & ~w['veto']['pre']).mean() for w in N.SUB)),
+        rec=float(sum(((w['Trec'] >= th) & ~w['veto_rec']['pre']).mean() for w in N.SUB)),
+        adopted=float(sum(L.wrate(w, th, 'pre', 'B') for w in N.SUB)),
+        alternative=float(sum(L.wrate(w, th, 'pre', 'A') for w in N.SUB)),
+        alt_P=N.NR['sub|%.2f' % th]['rows']['A']['P'],
+        sims={a: {k: (L.KIN['nsim'][a]['%.2f' % th][k]['point'] if isinstance(L.KIN['nsim'][a]['%.2f' % th][k], dict)
+                      else L.KIN['nsim'][a]['%.2f' % th][k]) for k in ('R_record', 'R_lobo', 'rate_ctrl_record', 'rate_ctrl_lobo', 'rate_star')}
+              for a in ('7m', '12m')})
+# (c) the 99 windows: star readings of the current (final, apparent-position) extraction vs the earlier record extraction
+MF = {x['key']: x for x in json.load(open('<work>/SETI/review_r50/results/X/mf_extract.json'))}
+NOCHK = {w['k'] for w in N.NOCH}
+o99 = {}
+for th in (5.0, 5.5):
+    cur = sum(1 for k, o in L.OBSW.items() if o['T'] >= th - 1e-9 and k in NOCHK)
+    old = 0
+    for w in N.NOCH:
+        x = MF[w['key']]
+        off = not bool(NC.vetoed(np.array([x['star_max_f']]), w['vb'], w['vs'], 'pre')[0])
+        old += int(off and x['star_max'] >= th)
+    o99['%.2f' % th] = dict(current=cur, earlier=old,
+                            exp_old_raw=float(sum((w['vrec_'] >= th).mean() * (1 - w['cov']['pre']) for w in N.NOCH)),
+                            exp_adopted_converted=float(sum(L.wrate(w, th, 'pre', 'B', 'sib') for w in N.NOCH)))
+o99['kinds'] = dict(collections.Counter('%s|%s' % (w['adkind'], w['array']) for w in N.NOCH))
+hd = [(k, o) for k, o in L.OBSW.items() if k in NOCHK]
+o99['current_features'] = [dict(star=o['star'], T=o['T'], eb=k[0]) for k, o in hd]
+o99['earlier_reading_at_HD172555'] = [MF[w['key']]['star_max'] for w in N.NOCH if w['k'] == hd[0][0]][0] if hd else None
+# (d) extraction-to-extraction agreement on the 287 windows: earlier record survey (anycell_r36) vs current star reading
+AC = json.load(open(os.path.join(NC.CHAIN, 'r36inputs/anycell_r36.json')))['windows']
+pairs = []
+for w in N.SUB:
+    c = [a for a in AC if a['eb'] == w['eb'] and abs(min(a['lo'], a['hi']) - w['lo']) < 0.01 and NC.norm(a['star']) == NC.norm(w['star'])]
+    if c:
+        pairs.append((w['star_T'], c[0]['star_peak']))
+pairs = np.array(pairs)
+ext = dict(n=len(pairs), cur_ge5=int((pairs[:, 0] >= 5).sum()), old_ge5=int((pairs[:, 1] >= 5).sum()),
+           both_ge5=int(((pairs[:, 0] >= 5) & (pairs[:, 1] >= 5)).sum()), corr=float(np.corrcoef(pairs.T)[0, 1]),
+           rms=float(np.std(pairs[:, 0] - pairs[:, 1])))
+REC['estim'] = dict(star_same=same, star_n=len(N.LOB), star_diff=diffw, raw=raw, w99=o99, extraction_287=ext)
+print('ESTIM (a) star reading identical under both estimates in %d of %d windows; differs in %s' % (same, len(N.LOB),
+      [(d_['star'], d_['eb'], d_['n_excl'], round(d_['dT'], 3), d_['in_sub']) for d_ in diffw]))
+for th in ('5.00', '5.50'):
+    r = raw[th]
+    print('ESTIM (b) T>=%s 287 windows: raw blank-sky expectation leave-one-beam-out %.2f, all-positions %.2f; corrected adopted %.2f, '
+          'alternative %.2f (P %.3f); sims %s' % (th, r['lobo'], r['rec'], r['adopted'], r['alternative'], r['alt_P'],
+                                                 {a: {k: round(v, 3) for k, v in s.items()} for a, s in r['sims'].items()}))
+print('ESTIM (c) 99 windows %s: T>=5 off-line current %d (%s), earlier record extraction %d (raw all-positions exp %.2f); adopted '
+      'converted exp %.2f; earlier reading at HD 172555 %.2f; T>=5.5 current %d earlier %d'
+      % (o99['kinds'], o99['5.00']['current'], o99['current_features'], o99['5.00']['earlier'], o99['5.00']['exp_old_raw'],
+         o99['5.00']['exp_adopted_converted'], o99['earlier_reading_at_HD172555'] or -1, o99['5.50']['current'], o99['5.50']['earlier']))
+print('ESTIM (d) 287 windows, earlier record survey vs current star reading: %s' % ext)
+
+# ================================================================ RULE completeness (all 405 windows incl. the line-emission windows)
+E1 = L.EXC['E1']
+seven = {(k[0], round(o['f'], 3)) for k, o in L.OBSW.items() if o['T'] >= 5.5 - 1e-9}
+miss55, off6, n_off5 = [], [], 0
+for w in N.LOB:                         # 302 windows with the star's full channel list (every channel with T >= 4)
+    d = json.load(open(os.path.join(NC.LOBO, NC.ST['windows'][L._SI[w['key']]]['lobo_file'])))
+    sp = d['sp_lobo'][0]
+    if not sp:
+        continue
+    ch = np.array([s[0] for s in sp], int)
+    T = np.array([s[1] for s in sp], float)
+    brk = np.where(np.diff(ch) > 1)[0] + 1
+    for g in np.split(np.arange(ch.size), brk):
+        j = g[np.argmax(T[g])]
+        if T[j] < 5.0:
+            continue
+        fj = float(NC.chanfreq(d, ch[j]))
+        on = bool(NC.vetoed(np.array([fj]), w['vb'], w['vs'], 'pre')[0])
+        if on:
+            continue
+        n_off5 += 1
+        if T[j] >= 5.5 - 1e-9 and not any(e == w['eb'] and abs(f_ - fj) < 0.01 for e, f_ in seven):
+            miss55.append(dict(star=w['star'], eb=w['eb'], f=fj, T=float(T[j]), line_window=w['key'] in E1))
+        if T[j] >= 6.0:
+            off6.append(dict(star=w['star'], eb=w['eb'], f=fj, T=float(T[j]), line_window=w['key'] in E1))
+CF = list(csv.DictReader(open(NC.R47 + '/results/N/base46/cand_fap_r46.csv')))
+cf_off55 = [r for r in CF if float(r['T']) >= 5.5]
+cf_notmain = [r for r in CF if r['in_main'] != 'True']
+mf_hi = []
+for w in N.W:                           # the 103 windows without full lists: earlier record feature lists (all tracks T >= ~4.5)
+    if w['T'] is not None or w['key'] not in MF:
+        continue
+    for t_, ch_, f_, dr_, n_ in MF[w['key']]['feats']:
+        if t_ >= 5.5 and not bool(NC.vetoed(np.array([f_]), w['vb'], w['vs'], 'pre')[0]):
+            mf_hi.append(dict(star=w['star'], eb=w['eb'], f=f_, T=t_, line_window=w['key'] in E1))
+REC['rule'] = dict(windows_full_lists=len(N.LOB), windows_line_emission=len(E1), off5_groups_302=n_off5, uncounted_ge55=miss55,
+                   off_ge6=off6, list_ge55=len(cf_off55), list_second=len(cf_notmain), earlier_lists_ge55_99=mf_hi)
+print('RULE: %d windows with full star lists (%d line-emission windows in all): off-line groups T>=5 %d; uncounted off-line T>=5.5: %s; '
+      'off-line T>=6: %s | current list: %d at T>=5.5 (all counted), %d second-strongest T>=5 rows | earlier lists (103 windows) off-line '
+      'T>=5.5: %s' % (len(N.LOB), len(E1), n_off5, miss55, off6, len(cf_off55), len(cf_notmain), mf_hi))
+if miss55:
+    print('RULE URGENT: uncounted off-line T>=5.5 tracks exist')
+
+# ================================================================ ALL386 (after X: go / fallback)
+A386 = None
+# ---------------------------------------------------------------- DUP (correction found in r52): TWA 3A appears under two catalogue
+# entries (696000 / [576064]) in the same two windows of A002_Xd3607d_X6487; same star, same reading -> each window counted twice since r46.
+DUPNAMES = {'twa3a576064'}
+CNTD = [w for w in N.CNT if NC.norm(w['star']) not in DUPNAMES]
+SUBD = [w for w in CNTD if w['T'] is not None]
+dd = {}
+for th in (5.0, 5.5):
+    ps = [L.wrate(w, th, 'pre', 'B') for w in SUBD]
+    ei = [L.EBI[w['eb']] for w in SUBD]
+    o = sum(1 for k, o_ in L.OBSW.items() if o_['T'] >= th - 1e-9 and k in N.INSUB)
+    dd['%.2f' % th] = dict(n=len(SUBD), exp=float(sum(ps)), found=o, P=L.pb_tail(ps, ei, o))
+REC['dup'] = dict(removed=len(N.CNT) - len(CNTD), counted_windows=len(CNTD), sub_dedup=dd)
+print('DUP: %d duplicate windows removed (TWA 3A [576064]); counted %d; 287 -> %d windows: features %d vs %.2f P %.3f; strongest %d vs %.2f P %.3f'
+      % (len(N.CNT) - len(CNTD), len(CNTD), len(SUBD), dd['5.00']['found'], dd['5.00']['exp'], dd['5.00']['P'], dd['5.50']['found'],
+         dd['5.50']['exp'], dd['5.50']['P']))
+NL = list(csv.DictReader(open('<work>/SETI/review_r48/results/V/nearline_v48.csv')))
+
+
+def star_any(w):
+    """strongest feature at the star at any frequency (current reading), for T>=5 purposes: full-list windows from the star's own
+    reading; the others from the counted off-line list plus the line features of that window (nearline table)."""
+    if w['T'] is not None:
+        return float(w['star_T'])
+    v = [o['T'] for k, o in L.OBSW.items() if k == w['k']]
+    for r in NL:
+        f = L.REST[r['line']]
+        if r['eb'] == w['eb'] and w['lo'] - 0.15 <= f <= w['hi'] + 0.15:
+            v.append(float(r['T']))
+    return max(v) if v else float('nan')
+
+
+def star_any_f(w):
+    if w['T'] is not None:
+        return float(w['star_f'])
+    best, fb = -1.0, float('nan')
+    for k, o in L.OBSW.items():
+        if k == w['k'] and o['T'] > best:
+            best, fb = o['T'], o['f']
+    for r in NL:
+        f = L.REST[r['line']]
+        if r['eb'] == w['eb'] and w['lo'] - 0.15 <= f <= w['hi'] + 0.15 and float(r['T']) > best:
+            best, fb = float(r['T']), f * (1 - float(r['v_lsr_kms']) / 299792.458)
+    return fb
+
+
+if MODE == 'fallback':
+    # pre-registered N52-ALL386 FALLBACK: no line test on either side, leave-one-beam-out blank sky (vad) / R_lobo, same P machinery
+    # consistency check on the 287 windows: star_T >= 5 = counted off-line features + line features (T >= 5) of those windows
+    sub_any = sum(1 for w in N.SUB if w['star_T'] >= 5)
+    sub_lst = sum(1 for k, o in L.OBSW.items() if k in N.INSUB and o['T'] >= 5) + \
+        sum(1 for w in N.SUB for r in NL if r['eb'] == w['eb'] and w['lo'] - 0.15 <= L.REST[r['line']] <= w['hi'] + 0.15 and float(r['T']) >= 5)
+    print('ALL386 check (287 windows): star readings T>=5 at any frequency %d; counted off-line + line features %d' % (sub_any, sub_lst))
+    assert sub_any == sub_lst
+    A386 = {}
+    rows = []
+    for th in (5.0, 5.5):
+        ps, ei, obs_, who = [], [], 0, []
+        for w in CNTD:
+            p = min(1.0, float((w['vad'] >= th).mean()) / L.R(w['array'], th, 'R_lobo'))
+            ps.append(p)
+            ei.append(L.EBI[w['eb']])
+            sa = star_any(w)
+            if sa >= th - 1e-9:
+                obs_ += 1
+                fs = star_any_f(w)
+                who.append(dict(star=w['star'], eb=w['eb'], lo=round(w['lo'], 3), T=round(sa, 3), f=fs,
+                                on_common=bool(NC.vetoed(np.array([fs]), w['vb'], w['vs'], 'pre')[0]),
+                                on_longer=bool(NC.vetoed(np.array([fs]), w['vb'], w['vs'], 'full')[0])))
+        part = {}
+        for lab, sel in (('287', lambda w: w['T'] is not None), ('99', lambda w: w['T'] is None)):
+            pp = [p for p, w in zip(ps, CNTD) if sel(w)]
+            part[lab] = dict(n=len(pp), exp=float(sum(pp)), found=sum(1 for w in CNTD if sel(w) and star_any(w) >= th - 1e-9))
+        d_ = L.CNTEB @ np.bincount(ei, weights=ps, minlength=len(L.EBS))
+        A386['%.2f' % th] = dict(found=obs_, exp=float(sum(ps)), P=L.pb_tail(ps, ei, obs_), n_windows=len(ps), parts=part,
+                                 lo=float(np.percentile(d_, 2.5)), hi=float(np.percentile(d_, 97.5)), who=who)
+    SCW = [w for w in CNTD if w['adkind'] == 'scaled']
+    A386['scaled'] = {('%.2f' % th): dict(n=len(SCW), found=sum(1 for w in SCW if star_any(w) >= th - 1e-9),
+                                          exp=float(sum(min(1.0, float((w['vad'] >= th).mean()) / L.R(w['array'], th, 'R_lobo')) for w in SCW)))
+                      for th in (5.0, 5.5)}
+    for th in ('5.00', '5.50'):
+        x_ = A386['scaled'][th]
+        x_['P_le'] = float(poisson.cdf(x_['found'], x_['exp']))
+    print('ALL386 carried-over windows: %s' % A386['scaled'])
+    # tail: 512 blank-sky surveys over all 386 windows, no line test (vad per position)
+    c55 = np.zeros(512, int)
+    c5 = np.zeros(512, int)
+    for w in CNTD:
+        c55 += (w['vad'] >= 5.5)
+        c5 += (w['vad'] >= 5.0)
+    A386['tailK'] = int((c55 >= A386['5.50']['found']).sum())
+    A386['tail_mean'] = float(c55.mean())
+    A386['tail_mean5'] = float(c5.mean())
+    A386['kinds99'] = dict(collections.Counter(w['adkind'] for w in N.NOCH))
+    print('ALL386 FALLBACK (no line test either side): features %d vs %.2f (%.1f-%.1f) P %.3f; strongest %d vs %.2f (%.1f-%.1f) P %.3f; '
+          'blank-sky surveys >= %d strongest: %d of 512 (mean %.2f); parts %s / %s'
+          % (A386['5.00']['found'], A386['5.00']['exp'], A386['5.00']['lo'], A386['5.00']['hi'], A386['5.00']['P'], A386['5.50']['found'],
+             A386['5.50']['exp'], A386['5.50']['lo'], A386['5.50']['hi'], A386['5.50']['P'], A386['5.50']['found'], A386['tailK'],
+             A386['tail_mean'], A386['5.00']['parts'], A386['5.50']['parts']))
+    for x in A386['5.50']['who']:
+        print('ALL386 strongest at the star: %(star)s %(eb)s window %(lo).3f T %(T).2f f %(f).4f GHz on common lines %(on_common)s, on longer list %(on_longer)s' % x)
+    A386['strongest_on_longer'] = sum(x['on_longer'] for x in A386['5.50']['who'])
+    # POSTHOC variant U (one rule for every row): leave out every window whose strongest feature at the star lies on a line of the
+    # longer list with T >= 5 (= the 19 line-emission windows + the windows of the 5 weaker CO features at the star = Table 2's 24)
+    def line_window(w):
+        sa = star_any(w)
+        return sa >= 5 and bool(NC.vetoed(np.array([star_any_f(w)]), w['vb'], w['vs'], 'full')[0])
+    CNTU = [w for w in CNTD if not line_window(w)]
+    U = {}
+    for th in (5.0, 5.5):
+        ps = [min(1.0, float((w['vad'] >= th).mean()) / L.R(w['array'], th, 'R_lobo')) for w in CNTU]
+        ei = [L.EBI[w['eb']] for w in CNTU]
+        o = sum(1 for w in CNTU if star_any(w) >= th - 1e-9)
+        U['%.2f' % th] = dict(n=len(CNTU), found=o, exp=float(sum(ps)), P=L.pb_tail(ps, ei, o),
+                              dropped=[(w['star'], w['eb'], round(star_any(w), 2)) for w in CNTD if line_window(w)])
+    c55 = np.zeros(512, int)
+    for w in CNTU:
+        c55 += (w['vad'] >= 5.5)
+    U['tailK'] = int((c55 >= U['5.50']['found']).sum())
+    A386['variant_U'] = U
+    print('ALL386 POSTHOC U (windows with a line at the star left out, %d windows): features %d vs %.2f P %.3f; strongest %d vs %.2f P %.3f; '
+          'K %d of 512; dropped %s' % (U['5.00']['n'], U['5.00']['found'], U['5.00']['exp'], U['5.00']['P'], U['5.50']['found'],
+                                       U['5.50']['exp'], U['5.50']['P'], U['tailK'], U['5.00']['dropped']))
+    # N52-TWA: same machinery, the two TWA 3A disc-line windows left out
+    TWAK = {('A002_Xd3607d_X6487', 230.428), ('A002_Xd40be0_X749c', 230.431)}
+    CNTT = [w for w in CNTD if (w['eb'], round(w['lo'], 3)) not in TWAK]
+    assert len(CNTD) - len(CNTT) == 2
+    TW = {}
+    for th in (5.0, 5.5):
+        ps = [min(1.0, float((w['vad'] >= th).mean()) / L.R(w['array'], th, 'R_lobo')) for w in CNTT]
+        ei = [L.EBI[w['eb']] for w in CNTT]
+        o = sum(1 for w in CNTT if star_any(w) >= th - 1e-9)
+        TW['%.2f' % th] = dict(n=len(CNTT), found=o, exp=float(sum(ps)), P=L.pb_tail(ps, ei, o))
+    c55 = np.zeros(512, int)
+    for w in CNTT:
+        c55 += (w['vad'] >= 5.5)
+    TW['K'] = int((c55 >= TW['5.50']['found']).sum())
+    A386['notwa'] = TW
+    # N52-GAS: the stated exclusion test (zero-drift line T0 >= 5 anywhere in the window, or a TWA 3A window) — hyd gas_hyd.py output
+    import gzip
+    GAS = json.load(gzip.open(OUT + '/gas_out_n52.json.gz'))
+    gas_hit = {x['key'] for x in GAS if x.get('T0max_line', -9) >= 5.0}
+    assert all(x['status'] == 'ok' for x in GAS) and len(GAS) == len(N.W)
+    out_gas = {w['key'] for w in N.W if w['key'] in gas_hit or 'twa3a' in NC.norm(w['star'])}
+    kept_gas = [w for w in CNTD if w['key'] not in out_gas]
+    assert gas_hit == L.EXC['E1']
+    GS = {}
+    for th in (5.0, 5.5):
+        ps = [min(1.0, float((w['vad'] >= th).mean()) / L.R(w['array'], th, 'R_lobo')) for w in kept_gas]
+        ei = [L.EBI[w['eb']] for w in kept_gas]
+        o = sum(1 for w in kept_gas if star_any(w) >= th - 1e-9)
+        GS['%.2f' % th] = dict(n=len(kept_gas), found=o, exp=float(sum(ps)), P=L.pb_tail(ps, ei, o))
+    c55g = np.zeros(512, int)
+    for w in kept_gas:
+        c55g += (w['vad'] >= 5.5)
+    GS['K'] = int((c55g >= GS['5.50']['found']).sum())
+    print('N52-GAS comparison (%d windows): features %d vs %.2f P %.3f; strongest %d vs %.2f P %.3f; K %d of 512 (one in %.1f); TWA 3A windows out: %s'
+          % (GS['5.00']['n'], GS['5.00']['found'], GS['5.00']['exp'], GS['5.00']['P'], GS['5.50']['found'], GS['5.50']['exp'], GS['5.50']['P'],
+             GS['K'], 512 / max(GS['K'], 1), sorted({(w['eb'], w['lo'], round(star_any(w), 2)) for w in CNTD if w['key'] in out_gas})))
+    sc_g = [w for w in kept_gas if w['adkind'] == 'scaled']
+    GASR = dict(n_hit=len(gas_hit), n_out_distinct=len({(w['eb'], round(w['lo'], 3)) for w in N.W if w['key'] in out_gas}),
+                n_kept=len(kept_gas), scaled_n=len(sc_g),
+                scaled_exp5=float(sum(min(1.0, float((w['vad'] >= 5).mean()) / L.R(w['array'], 5.0, 'R_lobo')) for w in sc_g)),
+                scaled_exp55=float(sum(min(1.0, float((w['vad'] >= 5.5).mean()) / L.R(w['array'], 5.5, 'R_lobo')) for w in sc_g)),
+                scaled_obs5=sum(1 for w in sc_g if star_any(w) >= 5), scaled_obs55=sum(1 for w in sc_g if star_any(w) >= 5.5),
+                lupus=[(x['eb'], round(x.get('T0max_line', -1), 2), x.get('line'), round(x.get('dv_kms', 0), 1)) for x in GAS
+                       if NC.norm(x['star']).startswith('almaj1537') and x.get('line', '').startswith('CO')],
+                near_miss=[(x['star'], x['eb'], x.get('line'), round(x['T0max_line'], 2)) for x in GAS if 4.5 <= x.get('T0max_line', -9) < 5])
+    # N52-OFF: effect of the one 12 m offset on the compared set; the windows that do not need it
+    DOFF = float(NC.ST['DEFF']['12m'])
+    OFF = dict(D=DOFF, rho_blind_12m=float(L.KIN['rho']['12m|point']))
+    for lab, use_off in (('with', True), ('without', False)):
+        r_ = {}
+        for th in (5.0, 5.5):
+            vv = [(w['vad'] if (use_off or w['adkind'] != 'scaled') else w['vrec_']) for w in kept_gas]
+            ps = [min(1.0, float((v >= th).mean()) / L.R(w['array'], th, 'R_lobo')) for v, w in zip(vv, kept_gas)]
+            ei = [L.EBI[w['eb']] for w in kept_gas]
+            o = sum(1 for w in kept_gas if star_any(w) >= th - 1e-9)
+            r_['%.2f' % th] = dict(found=o, exp=float(sum(ps)), P=L.pb_tail(ps, ei, o))
+        c_ = np.zeros(512, int)
+        for w in kept_gas:
+            c_ += ((w['vad'] if (use_off or w['adkind'] != 'scaled') else w['vrec_']) >= 5.5)
+        r_['K'] = int((c_ >= r_['5.50']['found']).sum())
+        OFF[lab] = r_
+    meas = [w for w in kept_gas if w['adkind'] != 'scaled']
+    OFF['measured'] = {('%.2f' % th): dict(n=len(meas), found=sum(1 for w in meas if star_any(w) >= th - 1e-9),
+                                           exp=float(sum(min(1.0, float((w['vad'] >= th).mean()) / L.R(w['array'], th, 'R_lobo')) for w in meas)))
+                       for th in (5.0, 5.5)}
+    for th in ('5.00', '5.50'):
+        x_ = OFF['measured'][th]
+        x_['P_ge'] = float(poisson.sf(x_['found'] - 1, x_['exp']))
+    GASR['off'] = OFF
+    print('N52-OFF: offset %.4f (blind 12 m ratio %.3f); with: %s; without: %s; measured windows: %s' % (DOFF, OFF['rho_blind_12m'],
+          {k: v for k, v in OFF['with'].items()}, {k: v for k, v in OFF['without'].items()}, OFF['measured']))
+    GASR['cmp'] = GS
+    A386['gas'] = GASR
+    print('N52-GAS: zero-drift line test hits %d windows (= the line-emission set: %s); + TWA 3A -> %d distinct windows out; kept %d; '
+          'carried-over kept %d: features %d vs %.2f, strongest %d vs %.2f; Lupus CO windows %s; near misses %s'
+          % (len(gas_hit), gas_hit == L.EXC['E1'], GASR['n_out_distinct'], len(kept_gas), len(sc_g), GASR['scaled_obs5'], GASR['scaled_exp5'],
+             GASR['scaled_obs55'], GASR['scaled_exp55'], GASR['lupus'], GASR['near_miss']))
+
+    print('N52-TWA (%d windows): features %d vs %.2f P %.3f; strongest %d vs %.2f P %.3f; K %d of 512 (one in %.1f)'
+          % (TW['5.00']['n'], TW['5.00']['found'], TW['5.00']['exp'], TW['5.00']['P'], TW['5.50']['found'], TW['5.50']['exp'],
+             TW['5.50']['P'], TW['K'], 512 / max(TW['K'], 1)))
+    CT0 = json.load(open(NC.R47 + '/results/N/ctrlstars_n47.json'))
+    okc = [r for r in CT0['rows'] if r['status'] == 'ok' and r['cls'] == 'A']
+    larg = {}
+    for o in CT0['obs']:
+        if o['cls'] != 'A':
+            continue
+        k_ = (o['eb'], o['win'])
+        if k_ not in larg or o['T'] > larg[k_]['T']:
+            larg[k_] = o
+    NLT = {}
+    for th in (5.0, 5.5):
+        rat = {}
+        for arr in ('7m', '12m'):
+            ws = [w for w in SUBD if w['array'] == arr]
+            rat[arr] = sum(min(1.0, float((w['vrec_'] >= th).mean()) / L.R(arr, th, 'R_record')) for w in ws) / \
+                sum(min(1.0, float((w['vad'] >= th).mean()) / L.R(arr, th, 'R_lobo')) for w in ws)
+        oo = sum(1 for r in N.OWR if float(r['star_max']) >= th)
+        oe = sum(min(1.0, float(r['ctrl_frac_%.2f' % th]) / L.R(r['array'], th, 'R_record')) / rat[r['array']] for r in N.OWR)
+        co = sum(1 for o in larg.values() if o['T'] >= th)
+        ce = sum(min(1.0, r['p']['%.2f' % th] / L.R(r['array'], th, 'R_record')) / rat[r['array']] for r in okc)
+        so = sum(min(1, int(w['pc_n_ge%s' % ('5' if th == 5.0 else '5.5')])) for w in N.SFW)
+        se_raw = sum(w['ctrl_n_ge%s' % ('5' if th == 5.0 else '5.5')] / w['ctrl_n_pos'] for w in N.SFW)
+        se = sum(min(1.0, w['ctrl_n_ge%s' % ('5' if th == 5.0 else '5.5')] / w['ctrl_n_pos'] / L.R(w['arr'], th, 'R_lobo')) for w in N.SFW)
+        # POSTHOC variant: leave out control windows with line emission at the star (strongest feature on a line, T >= 5), as the
+        # line-emission windows are left out for the stars
+        owx = [r for r in N.OWR if not (float(r['star_max']) >= 5 and r['star_max_line_full'])]
+        lw = {k_ for k_, o in larg.items() if o['on_short'] and o['T'] >= 5}
+        okx = [r for r in okc if (r['eb'], r['lo']) not in {(a, b) for a, b in lw} and not any(r['eb'] == a and abs(r['lo'] - b) < 1e-6 for a, b in lw)]
+        oox = sum(1 for r in owx if float(r['star_max']) >= th)
+        oex = sum(min(1.0, float(r['ctrl_frac_%.2f' % th]) / L.R(r['array'], th, 'R_record')) / rat[r['array']] for r in owx)
+        cox = sum(1 for k_, o in larg.items() if o['T'] >= th and k_ not in lw)
+        cex = sum(min(1.0, r['p']['%.2f' % th] / L.R(r['array'], th, 'R_record')) / rat[r['array']] for r in okx)
+        NLT['%.2f' % th] = dict(ratio=rat, other=(oo, oe, len(N.OWR)), comparison=(co, ce, len(okc)), starfree=(so, se, se_raw, len(N.SFW)),
+                                other_noemis=(oox, oex, len(owx)), comparison_noemis=(cox, cex, len(okx)))
+    # N52-CTL2: stated test (zero-drift line T0 >= 5 anywhere in the window) on each control window; comparison row = fine windows only
+    import gzip as _gz
+    CG = json.load(_gz.open(OUT + '/ctl_out_n52.json.gz'))
+    CIN = {w['key']: w for w in json.load(open(HERE + '/gas/ctl_in.json'))['windows']}
+    hit = {x['key'] for x in CG if x.get('T0max_line', -9) >= 5.0}
+    noprod = [x['key'] for x in CG if x['status'] != 'ok']
+    C2 = dict(hits=sorted(hit), noproduct=len(noprod))
+    for th in (5.0, 5.5):
+        rat = NLT['%.2f' % th]['ratio']
+        ow2 = [r for r in N.OWR if 'other|%s|%.4f' % (r['eb'], min(float(r['nu_lo']), float(r['nu_hi']))) not in hit]
+        o_o = sum(1 for r in ow2 if float(r['star_max']) >= th)
+        o_e = sum(min(1.0, float(r['ctrl_frac_%.2f' % th]) / L.R(r['array'], th, 'R_record')) / rat[r['array']] for r in ow2)
+        fine_keys = {k for k, w in CIN.items() if w['set'] == 'comparison'}
+        ok2 = [r for r in okc if 'comp|%s|%.4f' % (r['eb'], r['lo']) in fine_keys and 'comp|%s|%.4f' % (r['eb'], r['lo']) not in hit]
+        okk = {(r['eb'], r['lo']) for r in ok2}
+        c_o = sum(1 for k_, o in larg.items() if o['T'] >= th and any(k_[0] == a and abs(k_[1] - b) < 1e-6 for a, b in okk))
+        c_e = sum(min(1.0, r['p']['%.2f' % th] / L.R(r['array'], th, 'R_record')) / rat[r['array']] for r in ok2)
+        C2['%.2f' % th] = dict(other=(o_o, o_e, len(ow2)), comparison=(c_o, c_e, len(ok2)), starfree=NLT['%.2f' % th]['starfree'])
+        print('N52-CTL2 T>=%.2f: other observations %d vs %.2f (%d windows) | comparison stars (fine) %d vs %.2f (%d) | no nearby star %d vs %.2f (%d; no products on hyd -> record status)'
+              % (th, o_o, o_e, len(ow2), c_o, c_e, len(ok2), NLT['%.2f' % th]['starfree'][0], NLT['%.2f' % th]['starfree'][1], NLT['%.2f' % th]['starfree'][3]))
+    print('N52-CTL2 windows left out by the stated test: %s; star-free windows without product: %d' % (C2['hits'], len(noprod)))
+    A386['ctl2'] = C2
+    A386['table_noline'] = NLT
+    for th in ('5.00', '5.50'):
+        t_ = NLT[th]
+        print('TABLE no line test T>=%s: stars %d vs %.2f | other observations %d vs %.2f (%d windows) | comparison stars %d vs %.2f (%d) | '
+              'no nearby star %d vs %.2f (raw %.2f; %d) | array ratios all-positions/adopted %s'
+              % (th, A386[th]['found'], A386[th]['exp'], t_['other'][0], t_['other'][1], t_['other'][2], t_['comparison'][0],
+                 t_['comparison'][1], t_['comparison'][2], t_['starfree'][0], t_['starfree'][1], t_['starfree'][2], t_['starfree'][3],
+                 {a: round(v, 3) for a, v in t_['ratio'].items()}))
+        print('TABLE (POSTHOC, control windows with line emission at the star left out) T>=%s: other observations %d vs %.2f (%d windows) | '
+              'comparison stars %d vs %.2f (%d)' % (th, t_['other_noemis'][0], t_['other_noemis'][1], t_['other_noemis'][2],
+                                                    t_['comparison_noemis'][0], t_['comparison_noemis'][1], t_['comparison_noemis'][2]))
+    for th in ('5.00', '5.50'):
+        a_ = A386[th]
+        a_['P_at_lo'] = float(poisson.sf(a_['found'] - 1, a_['lo']))
+        a_['P_at_hi'] = float(poisson.sf(a_['found'] - 1, a_['hi']))
+        print('ALL386 T>=%s P %.3f; Poisson P at the expectation range ends %.3f-%.3f' % (th, a_['P'], a_['P_at_hi'], a_['P_at_lo']))
+    with open(os.path.join(OUT, 'perwindow_all386_n52.csv'), 'w', newline='') as fh:
+        wr = csv.writer(fh)
+        wr.writerow(['eb', 'lo', 'hi', 'star', 'array', 'blank_sky_kind', 'star_T_any', 'frac_ge5', 'frac_ge55', 'R_lobo_5', 'R_lobo_55'])
+        for w in CNTD:
+            wr.writerow([w['eb'], '%.3f' % w['lo'], '%.3f' % w['hi'], w['star'], w['array'], w['adkind'], '%.4f' % star_any(w),
+                         '%.6f' % (w['vad'] >= 5).mean(), '%.6f' % (w['vad'] >= 5.5).mean(), '%.6f' % L.R(w['array'], 5.0, 'R_lobo'),
+                         '%.6f' % L.R(w['array'], 5.5, 'R_lobo')])
+elif MODE == 'go':
+    raise SystemExit('ALL386 go mode: wire X52 file format first (N52_XFILE)')
+REC['all386'] = A386
+
+# ================================================================ export + JSON
+json.dump(REC, open(os.path.join(OUT, 'n_r52.json'), 'w'), indent=1, default=float)
+
+# ================================================================ macros (\Qn, letters only)
+M = collections.OrderedDict()
+WORD = {0: 'none', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten',
+        11: 'eleven', 12: 'twelve', 13: 'thirteen', 18: 'eighteen'}
+
+
+def m(name, val, meaning, source='n_r52.py'):
+    assert name.startswith('Qn') and name.isalpha(), name
+    assert name not in M, name
+    M[name] = dict(value=val, meaning=meaning, source=source)
+
+
+m('QnFeatObs', '%d' % f5['found'], 'features (T>=5) at the stars away from the main lines (287 windows; v4.51 sample)')
+m('QnFeatExp', '%.1f' % f5['exp'], 'expected from blank sky, adopted noise estimate (287 windows)')
+m('QnFeatP', '%.2f' % f5['P'], 'chance of as many or more (287 windows)')
+m('QnPeakObs', '%d' % p55['found'], 'strongest features (T>=5.5) at the stars (287 windows)')
+m('QnPeakExp', '%.1f' % p55['exp'], 'expected strongest features (287 windows)')
+m('QnTailK', '%d' % tail['K'], 'blank-sky surveys (of 512) with at least as many strongest features (287 windows)')
+m('QnTailN', '512', 'number of blank-sky surveys')
+m('QnAltFeatExp', '%.1f' % raw['5.00']['alternative'], 'features expected with the all-positions noise estimate (287 windows)')
+m('QnAltPeakExp', '%.1f' % raw['5.50']['alternative'], 'strongest features expected with the all-positions noise estimate (287 windows)')
+m('QnRawLoboFrac', '%.2f' % (raw['5.00']['rec'] / raw['5.00']['lobo']),
+  'raw blank-sky features, all-positions / leave-one-beam-out estimate (287 windows, T>=5): including neighbours lowers the raw count')
+m('QnStarSame', '%d' % same, 'windows (of those with both readings) where the star reading is identical under both noise estimates')
+m('QnStarN', '%d' % len(N.LOB), 'windows with both readings stored')
+m('QnOutCur', '%d' % o99['5.00']['current'], '99 windows: off-line features at the star in the final extraction')
+m('QnOutOld', '%d' % o99['5.00']['earlier'], '99 windows: off-line features at the star in the earlier record extraction')
+m('QnOutOldExp', '%.1f' % o99['5.00']['exp_old_raw'], '99 windows: blank-sky expectation of the earlier record extraction (raw)')
+m('QnCtlOtherObs', '%d' % CTLC['5.00']['other_obs'], 'other observations of the same stars: features')
+m('QnCtlOtherExp', '%.1f' % CTLC['5.00']['other_like'], 'other observations: expected features (like-for-like)')
+m('QnCtlOtherPeakObs', '%d' % CTLC['5.50']['other_obs'], 'other observations: strongest features')
+m('QnCtlOtherPeakExp', '%.1f' % CTLC['5.50']['other_like'], 'other observations: expected strongest features')
+m('QnCtlCompObs', '%d' % CTLC['5.00']['comp_obs'], 'comparison stars: features')
+m('QnCtlCompExp', '%.1f' % CTLC['5.00']['comp_like'], 'comparison stars: expected features (like-for-like)')
+m('QnCtlCompPeakObs', '%d' % CTLC['5.50']['comp_obs'], 'comparison stars: strongest features')
+m('QnCtlCompPeakExp', '%.1f' % CTLC['5.50']['comp_like'], 'comparison stars: expected strongest features')
+m('QnCtlObs', '%d' % CTLC['5.00']['obs'], 'other observations + comparison stars: features')
+m('QnCtlExp', '%.1f' % CTLC['5.00']['like'], 'other observations + comparison stars: expected features')
+m('QnSfObs', '%d' % SF['obs'], 'fields without a nearby star: features at the phase centre')
+m('QnSfExp', '%.1f' % SF['exp'], 'fields without a nearby star: expected features')
+m('QnSfPeakObs', '%d' % SF['pk_obs'], 'fields without a nearby star: strongest features')
+m('QnSfPeakExp', '%.1f' % SF['pk_exp'], 'fields without a nearby star: expected strongest features')
+m('QnSfWin', '%d' % SF['windows'], 'fields without a nearby star: windows')
+m('QnSfFields', '%d' % SF['ebs'], 'fields without a nearby star: observations (one per field)')
+m('QnSfFieldsSeven', '%d' % SF['ebs_7m'], 'fields without a nearby star: 7 m observations')
+m('QnSfFieldsTwelve', '%d' % SF['ebs_12m'], 'fields without a nearby star: 12 m observations')
+m('QnRuleSixOff', '%d' % len(off6), 'off-line star tracks with T>=6 in any window with a full list')
+m('QnRuleMissing', '%d' % len(miss55), 'off-line star tracks with T>=5.5 not among the seven')
+if A386:
+    m('QnAllWin', '%d' % A386['5.00']['n_windows'], 'all non-emission windows in the one comparison')
+    m('QnAllFeatObs', '%d' % A386['5.00']['found'], 'features, all windows')
+    m('QnAllFeatExp', '%.1f' % A386['5.00']['exp'], 'expected features, all windows')
+    m('QnAllFeatP', '%.2f' % A386['5.00']['P'], 'chance of as many or more features, all windows')
+    m('QnAllPeakObs', '%d' % A386['5.50']['found'], 'strongest features, all windows')
+    m('QnAllPeakExp', '%.1f' % A386['5.50']['exp'], 'expected strongest features, all windows')
+    m('QnAllPeakP', '%.2f' % A386['5.50']['P'], 'chance of as many or more strongest features, all windows')
+    m('QnAllTailK', '%d' % A386['tailK'], 'blank-sky surveys (of 512) with at least as many strongest features, all windows')
+    m('QnAllFeatLo', '%.1f' % A386['5.00']['lo'], 'expected features, all windows, low end (bootstrap over observations)')
+    m('QnAllFeatHi', '%.1f' % A386['5.00']['hi'], 'expected features, all windows, high end')
+    m('QnAllPeakLo', '%.1f' % A386['5.50']['lo'], 'expected strongest, all windows, low end')
+    m('QnAllPeakHi', '%.1f' % A386['5.50']['hi'], 'expected strongest, all windows, high end')
+    m('QnScaledWin', '%d' % A386['scaled']['5.00']['n'], 'windows whose blank-sky strengths are carried over from other 12 m windows')
+    m('QnScaledObs', '%d' % A386['scaled']['5.00']['found'], 'features at the stars in those windows')
+    m('QnScaledExp', '%.1f' % A386['scaled']['5.00']['exp'], 'features expected in those windows')
+    TW = A386['notwa']
+    m('QnNoTwaWin', '%d' % TW['5.00']['n'], 'windows without the two TWA 3A disc-line windows')
+    m('QnNoTwaFeatObs', '%d' % TW['5.00']['found'], 'features, TWA 3A windows left out')
+    m('QnNoTwaFeatExp', '%.1f' % TW['5.00']['exp'], 'expected features, TWA 3A windows left out')
+    m('QnNoTwaFeatP', '%.2f' % TW['5.00']['P'], 'chance of as many or more features, TWA 3A windows left out')
+    m('QnNoTwaPkObs', '%d' % TW['5.50']['found'], 'strongest features, TWA 3A windows left out')
+    m('QnNoTwaPkExp', '%.1f' % TW['5.50']['exp'], 'expected strongest, TWA 3A windows left out')
+    m('QnNoTwaPkP', '%.2f' % TW['5.50']['P'], 'chance of as many or more strongest, TWA 3A windows left out')
+    m('QnNoTwaK', '%d' % TW['K'], 'blank-sky surveys (of 512) with at least as many strongest, TWA 3A windows left out')
+    m('QnNoTwaOneIn', '%d' % round(512 / max(TW['K'], 1)), 'one in N blank-sky surveys, TWA 3A windows left out')
+    G_ = A386['gas']
+    m('QnGasOut', '%d' % G_['n_out_distinct'], 'distinct fine windows left out by the stated gas test (line T0>=5 at zero drift anywhere, or TWA 3A)')
+    for k_, v_ in (('Win', '%d' % G_['cmp']['5.00']['n']), ('FeatObs', '%d' % G_['cmp']['5.00']['found']), ('FeatExp', '%.1f' % G_['cmp']['5.00']['exp']),
+                   ('FeatP', '%.2f' % G_['cmp']['5.00']['P']), ('PkObs', '%d' % G_['cmp']['5.50']['found']), ('PkExp', '%.1f' % G_['cmp']['5.50']['exp']),
+                   ('PkP', '%.2f' % G_['cmp']['5.50']['P']), ('K', '%d' % G_['cmp']['K']), ('OneIn', '%d' % round(512 / max(G_['cmp']['K'], 1)))):
+        m('QnGas' + k_, v_, 'N52-GAS comparison (stated gas test): ' + k_)
+    O_ = G_['off']
+    m('QnOffShift', '%.3f' % O_['D'], 'the one 12 m offset added to the all-positions maxima of the carried-over windows')
+    m('QnOffRatio', '%.2f' % O_['rho_blind_12m'], 'measured ratio of blank-sky positions at T>=5, adopted / all-positions, in the data-blind 12 m windows')
+    _rb = json.load(open('<work>/SETI/review_r43/results/NULL/null_r43.json'))['lobo_rho']['blind|12m']['5.0']
+    assert abs(_rb['point'] - O_['rho_blind_12m']) < 0.005
+    m('QnOffRatioWin', '%d' % _rb['n_win'], 'data-blind 12 m windows behind that ratio')
+    m('QnOffRatioObs', '%d' % _rb['n_eb'], 'observations (EBs) behind that ratio')
+    m('QnOffNoFeatExp', '%.1f' % O_['without']['5.00']['exp'], 'expected features without the offset (compared set)')
+    m('QnOffNoPkExp', '%.1f' % O_['without']['5.50']['exp'], 'expected strongest without the offset (compared set)')
+    m('QnOffNoPkP', '%.2f' % O_['without']['5.50']['P'], 'chance of seven or more strongest without the offset')
+    m('QnOffNoK', '%d' % O_['without']['K'], 'blank-sky surveys reaching seven without the offset')
+    m('QnOffNoOneIn', '%d' % round(512 / max(O_['without']['K'], 1)), 'one in N without the offset')
+    m('QnOffMeasWin', '%d' % O_['measured']['5.00']['n'], 'compared windows with measured adopted blank-sky maxima')
+    m('QnOffMeasFeatObs', '%d' % O_['measured']['5.00']['found'], 'features in those windows')
+    m('QnOffMeasFeatExp', '%.1f' % O_['measured']['5.00']['exp'], 'expected features in those windows')
+    m('QnOffMeasPkObs', '%d' % O_['measured']['5.50']['found'], 'strongest in those windows')
+    m('QnOffMeasPkExp', '%.1f' % O_['measured']['5.50']['exp'], 'expected strongest in those windows')
+    m('QnOffMeasPkP', '%.2f' % O_['measured']['5.50']['P_ge'], 'chance of as many strongest in those windows (Poisson)')
+    m('QnGasLineOut', '%d' % G_['n_hit'], 'windows with a molecular line at the star reaching T0>=5 at zero drift')
+    m('QnGasScaledWin', '%d' % G_['scaled_n'], 'carried-over windows inside the compared set')
+    m('QnGasScaledExp', '%.1f' % G_['scaled_exp5'], 'expected features in the carried-over windows of the compared set')
+    m('QnGasScaledPkExp', '%.1f' % G_['scaled_exp55'], 'expected strongest in the carried-over windows of the compared set')
+    m('QnGasScaledObs', '%d' % G_['scaled_obs5'], 'features at the stars in the carried-over windows of the compared set')
+    m('QnGasLupusTzero', '%.1f' % [x[1] for x in G_['lupus'] if x[0] == 'A002_Xf8f6a9_X10359'][0], 'Lupus star, observation A002_Xf8f6a9_X10359: zero-drift CO(2-1) T0')
+    m('QnScaledPkObs', '%d' % A386['scaled']['5.50']['found'], 'strongest features at the stars in the carried-over windows')
+    m('QnScaledPkExp', '%.1f' % A386['scaled']['5.50']['exp'], 'strongest expected in the carried-over windows')
+    m('QnAllPeakOnLine', '%d' % A386['strongest_on_longer'], 'strongest features at the stars lying on a line of the longer list')
+    T5, T55 = A386['table_noline']['5.00'], A386['table_noline']['5.50']
+    for nm, key in (('Other', 'other'), ('Comp', 'comparison'), ('OtherX', 'other_noemis'), ('CompX', 'comparison_noemis')):
+        m('QnTab%sWin' % nm, '%d' % T5[key][2], 'counts table (no line test either side): %s windows' % key)
+        m('QnTab%sObs' % nm, '%d' % T5[key][0], 'counts table: %s features' % key)
+        m('QnTab%sExp' % nm, '%.1f' % T5[key][1], 'counts table: %s expected features' % key)
+        m('QnTab%sPeakObs' % nm, '%d' % T55[key][0], 'counts table: %s strongest' % key)
+        m('QnTab%sPeakExp' % nm, '%.1f' % T55[key][1], 'counts table: %s expected strongest' % key)
+    C2_, C25 = A386['ctl2']['5.00'], A386['ctl2']['5.50']
+    for nm, key in (('Other', 'other'), ('Comp', 'comparison')):
+        m('QnCtlTwo%sWin' % nm, '%d' % C2_[key][2], 'counts table (stated test): %s windows' % key)
+        m('QnCtlTwo%sObs' % nm, '%d' % C2_[key][0], 'counts table (stated test): %s features' % key)
+        m('QnCtlTwo%sExp' % nm, '%.1f' % C2_[key][1], 'counts table (stated test): %s expected features' % key)
+        m('QnCtlTwo%sPkObs' % nm, '%d' % C25[key][0], 'counts table (stated test): %s strongest' % key)
+        m('QnCtlTwo%sPkExp' % nm, '%.1f' % C25[key][1], 'counts table (stated test): %s expected strongest' % key)
+    m('QnCtlTwoOtherOut', '%d' % sum(1 for k in A386['ctl2']['hits'] if k.startswith('other')), 'other-observation windows left out by the stated test')
+    m('QnCtlTwoCompOut', '%d' % sum(1 for k in A386['ctl2']['hits'] if k.startswith('comp')), 'comparison-star fine windows left out by the stated test')
+    m('QnCtlTwoCompFine', '%d' % sum(1 for w in json.load(open(HERE + '/gas/ctl_in.json'))['windows'] if w['set'] == 'comparison'), 'comparison-star fine windows with a search product')
+    m('QnTabSfObs', '%d' % T5['starfree'][0], 'counts table: fields without a nearby star, features')
+    m('QnTabSfExp', '%.1f' % T5['starfree'][1], 'counts table: fields without a nearby star, expected features (same correction as the stars)')
+    m('QnTabSfPeakObs', '%d' % T55['starfree'][0], 'counts table: fields without a nearby star, strongest')
+    m('QnTabSfPeakExp', '%.1f' % T55['starfree'][1], 'counts table: fields without a nearby star, expected strongest')
+T4W = json.load(open(os.path.join(NC.CHAIN, 't4_clean_r39.json')))['windows']
+T4D = [x for x in T4W if NC.norm(x['star']) not in DUPNAMES]
+DUPT1 = dict(fine_old=sum(x['cls'] == 'A' for x in T4W), fine=sum(x['cls'] == 'A' for x in T4D),
+             coarse_old=sum(x['cls'] == 'B' for x in T4W), coarse=sum(x['cls'] == 'B' for x in T4D),
+             stars_old=len({x['star'] for x in T4W}), stars=len({x['star'] for x in T4D}),
+             systems_old=len({x['system'] for x in T4W}), systems=len({x['system'] for x in T4D}),
+             ebs_old=len({x['eb'] for x in T4W}), ebs=len({x['eb'] for x in T4D}),
+             sysA_old=len({x['system'] for x in T4W if x['cls'] == 'A'}), sysA=len({x['system'] for x in T4D if x['cls'] == 'A'}))
+WL = list(csv.DictReader(open(os.path.join(NC.CHAIN, 'r2c4/window_limits.csv'))))
+DUPT1['limit_rows_dup'] = sum(1 for r in WL if '576064' in json.dumps(r))
+REC['dup_table1'] = DUPT1
+print('DUP Table 1:', DUPT1)
+m('QnWinFine', '%d' % DUPT1['fine'], 'fine-channel windows of the observations compared with blank sky (duplicate entry removed)')
+m('QnWinCoarse', '%d' % DUPT1['coarse'], 'low-resolution windows of the observations compared with blank sky (duplicate removed)')
+m('QnWinTotal', '%d' % (DUPT1['fine'] + DUPT1['coarse']), 'all spectral windows of the observations compared with blank sky')
+m('QnStars', '%d' % DUPT1['stars'], 'stars in the observations compared with blank sky (duplicate removed)')
+SELD = json.load(open(os.path.join(OUT, 'selfunc_rows_dedup_n52.json')))     # selfunc_dedup_n52.py (record selfunc_v411, duplicate removed)
+m('QnSelStars', '%d' % SELD['n_searched_stars'], 'Fig. 2: stars with ALMA data (duplicate removed; was 90)')
+m('QnSelColourStars', '%d' % [r for r in SELD['rows'] if r['group'] == 'colour'][0]['searched_den'], 'Fig. 2: stars with a colour class (was 80)')
+m('QnSelMStars', '%d' % [r for r in SELD['rows'] if r['group'] == 'colour' and r['label'] == 'M'][0]['searched'], 'Fig. 2: M stars (was 41)')
+LCOV = [l_ for l_ in open(R52 + '/results/L/survey_numbers_round5240.tex') if 'QlCovNMainWin}{' in l_ and 'renewcommand' in l_]
+_lmain = int(LCOV[0].split('renewcommand{\\QlCovNMainWin}{')[1].split('}')[0])
+m('QnCovMainWin', '%d' % (_lmain - DUPT1['limit_rows_dup']), 'main-observation fine windows with a limit in the union coverage (L 389 minus the 2 duplicate rows)')
+VAL = json.load(open(os.path.join(OUT, 'val_n52.json')))                      # n52_val.py (N52-VAL)
+m('QnValWin', '%d' % VAL['counted|5.00']['n'], '12 m windows with both noise readings used to validate the one-offset conversion')
+m('QnValFeatPct', '%d' % round(100 * abs(VAL['counted|5.00']['ratio'] - 1)), 'conversion vs measured expected features (T>=5), per cent difference')
+m('QnValPeakPct', '%d' % round(100 * abs(VAL['counted|5.50']['ratio'] - 1)), 'conversion vs measured expected strongest (T>=5.5), per cent difference')
+json.dump(M, open(os.path.join(OUT, 'macros_N.json'), 'w'), indent=1)
+with open(os.path.join(OUT, 'survey_numbers_round5230.tex'), 'w') as fh:
+    fh.write('%% r52-N macros (run 5230), generated by code/N/n_r52.py — do not edit\n')
+    for k, v in M.items():
+        fh.write('\\newcommand{\\%s}{%s}%% %s\n' % (k, v['value'], v['meaning'].replace('%', 'per cent')))
+with open(os.path.join(OUT, 'counts_table_n52.csv'), 'w', newline='') as fh:
+    wr = csv.writer(fh)
+    wr.writerow(['set', 'windows', 'features_obs', 'features_exp', 'strongest_obs', 'strongest_exp'])
+    wr.writerow(['stars (287 windows; v4.51)', f5['n_windows'], f5['found'], '%.1f' % f5['exp'], p55['found'], '%.1f' % p55['exp']])
+    if A386:
+        wr.writerow(['stars (all windows, no line test)', A386['5.00']['n_windows'], A386['5.00']['found'], '%.1f' % A386['5.00']['exp'],
+                     A386['5.50']['found'], '%.1f' % A386['5.50']['exp']])
+        T5, T55 = A386['table_noline']['5.00'], A386['table_noline']['5.50']
+        for lab, key in (('other observations (no line test)', 'other'), ('comparison stars (no line test)', 'comparison'),
+                         ('other observations (no line test; line-emission windows out)', 'other_noemis'),
+                         ('comparison stars (no line test; line-emission windows out)', 'comparison_noemis')):
+            wr.writerow([lab, T5[key][2], T5[key][0], '%.1f' % T5[key][1], T55[key][0], '%.1f' % T55[key][1]])
+        wr.writerow(['fields without a nearby star (no line test; R_lobo)', T5['starfree'][3], T5['starfree'][0], '%.2f' % T5['starfree'][1],
+                     T55['starfree'][0], '%.2f' % T55['starfree'][1]])
+    wr.writerow(['other observations of the same stars', len(N.OWR), CTLC['5.00']['other_obs'], '%.1f' % CTLC['5.00']['other_like'],
+                 CTLC['5.50']['other_obs'], '%.1f' % CTLC['5.50']['other_like']])
+    wr.writerow(['comparison stars', len(N.CSR), CTLC['5.00']['comp_obs'], '%.1f' % CTLC['5.00']['comp_like'],
+                 CTLC['5.50']['comp_obs'], '%.1f' % CTLC['5.50']['comp_like']])
+    wr.writerow(['fields without a nearby star', SF['windows'], SF['obs'], '%.1f' % SF['exp'], SF['pk_obs'], '%.1f' % SF['pk_exp']])
+print('macros: %d' % len(M))
+
+# ================================================================ r53 (rules_r53 N block): N53-SO, N53-D3
+assert MODE == 'fallback'
+R5 = collections.OrderedDict()
+FULL = 'full'
+
+
+def star_on_full(w):
+    return bool(NC.vetoed(np.array([star_any_f(w)]), w['vb'], w['vs'], FULL)[0])
+
+
+def star_rest(w):
+    return float(star_any_f(w) * (1 - w['vb'] / NC.C) * (1 + w['vs'] / NC.C))
+
+
+# (b) in-band exceptions among counted features (T>=5) in the 380 compared windows
+inband = [dict(star=w['star'], eb=w['eb'], lo=round(w['lo'], 3), T=round(star_any(w), 2), f_topo=round(star_any_f(w), 5),
+               f_star=round(star_rest(w), 5), meas=w['T'] is not None)
+          for w in kept_gas if star_any(w) >= 5 - 1e-9 and star_on_full(w)]
+R5['inband'] = inband
+print('N53-SO in-band features counted at T>=5 (380 windows, full list):', inband)
+# the seven strongest (380 windows) with star-frame frequencies
+seven = [dict(star=w['star'], eb=w['eb'], lo=round(w['lo'], 3), hi=round(w['hi'], 3), T=round(star_any(w), 3),
+              f_topo=star_any_f(w), f_star=star_rest(w), vb=w['vb'], vs=w['vs'], on_full=star_on_full(w),
+              on_pre=bool(NC.vetoed(np.array([star_any_f(w)]), w['vb'], w['vs'], 'pre')[0]))
+         for w in kept_gas if star_any(w) >= 5.5 - 1e-9]
+R5['seven'] = seven
+for x in seven:
+    print('SEVEN %(star)s %(eb)s %(lo).3f T %(T).2f f_topo %(f_topo).5f f_star %(f_star).5f vb %(vb).3f vs %(vs).3f full %(on_full)s pre %(on_pre)s' % x)
+
+
+def std_rule(ws, label):
+    out = dict(n=len(ws), n_nofreq=sum(1 for w in ws if w['T'] is None))
+    for th in (5.0, 5.5):
+        ps = [L.wrate(w, th, FULL, 'B') for w in ws]
+        ei = [L.EBI[w['eb']] for w in ws]
+        o = sum(1 for w in ws if star_any(w) >= th - 1e-9 and not star_on_full(w))
+        out['%.2f' % th] = dict(found=o, exp=float(sum(ps)), P=L.pb_tail(ps, ei, o),
+                                exp_nofreq=float(sum(p for p, w in zip(ps, ws) if w['T'] is None)))
+    obs55 = out['5.50']['found']
+    base = np.zeros(512, int)
+    extra_all = np.zeros(512, int)
+    nofq = []
+    for w in ws:
+        if w['T'] is not None:
+            base += ((w['T'] >= 5.5) & ~w['veto'][FULL])
+        else:
+            hit = (w['vad'] >= 5.5)
+            extra_all += hit
+            nofq.append((hit, 1 - L.nc_share(w, 5.5, FULL, 'sib')))
+    rng = np.random.default_rng(5320)
+    Ks = []
+    for _ in range(200):
+        c = base.copy()
+        for hit, keep in nofq:
+            c += hit & (rng.random(512) < keep)
+        Ks.append(int((c >= obs55).sum()))
+    out['K_mean'] = float(np.mean(Ks))
+    out['K_drop'] = int((base >= obs55).sum())
+    out['K_keep'] = int((base + extra_all >= obs55).sum())
+    out['one_in'] = 512 / max(out['K_mean'], 1e-9)
+    print('N53-SO standard rule %s (%d windows, %d without stored frequencies): features %d vs %.2f P %.3f; strongest %d vs %.2f P %.3f; '
+          'K mean %.1f (range %d-%d) of 512 -> one in %.1f'
+          % (label, out['n'], out['n_nofreq'], out['5.00']['found'], out['5.00']['exp'], out['5.00']['P'], out['5.50']['found'],
+             out['5.50']['exp'], out['5.50']['P'], out['K_mean'], out['K_drop'], out['K_keep'], out['one_in']))
+    return out
+
+
+R5['std380'] = std_rule(kept_gas, '380')
+R5['std384'] = std_rule(CNTD, '384 (TWA 3A kept)')
+R5['d3'] = dict(D=GASR['off']['D'], with_=GASR['off']['with'], without=GASR['off']['without'])
+
+# ---------------------------------------------------------------- N53-CTL (C53-13): control rows under the standard rule
+CTL = {}
+fine_keys = {k for k, w_ in CIN.items() if w_['set'] == 'comparison'}
+ow2 = [r for r in N.OWR if 'other|%s|%.4f' % (r['eb'], min(float(r['nu_lo']), float(r['nu_hi']))) not in hit]
+ok2 = [r for r in okc if 'comp|%s|%.4f' % (r['eb'], r['lo']) in fine_keys and 'comp|%s|%.4f' % (r['eb'], r['lo']) not in hit]
+assert len(ow2) == 115 and len(ok2) == 67, (len(ow2), len(ok2))
+LOBW = L.LOBW
+
+
+def sib_or_cov(star, lo, th, covfull):
+    sib = [s_ for s_ in LOBW if NC.norm(s_['star']) == NC.norm(star) and abs(s_['lo'] - lo) < 0.5]
+    for t_ in (th, 5.0):
+        num = sum(int((s_['veto']['full'] & (s_['T'] >= t_)).sum()) for s_ in sib)
+        den = sum(int((s_['T'] >= t_).sum()) for s_ in sib)
+        if den >= 10:
+            return num / den, 'sib'
+    return covfull, 'cov'
+
+
+def comp_cov(r):
+    fs = np.linspace(min(r['lo'], r['hi']), max(r['lo'], r['hi']), 4000)
+    return float(NC.vetoed(fs, 0.0, float(r['v_used']), 'full').mean())
+
+
+src_ct = collections.Counter()
+for th in (5.0, 5.5):
+    rat = NLT['%.2f' % th]['ratio']
+    oo = oe = 0.0
+    for r in ow2:
+        base = min(1.0, float(r['ctrl_frac_%.2f' % th]) / L.R(r['array'], th, 'R_record')) / rat[r['array']]
+        lo_ = min(float(r['nu_lo']), float(r['nu_hi']))
+        sh, how = sib_or_cov(r['system'], lo_, th, float(r['cov_full']))
+        src_ct['other|%s' % how] += (th == 5.0)
+        oe += base * (1 - sh)
+        on = bool(NC.vetoed(np.array([float(r['star_max_f'])]), float(r['v_bary']), float(r['v_sys']), 'full')[0])
+        oo += int(float(r['star_max']) >= th and not on)
+    co = ce = 0.0
+    okk = {(r['eb'], r['lo']): r for r in ok2}
+    for r in ok2:
+        base = min(1.0, r['p']['%.2f' % th] / L.R(r['array'], th, 'R_record')) / rat[r['array']]
+        ce += base * (1 - comp_cov(r))
+    for k_, o in larg.items():
+        rr = [r for (a, b), r in okk.items() if k_[0] == a and abs(k_[1] - b) < 1e-6]
+        if not rr:
+            continue
+        on = bool(NC.vetoed(np.array([o['f_topo']]), 0.0, float(rr[0]['v_used']), 'full')[0])
+        co += int(o['T'] >= th and not on)
+    CTL['%.2f' % th] = dict(other=(int(oo), float(oe), len(ow2)), comparison=(int(co), float(ce), len(ok2)),
+                            old_other=C2['%.2f' % th]['other'], old_comp=C2['%.2f' % th]['comparison'], starfree=NLT['%.2f' % th]['starfree'])
+    print('N53-CTL T>=%.2f standard rule: other observations %d vs %.2f (%d) [v4.52 %d vs %.2f] | comparison stars %d vs %.2f (%d) '
+          '[v4.52 %d vs %.2f] | no nearby star unchanged %d vs %.2f' % (th, oo, oe, len(ow2), C2['%.2f' % th]['other'][0], C2['%.2f' % th]['other'][1],
+                                                                      co, ce, len(ok2), C2['%.2f' % th]['comparison'][0], C2['%.2f' % th]['comparison'][1],
+                                                                      NLT['%.2f' % th]['starfree'][0], NLT['%.2f' % th]['starfree'][1]))
+CTL['share_source'] = dict(src_ct)
+print('N53-CTL line-share source (other observations):', dict(src_ct))
+R5['ctl'] = CTL
+json.dump(R5, open(os.path.join(OUT53, 'n_r53_so.json'), 'w'), indent=1, default=float)
+
+# ================================================================ r53 macros (\Pn, run 5320, letters only)
+LN = json.load(open(os.path.join(OUT53, 'lines', 'lines_ab_r53.json')))
+LC = json.load(open(os.path.join(OUT53, 'lines', 'lines_check_r53.json')))
+P = collections.OrderedDict()
+WD = {0: 'no', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten', 11: 'eleven',
+      12: 'twelve'}
+
+
+def pm(name, val, meaning, source='n_r53.py'):
+    assert name.startswith('Pn') and name.isalpha(), name
+    assert name not in P, name
+    P[name] = dict(value=str(val), meaning=meaning, source=source)
+
+
+S0, S4 = R5['std380'], R5['std384']
+pm('PnStdWin', S0['n'], 'windows compared with blank sky (stars), standard line rule')
+pm('PnStdFeatObs', S0['5.00']['found'], 'features (T>=5) at the stars away from every listed line, standard rule')
+pm('PnStdFeatExp', '%.1f' % S0['5.00']['exp'], 'expected from blank sky, same rule')
+pm('PnStdFeatP', '%.2f' % S0['5.00']['P'], 'chance of as many or more features, same rule')
+pm('PnStdPkObs', S0['5.50']['found'], 'strongest features (T>=5.5) away from every listed line, standard rule')
+pm('PnStdPkObsWord', WD[S0['5.50']['found']], 'same, word')
+pm('PnStdPkExp', '%.1f' % S0['5.50']['exp'], 'expected strongest from blank sky, same rule')
+pm('PnStdPkP', '%.2f' % S0['5.50']['P'], 'chance of as many or more strongest, same rule')
+pm('PnStdK', '%.0f' % S0['K_mean'], 'blank-sky surveys (of 512) reaching the observed strongest count, mean of 200 thinnings')
+pm('PnStdKLo', S0['K_drop'], 'same, positions in windows without stored frequencies all dropped')
+pm('PnStdKHi', S0['K_keep'], 'same, all kept')
+pm('PnStdOneIn', '%.0f' % (512 / S0['K_mean']), 'about one blank-sky survey in N reaches the observed strongest count')
+pm('PnStdOneInLo', '%.0f' % (512 / S0['K_keep']), 'one in N, all kept')
+pm('PnStdOneInHi', '%.0f' % (512 / S0['K_drop']), 'one in N, all dropped')
+pm('PnStdNoFreqWin', S0['n_nofreq'], 'compared windows without stored blank-sky frequencies (sibling line share used)')
+pm('PnStdNoFreqPkExp', '%.2f' % S0['5.50']['exp_nofreq'], 'their share of the expected strongest count')
+pm('PnStdTwaWin', S4['n'], 'windows with TWA 3A kept')
+pm('PnStdTwaPkObs', S4['5.50']['found'], 'strongest, standard rule, TWA 3A kept')
+pm('PnStdTwaPkExp', '%.1f' % S4['5.50']['exp'], 'expected, standard rule, TWA 3A kept')
+pm('PnStdTwaPkP', '%.2f' % S4['5.50']['P'], 'P, standard rule, TWA 3A kept')
+pm('PnStdTwaOneIn', '%.0f' % (512 / S4['K_mean']), 'one in N, standard rule, TWA 3A kept')
+pm('PnStdTwaFeatObs', S4['5.00']['found'], 'features, standard rule, TWA 3A kept')
+pm('PnStdTwaFeatExp', '%.1f' % S4['5.00']['exp'], 'expected features, standard rule, TWA 3A kept')
+pm('PnOldPkExpLineSky', '%.1f' % (GS['5.50']['exp'] - S0['5.50']['exp']), 'expected strongest in v4.52 that are blank-sky maxima on listed lines')
+pm('PnInBandFive', len(R5['inband']), 'counted features T>=5 lying in a line band (380 windows)')
+pm('PnInBandStrong', sum(1 for x in R5['inband'] if x['T'] >= 5.5), 'of them T>=5.5 (HD 161868 only)')
+hd = [x for x in R5['seven'] if 'HD161868' in x['star']][0]
+so = 345.70447
+pm('PnHdSoDv', '%.0f' % ((so - hd['f_star']) / so * NC.C), 'offset of the HD 161868 feature from SO 2(3)-2(1), km/s (star frame)')
+pm('PnHdTzeroMax', '%.1f' % [x['T0max_line'] for x in GAS if x['eb'] == 'A002_Xff45a6_X10ca8' and abs(x['lo'] - 344.201) < 0.01][0], 'largest zero-drift line statistic in the HD 161868 feature window (gas test, record products)', 'gas_out_n52')
+# line list (code facts)
+pm('PnMaskNTrans', LN['n_transitions'], 'transitions in the line list (twelve species)', 'lines_r53.py / maskcat_v412')
+pm('PnMaskNSpecies', 'twelve', 'species in the line list', 'maskcat_v412 rule')
+pm('PnMaskNBands', LN['n_bands_merged'], 'merged +-50 km/s bands in the searched range', 'unmask_r26')
+pm('PnMaskEuMax', '150', 'upper-level energy limit (K)', 'maskcat_v412 EU_MAX')
+pm('PnMaskBandMHz', '%.0f' % LN['band_width_MHz_median'], 'median width of a merged band (MHz)', 'unmask_r26')
+pm('PnMaskMedBands', '%.0f' % LN['median_n_bands'], 'median number of line bands in a system best window', 'lines_r53.py')
+pm('PnMaskMedPct', '%.0f' % LN['median_removed_pct'], 'median share of a best window removed (per cent)', 'lines_r53.py (record frac_removed)')
+pm('PnMaskZeroBest', LN['n_zero_line'], 'best windows with no line band', 'lines_r53.py')
+pm('PnTellN', LN['telluric']['n_selected_80_960'], 'atmospheric transitions in the screen (O2, H2O, O3; 80-960 GHz)', 'calib_r15.telluric_lines')
+pm('PnTellRadMHz', '%.1f' % LN['telluric']['radius_MHz'], 'atmospheric screen half-width (MHz, observatory frame)', 'calspec_r15')
+nin = [r['n_in_band'] for r in LC]
+nsp = [r['n_in_band_species'] for r in LC]
+npl = [len(r['plausible_in_band']) for r in LC]
+pm('PnCatLinesLo', min(nin), 'fewest CDMS+JPL catalogue lines within +-50 km/s of one of the seven', 'lines_check_r53.py')
+pm('PnCatLinesHi', max(nin), 'most', 'lines_check_r53.py')
+pm('PnCatSpecLo', min(nsp), 'fewest catalogue entries (species/state files) contributing', 'lines_check_r53.py')
+pm('PnCatSpecHi', max(nsp), 'most', 'lines_check_r53.py')
+pm('PnCatPlausLo', min(npl), 'fewest lines passing the pre-registered plausibility test', 'lines_check_r53.py')
+pm('PnCatPlausHi', max(npl), 'most', 'lines_check_r53.py')
+# D3 (record N52-OFF facts)
+pm('PnOffShift', '%.3f' % R5['d3']['D'], '12 m offset ADDED to the all-positions blank-sky T of carried-over windows (raises them)')
+pm('PnOffFeatWith', '%.1f' % R5['d3']['with_']['5.00']['exp'], 'expected features with the offset')
+pm('PnOffFeatWithout', '%.1f' % R5['d3']['without']['5.00']['exp'], 'expected features without it')
+pm('PnOffPkWith', '%.2f' % R5['d3']['with_']['5.50']['exp'], 'expected strongest with the offset')
+pm('PnOffPkWithout', '%.2f' % R5['d3']['without']['5.50']['exp'], 'expected strongest without it')
+C5, C55 = R5['ctl']['5.00'], R5['ctl']['5.50']
+for lab, key in (('Other', 'other'), ('Comp', 'comparison')):
+    pm('PnTab%sWin' % lab, C5[key][2], 'counts table: %s windows (standard rule)' % key)
+    pm('PnTab%sObs' % lab, C5[key][0], 'counts table: %s features T>=5 away from lines' % key)
+    pm('PnTab%sExp' % lab, '%.1f' % C5[key][1], 'counts table: %s expected features, same rule' % key)
+    pm('PnTab%sPkObs' % lab, C55[key][0], 'counts table: %s strongest T>=5.5 away from lines' % key)
+    pm('PnTab%sPkExp' % lab, '%.1f' % C55[key][1], 'counts table: %s expected strongest, same rule' % key)
+pm('PnTabSfWin', SF['windows'], 'counts table: fields without a nearby star, windows (record line removal both sides)')
+pm('PnTabSfObs', C5['starfree'][0], 'counts table: no nearby star, features')
+pm('PnTabSfExp', '%.1f' % C5['starfree'][1], 'counts table: no nearby star, expected features')
+pm('PnTabSfPkObs', C55['starfree'][0], 'counts table: no nearby star, strongest')
+pm('PnTabSfPkExp', '%.1f' % C55['starfree'][1], 'counts table: no nearby star, expected strongest')
+with open(os.path.join(OUT53, 'counts_table_n53.csv'), 'w', newline='') as fh:
+    wr = csv.writer(fh)
+    wr.writerow(['set', 'windows', 'features_obs', 'features_exp', 'strongest_obs', 'strongest_exp', 'rule'])
+    wr.writerow(['stars within 40 pc', S0['n'], S0['5.00']['found'], '%.1f' % S0['5.00']['exp'], S0['5.50']['found'], '%.1f' % S0['5.50']['exp'], 'standard line rule both sides'])
+    wr.writerow(['other observations', C5['other'][2], C5['other'][0], '%.1f' % C5['other'][1], C55['other'][0], '%.1f' % C55['other'][1], 'standard; blank-sky line share from same-star windows'])
+    wr.writerow(['comparison stars', C5['comparison'][2], C5['comparison'][0], '%.1f' % C5['comparison'][1], C55['comparison'][0], '%.1f' % C55['comparison'][1], 'standard; blank-sky line share = channel share in line bands'])
+    wr.writerow(['no nearby star', SF['windows'], C5['starfree'][0], '%.1f' % C5['starfree'][1], C55['starfree'][0], '%.1f' % C55['starfree'][1], 'record: line list + field lines removed both sides'])
+json.dump(P, open(os.path.join(OUT53, 'macros_N.json'), 'w'), indent=1)
+with open(os.path.join(OUT53, 'survey_numbers_round5320.tex'), 'w') as fh:
+    fh.write('%% r53-N macros (\\Pn, run 5320), generated by code/N/n_r53.py — do not edit\n')
+    for k, v in P.items():
+        fh.write('\\providecommand{\\%s}{}\\renewcommand{\\%s}{%s}%% %s\n' % (k, k, v['value'], v['meaning']))
+print('r53 macros: %d' % len(P))
