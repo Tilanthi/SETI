@@ -1,0 +1,50 @@
+\section{The stars and the data}\label{sec:sample}
+
+\input{tab_datasets_v57w}
+
+A star enters the sample if Gaia~DR3 places it within 40\,pc with a parallax measured to better than \PlxAdqlPct\,per cent
+\citep{GaiaDR3}, if it is brighter than $G=\ZgGLim$, and if a public ALMA execution block (EB, one continuous observation) covered
+its position with a primary-beam response of at least \PlBeamFloor. Further from the pointing centre the Gaussian model of the primary beam no longer describes the
+beam well. We count systems rather than stars, so that a bound group counts once however many of its stars were observed. The magnitude limit, that of the Gaia list we matched
+against the archive, leaves out about \ZgNFaintGood{} fainter objects within 40\,pc, most of them the coolest M and L~dwarfs or white
+dwarfs. Of the stars that meet these rules, \PlNSysData{} systems
+have ALMA data (Table~\ref{tab:datasets}).
+One of them, the M~dwarf \YeLupName, lies by chance in fields aimed at the Lupus clouds, and we call it the Lupus star.
+
+The spectral windows are of two kinds. Fine-channel windows have channels narrow enough, no wider than \HlFineMaxMHz\,MHz, to follow a drifting
+carrier, and come from both the 12\,m array and the 7\,m Atacama Compact Array. The other windows have channels too coarse to
+follow one, and we search them for a steady excess in one channel. In \BlFineNSys{} systems at least one fine-channel window
+sets a limit, and we call them the fine-channel sample. Unless we say otherwise, a median refers to this sample. The other \PlNSysLowOnly{} systems,
+among them Proxima Centauri, Barnard's Star and Wolf~359, were observed only with coarse channels. A further system,
+\YpNoLimitName, has a limit only from coarse channels, because its fine-channel windows lie wholly in the bands around molecular
+lines that the search leaves out.
+
+We used \NEB{} observations to look for signals, and \JlTabFurEB{} others of the same stars to see whether a signal found in one
+observation returned (Section~\ref{sec:peaks}). Every window that adds to a limit or to the coverage was itself searched for new
+signals at the star, over all its channels outside the bands around molecular lines, and Table~\ref{tab:datasets} notes which windows of the other
+observations count. Three further samples show what the search finds in data like ours: the other observations of the same stars, more
+distant comparison stars observed by similar programmes, and public single-pointing observations of extragalactic fields with no
+nearby star.
+
+The stars were not chosen at random, since \GwDiscProposalWord{} were targets of debris-disc or planet-formation proposals.
+Fig.~\ref{fig:selection} compares the sample with the Gaia stars that meet the same cuts. The nearest stars are over-represented by
+up to a factor of about \GwTopRatioWord, and the A~stars, which host bright debris discs, by about \YgAStarRatioWord, although only
+\YgAStarNWord{} A~stars are in the sample. The M~dwarfs, the commonest stars in the volume, are under-represented, probably because
+few of them have discs bright enough to attract a proposal. Planet hosts are about \WwHostRatioWord{} times over-represented.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{figures/selection_v52.pdf}
+\caption{How the archive selected the sample. Each bar is the share of a class among the stars with ALMA data divided by its share
+among the Gaia~DR3 stars within 40\,pc with $G<\SfCensusGLim$, counting a star only where its class is known. Every row counts
+stars, including those with only coarse channels. The numbers give the stars with ALMA data and the Gaia stars in each class.
+Colour classes are bins in Gaia BP$-$RP colour. The stars within five parsecs include G~272-61~B, which has no limit, but not
+$\alpha$~Cen~A and B or Sirius~A, which lack Gaia parallaxes (Section~\ref{sec:sample}).}
+\label{fig:selection}
+\end{figure}
+
+Some of the most interesting nearby stars are too bright for a Gaia~DR3 parallax. For \RqBrightNWord{} of them the positions come
+from the orbit of \citet{Akeson2021} for $\alpha$~Cen~A and B, from Hipparcos \citep{vanLeeuwen2007} for Vega and Fomalhaut, and
+from the orbit of \citet{Bond2017} for Sirius~A, anchored on Gaia's position of Sirius~B. These stars have their own limits but
+are not part of the statistical sample. Except for Vega, each belongs to a system already in the sample, $\alpha$~Cen through
+Proxima Centauri, Sirius through Sirius~B and Fomalhaut through Fomalhaut~C (\JoFomCName; \citealt{Mamajek2013}). 

@@ -1,0 +1,151 @@
+\section{What we could have seen}\label{sec:limits}
+
+\begin{table}[t]
+\centering
+\caption{Limits towards the nearest and best-known systems, from Tables~\ref{tab:persys} and~\ref{tab:coarse}. Ratio is the limit
+divided by the EIRP of the Arecibo planetary radar. Vega is outside the statistical sample.}
+\label{tab:nearby}
+\footnotesize
+\input{tab_nearby_v57w}
+\end{table}
+
+\subsection{The nearest stars}\label{sec:nearest}
+
+The limits mean most for the nearest stars. We compare them with the EIRP of the Arecibo planetary radar, about
+$\YgAreciboEirp$\,W, which it reached at \YgAreciboGHz\,GHz, a centimetre wavelength far from the ALMA bands
+\citep{EarthDetectingEarth2025}. Of the \YlNWithinFive{} stars with limits within five parsecs, in \YwNSysWithinFive{} systems, only $\alpha$~Cen~A and B lie
+below it (Tables~\ref{tab:nearby} and~\ref{tab:coarse}).
+
+Proxima Centauri and $\alpha$~Cen~A and B were observed only with coarse channels. In the Band~3 observation of $\alpha$~Cen the
+limits are $\ZsAcenAUl$\,W towards A and $\ZsAcenBUl$\,W towards B, and neither star shows a feature in any of its windows. Even at the largest searched drift a
+carrier moves by \YwAcenShiftWord, so these limits cover every searched drift but cannot measure one. A shorter Band~6 observation of
+$\alpha$~Cen~A, with only two phase-calibrator scans, gives a limit about ten times higher.
+
+Towards $\epsilon$~Eri the limit is $\JlULEpsEri$\,W (Section~\ref{sec:sensitivity}), \YlEpsEriOverAreciboWord{} the Arecibo EIRP. Two
+uncertainties apply to it. The coherence correction is small (Section~\ref{sec:calib}), but its remaining uncertainty has not been
+measured for this observation. The primary-beam response is uncertain because the star lies far out in every pointing of the
+mosaic, where the response depends on the width of the beam. With the relative pointing accuracy of 0.6\,arcsec \citep{ALMAHandbook} and an assumed 5 per cent uncertainty in
+the beam width, the limit is uncertain by about \YxEpsBeamPct\,per cent. We therefore quote it as about $\BxEpsLimText$\,W.
+
+On the date of the observation the orbit of \citet{Thompson2025} places $\epsilon$~Eri~b \YxEbSep\,arcsec north-west of
+the star. There the search keeps \YxEbResp{} of its response at the star (the response $R$ of Section~\ref{sec:excl}), so
+a transmitter at the planet would need about $10^{14}$\,W for \ZyNinety{} per cent recovery.
+
+The other nearby systems need more. Proxima Centauri would need \ZyProxWord{} times the Arecibo EIRP, and Barnard's Star and
+Wolf~359 \ZyBarnWolfWord{} times (Tables~\ref{tab:nearby} and~\ref{tab:coarse}).
+
+\subsection{The typical star}\label{sec:typical}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/occ_limits_v55.pdf}
+\caption{Number of systems with a 90 per cent limit at or below a given EIRP, in the fine-channel sample (\PlNSysLim{} systems).
+Dotted lines mark the Arecibo planetary radar and $10^{15}$\,W.}
+\label{fig:limits}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{Limits of the fine-channel systems, in order of limit (UL). $d$ is the distance, and $\nu$ and $\Delta\nu$ the centre frequency and
+channel width of the most sensitive window. All is the width searched in all fine-channel windows, Band~6 the effective width in
+Band~6 at $10^{15}$\,W and $q$ the mean chance of recovering a $10^{15}$\,W carrier over All. Band~6$^{c}$ and $q^{c}$ are the same
+quantities over all windows, coarse included. The other columns are the inputs of Eq.~(\ref{eq:ul}): the noise $\bar\sigma$ of one
+channel, the multiple $m_w$, the small corrections $K$, the primary-beam response $A$ and the coherence $C$, transferred (t),
+self-calibrated (s) or predicted (e). $^{a}$\,Outside the statistical sample. $^{\dagger}$\,Known planet in the optimistic habitable zone \citep{Kopparapu2014}.
+$^{\ddagger}$\,In the zone from which the Earth is seen to transit the Sun. $^{\ast}$\,Observed with the 7\,m array, the others with
+the 12\,m array. $^{\flat}$\,Coherence below \AwLowCohCut. The correction $1/C$ is large and its uncertainty unmeasured.}
+\label{tab:persys}
+\scriptsize
+\input{tab_persys_v57w_a}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\textbf{Table~\ref{tab:persys}} (continued).\par\smallskip
+{\renewcommand{\arraystretch}{0.97}\input{tab_persys_v57w_b}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Limits from coarse windows, for every system without a fine-channel limit and for the bright stars other than Vega. The
+columns are as in Table~\ref{tab:persys} (with $C$ transferred, t, self-calibrated, s, or predicted, e), for the window that
+sets the limit, and every such window has \PlAcSixChanMHz\,MHz
+channels. $^{\dagger}$\,Known planet in the optimistic habitable zone \citep{Kopparapu2014}. $^{\ddagger}$\,In the zone from which the Earth is seen to transit the Sun. The distance of Sirius~A is from its
+Hipparcos parallax and that of Sirius~B from Gaia~DR3. For G~272-61~A, $A$ is the loss from forming the
+spectrum in an early observation at the apparent position. A fit to G~272-61~B in the same observation places it at its barycentric
+position, \ZhGtwoOffArcsec\,arcsec from its apparent one, and we assume the same for A. $^{\S}$\,The spectrum used is \ZhBarnNoisePct\,per cent less
+noisy than $\bar\sigma$, so $K$ is below one. $^{\flat}$\,Coherence below \AwLowCohCut. The correction $1/C$ is large and its uncertainty unmeasured.}
+\label{tab:coarse}
+\footnotesize
+\csname @@input\endcsname tab_coarse_v57w.tex
+\end{table*}
+
+Consider a \BenchDiam\,m dish with an aperture efficiency of \JoBenchEta, radiating a megawatt at \BenchFreqGHz\,GHz. Its EIRP is
+$\JlBenchEirp$\,W, and \KwBenchFracWord{} of the fine-channel systems have limits below that. The median limit is $\PlMedLim$\,W
+(Fig.~\ref{fig:limits}), about \PwMedOverArecibo{} times the EIRP of the Arecibo radar. Towards $\epsilon$~Eri such a dish would need
+only about \JoEeBenchKWRound\,kW to be seen. Towards $\tau$~Cet, a nearby Sun-like star with candidate planets, the limit at
+\ZyTauCetGHz\,GHz also lies below that EIRP. At TRAPPIST-1 our best limit was \ZsTrappistUlRound\,$\times\,10^{14}$\,W in the
+unmasked part of a Band~7 window near \ZsTrappistFreq\,GHz. This is below the illustrative EIRP of the \BenchFreqGHz\,GHz dish, but
+we have no corresponding sensitivity there at \BenchFreqGHz\,GHz.  
+
+The largest uncertainty in the limits is the coherence. Three observations allowed transfer to be compared with self-calibration,
+of $\alpha$~Cen~A in Band~3 and of $\gamma$~Lep and 51~Eri in Band~6. In all three the transferred coherence was the lower, so limits based on
+transfer would have been too high in those observations, by factors of \PlTrRatioMin{} and \PwTrRatioMid{} for $\alpha$~Cen~A and $\gamma$~Lep. For 51~Eri, whose
+phases were very unstable, the factor was \BxCohRatioMax. Sirius~A and B are also self-calibrated, but their observations do not allow transfer
+to be tested. No Band~7 observation
+allowed the comparison, although that band sets \YxNFineBandSeven{} of the \YxNFine{} fine-channel limits. The predicted coherence,
+used for \ZhPredENWord{} limits, fell \ZhPredLowPctLo{} to \ZhPredLowPctHi\,per cent below the self-calibrated value in each of the
+\ZhPredNWord{} comparisons with self-calibration, for $\alpha$~Cen~A, $\gamma$~Lep, 51~Eri, Sirius~A and Sirius~B, so those limits err on the high side when the phases are stable. Six systems,
+marked in Tables~\ref{tab:persys} and~\ref{tab:coarse}, have a coherence below \AwLowCohCut. Their limits include the largest
+corrections, up to a factor of \AeLowCFactorMax{} for LP~353-51. If transfer underestimates their coherence as it did in the three
+tests, these limits are too high.
+
+The flux scale \citep{ALMAPropGuide} has a standard error of about
+\ZhFluxPctBSixSeven\,per cent in Bands~6 and~7 and half that in Band~3 \citep{ALMAHandbook}. Our continuum flux densities of
+$\tau$~Cet, 61~Vir, $\eta$~Crv and HD~69830 average \BxContMean~$\pm$~\BxContSE{} times the published values
+\citep{MacGregor2016,Marino2017a,Marino2017b,Kral2020}, consistent with that scale. The width and pointing of the primary beam add
+little except for stars far from the pointing centre, such as $\epsilon$~Eri. The total uncertainty of a limit is not quantified,
+because the coherence error is systematic and untested in Band~7.
+
+\subsection{How little of the spectrum we covered}\label{sec:occ}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/coverage_v55.pdf}
+\caption{Frequency coverage. The number of systems observed at each sky frequency in each ALMA band, with fine-channel windows in
+blue and coarse windows in grey. Every window is counted, including those that set no limit, and so are the frequencies of
+molecular lines that the limits leave out.}
+\label{fig:coverage}
+\end{figure*}
+
+These limits apply only at the frequencies ALMA recorded. In a typical fine-channel system we searched \PlCovWidthMed\,GHz, while
+Band~6 alone spans \PlBSixGHz\,GHz. The fine-channel windows lie almost all in Bands~6 and~7 and cover \JlCovFineGHz\,GHz of sky
+frequency, crowded around the CO lines that most programmes targeted (Fig.~\ref{fig:coverage}). Over all \BlAllNSys{} systems,
+coarse windows included, the median searched width is \ZsAllWidthMed\,GHz, most of it searched less deeply.
+
+To turn the limits into coverage we need, for each system $i$, the chance $q_i(\nu,E)$ of recovering a carrier of EIRP $E$ at each
+searched frequency $\nu$. The injections into each window give one recovery curve, fitted against the carrier's power in units of
+the noise of the channel where it starts. Applied to the noise of each channel, this curve gives the chance of recovery at every
+frequency of the window outside the line bands, averaged over the searched drifts. Frequencies are compared on a
+common grid in the star's frame, and at each frequency a system is credited only with its most sensitive window. The effective
+width $W_i(E)=\int q_i\,d\nu$ is then the band within which system $i$ would have caught a transmitter.
+
+Could we have missed a transmitter in every system? Suppose that each system transmitted continuously towards the Earth at
+$10^{15}$\,W, at an independently chosen frequency uniform across the \PlBSixGHz\,GHz of Band~6. System $i$ would then detect it
+with probability $W_i/B$, counting only the part of $W_i$ inside the band of width $B$. In the fine-channel sample we would expect
+\BlFineExp{} detections, with a \BlFineNonePct\,per cent chance of finding none. With all \BlAllNSys{} systems we would expect
+about \ZsAllExp, \YlAllCoarseShareWord{} of them from coarse windows. Counting only the most sensitive observation at each frequency,
+the chance of no detections is then at most \ZsAllNonePct\,per cent. A chance below \ZyFivePct\,per cent would exclude universal
+hosting by such transmitters, but repeat visits to the same frequency, which this count ignores, can only add detections. The true
+chance may therefore lie on either side of that level, so universal hosting is neither excluded nor shown to be allowed.
+
+The answer depends on where transmitters radiate, since the Band~6 calculation lets each system choose its frequency anywhere
+in the band. A much tighter bound follows only if each transmitter radiates somewhere in the frequencies observed towards its own star.
+For independent systems with a common hosting probability $f$, the chance of finding none in $N$ systems is then
+\begin{equation}
+L_0(f,E)=\prod_{i=1}^{N}\left[1-f\,q_i(E)\right],
+\end{equation}
+where $q_i(E)$ is the mean of $q_i(\nu,E)$ over the searched frequencies of system $i$. Over all \BlAllNSys{} systems, coarse windows
+included, this gives a \ZyNinetyFive\,per cent upper bound of about \ZsAllFNinetyFive\,per cent on the fraction of systems that host a
+$10^{15}$\,W transmitter.
