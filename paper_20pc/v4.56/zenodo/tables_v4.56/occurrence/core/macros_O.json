@@ -1,0 +1,762 @@
+{
+ "GoSliceMedGHz": {
+  "value": "1.4",
+  "meaning": "median unmasked band of a system's most sensitive window (GHz), the searched slice",
+  "source": "occ_r43 B1/QM"
+ },
+ "GoSliceMinGHz": {
+  "value": "0.11",
+  "meaning": "narrowest such slice (GHz)",
+  "source": "occ_r43 QM"
+ },
+ "GoSliceMaxGHz": {
+  "value": "1.8",
+  "meaning": "widest such slice (GHz)",
+  "source": "occ_r43 QM"
+ },
+ "GoSliceSumGHz": {
+  "value": "84",
+  "meaning": "sum of the slices over the occurrence systems (GHz)",
+  "source": "occ_r43 QM"
+ },
+ "GoSliceSpanPct": {
+  "value": "0.2",
+  "meaning": "median slice as per cent of 114-873 GHz",
+  "source": "occ_r43 QM"
+ },
+ "GoSysPerMedGHz": {
+  "value": "1.8",
+  "meaning": "median fine-channel coverage per system (GHz), for contrast only",
+  "source": "record \\ZlCovMedSys"
+ },
+ "GoFninefive": {
+  "value": "11",
+  "meaning": "f95 at 1e15 W, per cent (rounded, \"about\")",
+  "source": "L occ_curve_L.csv"
+ },
+ "GoFninefiveExact": {
+  "value": "11.4",
+  "meaning": "f95 at 1e15 W, per cent, one decimal",
+  "source": "L occ_curve_L.csv"
+ },
+ "GoFninefiveSixteen": {
+  "value": "5.3",
+  "meaning": "f95 at 1e16 W, per cent",
+  "source": "L occ_curve_L.csv"
+ },
+ "GoFninefiveFav": {
+  "value": "10.8",
+  "meaning": "f95 at 1e15 W, favourable coherence",
+  "source": "L"
+ },
+ "GoFninefiveAdv": {
+  "value": "12.1",
+  "meaning": "f95 at 1e15 W, adverse coherence",
+  "source": "L"
+ },
+ "GoNSys": {
+  "value": "60",
+  "meaning": "systems in the occurrence analysis",
+  "source": "L system_limits_L.csv"
+ },
+ "GoFloorPct": {
+  "value": "4.9",
+  "meaning": "bound with perfect sensitivity for every system, per cent",
+  "source": "formula 1-0.05^(1/N)"
+ },
+ "GoNEquiv": {
+  "value": "25",
+  "meaning": "number of perfectly sensitive systems giving the same bound",
+  "source": "L f95"
+ },
+ "GoNqHalf": {
+  "value": "25",
+  "meaning": "systems with detection probability > 0.5 at 1e15 W",
+  "source": "L system_limits_L.csv"
+ },
+ "GoOneInN": {
+  "value": "9",
+  "meaning": "N in \"about one system in N\" at 1e15 W, N = round(1/f95)",
+  "source": "L f95; RULES O46-1"
+ },
+ "GoOneInWord": {
+  "value": "nine",
+  "meaning": "same in words",
+  "source": ""
+ },
+ "GoNqZero": {
+  "value": "28",
+  "meaning": "systems whose detection probability at 1e15 W rounds to 0.00 (they add nothing to the bound)",
+  "source": "L system_limits_L.csv"
+ },
+ "GoNqPos": {
+  "value": "36",
+  "meaning": "systems with any chance of detection at 1e15 W",
+  "source": "L"
+ },
+ "GoSumq": {
+  "value": "24.9",
+  "meaning": "sum of q_i at 1e15 W (expected detections if every system hosted one)",
+  "source": "L"
+ },
+ "GoFoverFloor": {
+  "value": "2.3",
+  "meaning": "f95(1e15) divided by the perfect-sensitivity floor",
+  "source": "L"
+ },
+ "GoLimT": {
+  "value": "6",
+  "meaning": "limit threshold T (fixed after inspection, round number above the strongest feature)",
+  "source": "record \\QgCleanT; FREEZE_r42 s.1, s.11"
+ },
+ "GoDetT": {
+  "value": "5",
+  "meaning": "detection threshold T",
+  "source": "FREEZE_r42 s.1"
+ },
+ "GoLoudLimT": {
+  "value": "5.65",
+  "meaning": "largest T outside the full line list in the windows that set the limits (V)",
+  "source": "V GvLimTmax"
+ },
+ "GoLoudLimStar": {
+  "value": "HD 172555",
+  "meaning": "star of that feature (V)",
+  "source": "V GvLimTmaxStar"
+ },
+ "GoLoudAllT": {
+  "value": "5.88",
+  "meaning": "strongest feature found at any star outside the short list (61 Vir)",
+  "source": "record \\RnVirT"
+ },
+ "GoPriceBandLo": {
+  "value": "0.8",
+  "meaning": "narrowest Price+2020 receiver band (GHz)",
+  "source": "Price et al. 2020"
+ },
+ "GoPriceBandHi": {
+  "value": "1.0",
+  "meaning": "widest Price+2020 receiver band (GHz)",
+  "source": "Price et al. 2020"
+ },
+ "GoBLNStars": {
+  "value": "19",
+  "meaning": "stars with both a fine-channel carrier limit here and a Breakthrough Listen limit",
+  "source": "t4_context + L"
+ },
+ "GoBLNListed": {
+  "value": "36",
+  "meaning": "of our stars searched by Breakthrough Listen (record)",
+  "source": "record \\VcCmListed"
+ },
+ "GoBLRatioMed": {
+  "value": "2.4\\times10^{3}",
+  "meaning": "median per-star ratio of our limit to the BL limit",
+  "source": "L limits / t4_context cm_best"
+ },
+ "GoBLRatioLo": {
+  "value": "3.5\\times10^{2}",
+  "meaning": "smallest per-star ratio",
+  "source": "same"
+ },
+ "GoBLRatioHi": {
+  "value": "1.3\\times10^{4}",
+  "meaning": "largest per-star ratio",
+  "source": "same"
+ },
+ "GoBLChanRatioMed": {
+  "value": "1.8\\times10^{5}",
+  "meaning": "median per-star channel-width ratio (ours / 2.79 Hz)",
+  "source": "spectral_windows + Price 2020"
+ },
+ "GoBLSqrtChanMed": {
+  "value": "418",
+  "meaning": "median per-star square root of the channel-width ratio",
+  "source": "same"
+ },
+ "GoBLResidMed": {
+  "value": "5",
+  "meaning": "median per-star ratio left after the square-root channel factor",
+  "source": "same"
+ },
+ "GoBLResidLo": {
+  "value": "0.6",
+  "meaning": "smallest residual",
+  "source": "same"
+ },
+ "GoBLResidHi": {
+  "value": "31",
+  "meaning": "largest residual",
+  "source": "same"
+ },
+ "GoBLRatioOld": {
+  "value": "2.8\\times10^{3}",
+  "meaning": "same median with the older limits of t4_context (old value, CHANGELOG only)",
+  "source": "t4_context"
+ },
+ "GoHzNPlanet": {
+  "value": "11",
+  "meaning": "planets in the optimistic habitable zone",
+  "source": "t4_context hz + Kopparapu 2014"
+ },
+ "GoHzNPlanetWord": {
+  "value": "eleven",
+  "meaning": "same in words",
+  "source": ""
+ },
+ "GoHzNSys": {
+  "value": "8",
+  "meaning": "systems hosting them",
+  "source": ""
+ },
+ "GoHzNSysWord": {
+  "value": "eight",
+  "meaning": "same in words",
+  "source": ""
+ },
+ "GoHzNCons": {
+  "value": "7",
+  "meaning": "of them also inside the conservative limits (hosts outside 2600-7200 K evaluated at the nearest end)",
+  "source": ""
+ },
+ "GoHzNConsWord": {
+  "value": "seven",
+  "meaning": "same in words",
+  "source": ""
+ },
+ "GoHzConsList": {
+  "value": "TRAPPIST-1~e, TRAPPIST-1~f, TRAPPIST-1~g, LHS~1140~b, HN~Lib~b, $\\beta$~Pic~c, Proxima~Cen~b",
+  "meaning": "planets inside the conservative limits",
+  "source": ""
+ },
+ "GoHzOptOnlyList": {
+  "value": "HD~69830~d, HD~10647~b, TRAPPIST-1~d, GJ~273~b (Luyten's Star)",
+  "meaning": "planets inside the optimistic limits only",
+  "source": ""
+ },
+ "GoHzOutFitList": {
+  "value": "TRAPPIST-1~d, TRAPPIST-1~e, TRAPPIST-1~f, TRAPPIST-1~g, $\\beta$~Pic~c",
+  "meaning": "planets whose host lies outside the fitted 2600-7200 K",
+  "source": ""
+ },
+ "GoHzAllList": {
+  "value": "HD~69830~d, HD~10647~b, TRAPPIST-1~d, TRAPPIST-1~e, TRAPPIST-1~f, TRAPPIST-1~g, LHS~1140~b, HN~Lib~b, $\\beta$~Pic~c, Proxima~Cen~b, GJ~273~b (Luyten's Star)",
+  "meaning": "all planets in the optimistic habitable zone",
+  "source": ""
+ },
+ "GoHzNOptOnly": {
+  "value": "4",
+  "meaning": "planets inside the optimistic limits only",
+  "source": ""
+ },
+ "GoHzBpicTeff": {
+  "value": "8039",
+  "meaning": "beta Pic Teff (K)",
+  "source": "t4_context"
+ },
+ "GoHzBpicInsol": {
+  "value": "1.23",
+  "meaning": "beta Pic c insolation (Earth units)",
+  "source": "t4_context"
+ },
+ "GoHzBpicInnerCons": {
+  "value": "1.30",
+  "meaning": "conservative inner edge evaluated at 7200 K",
+  "source": "Kopparapu 2014"
+ },
+ "GoHzBpicInnerConsSun": {
+  "value": "1.11",
+  "meaning": "conservative inner edge for a Sun-like star",
+  "source": "Kopparapu 2014"
+ },
+ "GoHzTrapTeff": {
+  "value": "2566",
+  "meaning": "TRAPPIST-1 Teff (K), just below the fitted range",
+  "source": "t4_context"
+ },
+ "GoHzHDInsol": {
+  "value": "1.52",
+  "meaning": "HD 69830 d insolation",
+  "source": "t4_context"
+ },
+ "GoHzHDInnerCons": {
+  "value": "1.06",
+  "meaning": "conservative inner edge for HD 69830",
+  "source": "Kopparapu 2014"
+ },
+ "GoHzHDInnerOpt": {
+  "value": "1.70",
+  "meaning": "optimistic inner edge for HD 69830",
+  "source": "Kopparapu 2014"
+ },
+ "GoBroadRatio": {
+  "value": "29",
+  "meaning": "total flux an N-channel-wide feature needs, relative to a one-channel tone, for 90 % recovery",
+  "source": "record screen_r23 (64 replicates)"
+ },
+ "GoBroadChan": {
+  "value": "69",
+  "meaning": "width of the widest line in these fields (channels)",
+  "source": "record screen_r23 NWIDE"
+ },
+ "GoBroadExp": {
+  "value": "0.8",
+  "meaning": "power-law index of that penalty with width (single-channel search)",
+  "source": "record screen_r23"
+ },
+ "GoBroadRatioMatched": {
+  "value": "8.5",
+  "meaning": "same factor for a filter matched to the width",
+  "source": "record screen_r23"
+ },
+ "GoBpNTab": {
+  "value": "11",
+  "meaning": "beta Pic CO features in the near-line table (one per EB)",
+  "source": "<deposit>/SETI/referee_r46/results/V/bpic_sessions_v46.csv"
+ },
+ "GoBpNTabEb": {
+  "value": "11",
+  "meaning": "distinct EBs among them",
+  "source": "<deposit>/SETI/referee_r46/results/V/bpic_sessions_v46.csv"
+ },
+ "GoBpNTabSess": {
+  "value": "9",
+  "meaning": "sessions (ASDM uid prefix) of the table EBs",
+  "source": "<deposit>/SETI/referee_r46/results/V/bpic_sessions_v46.csv"
+ },
+ "GoBpNFig": {
+  "value": "9",
+  "meaning": "EBs shown in the beta Pic figure",
+  "source": "k2_r41 c4"
+ },
+ "GoBpNFigSess": {
+  "value": "7",
+  "meaning": "sessions in the figure",
+  "source": "k2_r41 c4"
+ },
+ "GoBpNTabOnly": {
+  "value": "2",
+  "meaning": "table EBs not in the figure",
+  "source": ""
+ },
+ "GoBpTabOnlyDates": {
+  "value": "2013 December 15 and 2015 August 8",
+  "meaning": "their dates",
+  "source": "spectral_windows"
+ },
+ "GoBpNAllSess": {
+  "value": "9",
+  "meaning": "sessions over table and figure together",
+  "source": ""
+ },
+ "GoBpNAllSessWord": {
+  "value": "nine",
+  "meaning": "same in words",
+  "source": ""
+ },
+ "GoACenA": {
+  "value": "1.5\\times10^{13}",
+  "meaning": "alpha Cen A limit for a steady tone within one 15.6 MHz channel near 90 GHz (W); given separately for A and B",
+  "source": "L GlCoACenAUL"
+ },
+ "GoACenB": {
+  "value": "1.6\\times10^{13}",
+  "meaning": "alpha Cen B limit for a steady tone within one 15.6 MHz channel near 90 GHz (W); given separately for A and B",
+  "source": "L GlCoACenBUL"
+ },
+ "GoACenCoh": {
+  "value": "0.99",
+  "meaning": "alpha Cen A/B coherence of the Band 3 EB",
+  "source": "L"
+ },
+ "GoACenChanMHz": {
+  "value": "15.6",
+  "meaning": "alpha Cen channel width (MHz)",
+  "source": "record Band 3 low-resolution window"
+ },
+ "GoACenNuGHz": {
+  "value": "90",
+  "meaning": "alpha Cen window frequency (GHz)",
+  "source": "record"
+ },
+ "GoAstBartaRuwe": {
+  "value": "1.49",
+  "meaning": "Barta 161 12 Gaia DR3 RUWE",
+  "source": "Gaia DR3 (live = record)"
+ },
+ "GoAstBartaAen": {
+  "value": "0.30",
+  "meaning": "Barta 161 12 Gaia DR3 astrometric excess noise (mas)",
+  "source": "Gaia DR3"
+ },
+ "GoAstBartaDmaxMas": {
+  "value": "10",
+  "meaning": "Barta 161 12 largest allowed offset at the observation epoch (mas)",
+  "source": "O46-3"
+ },
+ "GoAstBartaBeam": {
+  "value": "0.8",
+  "meaning": "Barta 161 12 smallest synthesised beam of its EBs (arcsec)",
+  "source": "parallax_loss_v404"
+ },
+ "GoAstBartaLossPct": {
+  "value": "0.05",
+  "meaning": "Barta 161 12 largest beam-response loss at that offset (per cent)",
+  "source": "O46-3"
+ },
+ "GoAstHDCRuwe": {
+  "value": "1.47",
+  "meaning": "HD 155555C Gaia DR3 RUWE",
+  "source": "Gaia DR3 (live = record)"
+ },
+ "GoAstHDCAen": {
+  "value": "0.28",
+  "meaning": "HD 155555C Gaia DR3 astrometric excess noise (mas)",
+  "source": "Gaia DR3"
+ },
+ "GoAstHDCDmaxMas": {
+  "value": "8",
+  "meaning": "HD 155555C largest allowed offset at the observation epoch (mas)",
+  "source": "O46-3"
+ },
+ "GoAstHDCBeam": {
+  "value": "0.5",
+  "meaning": "HD 155555C smallest synthesised beam of its EBs (arcsec)",
+  "source": "parallax_loss_v404"
+ },
+ "GoAstHDCLossPct": {
+  "value": "0.07",
+  "meaning": "HD 155555C largest beam-response loss at that offset (per cent)",
+  "source": "O46-3"
+ },
+ "GoAstLHSRuwe": {
+  "value": "1.53",
+  "meaning": "LHS 1140 Gaia DR3 RUWE",
+  "source": "Gaia DR3 (live = record)"
+ },
+ "GoAstLHSAen": {
+  "value": "0.28",
+  "meaning": "LHS 1140 Gaia DR3 astrometric excess noise (mas)",
+  "source": "Gaia DR3"
+ },
+ "GoAstLHSDmaxMas": {
+  "value": "17",
+  "meaning": "LHS 1140 largest allowed offset at the observation epoch (mas)",
+  "source": "O46-3"
+ },
+ "GoAstLHSBeam": {
+  "value": "7.0",
+  "meaning": "LHS 1140 smallest synthesised beam of its EBs (arcsec)",
+  "source": "parallax_loss_v404"
+ },
+ "GoAstLHSLossPct": {
+  "value": "0.02",
+  "meaning": "LHS 1140 largest beam-response loss at that offset (per cent)",
+  "source": "O46-3"
+ },
+ "GoAstRuweLo": {
+  "value": "1.47",
+  "meaning": "smallest RUWE of the three",
+  "source": "Gaia DR3"
+ },
+ "GoAstRuweHi": {
+  "value": "1.53",
+  "meaning": "largest RUWE of the three",
+  "source": "Gaia DR3"
+ },
+ "GoAstDmaxHiMas": {
+  "value": "17",
+  "meaning": "largest allowed offset among the three (mas)",
+  "source": "O46-3"
+ },
+ "GoAstLossHiPct": {
+  "value": "0.07",
+  "meaning": "largest beam-response loss among the three (per cent)",
+  "source": "O46-3"
+ },
+ "GoAstMarginMin": {
+  "value": "17",
+  "meaning": "smallest factor by which the offset ceiling could grow before 2 per cent loss",
+  "source": "O46-3"
+ },
+ "GoAstNKept": {
+  "value": "3",
+  "meaning": "of the three, kept in the limit and occurrence sample by the beam rule",
+  "source": "O46-3"
+ },
+ "GoAstNKeptWord": {
+  "value": "three",
+  "meaning": "same in words",
+  "source": ""
+ },
+ "GoAstKeptStars": {
+  "value": "Barta~161~12, HD~155555C and LHS~1140",
+  "meaning": "stars kept by the rule",
+  "source": "O46-3"
+ },
+ "GoNSysRule": {
+  "value": "60",
+  "meaning": "systems in the limit/occurrence sample under the beam rule (phase 1: 57 + kept; phase 2: L set)",
+  "source": "O46-3 + L"
+ },
+ "GoFigHostGaiaN": {
+  "value": "458",
+  "meaning": "confirmed planet hosts among the Gaia census stars of Fig. 2 (positional join)",
+  "source": "gaia_nearby50pc + NEA pscomppars"
+ },
+ "GoFigHostGaiaDen": {
+  "value": "17\\,566",
+  "meaning": "Gaia census size",
+  "source": "same"
+ },
+ "GoFigHostSearched": {
+  "value": "24",
+  "meaning": "planet hosts among the searched stars",
+  "source": "selfunc_rows_r38"
+ },
+ "GoFigHostSearchedDen": {
+  "value": "90",
+  "meaning": "searched stars",
+  "source": "selfunc_rows_r38"
+ },
+ "GoFigHostRatioGaia": {
+  "value": "10",
+  "meaning": "planet-host share ratio against the Gaia census",
+  "source": "O46-4"
+ },
+ "GoFigHostRatioWL": {
+  "value": "1.7",
+  "meaning": "planet-host share ratio against the 168 ALMA-covered stars (v4.45 bar)",
+  "source": "selfunc_rows_r38"
+ },
+ "GoFigHostWLN": {
+  "value": "26",
+  "meaning": "planet hosts among the ALMA-covered work list",
+  "source": "selfunc_rows_r38"
+ },
+ "GoFigHostWLDen": {
+  "value": "168",
+  "meaning": "ALMA-covered work-list stars",
+  "source": "selfunc_rows_r38"
+ },
+ "GoFigHostBase": {
+  "value": "worklist",
+  "meaning": "baseline adopted for the bar by RULES O46-4",
+  "source": "O46-4"
+ },
+ "GoQiDeposit": {
+  "value": "yes",
+  "meaning": "q_i(E) table for Fig. 7b present in results/O (from L)",
+  "source": "L"
+ },
+ "GoSecFiveTwoHits": {
+  "value": "0",
+  "meaning": "forecast macros/sentences still on the text path of the current tree (target 0 after W)",
+  "source": "<deposit>/SETI/r48build/i48/chain/sections48"
+ },
+ "GoFninefiveRecomp": {
+  "value": "11.39",
+  "meaning": "f95(1e15) recomputed here from q_i(E), per cent (check)",
+  "source": "qi_E_L.csv, eq. 3"
+ },
+ "GoTonMedH": {
+  "value": "0.7",
+  "meaning": "median on-source time of the EB that sets each system limit (h)",
+  "source": "<deposit>/SETI/referee_r48/results/L/tab_persys_v48__{a,b}.tex"
+ },
+ "GoTonMedMin": {
+  "value": "40",
+  "meaning": "same in minutes",
+  "source": "<deposit>/SETI/referee_r48/results/L/tab_persys_v48__{a,b}.tex"
+ },
+ "GoTonLoH": {
+  "value": "0.02",
+  "meaning": "shortest such on-source time (h)",
+  "source": "<deposit>/SETI/referee_r48/results/L/tab_persys_v48__{a,b}.tex"
+ },
+ "GoTonHiH": {
+  "value": "1.5",
+  "meaning": "longest such on-source time (h)",
+  "source": "<deposit>/SETI/referee_r48/results/L/tab_persys_v48__{a,b}.tex"
+ },
+ "GoNTonBelowOneH": {
+  "value": "55",
+  "meaning": "systems whose limiting EB has under 1 h on source",
+  "source": "<deposit>/SETI/referee_r48/results/L/tab_persys_v48__{a,b}.tex"
+ },
+ "GoNeffFifteen": {
+  "value": "25",
+  "meaning": "perfectly sensitive systems that would give the same bound at 1e15 W (ln0.05/ln(1-f95))",
+  "source": "L f95"
+ },
+ "GoNeffSixteen": {
+  "value": "55",
+  "meaning": "same at 1e16 W",
+  "source": "L f95"
+ },
+ "GoSumqFifteen": {
+  "value": "24.9",
+  "meaning": "sum of q_i at 1e15 W",
+  "source": "qi_E_L"
+ },
+ "GoSumqSixteen": {
+  "value": "54.9",
+  "meaning": "sum of q_i at 1e16 W",
+  "source": "qi_E_L"
+ },
+ "GoNqHalfFifteen": {
+  "value": "25",
+  "meaning": "systems with q_i > 0.5 at 1e15 W",
+  "source": "qi_E_L"
+ },
+ "GoNqHalfSixteen": {
+  "value": "55",
+  "meaning": "systems with q_i > 0.5 at 1e16 W",
+  "source": "qi_E_L"
+ },
+ "GoNqPosFifteen": {
+  "value": "31",
+  "meaning": "systems with q_i >= 0.01 at 1e15 W",
+  "source": "qi_E_L"
+ },
+ "GoNqPosSixteen": {
+  "value": "59",
+  "meaning": "systems with q_i >= 0.01 at 1e16 W",
+  "source": "qi_E_L"
+ },
+ "GoFoverFloorSixteen": {
+  "value": "1.09",
+  "meaning": "f95(1e16)/floor",
+  "source": "L"
+ },
+ "GoFloorRatioFifteen": {
+  "value": "2.3",
+  "meaning": "f95(1e15)/floor",
+  "source": "L"
+ },
+ "GoMinContribSixteen": {
+  "value": "55",
+  "meaning": "minimum number of contributing systems implied by f95(1e16)",
+  "source": "arithmetic"
+ },
+ "GoNMdwarf": {
+  "value": "24",
+  "meaning": "M dwarfs among the occurrence systems (Gaia BP-RP; literature type where no colour)",
+  "source": "system_q_class_L + O47-4"
+ },
+ "GoNAK": {
+  "value": "36",
+  "meaning": "A to K stars among the occurrence systems",
+  "source": "same"
+ },
+ "GoNMposSixteen": {
+  "value": "24",
+  "meaning": "M dwarfs with q_i >= 0.01 at 1e16 W",
+  "source": "qi_E_L"
+ },
+ "GoNMhalfSixteen": {
+  "value": "22",
+  "meaning": "M dwarfs with q_i > 0.5 at 1e16 W",
+  "source": "qi_E_L"
+ },
+ "GoNMposFifteen": {
+  "value": "11",
+  "meaning": "M dwarfs with q_i >= 0.01 at 1e15 W",
+  "source": "qi_E_L"
+ },
+ "GoNMhalfFifteen": {
+  "value": "10",
+  "meaning": "M dwarfs with q_i > 0.5 at 1e15 W",
+  "source": "qi_E_L"
+ },
+ "GoNAKposSixteen": {
+  "value": "35",
+  "meaning": "A to K stars with q_i >= 0.01 at 1e16 W",
+  "source": "qi_E_L"
+ },
+ "GoNAKhalfSixteen": {
+  "value": "33",
+  "meaning": "A to K stars with q_i > 0.5 at 1e16 W",
+  "source": "qi_E_L"
+ },
+ "GoMShareSixteenPct": {
+  "value": "40",
+  "meaning": "share of the bound (sum -ln(1-f q_i)) from M dwarfs at 1e16 W, per cent",
+  "source": "eq. 3"
+ },
+ "GoMShareFifteenPct": {
+  "value": "38",
+  "meaning": "same at 1e15 W, per cent",
+  "source": "eq. 3"
+ },
+ "GoAKShareSixteenPct": {
+  "value": "60",
+  "meaning": "share from A to K stars at 1e16 W, per cent",
+  "source": "eq. 3"
+ },
+ "GoAKShareFifteenPct": {
+  "value": "62",
+  "meaning": "share from A to K stars at 1e15 W, per cent",
+  "source": "eq. 3"
+ },
+ "GoClassPropWord": {
+  "value": "yes",
+  "meaning": "M dwarfs and A-K stars contribute to the bound within 5 points of their share of systems at 1e15 and 1e16 W",
+  "source": "eq. 3"
+ },
+ "GoMFracSysPct": {
+  "value": "40",
+  "meaning": "M dwarfs as per cent of the occurrence systems",
+  "source": "O47-4"
+ },
+ "GoMdwarfClaimHolds": {
+  "value": "no",
+  "meaning": "does \"fewer than half of the M dwarfs have any chance at 1e16 W\" hold",
+  "source": "O47-4"
+ },
+ "GoHzNSysTabSix": {
+  "value": "6",
+  "meaning": "HZ systems with a fine-channel limit (marked in Table 6)",
+  "source": "hz_table + L"
+ },
+ "GoHzNSysTabSixWord": {
+  "value": "six",
+  "meaning": "same in words",
+  "source": ""
+ },
+ "GoHzNSysTabSeven": {
+  "value": "2",
+  "meaning": "HZ systems with only a low-resolution limit (Table 7)",
+  "source": "hz_table + L table7"
+ },
+ "GoHzTabSevenNames": {
+  "value": "Luyten's Star and Proxima Centauri",
+  "meaning": "their names",
+  "source": "L table7"
+ },
+ "GoHzNSysAll": {
+  "value": "8",
+  "meaning": "all HZ systems",
+  "source": ""
+ },
+ "GoHzNSysAllWord": {
+  "value": "eight",
+  "meaning": "same in words",
+  "source": ""
+ },
+ "GoHzNSysAllCap": {
+  "value": "Eight",
+  "meaning": "same, capitalised",
+  "source": ""
+ },
+ "GoHzNSysTabSixCap": {
+  "value": "Six",
+  "meaning": "Table 6 HZ systems in words, capitalised",
+  "source": ""
+ },
+ "GoNProjects": {
+  "value": "84",
+  "meaning": "distinct ALMA project codes used (deposit alma_projects.csv)",
+  "source": "deposit catalogue"
+ }
+}

@@ -1,0 +1,532 @@
+{
+ "YvTwaNThree": {
+  "value": "14",
+  "meaning": "disc+noise simulations (smooth-source model, of 400) with a CO-band feature matching all three properties of the TWA 3A feature: T >= 6.33, |slope| >= 492 Hz/s, T0 <= 2.55",
+  "source": "hyd r56/v/twa/twa56_count.json (v56_twa.py rerun of r54 v54_twa.py, seed 5312, + v56_twa_count.py)"
+ },
+ "YvTwaNThreeWord": {
+  "value": "fourteen",
+  "meaning": "... in words",
+  "source": "hyd r56/v/twa/twa56_count.json (v56_twa.py rerun of r54 v54_twa.py, seed 5312, + v56_twa_count.py)"
+ },
+ "YvTwaN": {
+  "value": "400",
+  "meaning": "number of disc+noise simulations",
+  "source": "hyd r56/v/twa/twa56_count.json (v56_twa.py rerun of r54 v54_twa.py, seed 5312, + v56_twa_count.py)"
+ },
+ "YvTwaNThreeSame": {
+  "value": "8",
+  "meaning": "... of them with the slope of the same sign (positive)",
+  "source": "hyd r56/v/twa/twa56_count.json (v56_twa.py rerun of r54 v54_twa.py, seed 5312, + v56_twa_count.py)"
+ },
+ "YvTwaNThreeStrongest": {
+  "value": "7",
+  "meaning": "... where the strongest feature of the CO band itself matches all three",
+  "source": "hyd r56/v/twa/twa56_count.json (v56_twa.py rerun of r54 v54_twa.py, seed 5312, + v56_twa_count.py)"
+ },
+ "YvTwaNThreeRounded": {
+  "value": "16",
+  "meaning": "all-three count with the rounded table values T >= 6.3, |slope| >= 492, T0 <= 2.5",
+  "source": "hyd r56/v/twa/twa56_count.json (v56_twa.py rerun of r54 v54_twa.py, seed 5312, + v56_twa_count.py)"
+ },
+ "YvTwaNStrength": {
+  "value": "144",
+  "meaning": "simulations with a feature at least as strong on a drifting path (record 144)",
+  "source": "hyd r56/v/twa/twa56_count.json (v56_twa.py rerun of r54 v54_twa.py, seed 5312, + v56_twa_count.py)"
+ },
+ "YvTwaNStrengthSlope": {
+  "value": "29",
+  "meaning": "simulations with a feature at least as strong and at least as steep (either sign)",
+  "source": "hyd r56/v/twa/twa56_count.json (v56_twa.py rerun of r54 v54_twa.py, seed 5312, + v56_twa_count.py)"
+ },
+ "YvTwaNStrengthWeak": {
+  "value": "16",
+  "meaning": "simulations with a feature at least as strong and at least as weak at zero drift",
+  "source": "hyd r56/v/twa/twa56_count.json (v56_twa.py rerun of r54 v54_twa.py, seed 5312, + v56_twa_count.py)"
+ },
+ "YvTwaNThreeKep": {
+  "value": "4",
+  "meaning": "all-three count with the Keplerian disc model (failed peak check; deposit only)",
+  "source": "hyd r56/v/twa/twa56_count.json (v56_twa.py rerun of r54 v54_twa.py, seed 5312, + v56_twa_count.py)"
+ },
+ "YvTwaTObs": {
+  "value": "6.3",
+  "meaning": "T of the TWA 3A feature",
+  "source": "r53 obs.json"
+ },
+ "YvTwaTzeroObs": {
+  "value": "2.5",
+  "meaning": "T0 of the TWA 3A feature (largest zero-drift T within +-2 channels)",
+  "source": "r53 obs.json"
+ },
+ "YvTwaSlopeObs": {
+  "value": "+492",
+  "meaning": "slope of the trial path with the largest T, TWA 3A feature (Hz/s)",
+  "source": "r49 cofeat_rows.json"
+ },
+ "YvTwaNoiselessT": {
+  "value": "4.5",
+  "meaning": "largest T of the noiseless disc model in the CO band",
+  "source": "hyd r56/v/twa/twa56_count.json (v56_twa.py rerun of r54 v54_twa.py, seed 5312, + v56_twa_count.py)"
+ },
+ "YvTwaVerdict": {
+  "value": "abstract drops the natural-explanation clause",
+  "meaning": "C56-TWA3 verdict",
+  "source": "RULES_r56 C56-TWA3"
+ },
+ "YvTwaPerCentThree": {
+  "value": "3.5",
+  "meaning": "all-three share in per cent",
+  "source": "hyd r56/v/twa/twa56_count.json (v56_twa.py rerun of r54 v54_twa.py, seed 5312, + v56_twa_count.py)"
+ },
+ "YvTwaDv": {
+  "value": "$-$2.5",
+  "meaning": "TWA 3A counted feature: velocity relative to the disc centre (km/s, radio LSRK)",
+  "source": "r55 twa_profile_r55.json v_feat - 1.22 (Czekala+2021)"
+ },
+ "YvTwaDvSecond": {
+  "value": "$-$3.9",
+  "meaning": "TWA 3A second-observation feature relative to the disc centre (km/s)",
+  "source": "same"
+ },
+ "YvTwaVlsr": {
+  "value": "$-$1.3",
+  "meaning": "vLSR of the counted feature (km/s)",
+  "source": "same"
+ },
+ "YvTwaDisc": {
+  "value": "+1.2",
+  "meaning": "disc-centre vLSR (km/s), Czekala et al. 2021",
+  "source": "literature"
+ },
+ "YvRepVirN": {
+  "value": "385",
+  "meaning": "61 Vir: simulated carriers found again (of 400)",
+  "source": "r53 sum_o53.json / r56 sum_vega.json"
+ },
+ "YvRepVirPct": {
+  "value": "96",
+  "meaning": "61 Vir: per cent found again",
+  "source": "same"
+ },
+ "YvRepVirTmax": {
+  "value": "4.68",
+  "meaning": "61 Vir: largest T in the searched range of the other observations",
+  "source": "same"
+ },
+ "YvRepVirThr": {
+  "value": "5.37",
+  "meaning": "61 Vir: threshold (noise passes in any other observation 1 time in 20)",
+  "source": "same"
+ },
+ "YvRepVirNobs": {
+  "value": "6",
+  "meaning": "61 Vir: number of other observations",
+  "source": "same"
+ },
+ "YvRepHdbN": {
+  "value": "205",
+  "meaning": "HD 23484: simulated carriers found again (of 400)",
+  "source": "r53 sum_o53.json / r56 sum_vega.json"
+ },
+ "YvRepHdbPct": {
+  "value": "51",
+  "meaning": "HD 23484: per cent found again",
+  "source": "same"
+ },
+ "YvRepHdbTmax": {
+  "value": "4.25",
+  "meaning": "HD 23484: largest T in the searched range of the other observations",
+  "source": "same"
+ },
+ "YvRepHdbThr": {
+  "value": "4.61",
+  "meaning": "HD 23484: threshold (noise passes in any other observation 1 time in 20)",
+  "source": "same"
+ },
+ "YvRepHdbNobs": {
+  "value": "1",
+  "meaning": "HD 23484: number of other observations",
+  "source": "same"
+ },
+ "YvRepHdcN": {
+  "value": "400",
+  "meaning": "HD 14055: simulated carriers found again (of 400)",
+  "source": "r53 sum_o53.json / r56 sum_vega.json"
+ },
+ "YvRepHdcPct": {
+  "value": "100",
+  "meaning": "HD 14055: per cent found again",
+  "source": "same"
+ },
+ "YvRepHdcTmax": {
+  "value": "5.35",
+  "meaning": "HD 14055: largest T in the searched range of the other observations",
+  "source": "same"
+ },
+ "YvRepHdcThr": {
+  "value": "5.86",
+  "meaning": "HD 14055: threshold (noise passes in any other observation 1 time in 20)",
+  "source": "same"
+ },
+ "YvRepHdcNobs": {
+  "value": "28",
+  "meaning": "HD 14055: number of other observations",
+  "source": "same"
+ },
+ "YvRepHddN": {
+  "value": "298",
+  "meaning": "HD 172555: simulated carriers found again (of 400)",
+  "source": "r53 sum_o53.json / r56 sum_vega.json"
+ },
+ "YvRepHddPct": {
+  "value": "75",
+  "meaning": "HD 172555: per cent found again",
+  "source": "same"
+ },
+ "YvRepHddTmax": {
+  "value": "4.69",
+  "meaning": "HD 172555: largest T in the searched range of the other observations",
+  "source": "same"
+ },
+ "YvRepHddThr": {
+  "value": "5.37",
+  "meaning": "HD 172555: threshold (noise passes in any other observation 1 time in 20)",
+  "source": "same"
+ },
+ "YvRepHddNobs": {
+  "value": "2",
+  "meaning": "HD 172555: number of other observations",
+  "source": "same"
+ },
+ "YvRepHdeN": {
+  "value": "345",
+  "meaning": "HD 10647: simulated carriers found again (of 400)",
+  "source": "r53 sum_o53.json / r56 sum_vega.json"
+ },
+ "YvRepHdePct": {
+  "value": "86",
+  "meaning": "HD 10647: per cent found again",
+  "source": "same"
+ },
+ "YvRepHdeTmax": {
+  "value": "4.99",
+  "meaning": "HD 10647: largest T in the searched range of the other observations",
+  "source": "same"
+ },
+ "YvRepHdeThr": {
+  "value": "5.43",
+  "meaning": "HD 10647: threshold (noise passes in any other observation 1 time in 20)",
+  "source": "same"
+ },
+ "YvRepHdeNobs": {
+  "value": "9",
+  "meaning": "HD 10647: number of other observations",
+  "source": "same"
+ },
+ "YvRepVegaN": {
+  "value": "385",
+  "meaning": "Vega: simulated carriers found again (of 400)",
+  "source": "r53 sum_o53.json / r56 sum_vega.json"
+ },
+ "YvRepVegaPct": {
+  "value": "96",
+  "meaning": "Vega: per cent found again",
+  "source": "same"
+ },
+ "YvRepVegaTmax": {
+  "value": "4.78",
+  "meaning": "Vega: largest T in the searched range of the other observations",
+  "source": "same"
+ },
+ "YvRepVegaThr": {
+  "value": "5.30",
+  "meaning": "Vega: threshold (noise passes in any other observation 1 time in 20)",
+  "source": "same"
+ },
+ "YvRepVegaNobs": {
+  "value": "11",
+  "meaning": "Vega: number of other observations",
+  "source": "same"
+ },
+ "YvVegaT": {
+  "value": "5.67",
+  "meaning": "Vega feature T",
+  "source": "rep_VEGA.json"
+ },
+ "YvVegaFreq": {
+  "value": "230.703",
+  "meaning": "Vega feature frequency in the star frame (GHz)",
+  "source": "r50 gas_v50.json"
+ },
+ "YvVegaSlope": {
+  "value": "$-$2496",
+  "meaning": "Vega feature: slope of the trial path with the largest T (Hz/s)",
+  "source": "same"
+ },
+ "YvVegaFfifty": {
+  "value": "1.02",
+  "meaning": "Vega: threshold strength / measured strength (pick out half the time)",
+  "source": "thr_vega.json"
+ },
+ "YvVegaMass": {
+  "value": "2.15",
+  "meaning": "Vega mass used for its orbits (Msun; Yoon et al. 2010)",
+  "source": "RULES V56-4"
+ },
+ "YvVegaDtMin": {
+  "value": "$-$2",
+  "meaning": "Vega other observations: earliest (days from discovery)",
+  "source": "sum_vega.json"
+ },
+ "YvVegaDtMax": {
+  "value": "+33",
+  "meaning": "Vega other observations: latest (days)",
+  "source": "sum_vega.json"
+ },
+ "YvVegaHalfMHz": {
+  "value": "396",
+  "meaning": "Vega: half-width of the searched frequency range (MHz)",
+  "source": "sum_vega.json"
+ },
+ "YvVegaPdayLo": {
+  "value": "0.5",
+  "meaning": "Vega accepted orbits: shortest period (d)",
+  "source": "sum_vega.json"
+ },
+ "YvVegaPdayHi": {
+  "value": "4.2",
+  "meaning": "Vega accepted orbits: longest period (d)",
+  "source": "sum_vega.json"
+ },
+ "YvRepTmaxLo": {
+  "value": "4.25",
+  "meaning": "largest T in the repeats, lowest of the five stars",
+  "source": "sum_o53"
+ },
+ "YvRepTmaxHi": {
+  "value": "5.35",
+  "meaning": "largest T in the repeats, highest of the five stars",
+  "source": "sum_o53"
+ },
+ "YvRepThrLo": {
+  "value": "4.61",
+  "meaning": "repeat thresholds, lowest",
+  "source": "sum_o53"
+ },
+ "YvRepThrHi": {
+  "value": "5.86",
+  "meaning": "repeat thresholds, highest",
+  "source": "sum_o53"
+ },
+ "YvRepGapMin": {
+  "value": "0.36",
+  "meaning": "smallest margin threshold - largest T (all tested stars incl. Vega)",
+  "source": "sum_o53/sum_vega"
+ },
+ "YvPickLo": {
+  "value": "0.92",
+  "meaning": "threshold strength / measured strength, lowest (six + Vega)",
+  "source": "amp_scale.json/thr_vega.json"
+ },
+ "YvPickHi": {
+  "value": "1.04",
+  "meaning": "threshold strength / measured strength, highest",
+  "source": "same"
+ },
+ "YvPickT": {
+  "value": "5.5",
+  "meaning": "T a carrier must reach to be picked out in the discovery observation",
+  "source": "r53 v53_thr.py TSEL"
+ },
+ "YvPickChan": {
+  "value": "2",
+  "meaning": "picked out / found again: strongest value within this many channels of the carrier path",
+  "source": "v53_thr/o53_orbit ASSOC"
+ },
+ "YvPickNper": {
+  "value": "200",
+  "meaning": "carriers per strength level in the pick-out calibration",
+  "source": "v53_thr.py NPER"
+ },
+ "YvPickNlev": {
+  "value": "15",
+  "meaning": "strength levels 0.50-1.20 of the measured strength",
+  "source": "RULES_r53 V53-2"
+ },
+ "YvHdcTstar": {
+  "value": "5.69",
+  "meaning": "HD 14055: largest T over the extended slope range",
+  "source": "hd14055_ext.json"
+ },
+ "YvHdcSlopeStar": {
+  "value": "$-$3857",
+  "meaning": "HD 14055: slope at that maximum (Hz/s)",
+  "source": "hd14055_ext.json"
+ },
+ "YvHdcOldEdge": {
+  "value": "$-$3976",
+  "meaning": "HD 14055 discovery observation: steepest trial slope of the survey grid (Hz/s)",
+  "source": "result.json"
+ },
+ "YvHdcStep": {
+  "value": "59",
+  "meaning": "trial slope step (Hz/s)",
+  "source": "result.json"
+ },
+ "YvHdcStepsInside": {
+  "value": "2",
+  "meaning": "grid steps between the maximum and the grid edge",
+  "source": "derived"
+ },
+ "YvHdcExtEnd": {
+  "value": "$-$8000",
+  "meaning": "extended search reached this slope (Hz/s)",
+  "source": "hd14055_ext.json"
+ },
+ "YvHdcTbeyondOne": {
+  "value": "5.18",
+  "meaning": "T one grid step steeper than the maximum",
+  "source": "hd14055_ext.json"
+ },
+ "YvHdcTextMax": {
+  "value": "4.02",
+  "meaning": "largest T over the extension beyond the old grid",
+  "source": "hd14055_ext.json"
+ },
+ "YvHdcVerdict": {
+  "value": "maximum unchanged; 400 of 400 found again stands; edge note removed",
+  "meaning": "C56-HD14055",
+  "source": "RULES_r56"
+ },
+ "YvVegaSkyN": {
+  "value": "35",
+  "meaning": "record features whose sky-frequency paths were compared with Vega's",
+  "source": "referee_r45 drift_p2.json"
+ },
+ "YvVegaSkyNearMHz": {
+  "value": "5",
+  "meaning": "gap to the nearest other feature path in sky frequency (MHz)",
+  "source": "derived"
+ },
+ "YvVegaSkyNearStar": {
+  "value": "AU Mic",
+  "meaning": "... its star",
+  "source": "derived"
+ },
+ "YvVegaTellMHz": {
+  "value": "575",
+  "meaning": "offset from the nearest selected telluric line (MHz; record r55)",
+  "source": "r55 \\BvVegaTellMHz"
+ },
+ "YvVegaLOone": {
+  "value": "224.278",
+  "meaning": "first local oscillator of the Vega observation (GHz, ASDM)",
+  "source": "if_vega.csv (r45 if_r45.py)"
+ },
+ "YvVegaImageGHz": {
+  "value": "217.849",
+  "meaning": "image-sideband frequency of the Vega feature (GHz)",
+  "source": "derived"
+ },
+ "YvVegaImageGapMHz": {
+  "value": "1721",
+  "meaning": "gap from the image frequency to the nearest CO isotopologue line at the star velocity (MHz)",
+  "source": "derived"
+ },
+ "YvVegaBBHits": {
+  "value": "1",
+  "meaning": "record features whose baseband-frequency path overlaps Vega's",
+  "source": "derived (record key_bb rule)"
+ },
+ "YvVegaBBHitStar": {
+  "value": "HD 14055",
+  "meaning": "... their stars",
+  "source": "derived"
+ },
+ "YvVegaBBExp": {
+  "value": "0.28",
+  "meaning": "overlaps expected by chance for one feature (start redrawn in its baseband window)",
+  "source": "derived"
+ },
+ "YvVegaBBPge": {
+  "value": "0.24",
+  "meaning": "... chance of at least as many",
+  "source": "derived"
+ },
+ "YvVegaBBRecPairs": {
+  "value": "4",
+  "meaning": "record: baseband pairs among the strong features (r46 \\KvIntNBBPairs)",
+  "source": "referee_r46 results"
+ },
+ "YvVegaBBRecExp": {
+  "value": "4.5",
+  "meaning": "record: expected by chance (r46 \\KvIntBBExp)",
+  "source": "referee_r46 results"
+ },
+ "YvVegaAntTcheck": {
+  "value": "5.67",
+  "meaning": "per-antenna test: T rebuilt along the path from the re-fetched visibilities",
+  "source": "ant_vega.json"
+ },
+ "YvVegaAntChi": {
+  "value": "6.1",
+  "meaning": "antenna spread chi2 of the feature",
+  "source": "ant_vega.json"
+ },
+ "YvVegaAntDof": {
+  "value": "8",
+  "meaning": "antennas used",
+  "source": "ant_vega.json"
+ },
+ "YvVegaAntInjMed": {
+  "value": "6.9",
+  "meaning": "chi2 of carriers of the same strength injected at the star: median",
+  "source": "ant_vega.json"
+ },
+ "YvVegaAntInjQ": {
+  "value": "25.0",
+  "meaning": "... 99th percentile",
+  "source": "ant_vega.json"
+ },
+ "YvVegaAntInjPct": {
+  "value": "56",
+  "meaning": "per cent of injected carriers with a spread at least as large",
+  "source": "ant_vega.json"
+ },
+ "YvVegaAntSpurPct": {
+  "value": "100",
+  "meaning": "per cent of one-antenna carriers of the same strength flagged",
+  "source": "ant_vega.json"
+ },
+ "YvVegaFitRe": {
+  "value": "0.1",
+  "meaning": "point-source fit at the star along the path (record fit, one field): Re/sigma",
+  "source": "visfit_vega.json"
+ },
+ "YvVegaFitIm": {
+  "value": "1.9",
+  "meaning": "... Im/sigma",
+  "source": "visfit_vega.json"
+ },
+ "YvVegaFitShare": {
+  "value": "34",
+  "meaning": "integrations in the single field the record fit uses (of 182)",
+  "source": "fieldsel.json"
+ },
+ "YvVegaFitExp": {
+  "value": "2.4",
+  "meaning": "Re/sigma a steady carrier of the feature strength would give in that field (approx.)",
+  "source": "derived"
+ },
+ "YvVegaFitJointRe": {
+  "value": "0.9",
+  "meaning": "all-field diagnostic fit (median-time convention, path offset ~7 channels): Re/sigma",
+  "source": "visfit_vega.json"
+ },
+ "YvVegaOffsetArcsec": {
+  "value": "0.0004",
+  "meaning": "Vega offset from the phase centre (arcsec)",
+  "source": "srcspec l_star/m_star"
+ }
+}

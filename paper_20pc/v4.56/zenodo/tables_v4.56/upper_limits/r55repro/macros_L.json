@@ -1,0 +1,272 @@
+{
+ "BlCovNProducts": {
+  "value": "1,957",
+  "meaning": "stored fixed-rule searches at the star read for the coverage check (all windows of the record configurations)",
+  "source": "coverchk_r55.json.gz"
+ },
+ "BlCovNMainWin": {
+  "value": "373",
+  "meaning": "credited fine windows of the observations searched for features (excluding line-dominated)",
+  "source": "coverchk_windows_L55.csv"
+ },
+ "BlCovMainTmax": {
+  "value": "5.9",
+  "meaning": "largest unmasked T at the star in those windows (the 61 Vir feature)",
+  "source": "coverchk"
+ },
+ "BlCovNLineWin": {
+  "value": "16",
+  "meaning": "credited line-dominated fine windows (left out of the blank-sky comparison)",
+  "source": "coverchk"
+ },
+ "BlCovNLineSys": {
+  "value": "4",
+  "meaning": "systems they belong to",
+  "source": "coverchk"
+ },
+ "BlCovLineGHz": {
+  "value": "15",
+  "meaning": "their credited width outside the line bands (GHz)",
+  "source": "coverchk"
+ },
+ "BlCovLineTmax": {
+  "value": "5.1",
+  "meaning": "largest unmasked T at the star in them",
+  "source": "coverchk"
+ },
+ "BlCovLineNLim": {
+  "value": "2",
+  "meaning": "of them, windows that set a system limit",
+  "source": "coverchk"
+ },
+ "BlCovNHeldWin": {
+  "value": "37",
+  "meaning": "credited fine windows from the EBs kept back",
+  "source": "coverchk"
+ },
+ "BlCovNHeldEB": {
+  "value": "23",
+  "meaning": "EBs kept back that contribute limits or coverage",
+  "source": "coverchk"
+ },
+ "BlCovNHeldSys": {
+  "value": "13",
+  "meaning": "systems they belong to",
+  "source": "coverchk"
+ },
+ "BlCovHeldGHz": {
+  "value": "58",
+  "meaning": "their credited width (GHz)",
+  "source": "coverchk"
+ },
+ "BlCovHeldTmax": {
+  "value": "5.3",
+  "meaning": "largest unmasked T at the star in them",
+  "source": "coverchk"
+ },
+ "BlCovHeldNLim": {
+  "value": "2",
+  "meaning": "of them, windows that set a system limit",
+  "source": "coverchk"
+ },
+ "BlCovNOtherWin": {
+  "value": "85",
+  "meaning": "credited fine windows of other observations (kept back + later + eps Eri withheld)",
+  "source": "coverchk"
+ },
+ "BlCovOtherTmax": {
+  "value": "5.46",
+  "meaning": "largest unmasked T at the star in them",
+  "source": "coverchk"
+ },
+ "BlCovCoarseTmax": {
+  "value": "4.3",
+  "meaning": "largest unmasked T at the star in the coarse windows of the 22 coarse-only systems",
+  "source": "coverchk"
+ },
+ "BlCovEdgeMHz": {
+  "value": "36",
+  "meaning": "credited 1 MHz bins beyond the last searched channel (removed), MHz in total",
+  "source": "coverchk edge_fix"
+ },
+ "BlMwFineMsix": {
+  "value": "3.2",
+  "meaning": "median multiple from carriers added to the spectrum, fine windows without online averaging",
+  "source": "window_limits m6"
+ },
+ "BlMwCoarseMsix": {
+  "value": "3.3",
+  "meaning": "same for coarse windows",
+  "source": "coarse_window_limits m6"
+ },
+ "BlCvisFine": {
+  "value": "1.03",
+  "meaning": "visibility-domain over spectrum-domain power for nine in ten recoveries, fine windows read at the star",
+  "source": "injection_parameters c_vis"
+ },
+ "BlCvisCoarse": {
+  "value": "1.24",
+  "meaning": "same for coarse windows (record c6)",
+  "source": "coarse_summary validation_B_N1"
+ },
+ "BlCvisCoarseLo": {
+  "value": "1.19",
+  "meaning": "5th percentile of that factor (window bootstrap)",
+  "source": "coarse_summary"
+ },
+ "BlCvisCoarseHi": {
+  "value": "1.30",
+  "meaning": "95th percentile",
+  "source": "coarse_summary"
+ },
+ "BlCvisCoarseNWin": {
+  "value": "11",
+  "meaning": "coarse windows in the visibility test",
+  "source": "coarse_summary"
+ },
+ "BlCvisCoarseNCar": {
+  "value": "1,716",
+  "meaning": "carriers added to their visibilities",
+  "source": "validation_B_windows.csv"
+ },
+ "BlVisNWin": {
+  "value": "49",
+  "meaning": "fine-channel windows whose calibrated visibilities received synthetic carriers",
+  "source": "cvis_s1.json"
+ },
+ "BlVisNCar": {
+  "value": "9,610",
+  "meaning": "carriers added to them",
+  "source": "cvis_s1.json"
+ },
+ "BlVisStarNWin": {
+  "value": "38",
+  "meaning": "of them, windows read at the star (basis of the factor)",
+  "source": "cvis_s1.json"
+ },
+ "BlVisStarNCar": {
+  "value": "7,379",
+  "meaning": "carriers in those windows",
+  "source": "cvis_s1.json"
+ },
+ "BlVisFactor": {
+  "value": "1.03",
+  "meaning": "power needed in the visibilities over that in the spectrum (nine in ten at T >= 6)",
+  "source": "injection_parameters c_vis"
+ },
+ "BlVisLo": {
+  "value": "1.00",
+  "meaning": "2.5 per cent point of that factor",
+  "source": "injection_parameters"
+ },
+ "BlVisHi": {
+  "value": "1.06",
+  "meaning": "97.5 per cent point",
+  "source": "injection_parameters"
+ },
+ "BlGainTwoThirty": {
+  "value": "5,900",
+  "meaning": "gain ratio (230/3)^2 of a dish of equal aperture efficiency, rounded",
+  "source": "L55-BL"
+ },
+ "BlGainNinety": {
+  "value": "900",
+  "meaning": "gain ratio (90/3)^2",
+  "source": "L55-BL"
+ },
+ "BlBlRatioMed": {
+  "value": "2,300",
+  "meaning": "median EIRP disadvantage vs the lowest BL threshold (19 stars, matched convention)",
+  "source": "r54 Z bl_gain_Z.csv"
+ },
+ "BlBlNStars": {
+  "value": "19",
+  "meaning": "stars in that comparison",
+  "source": "r54 Z"
+ },
+ "BlFineNSys": {
+  "value": "60",
+  "meaning": "systems in the fine-channel sample",
+  "source": "L55-POP (C products)"
+ },
+ "BlFineWidthMed": {
+  "value": "1.7",
+  "meaning": "median width searched per system, fine-channel sample, fine windows (GHz)",
+  "source": "L55-POP (C products)"
+ },
+ "BlFineExp": {
+  "value": "0.55",
+  "meaning": "expected Band 6 detections at 1e15 W, fine-channel sample, best-window calculation",
+  "source": "L55-POP (C products)"
+ },
+ "BlFineNonePct": {
+  "value": "57",
+  "meaning": "chance of none, fine-channel sample (per cent)",
+  "source": "L55-POP (C products)"
+ },
+ "BlFineFNinetyFive": {
+  "value": "12",
+  "meaning": "f95, fine-channel sample (per cent)",
+  "source": "L55-POP (C products)"
+ },
+ "BlFineNQHalf": {
+  "value": "23",
+  "meaning": "fine-channel systems with mean recovery above 0.5",
+  "source": "L55-POP (C products)"
+ },
+ "BlAllNSys": {
+  "value": "83",
+  "meaning": "systems with limits (fine + coarse)",
+  "source": "L55-POP (C products)"
+ },
+ "BlAllWidthMed": {
+  "value": "6.9",
+  "meaning": "median width searched per system, all systems with limits, every window (GHz)",
+  "source": "L55-POP (C products)"
+ },
+ "BlAllExp": {
+  "value": "2.0",
+  "meaning": "expected Band 6 detections at 1e15 W, all systems with limits, best-window calculation",
+  "source": "L55-POP (C products)"
+ },
+ "BlAllExpTwo": {
+  "value": "1.99",
+  "meaning": "same, two decimals",
+  "source": "L55-POP (C products)"
+ },
+ "BlAllNonePct": {
+  "value": "12",
+  "meaning": "chance of none, all systems with limits (per cent)",
+  "source": "L55-POP (C products)"
+ },
+ "BlAllFNinetyFive": {
+  "value": "12",
+  "meaning": "f95, all systems with limits (per cent)",
+  "source": "L55-POP (C products)"
+ },
+ "BlAllNQHalf": {
+  "value": "21",
+  "meaning": "systems with mean recovery above 0.5, all systems with limits",
+  "source": "L55-POP (C products)"
+ },
+ "BlAllCoarseSharePct": {
+  "value": "72",
+  "meaning": "share of the all-systems Band 6 expectation coming from coarse windows (per cent)",
+  "source": "L55-POP (C products)"
+ },
+ "BlFineCWidthMed": {
+  "value": "6.9",
+  "meaning": "median width per system of the 60 fine-channel systems including their coarse windows (GHz)",
+  "source": "L55-POP (C products)"
+ },
+ "BlFineCExp": {
+  "value": "0.99",
+  "meaning": "expected Band 6 detections of the 60 fine-channel systems including their coarse windows",
+  "source": "L55-POP (C products)"
+ },
+ "BlNNewSys": {
+  "value": "1",
+  "meaning": "systems with limits from coarse windows only that were not in v4.54",
+  "source": "L55-POP (C products)"
+ }
+}

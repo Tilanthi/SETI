@@ -1,0 +1,72 @@
+{
+ "YhEpsUL": {
+  "value": "3.6",
+  "meaning": "eps Eri limit, 1e13 W (= Table 5)",
+  "source": "r48 system_limits_L ul_nom_W = r55 tab5_allwin_L55"
+ },
+ "YhEpsStarT": {
+  "value": "4.46",
+  "meaning": "largest T at eps Eri in its limit window (record star_peak_snr 4.463)",
+  "source": "r43 _result.json"
+ },
+ "YhEpsNctrl": {
+  "value": "512",
+  "meaning": "blank-sky positions",
+  "source": "r43 _search.npz ctrl_max"
+ },
+ "YhEpsNctrlGe": {
+  "value": "147",
+  "meaning": "blank-sky positions reaching the star T (record n_control_ge_star)",
+  "source": "r43 _result.json"
+ },
+ "YhEpsNctrlFive": {
+  "value": "15",
+  "meaning": "blank-sky positions reaching T>=5 in this window (count from record array; no summary field)",
+  "source": "r43 _search.npz ctrl_max"
+ },
+ "YhEpsCarrierT": {
+  "value": "6.3",
+  "meaning": "T of the drawn carrier at the 90 per cent power",
+  "source": "r48 f2_eps_carrier.json"
+ },
+ "YhEpsNinj": {
+  "value": "4\\,000",
+  "meaning": "carriers injected",
+  "source": "r48 f2_eps_inj.json (seed 43100006)"
+ },
+ "YhEpsSpanMin": {
+  "value": "64",
+  "meaning": "length of the observation (min)",
+  "source": "r48 f2_eps_carrier.json"
+ },
+ "YhEpsSigma": {
+  "value": "0.75",
+  "meaning": "noise per channel (mJy) = Table 5 sigma-bar",
+  "source": "r43 _result.json rms_combined_mJy"
+ },
+ "YhEpsNmask": {
+  "value": "79",
+  "meaning": "channels left out round CO(2-1)",
+  "source": "record mask (cfg_eps mask_intervals)"
+ },
+ "YhEpsDmaxKHz": {
+  "value": "2.8",
+  "meaning": "largest trial drift in the eps Eri limit window (kHz/s; record drift_max_Hz_s)",
+  "source": "r43 _result.json / r48 f2 extract"
+ },
+ "YhEpsNdrift": {
+  "value": "45",
+  "meaning": "number of trial drifts (slopes) in that window (record n_drift_trials)",
+  "source": "r43 _result.json"
+ },
+ "YhEpsNchan": {
+  "value": "1768",
+  "meaning": "channels searched in the window",
+  "source": "record prepare()"
+ },
+ "YhCapEpsWalk": {
+  "value": "$\\epsilon$~Eri followed through the search, in the window that sets its limit (a single observation of \\YhEpsSpanMin{}~min). (a)~The spectrum at the star with no drift applied. The shaded band round the CO(2--1) line is left out of the search. (b)~The dynamic spectrum with one synthetic carrier added at the power recovered nine times in ten. The dashed lines enclose its trial path. (c)~The largest $T$ in the window at each of the \\YhEpsNctrl{} blank-sky positions. The star reaches $T = \\YhEpsStarT$, which \\YhEpsNctrlGe{} positions equal or exceed. (d)~The fraction of \\YhEpsNinj{} synthetic carriers recovered at $T \\geq 6$ against their EIRP. The nine-in-ten point, \\YhEpsUL$\\times10^{13}$\\,W, is the limit.",
+  "meaning": "suggested caption for eps_walk_v56 (W owns captions)",
+  "source": "fig_r56.py"
+ }
+}

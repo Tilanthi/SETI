@@ -1,0 +1,177 @@
+{
+ "YlFreqVerdict": {
+  "value": "negligible",
+  "meaning": "FREQCHK verdict by rule C56-FREQ (not for the paper text)",
+  "source": "l_r56_freq.py"
+ },
+ "YlFreqNWin": {
+  "value": "75",
+  "meaning": "windows checked (together >= 90 per cent of the Band 6 coverage of either sample)",
+  "source": "L56-F1"
+ },
+ "YlFreqNWinFine": {
+  "value": "22",
+  "meaning": "windows giving >= 90 per cent of the fine-channel Band 6 coverage",
+  "source": "L56-F1"
+ },
+ "YlFreqNWinAll": {
+  "value": "71",
+  "meaning": "windows giving >= 90 per cent of the all-systems Band 6 coverage",
+  "source": "L56-F1"
+ },
+ "YlFreqNInj": {
+  "value": "57,234",
+  "meaning": "record injections within a factor 2 (some x4) of 1e15 W in those windows",
+  "source": "L56-F2"
+ },
+ "YlFreqObstructedPct": {
+  "value": "1",
+  "meaning": "per cent of those injections whose track leaves the window or crosses >= 10 per cent flagged/line channels",
+  "source": "L56-F3"
+ },
+ "YlFreqRatioU": {
+  "value": "1.001",
+  "meaning": "recovered / predicted, unobstructed tracks",
+  "source": "L56-F3"
+ },
+ "YlFreqRatioFlag": {
+  "value": "0.80",
+  "meaning": "recovered / predicted, tracks crossing flagged or line channels",
+  "source": "L56-F3"
+ },
+ "YlFreqRatioEdge": {
+  "value": "0.94",
+  "meaning": "recovered / predicted, tracks leaving the window",
+  "source": "L56-F3"
+ },
+ "YlFreqHeldRatioFine": {
+  "value": "1.001",
+  "meaning": "held-out recovered / predicted in selected bins, fine-channel sample",
+  "source": "L56-F4"
+ },
+ "YlFreqHeldRatioAll": {
+  "value": "0.998",
+  "meaning": "held-out recovered / predicted in selected bins, all systems",
+  "source": "L56-F4"
+ },
+ "YlFreqFineExpCal": {
+  "value": "0.55",
+  "meaning": "fine-channel Band 6 expectation after calibration (v4.55 0.55)",
+  "source": "L56-F5"
+ },
+ "YlFreqFineNonePctCal": {
+  "value": "57",
+  "meaning": "fine-channel chance of none after calibration, per cent (v4.55 57)",
+  "source": "L56-F5"
+ },
+ "YlFreqAllExpCal": {
+  "value": "2.0",
+  "meaning": "all-systems Band 6 expectation after calibration (v4.55 2.0)",
+  "source": "L56-F5"
+ },
+ "YlFreqAllNonePctCal": {
+  "value": "12",
+  "meaning": "all-systems chance of none after calibration, per cent (v4.55 12)",
+  "source": "L56-F5"
+ },
+ "YlFreqMaxWidthChangePct": {
+  "value": "0.1",
+  "meaning": "largest change of the effective Band 6 width, per cent",
+  "source": "L56-F5"
+ },
+ "YlFreqMaxNoneChange": {
+  "value": "0.0004",
+  "meaning": "largest change of the chance of none (absolute)",
+  "source": "L56-F5"
+ },
+ "YlAreciboEirp": {
+  "value": "2\\times10^{13}",
+  "meaning": "Arecibo planetary radar EIRP used (W), record value",
+  "source": "record KlAreciboEirp"
+ },
+ "YlAcenAOverArecibo": {
+  "value": "0.75",
+  "meaning": "\u03b1 Cen A limit / Arecibo EIRP",
+  "source": "Table 6 (v4.55) / 2e13"
+ },
+ "YlAcenBOverArecibo": {
+  "value": "0.8",
+  "meaning": "\u03b1 Cen B limit / Arecibo EIRP",
+  "source": "Table 6 (v4.55) / 2e13"
+ },
+ "YlEpsEriOverArecibo": {
+  "value": "1.8",
+  "meaning": "\u03b5 Eri limit / Arecibo EIRP",
+  "source": "Table 5 (v4.55) / 2e13"
+ },
+ "YlEpsEriOverAreciboWord": {
+  "value": "about twice",
+  "meaning": "\u03b5 Eri / Arecibo in words",
+  "source": "L56-N"
+ },
+ "YlProximaOverArecibo": {
+  "value": "4",
+  "meaning": "Proxima Cen limit / Arecibo EIRP",
+  "source": "L56-N"
+ },
+ "YlBarnardOverArecibo": {
+  "value": "10",
+  "meaning": "Barnard's Star limit / Arecibo EIRP",
+  "source": "L56-N"
+ },
+ "YlWolfOverArecibo": {
+  "value": "20",
+  "meaning": "Wolf 359 limit / Arecibo EIRP",
+  "source": "L56-N"
+ },
+ "YlTauCetOverArecibo": {
+  "value": "5",
+  "meaning": "\u03c4 Cet limit / Arecibo EIRP",
+  "source": "L56-N"
+ },
+ "YlLuytenOverArecibo": {
+  "value": "40",
+  "meaning": "Luyten's Star limit / Arecibo EIRP",
+  "source": "L56-N"
+ },
+ "YlNWithinFive": {
+  "value": "15",
+  "meaning": "systems with limits within 5 pc",
+  "source": "L56-N"
+ },
+ "YlNWithinFiveBelowArecibo": {
+  "value": "two",
+  "meaning": "of them with limits below the Arecibo EIRP (\u03b1 Cen A, B)",
+  "source": "L56-N"
+ },
+ "YlShortOnSourceMin": {
+  "value": "5",
+  "meaning": "on-source time of the three short observations (min)",
+  "source": "L56-D"
+ },
+ "YlShortSpanMin": {
+  "value": "40",
+  "meaning": "time span of their five scans (min)",
+  "source": "L56-D"
+ },
+ "YlShortNScans": {
+  "value": "five",
+  "meaning": "number of scans",
+  "source": "L56-D"
+ },
+ "YlShortShiftChan": {
+  "value": "13",
+  "meaning": "channels crossed by a carrier at the largest searched drift (smallest of the three)",
+  "source": "L56-D"
+ },
+ "YlAcenShiftChan": {
+  "value": "0.14",
+  "meaning": "fraction of a 15.6 MHz channel crossed at the largest drift, \u03b1 Cen Band 3",
+  "source": "L56-D"
+ },
+ "YlAcenOnSourceMin": {
+  "value": "28",
+  "meaning": "\u03b1 Cen Band 3 on-source time (min)",
+  "source": "L56-D"
+ }
+}

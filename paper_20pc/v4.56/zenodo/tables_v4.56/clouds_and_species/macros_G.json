@@ -1,0 +1,147 @@
+{
+ "YgNPlanet": {
+  "value": "53",
+  "meaning": "known planets in the 83 systems with limits (NASA Exoplanet Archive pscomppars)",
+  "source": "planets_r56.csv"
+ },
+ "YgNPlanetSys": {
+  "value": "26",
+  "meaning": "systems with limits that have known planets",
+  "source": "planets_r56.csv"
+ },
+ "YgNPlanetNinety": {
+  "value": "44",
+  "meaning": "planets where the response is at least 0.9 at every position angle (record rule)",
+  "source": "planets_r56.csv"
+ },
+ "YgNPlanetOut": {
+  "value": "9",
+  "meaning": "planets with response below 0.9 (exceptions)",
+  "source": "planets_r56.csv"
+ },
+ "YgNPlanetFine": {
+  "value": "38",
+  "meaning": "known planets in the fine-channel systems (record value 38)",
+  "source": "planets_r56.csv"
+ },
+ "YgNPlanetFineNinety": {
+  "value": "31",
+  "meaning": "fine-channel systems: planets with response >= 0.9 (record 31)",
+  "source": "planets_r56.csv"
+ },
+ "YgNPlanetCoarse": {
+  "value": "15",
+  "meaning": "known planets in coarse-only systems",
+  "source": "planets_r56.csv"
+ },
+ "YgNPlanetCoarseSys": {
+  "value": "8",
+  "meaning": "coarse-only systems with known planets",
+  "source": "planets_r56.csv"
+ },
+ "YgNPlanetNoA": {
+  "value": "2",
+  "meaning": "planets whose archive entry lacks a semi-major axis (a from period and stellar mass)",
+  "source": "planets_r56.csv"
+ },
+ "YgNPlanetControv": {
+  "value": "6",
+  "meaning": "planets flagged controversial in the archive (counted)",
+  "source": "planets_r56.csv"
+ },
+ "YgNPlanetNoControv": {
+  "value": "47",
+  "meaning": "planets excluding those flagged controversial",
+  "source": "planets_r56.csv"
+ },
+ "YgNPlanetNinetyNoControv": {
+  "value": "39",
+  "meaning": "inside, excluding controversial",
+  "source": "planets_r56.csv"
+ },
+ "YgNeaAccess": {
+  "value": "2026 December 27",
+  "meaning": "access date of the NASA Exoplanet Archive query (2026-12-27T22:26:59Z)",
+  "source": "nea/access_utc.txt"
+ },
+ "YgHRTwoFiveSixTwoBResp": {
+  "value": "0.28",
+  "meaning": "HR 2562 b: dirty-beam response at 22.2 au (mean over position angle)",
+  "source": "g56_beamplanet.json"
+ },
+ "YgHRTwoFiveSixTwoBRespMin": {
+  "value": "0.24",
+  "meaning": "HR 2562 b: minimum over position angle",
+  "source": "g56_beamplanet.json"
+ },
+ "YgHRTwoFiveSixTwoBSep": {
+  "value": "0.65",
+  "meaning": "HR 2562 b projected separation at a (arcsec)",
+  "source": "planets_r56.csv"
+ },
+ "YgHDOneFourSevenSep": {
+  "value": "345",
+  "meaning": "separation of HD 147513 from its white-dwarf companion CD-38 10980 (arcsec), match_candidates.json",
+  "source": "match_candidates.json"
+ },
+ "YgOutList": {
+  "value": "bet Pic b 0.66; HR 2562 b 0.28; RX J0534.0-0221 b 0.23; eps Eri b 0.17; bet Pic d 0.07; 51 Eri b 0.00; HD 147513 b 0.00; TWA 7 b 0.00; VHS J125601.92-125723.9 b 0.00",
+  "meaning": "planets below 0.9 with mean response",
+  "source": "planets_r56.csv"
+ },
+ "YgCoarseInsideMin": {
+  "value": "0.999",
+  "meaning": "smallest response among coarse-only planets inside the criterion",
+  "source": "planets_r56.csv"
+ },
+ "YgAStarRatio": {
+  "value": "17.4",
+  "meaning": "Fig. 2 over-representation of A stars",
+  "source": "selfunc_rows_dedup_n52.json"
+ },
+ "YgAStarRatioWord": {
+  "value": "seventeen",
+  "meaning": "word form",
+  "source": "selfunc_rows_dedup_n52.json"
+ },
+ "YgAStarN": {
+  "value": "5",
+  "meaning": "A stars with ALMA data behind that ratio",
+  "source": "selfunc_rows_dedup_n52.json"
+ },
+ "YgAStarNWord": {
+  "value": "five",
+  "meaning": "word form",
+  "source": "selfunc_rows_dedup_n52.json"
+ },
+ "YgNearRatio": {
+  "value": "53.5",
+  "meaning": "Fig. 2 over-representation of stars within 5 pc",
+  "source": "selfunc_rows_dedup_n52.json"
+ },
+ "YgNearN": {
+  "value": "13",
+  "meaning": "stars within 5 pc with ALMA data",
+  "source": "selfunc_rows_dedup_n52.json"
+ },
+ "YgAreciboEirp": {
+  "value": "2\\times10^{13}",
+  "meaning": "Arecibo planetary radar EIRP (W), Sheikh et al. 2025 AJ 169 118 Sec. IV \"20 TW at S-band\" (Ekers et al. 2002)",
+  "source": "arecibo_eirp.json r31"
+ },
+ "YgAreciboGHz": {
+  "value": "2.38",
+  "meaning": "Arecibo radar frequency (GHz), centimetre wavelength (12.6 cm)",
+  "source": "arecibo_eirp.json r31"
+ },
+ "YgTwaVsysDisc": {
+  "value": "1.22",
+  "meaning": "TWA 3A circumbinary disc systemic velocity (km/s, LSRK), Czekala et al. 2021 ApJ 912 6 (arXiv:2102.11875 Sec. 4)",
+  "source": "lit/dl/czekala.txt"
+ },
+ "YgTwaVsysDiscErr": {
+  "value": "0.02",
+  "meaning": "its uncertainty (km/s)",
+  "source": "lit/dl/czekala.txt"
+ }
+}

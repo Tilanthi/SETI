@@ -1,0 +1,157 @@
+\section{What we found}\label{sec:results}
+
+We found no signal that we can attribute to a transmitter. The features in the spectra are of three kinds: lines of gas, noise,
+and a few single strong features, none of which returned where its star was observed again. One drifting feature, towards
+TWA~3A, lies on the CO line of a disc.
+
+\subsection{Gas}\label{sec:co}
+
+\begin{table*}[t]
+\centering
+\caption{Features on CO lines, one row per star. $N$ is the number of observations whose strongest feature in the CO band is listed.
+$\Delta v$ is the velocity of the strongest feature relative to the star's systemic velocity (for TWA~3A the centre of its disc)
+and $v_{\rm LSR}$ its velocity relative to the local
+standard of rest, both in the radio convention. Slope is that of its best trial path and $T_0$ its $T$ at zero drift.
+$^{a}$\,Gaia DR3 6015967739554000768. No radial velocity is known, so $\Delta v$ is not given. $^{b}$\,In one of the four observations the strongest feature in the CO band is a
+weak one about \PkLupusFeatOffset\,km\,s$^{-1}$ from the cloud line.}
+\label{tab:nearline}
+\footnotesize
+\input{tab_nearline_v56w}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/cofeat_v54.pdf}
+\caption{Three of the CO features of Table~\ref{tab:nearline}: HD~285968, HD~139084 and TWA~3A. (a)~Spectrum at the star, averaged
+over each observation at zero drift, and for TWA~3A also summed along the feature's best trial path. Dashed lines mark the feature,
+and dotted lines the velocity of CO in the Taurus cloud and the Galactic plane \citep{Dame2001} or of the centre of the TWA~3A disc
+\citep{Czekala2021}. Velocities are relative to the kinematic local standard of rest (radio convention), with channels of
+\WvFigEightDvA, \WvFigEightDvB{} and \WvFigEightDvC\,km\,s$^{-1}$ from left to right. (b)~CO emission in the ALMA archive images,
+integrated over the velocities of the feature, with the star (cross), the beam (ellipse) and contours at $\pm3\sigma$. The images
+are corrected for the primary beam, and $\sigma$ is the noise inside the half-power circle in line-free channels.}
+\label{fig:cofeat}
+\end{figure*}
+
+The bright features are CO in the beam towards the star (Table~\ref{tab:nearline}), from its disc or from clouds in front of or
+behind it. In most of these windows the line reaches the detection threshold even at zero drift. The circumstellar CO of
+$\beta$~Pic \citep{Dent2014,Matra2017} is detected at the star in every EB that covers it. It is strong in the 7\,m data and weak in
+the deeper 12\,m data, where the disc is resolved and little of its emission falls on the star.
+
+The other bright lines come from interstellar clouds. Towards HD~285968 the line lies at the velocity of the Taurus clouds in the
+Galactic CO survey of \citet{Dame2001}, far behind this nearby star. The archive image shows CO in a strip and patches that extend
+well beyond the star (Fig.~\ref{fig:cofeat}), and the line returns at the same velocity in all three observations. Towards
+HD~139084 the line covers two channels at the velocity of the strongest CO in the same survey, at this position near the Galactic
+plane. The archive image shows extended positive and negative structure across the field at this velocity, as expected when an
+interferometer resolves out smooth emission. On a ring of positions just over a beam from the star, \UvHdOneThreeNineRingHit{} of
+\UvHdOneThreeNineRingN{} reach the detection threshold, far more than a point source at the star would give.
+\citet{CroninColtsmann2023} analysed the same observation near the velocity of the companion HD~139084~B, well away from this line.
+Towards HD~48370 the line lies at the velocity of CO in the survey and reaches the detection threshold at about half of the
+blank-sky positions, so the emission fills the field. Towards the Lupus star it lies at the velocity of the Lupus clouds and returns
+at that velocity in \BtLupusNObs{} of its four observations (Table~\ref{tab:nearline}). Two weaker features in the CO band, towards HIP~10679 and HR~1010, are strongest far from zero drift
+and are as weak as noise features.
+
+\subsection{Faint features: a mild excess consistent with noise}\label{sec:weak}
+
+\begin{table}[tb]
+\centering
+\caption{Windows whose strongest feature away from every listed line reaches $T\ge\StageNullTrig$ (features) or $T\ge\RqThrH$
+(strongest), and the numbers expected from blank sky. The lower part gives the strongest features in the fine-channel windows of the
+stars at three thresholds, then with the bright stars added and with the other observations of the same stars added as well.
+Trials is the range of the number of the \NCtrl{} blank-sky trials that give as many, with its average over the possible line
+assignments in brackets. These are ranges because for
+\YwNoFreqFracWord{} of the windows we cannot tell whether the blank-sky maxima fall on lines. Compared with Table~\ref{tab:datasets}, windows dominated by a molecular line
+(\AwLineDomN{} of the stars, \AlCtlOtherLine{} of the other observations and \AlCtlCompLine{} of the comparison stars), the
+\BlCoarseWinGTwo{} coarse windows of G~272-61~B, \AlCtlCompNoSearch{} comparison-star windows without a search and the Vega window at
+\BbVtwoNu\,GHz are left out. The bright-star row includes coarse windows, and the control rows are fine-channel windows only.}
+\label{tab:counts}
+\footnotesize
+\input{tab_counts_v56w}
+\end{table}
+
+Features with $T\ge\StageNullTrig$ are no more common at the stars than on blank sky. Away from the listed lines, the stars have a feature in
+\PnStdTwaFeatObs{} fine-channel windows, where blank sky predicts \PnStdTwaFeatExp{} (Table~\ref{tab:counts}).
+
+The strongest features, those with $T\ge\RqThrH$, show a mild excess. At a threshold chosen after inspection ($T=\RqThrH$),
+\YtMainObsWord{} fine-channel windows showed features against \YtMainExp{} expected. Because for \YwNoFreqFracWord{} of the windows
+we cannot tell whether the blank-sky maxima fall on lines, the number of the \NCtrl{} blank-sky trials that give as many is a range,
+\YtMainKlo--\YtMainKhi. Averaged over the possible assignments of those maxima, \YtMainKavg{} trials give as many, about one trial in
+\YtMainOneIn. The threshold of the limits, $T=\QgCleanT$, was also chosen after the spectra had
+been seen, and the limits are the recovery measured at that threshold. Adding the bright stars puts Vega's feature into the count, and \YtVegaObsWord{} windows
+then show features against \YtVegaExp{} expected, which blank sky matches in \YtVegaKavg{} trials on average, one in \YwVegaOneIn. Adding the other
+observations of the same stars as well brings in no further feature but more windows, and \YtAllObsWord{} against \YtAllExp{} is
+matched in \YtAllKavg{} trials on average, one in \YtAllOneIn. At lower and higher thresholds the excess is smaller (Table~\ref{tab:counts}). Since the threshold was chosen after inspection
+and the neighbouring thresholds show little excess, the excess is mild and consistent with noise.
+
+Away from the molecular lines no window at any star reaches $T=\QgCleanT$, apart from one Vega window at \BbVtwoNu\,GHz in which the
+blank sky itself is abnormal. Its spectrum carries a step, the central gigahertz sitting above the rest by about
+\YtVtwoStepRatio{} times the continuum level, at the star and at every blank-sky position alike. Such a step can arise where sections of a
+spectral window are joined imperfectly in the correlator. Our baseline cannot follow the step, so the
+blank sky there reaches a median of $T=\YtVtwoBlankMed$, and the window sets no limit and is left out of the counts. No other window has
+blank-sky readings far above the typical level of its kind, fine or coarse, apart from a CO window towards HD~48370 where gas fills
+the field, and that window sets no limit either.
+
+The coarse windows hold no feature at the stars, where blank sky predicts \BbLowAllExpFive, and the three control samples
+match their predictions (Table~\ref{tab:counts}).
+
+\subsection{The strongest features}\label{sec:peaks}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/event_crossings_v54.pdf}
+\caption{The strongest feature, towards 61~Vir on \EvADate. (a)~The dynamic spectrum at the star against the offset from the
+feature's frequency, with the trial path of largest $T$ dashed (\EvADrift\,Hz\,s$^{-1}$, observatory frame). (b)~The same rows
+shifted along that path. For display each row averages \UlEvIntPerRow{} integrations of \UlEvTint\,s. (c)~The statistic $T$ along
+that path, at the star (orange) and at blank-sky positions (grey), with the detection threshold dashed. (d)~$T$ at the \NCtrl{}
+blank-sky positions, with the value at the star (solid) and the largest blank-sky value (dotted).}
+\label{fig:event}
+\end{figure*}
+
+\begin{table}[tb]
+\centering
+\caption{The strongest features. $\nu_\star$ is the frequency in the star's frame, $T$ the maximum along trial paths and Slope that
+of the trial path with the largest $T$, in the observatory frame. Other obs.\ is the number of the star's other observations that cover the
+feature's frequency.
+Largest $T$ is the strongest value found at the star in the searched range of those observations, and Threshold the value it would
+have had to pass. Found again is the number of \BvOrbN{} simulated carriers (Section~\ref{sec:return}) that would have passed it.
+$^{a}$\,Outside the statistical sample.}
+\label{tab:peaks}
+\footnotesize
+\input{tab_peaks_v56w}
+\end{table}
+
+Table~\ref{tab:peaks} lists the six strongest features of the statistical sample and the one towards Vega, and
+Fig.~\ref{fig:event} shows the strongest, towards 61~Vir. Each is a single narrow maximum along a trial path, and nothing ties any
+of them to gas or to the instrument. None is carried by a single antenna, and none shares its sky frequency with another feature
+or with a telluric or image-sideband frequency. Only the HD~14055 and Vega features overlap, in receiver baseband frequency, a
+coincidence that chance gives \YwVegaBBWord{} for a single feature placed at random within its baseband. The point source fitted along each of the six paths lies on the star.
+
+No feature returned in the \YwNreoWord{} systems that were observed again. Their other observations include \YwNHoldRep{} of the
+\PwHoldN{} reserved before the search (Section~\ref{sec:sample}). In every case the largest value found in the other
+observations, between \YvRepTmaxLo{} and \YvRepTmaxHi, stays below its threshold. A carrier like the feature, drawn from the orbits
+of Section~\ref{sec:return}, would have been found again in all \YvRepHdcN{} simulations at HD~14055 and in \YvRepHdbN{} at
+HD~23484, which was observed again only once. The other stars lie between (Table~\ref{tab:peaks}). The best slope at HD~14055 lies inside the trial range, and a search extended
+to \YwHdcExtEnd\,Hz\,s$^{-1}$ finds nothing stronger. HD~61005 has not been observed
+again at the frequency of its feature.
+
+Vega lies outside the statistical sample, but its feature, $T=\YvVegaT$ at \YvVegaFreq\,GHz in a 7\,m observation, passes the same
+cut and went through the same tests. Vega was observed \YvRepVegaNobs{} more times within about five weeks. The largest value there is
+\YvRepVegaTmax, below the threshold of \YvRepVegaThr. A carrier like the feature would have been found again in
+\YvRepVegaN{} of the simulations. Split by antenna, its signal is as even as that of synthetic carriers of the same strength.
+
+\subsection{A drifting feature towards TWA~3A}\label{sec:twa}
+
+Towards TWA~3A the strongest feature lies on the CO(2--1) line of the star's resolved disc \citep{Czekala2021}, at
+\YvTwaDv\,km\,s$^{-1}$ from the disc centre. It reaches $T=\YvTwaTObs$ on a trial path sloping at \YvTwaSlopeObs\,Hz\,s$^{-1}$, but at
+zero drift it has only $T_0=\YvTwaTzeroObs$. Of the six CO features in Table~\ref{tab:nearline}, it is the only one much stronger along a drifting path than at zero drift.
+Like every feature on a line, it is left out of the counts. We modelled the line as a
+smooth source with the observed profile, fitted without the channels that the feature crosses. The model was observed with the same
+antennas and times, fresh noise was added, and the same CO band was searched. Its strength alone is common in the simulations, \YvTwaNStrength{}
+of \YvTwaN, but strength, slope and weakness at zero drift together are rare, only
+\YvTwaNThree.
+Noise alone gives no feature this strong in \YvTwaN{} simulations. Disc emission and noise therefore rarely reproduce this feature,
+although it lies on the disc line.
+
+The other TWA~3A observation counted in Table~\ref{tab:nearline} was made \BvTwaSecDays{} days earlier. Its strongest feature in the CO band also
+lies on the disc line, with $T=\BvTwaSecT$ on a path sloping at \BvTwaSecSlope\,Hz\,s$^{-1}$. A carrier whose frequency changed
+between the two dates could lie hundreds of MHz away, so the earlier observation cannot test the feature. More generally, the
+search cannot recognise a transmitter inside the band around a CO line.

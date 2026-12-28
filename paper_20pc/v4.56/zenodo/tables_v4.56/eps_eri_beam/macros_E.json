@@ -1,0 +1,147 @@
+{
+ "YxEbResp": {
+  "value": "0.36",
+  "meaning": "search response at the predicted position of eps Eri b, relative to the star (E56-1 MAIN)",
+  "source": "e56_out L3"
+ },
+ "YxEbRespExact": {
+  "value": "0.3575",
+  "meaning": "same, four decimals",
+  "source": "e56_out L3"
+ },
+ "YxEbRespRecord": {
+  "value": "0.3596",
+  "meaning": "record (r54) equal-weight geometric dirty-beam value",
+  "source": "r54 e_beam_out.json"
+ },
+ "YxEbRespDevPct": {
+  "value": "-0.6",
+  "meaning": "MAIN minus record, per cent of record",
+  "source": "derived"
+ },
+ "YxEbVerdict": {
+  "value": "KEEP",
+  "meaning": "C56-EBRESP verdict (KEEP = within 3 per cent of 0.36)",
+  "source": "C56-EBRESP"
+ },
+ "YxEbRespLo": {
+  "value": "0.27",
+  "meaning": "16th percentile over the record orbit draws (search response)",
+  "source": "e56_out draws"
+ },
+ "YxEbRespHi": {
+  "value": "0.42",
+  "meaning": "84th percentile over the record orbit draws",
+  "source": "e56_out draws"
+ },
+ "YxEbWtLo": {
+  "value": "0.30",
+  "meaning": "2.5th percentile, 200 visibility-weight/flag perturbations (E56-2), median position",
+  "source": "e56_out pert"
+ },
+ "YxEbWtHi": {
+  "value": "0.42",
+  "meaning": "97.5th percentile, same",
+  "source": "e56_out pert"
+ },
+ "YxEbPow": {
+  "value": "1.0",
+  "meaning": "eps Eri b power for 90 per cent recovery = stellar limit / response (1e14 W)",
+  "source": "derived"
+ },
+ "YxEbPowText": {
+  "value": "1.0\\times10^{14}",
+  "meaning": "as printed (about)",
+  "source": "derived"
+ },
+ "YxEbPbRatio": {
+  "value": "1.001",
+  "meaning": "weighted mean primary-beam ratio planet/star over the six pointings",
+  "source": "e56_out"
+ },
+ "YxEbNPoint": {
+  "value": "6",
+  "meaning": "pointings of the eps Eri mosaic",
+  "source": "record srcspec n_fields"
+ },
+ "YxEbNInt": {
+  "value": "492",
+  "meaning": "integrations of the record limit product",
+  "source": "record srcspec"
+ },
+ "YxEbNAnt": {
+  "value": "44",
+  "meaning": "12 m antennas in the EB (Antenna.xml)",
+  "source": "ASDM"
+ },
+ "YxEbFreq": {
+  "value": "229.97",
+  "meaning": "centre of the searched window (GHz)",
+  "source": "record search.npz"
+ },
+ "YxEbSep": {
+  "value": "0.9",
+  "meaning": "predicted separation of eps Eri b (arcsec), Thompson et al. 2025 orbit, 2019 Dec 22",
+  "source": "r54 planet_offsets_E.json"
+ },
+ "YxEbDate": {
+  "value": "2019 December 22",
+  "meaning": "date of the eps Eri limit observation (MJD 58839.12)",
+  "source": "record srcspec times"
+ },
+ "YxEpsCoh": {
+  "value": "0.98",
+  "meaning": "eps Eri transferred coherence (Table 5)",
+  "source": "v4.55 Table 5 / r54 AeEpsCoh"
+ },
+ "YxEpsCohCorrPct": {
+  "value": "2",
+  "meaning": "eps Eri applied coherence correction, per cent",
+  "source": "r55 BxEpsCohBoundPct"
+ },
+ "YxCohTestList": {
+  "value": "1.15, 1.18 and 3.8",
+  "meaning": "factors by which transfer made limits too high in the three tests",
+  "source": "r55 BxCohRatioList"
+ },
+ "YxCohTestLoPct": {
+  "value": "15",
+  "meaning": "lower of the two ordinary-condition factors, per cent",
+  "source": "r55 BxCohRatioList"
+ },
+ "YxCohTestHiPct": {
+  "value": "18",
+  "meaning": "higher of the two ordinary-condition factors, per cent",
+  "source": "r55 BxCohRatioList"
+ },
+ "YxCohPoor": {
+  "value": "3.8",
+  "meaning": "51 Eri factor (phase scatter 96 deg)",
+  "source": "r55 BxCohRatioMax"
+ },
+ "YxNFineBandSeven": {
+  "value": "26",
+  "meaning": "fine-channel limits in Band 7 (untested)",
+  "source": "r55"
+ },
+ "YxNFine": {
+  "value": "60",
+  "meaning": "fine-channel limits",
+  "source": "v4.55"
+ },
+ "YxRandPct": {
+  "value": "5",
+  "meaning": "typical random error of a limit, per cent",
+  "source": "r55"
+ },
+ "YxEpsBeamPct": {
+  "value": "14",
+  "meaning": "eps Eri primary-beam term, per cent",
+  "source": "r55"
+ },
+ "YxEpsFluxPct": {
+  "value": "5",
+  "meaning": "flux-scale term Bands 6-7, per cent",
+  "source": "r55"
+ }
+}

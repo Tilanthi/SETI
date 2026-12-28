@@ -1,0 +1,618 @@
+{
+ "reproduced_v450": 163,
+ "statsample": {
+  "windows": 287,
+  "feat": {
+   "found": 32,
+   "exp": 30.27121436344071,
+   "lo": 25.623615633652342,
+   "hi": 35.12416818126108,
+   "P": 0.40325942756268873,
+   "n_windows": 287,
+   "P_boot_lo": 0.12462346763789478,
+   "P_boot_hi": 0.7236674429017881
+  },
+  "peak": {
+   "found": 6,
+   "exp": 2.9341339711137584,
+   "lo": 2.4390876498287666,
+   "hi": 3.456735070633561,
+   "P": 0.07827630274649189,
+   "n_windows": 287,
+   "P_boot_lo": 0.03807542970399171,
+   "P_boot_hi": 0.1367215924547396
+  },
+  "tail": {
+   "obs": 6,
+   "K": 28,
+   "share": 0.0546875,
+   "n_eff": 353.95321744146486,
+   "lo512": 16.703618582193446,
+   "hi512": 42.27073758527297,
+   "lo": 0.032624255043346574,
+   "hi": 0.08256003434623627,
+   "mean_peaks": 2.87109375,
+   "mean_feat": 28.8828125,
+   "K_ge7": 12,
+   "vir": 0.326171875,
+   "K_feat_ge_obs5": 148
+  },
+  "tail_windows": 287,
+  "alt": {
+   "feat": {
+    "exp": 34.20851640368065,
+    "P": 0.6676484664727099
+   },
+   "peak": {
+    "exp": 3.413041010895883,
+    "P": 0.13178056630877255
+   }
+  },
+  "outside_peaks": [
+   {
+    "window": [
+     "A002_X107376c_X4442",
+     340.075
+    ],
+    "star": "HD 172555",
+    "T": 5.652
+   }
+  ],
+  "outside_features": 1
+ },
+ "controls": {
+  "two_sets": {
+   "obs": 13,
+   "exp": 19.418618715903808,
+   "P_le": 0.08357654715280718,
+   "peaks_obs": 0,
+   "peaks_exp": 3.092996828339385
+  },
+  "survey_plus_controls": {
+   "obs": 45,
+   "exp": 49.68983307934452,
+   "P_le": 0.2812987764804547
+  },
+  "survey_vs_controls": {
+   "total": 45,
+   "survey": 32,
+   "share": 0.609203382009832,
+   "P_ge": 0.10450253772096484,
+   "P_le": 0.9423911011997862,
+   "p_two": 0.20900507544192967
+  },
+  "starfree": {
+   "obs": 3,
+   "exp": 2.955078125,
+   "ratio": 1.0152015862524786,
+   "lo": 0.20935897351126762,
+   "hi": 2.9668498425036813,
+   "peaks_obs": 1,
+   "peaks_exp": 0.427734375,
+   "windows": 128,
+   "ebs": 85
+  },
+  "scaled": {
+   "ratio": 0.6694605929593245,
+   "peak": {
+    "exp": 1.9642870681239137,
+    "found": 6,
+    "P": 0.015563763377647054
+   },
+   "feat": {
+    "exp": 20.26538511734783,
+    "found": 32,
+    "P": 0.010725401641640033
+   }
+  }
+ },
+ "r21": {
+  "fixed_before": "sample, observations used for the counts, extraction, drift range, counting rule, feature threshold T=5",
+  "chosen_after": "noise estimate (leave-one-beam-out), peak threshold T=5.5, limit threshold T=6, longer line list, the 287-window sample, control sets",
+  "conditional_on": "leave-one-beam-out noise estimate and the 287-window sample"
+ },
+ "export": {
+  "rows": 287,
+  "with_offline_T": 32
+ },
+ "n51_6": {
+  "ctl6": {
+   "a|5.00": {
+    "found": 32,
+    "adopted": 30.271214363440762,
+    "ctl_recipe": 36.48388020696157,
+    "alt_A": 34.20851640368055,
+    "ratio": 1.2052334527756503,
+    "P_stars_ctl": 0.7929484664496121
+   },
+   "a|5.50": {
+    "found": 6,
+    "adopted": 2.934133971113766,
+    "ctl_recipe": 4.706371261112319,
+    "alt_A": 3.4130410108958804,
+    "ratio": 1.6040069429160493,
+    "P_stars_ctl": 0.3326692526400953
+   },
+   "a|controls": {
+    "obs": 13,
+    "exp": 19.418618715903808,
+    "exp_like": 16.111914808855303,
+    "P_le": 0.08357654715280718,
+    "P_le_like": 0.26549809729152823,
+    "ratio_raw": 0.6694605929593245,
+    "ratio_like": 0.8068563019496009
+   },
+   "a|controls_peaks": {
+    "obs": 0,
+    "exp": 3.092996828339385,
+    "exp_like": 1.9282939154342966,
+    "P0_like": 0.1453960449481925
+   },
+   "b": {
+    "n": 99,
+    "kinds": {
+     "measured_summary|7m": 13,
+     "scaled|12m": 84,
+     "measured_summary|12m": 2
+    },
+    "5.00": {
+     "found": 1,
+     "exp_adopted_sib": 6.403482683488611,
+     "exp_ctl": 8.277897622810908,
+     "P_le_ctl": 0.002357242793128035,
+     "P_le_sib": 0.012258543443889087,
+     "exp_ctl_by_kind": {
+      "measured_summary|7m": 1.8840333209730498,
+      "scaled|12m": 6.0374189893378585,
+      "measured_summary|12m": 0.3564453125
+     }
+    },
+    "5.50": {
+     "found": 1,
+     "exp_adopted_sib": 0.5459440600791623,
+     "exp_ctl": 1.0330066751475486,
+     "P_le_ctl": 0.7236185738578715,
+     "P_le_sib": 0.895557101823507,
+     "exp_ctl_by_kind": {
+      "measured_summary|7m": 0.43421231130826266,
+      "scaled|12m": 0.5661492745535716,
+      "measured_summary|12m": 0.03264508928571429
+     }
+    },
+    "context": {
+     "7m": {
+      "n": 193,
+      "found": 21,
+      "exp": 22.117714265375856,
+      "exp_ctl": 27.867380081729813,
+      "cov_mean": 0.040135184846435204,
+      "rec_share_mean": 0.08401473445595854,
+      "adopted_share_mean": 0.11876619170984457
+     },
+     "7m|outside": {
+      "n": 13,
+      "cov_mean": 0.031096153846153846,
+      "rec_share_mean": 0.08473557692307693,
+      "adopted_share_mean": 0.1180889423076923
+     },
+     "12m": {
+      "n": 94,
+      "found": 11,
+      "exp": 8.153500098064848,
+      "exp_ctl": 8.616500125231807,
+      "cov_mean": 0.06433322782401428,
+      "rec_share_mean": 0.08072224069148937,
+      "adopted_share_mean": 0.09036319813829788
+     },
+     "12m|outside": {
+      "n": 86,
+      "cov_mean": 0.09694476744186048,
+      "rec_share_mean": 0.07358284883720931,
+      "adopted_share_mean": 0.08110010901162791
+     }
+    }
+   }
+  },
+  "ctl6b": {
+   "n": 99,
+   "star_rec_ge5_off": 7,
+   "star_rec_ge55_off": 0,
+   "exp_rec_raw5": 5.402294921875002,
+   "exp_rec_raw55": 0.5867163085937502,
+   "exp_ctl5": 0.0,
+   "missing": 0,
+   "P_ge_obs5": 0.2986856916343338
+  },
+  "ctl6c": {
+   "5.00": {
+    "ratio": {
+     "7m": 1.2599575049829974,
+     "12m": 1.0567854322190844
+    },
+    "other_by_array": {
+     "7m": 6.051194427513692,
+     "12m": 8.767424288390114
+    },
+    "comparison": 4.6,
+    "exp": 19.418618715903804,
+    "exp_like": 17.451834782339212,
+    "obs": 13,
+    "P_le": 0.08357654715280728,
+    "P_le_like": 0.17268883006521965
+   },
+   "5.50": {
+    "ratio": {
+     "7m": 1.7736223305566496,
+     "12m": 1.042102999537495
+    },
+    "other_by_array": {
+     "7m": 1.0261385229078386,
+     "12m": 0.8668583054315478
+    },
+    "comparison": 1.2,
+    "exp": 3.0929968283393867,
+    "exp_like": 2.561908443904231,
+    "obs": 0,
+    "P_le": 0.0453657969802805,
+    "P_le_like": 0.07715734937116427
+   }
+  }
+ },
+ "macros": {
+  "HnWin": {
+   "value": "287",
+   "meaning": "windows in the statistical sample (blank-sky feature frequencies stored; no line emission at the star)",
+   "source": "n_r51.py"
+  },
+  "HnFeatObs": {
+   "value": "32",
+   "meaning": "features (T>=5) at the stars away from the main lines, sample windows",
+   "source": "n_r51.py"
+  },
+  "HnFeatExp": {
+   "value": "30.3",
+   "meaning": "features expected from blank-sky noise",
+   "source": "n_r51.py"
+  },
+  "HnFeatExpLo": {
+   "value": "25.6",
+   "meaning": "expected features, 2.5 percentile over bootstrap resamples of the observations",
+   "source": "n_r51.py"
+  },
+  "HnFeatExpHi": {
+   "value": "35.1",
+   "meaning": "expected features, 97.5 percentile",
+   "source": "n_r51.py"
+  },
+  "HnFeatP": {
+   "value": "0.40",
+   "meaning": "chance of at least the observed features from noise (Poisson-binomial over windows, averaged over the bootstrap)",
+   "source": "n_r51.py"
+  },
+  "HnFeatPWord": {
+   "value": "four times in ten",
+   "meaning": "the same chance in words",
+   "source": "n_r51.py"
+  },
+  "HnPeakObs": {
+   "value": "6",
+   "meaning": "peaks (T>=5.5) at the stars away from the main lines, sample windows",
+   "source": "n_r51.py"
+  },
+  "HnPeakObsWord": {
+   "value": "six",
+   "meaning": "the same in words",
+   "source": "n_r51.py"
+  },
+  "HnPeakExp": {
+   "value": "2.9",
+   "meaning": "peaks expected from blank-sky noise",
+   "source": "n_r51.py"
+  },
+  "HnPeakExpWord": {
+   "value": "three",
+   "meaning": "expected peaks rounded, in words",
+   "source": "n_r51.py"
+  },
+  "HnPeakExpLo": {
+   "value": "2.4",
+   "meaning": "expected peaks, 2.5 percentile (bootstrap over observations)",
+   "source": "n_r51.py"
+  },
+  "HnPeakExpHi": {
+   "value": "3.5",
+   "meaning": "expected peaks, 97.5 percentile",
+   "source": "n_r51.py"
+  },
+  "HnPeakPModel": {
+   "value": "0.08",
+   "meaning": "model chance of at least the observed peaks (NOT for the paper: the peak chance printed is the blank-sky survey share)",
+   "source": "n_r51.py"
+  },
+  "HnTailK": {
+   "value": "28",
+   "meaning": "blank-sky surveys (of 512, sample windows only) with at least as many peaks as found at the stars",
+   "source": "n_r51.py"
+  },
+  "HnTailN": {
+   "value": "512",
+   "meaning": "blank-sky surveys (one blank-sky position stands in for the star in every sample window)",
+   "source": "n_r51.py"
+  },
+  "HnTailNeed": {
+   "value": "6",
+   "meaning": "peaks needed",
+   "source": "n_r51.py"
+  },
+  "HnTailOdds": {
+   "value": "18",
+   "meaning": "one survey in N",
+   "source": "n_r51.py"
+  },
+  "HnTailOddsWord": {
+   "value": "eighteen",
+   "meaning": "one survey in N, in words",
+   "source": "n_r51.py"
+  },
+  "HnTailLo": {
+   "value": "17",
+   "meaning": "95 per cent range of that count allowing for shared positions, lower",
+   "source": "n_r51.py"
+  },
+  "HnTailHi": {
+   "value": "42",
+   "meaning": "... upper",
+   "source": "n_r51.py"
+  },
+  "HnVirPct": {
+   "value": "33",
+   "meaning": "per cent of blank-sky surveys whose strongest feature away from the lines is at least as strong as the 61 Vir peak",
+   "source": "n_r51.py"
+  },
+  "HnAltFeatExp": {
+   "value": "34.2",
+   "meaning": "expected features with the alternative noise estimate (all other positions, neighbours included)",
+   "source": "n_r51.py"
+  },
+  "HnAltFeatP": {
+   "value": "0.67",
+   "meaning": "... chance of at least the observed features",
+   "source": "n_r51.py"
+  },
+  "HnAltPeakExp": {
+   "value": "3.4",
+   "meaning": "expected peaks with the alternative noise estimate",
+   "source": "n_r51.py"
+  },
+  "HnOutPeakStar": {
+   "value": "HD~172555",
+   "meaning": "the one peak in a counted window without stored blank-sky frequencies",
+   "source": "n_r51.py"
+  },
+  "HnOutPeakT": {
+   "value": "5.65",
+   "meaning": "... its T",
+   "source": "n_r51.py"
+  },
+  "HnCtlFeatObs": {
+   "value": "13",
+   "meaning": "two control sets (other observations read at the star + comparison stars): features T>=5 off the lines",
+   "source": "n_r51.py"
+  },
+  "HnCtlFeatExp": {
+   "value": "19.4",
+   "meaning": "... expected",
+   "source": "n_r51.py"
+  },
+  "HnCtlFeatP": {
+   "value": "0.08",
+   "meaning": "... chance of so few or fewer from noise",
+   "source": "n_r51.py"
+  },
+  "HnCtlInv": {
+   "value": "12",
+   "meaning": "... one time in N",
+   "source": "n_r51.py"
+  },
+  "HnCtlInvWord": {
+   "value": "twelve",
+   "meaning": "... one time in N, in words",
+   "source": "n_r51.py"
+  },
+  "HnCtlPeakObs": {
+   "value": "0",
+   "meaning": "two control sets: peaks",
+   "source": "n_r51.py"
+  },
+  "HnCtlPeakExp": {
+   "value": "3.1",
+   "meaning": "... peaks expected",
+   "source": "n_r51.py"
+  },
+  "HnThreeFeatObs": {
+   "value": "45",
+   "meaning": "survey stars and the two control sets together: features",
+   "source": "n_r51.py"
+  },
+  "HnThreeFeatExp": {
+   "value": "49.7",
+   "meaning": "... expected",
+   "source": "n_r51.py"
+  },
+  "HnThreeFeatP": {
+   "value": "0.28",
+   "meaning": "... chance of so few or fewer",
+   "source": "n_r51.py"
+  },
+  "HnSplitP": {
+   "value": "0.21",
+   "meaning": "survey vs control sets given the total (two-sided): chance of a split at least this uneven",
+   "source": "n_r51.py"
+  },
+  "HnSfFeatObs": {
+   "value": "3",
+   "meaning": "star-free fields, one reading per window at the phase centre: features",
+   "source": "n_r51.py"
+  },
+  "HnSfFeatExp": {
+   "value": "3.0",
+   "meaning": "... expected",
+   "source": "n_r51.py"
+  },
+  "HnSfRatioLo": {
+   "value": "0.2",
+   "meaning": "... found/expected, 95 per cent lower (exact Poisson)",
+   "source": "n_r51.py"
+  },
+  "HnSfRatioHi": {
+   "value": "3.0",
+   "meaning": "... upper",
+   "source": "n_r51.py"
+  },
+  "HnSfPeakObs": {
+   "value": "1",
+   "meaning": "star-free fields: peaks",
+   "source": "n_r51.py"
+  },
+  "HnSfPeakExp": {
+   "value": "0.4",
+   "meaning": "... expected",
+   "source": "n_r51.py"
+  },
+  "HnSfWin": {
+   "value": "128",
+   "meaning": "star-free windows read at the phase centre",
+   "source": "n_r51.py"
+  },
+  "HnScRatio": {
+   "value": "0.67",
+   "meaning": "control ratio (features found/expected in the two control sets)",
+   "source": "n_r51.py"
+  },
+  "HnScPeakExp": {
+   "value": "2.0",
+   "meaning": "survey peaks expected if the prediction is scaled by the control ratio",
+   "source": "n_r51.py"
+  },
+  "HnScPeakP": {
+   "value": "0.02",
+   "meaning": "... chance of at least six peaks (sensitivity test only; not in abstract/conclusions)",
+   "source": "n_r51.py"
+  },
+  "HnScPeakPct": {
+   "value": "2",
+   "meaning": "... in per cent",
+   "source": "n_r51.py"
+  },
+  "HnScFeatP": {
+   "value": "0.01",
+   "meaning": "survey features: chance at the same scale (for W information; not for the paper)",
+   "source": "n_r51.py"
+  },
+  "HnSimpFeatExp": {
+   "value": "36.5",
+   "meaning": "sample windows: features expected with the simpler (control) estimate from all blank-sky positions",
+   "source": "n51_ctl6.py"
+  },
+  "HnSimpBiasPct": {
+   "value": "21",
+   "meaning": "... per cent above the adopted 30.3",
+   "source": "n51_ctl6.py"
+  },
+  "HnSimpBiasSevenPct": {
+   "value": "26",
+   "meaning": "... 7 m windows, per cent too many",
+   "source": "n51_ctl6c.py"
+  },
+  "HnSimpBiasTwelvePct": {
+   "value": "6",
+   "meaning": "... 12 m windows, per cent too many",
+   "source": "n51_ctl6c.py"
+  },
+  "HnSimpPeakExp": {
+   "value": "4.7",
+   "meaning": "sample windows: peaks expected with the simpler estimate",
+   "source": "n51_ctl6.py"
+  },
+  "HnCtlTwelveWin": {
+   "value": "163",
+   "meaning": "control windows on the 12 m array (other observations + comparison stars)",
+   "source": "n51_ctl6c.py"
+  },
+  "HnCtlWin": {
+   "value": "192",
+   "meaning": "control windows (other observations read at the star + comparison stars)",
+   "source": "n51_ctl6c.py"
+  },
+  "HnCtlLikeExp": {
+   "value": "17.5",
+   "meaning": "two control sets: features expected after removing the simpler estimate's excess, array by array",
+   "source": "n51_ctl6c.py"
+  },
+  "HnCtlLikeP": {
+   "value": "0.17",
+   "meaning": "... chance of 13 or fewer",
+   "source": "n51_ctl6c.py"
+  },
+  "HnCtlLikeInv": {
+   "value": "6",
+   "meaning": "... one time in N",
+   "source": "n51_ctl6c.py"
+  },
+  "HnCtlLikeInvWord": {
+   "value": "six",
+   "meaning": "... in words",
+   "source": "n51_ctl6c.py"
+  },
+  "HnCtlLikePeakExp": {
+   "value": "2.6",
+   "meaning": "two control sets: peaks expected, same correction",
+   "source": "n51_ctl6c.py"
+  },
+  "HnCtlLikePeakP": {
+   "value": "0.08",
+   "meaning": "... chance of none",
+   "source": "n51_ctl6c.py"
+  },
+  "HnOutWin": {
+   "value": "99",
+   "meaning": "counted windows outside the sample",
+   "source": "n51_ctl6.py"
+  },
+  "HnOutTwelve": {
+   "value": "86",
+   "meaning": "... on the 12 m array",
+   "source": "n51_ctl6.py"
+  },
+  "HnOutScaled": {
+   "value": "84",
+   "meaning": "... whose blank-sky strengths were carried over from other 12 m windows",
+   "source": "n51_ctl6.py"
+  },
+  "HnOutObs": {
+   "value": "1",
+   "meaning": "... features at the stars (main estimate)",
+   "source": "n51_ctl6.py"
+  },
+  "HnOutExp": {
+   "value": "6.4",
+   "meaning": "... features expected (main estimate, blank-sky strengths converted)",
+   "source": "n51_ctl6.py"
+  },
+  "HnOutRecObs": {
+   "value": "7",
+   "meaning": "... features at the stars when the star is read with the simpler estimate",
+   "source": "n51_ctl6b.py"
+  },
+  "HnOutRecExp": {
+   "value": "5.4",
+   "meaning": "... features expected from blank sky read the same way",
+   "source": "n51_ctl6b.py"
+  },
+  "HnOutRecP": {
+   "value": "0.30",
+   "meaning": "... chance of at least that many",
+   "source": "n51_ctl6b.py"
+  }
+ }
+}

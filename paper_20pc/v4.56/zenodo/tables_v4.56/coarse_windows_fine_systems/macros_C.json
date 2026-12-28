@@ -1,0 +1,232 @@
+{
+ "YfCvisCoarseOld": {
+  "value": "1.24",
+  "meaning": "record coarse visibility/spectrum factor (N=1 pooled, 9 windows), as applied in v4.55",
+  "source": "record r2b_fit validation_B_N1"
+ },
+ "YfCvisCoarseOldLo": {
+  "value": "1.19",
+  "meaning": "5 % bootstrap over windows, record factor",
+  "source": "c56_anal T1.N1.record"
+ },
+ "YfCvisCoarseOldHi": {
+  "value": "1.30",
+  "meaning": "95 %",
+  "source": "c56_anal"
+ },
+ "YfCvisCoarse": {
+  "value": "1.01",
+  "meaning": "coarse visibility/spectrum factor with the same 12-carrier packing in both domains (N=1 pooled)",
+  "source": "c56_anal T1.N1.multi"
+ },
+ "YfCvisCoarseLo": {
+  "value": "0.96",
+  "meaning": "5 % window bootstrap of YfCvisCoarse",
+  "source": "c56_anal"
+ },
+ "YfCvisCoarseHi": {
+  "value": "1.05",
+  "meaning": "95 %",
+  "source": "c56_anal"
+ },
+ "YfCvisCoarseAll": {
+  "value": "1.00",
+  "meaning": "same, all 11 windows pooled",
+  "source": "c56_anal T1.all.multi"
+ },
+ "YfCvisCoarseNTwo": {
+  "value": "1.20",
+  "meaning": "same, the 2 windows with online averaging N=2",
+  "source": "c56_anal T1.N2.multi"
+ },
+ "YfCvisCoarseNTwoOld": {
+  "value": "1.24",
+  "meaning": "record N=2 factor",
+  "source": "record"
+ },
+ "YfCvisFine": {
+  "value": "1.03",
+  "meaning": "fine-channel visibility/spectrum factor (record c_vis_A, unchanged)",
+  "source": "record validation.json"
+ },
+ "YfCvisHold": {
+  "value": "1.30",
+  "meaning": "packed carriers with the block-median baseline held fixed (attribution arm)",
+  "source": "c56_anal T1.N1.hold"
+ },
+ "YfCvisSingle": {
+  "value": "1.26",
+  "meaning": "single carriers at the campaign slots (attribution arm)",
+  "source": "c56_anal T1.N1.single"
+ },
+ "YfExplainedPct": {
+  "value": "96",
+  "meaning": "share of the excess (c6-1) explained by packing (per cent)",
+  "source": "c56_anal"
+ },
+ "YfNWin": {
+  "value": "11",
+  "meaning": "coarse windows of the visibility campaign",
+  "source": "record"
+ },
+ "YfNWinNOne": {
+  "value": "9",
+  "meaning": "of which N=1",
+  "source": "c56_windows"
+ },
+ "YfNCarrVis": {
+  "value": "1\\,716",
+  "meaning": "visibility carriers below the positive-control rung (record 1,716)",
+  "source": "trials csv"
+ },
+ "YfNTonesPerPass": {
+  "value": "12",
+  "meaning": "carriers added together per pass in each coarse window (inject_vis_v401 layout)",
+  "source": "c56_multi meta"
+ },
+ "YfNChanSep": {
+  "value": "8",
+  "meaning": "channel spacing of the packed carriers in 128-channel windows",
+  "source": "c56_multi meta"
+ },
+ "YfNBlocks": {
+  "value": "2",
+  "meaning": "block-median baseline blocks in a coarse window (max(2, n//65))",
+  "source": "record search code"
+ },
+ "YfTLossPct": {
+  "value": "18",
+  "meaning": "loss of T of a carrier when 11 others share its window (rung 8, N=1 median, per cent)",
+  "source": "c56_windows"
+ },
+ "YfTLossLoPct": {
+  "value": "14",
+  "meaning": "same, smallest window",
+  "source": "c56_windows"
+ },
+ "YfTLossHiPct": {
+  "value": "20",
+  "meaning": "same, largest window",
+  "source": "c56_windows"
+ },
+ "YfTMultiOverVis": {
+  "value": "1.01",
+  "meaning": "median T packed spectrum / T visibilities at rung 8 (N=1)",
+  "source": "c56_windows"
+ },
+ "YfWinOldLo": {
+  "value": "1.08",
+  "meaning": "record comparison: smallest per-window factor (11 windows)",
+  "source": "c56_anal C_A"
+ },
+ "YfWinOldHi": {
+  "value": "1.38",
+  "meaning": "record comparison: largest per-window factor",
+  "source": "c56_anal C_A"
+ },
+ "YfCarrOldLo": {
+  "value": "0.99",
+  "meaning": "record comparison: per-carrier power ratio, 5th percentile",
+  "source": "c56_anal C_A"
+ },
+ "YfCarrOldHi": {
+  "value": "1.68",
+  "meaning": "95th percentile",
+  "source": "c56_anal C_A"
+ },
+ "YfWinLo": {
+  "value": "0.90",
+  "meaning": "packed comparison: smallest per-window factor (N=1)",
+  "source": "c56_windows"
+ },
+ "YfWinHi": {
+  "value": "1.08",
+  "meaning": "packed comparison: largest per-window factor (N=1)",
+  "source": "c56_windows"
+ },
+ "YfCorrNOne": {
+  "value": "0.814",
+  "meaning": "multiplier on every N=1 coarse limit (c_true/1.24)",
+  "source": "c56_anal"
+ },
+ "YfCorrNTwo": {
+  "value": "0.970",
+  "meaning": "multiplier on every N>=2 coarse limit",
+  "source": "c56_anal"
+ },
+ "YfCorrPct": {
+  "value": "19",
+  "meaning": "N=1 coarse limits fall by this many per cent",
+  "source": "c56_anal"
+ },
+ "YfNCoarseRows": {
+  "value": "1426",
+  "meaning": "coarse rows rescaled across the three window tables",
+  "source": "tables"
+ },
+ "YfNCoarseRowsNTwo": {
+  "value": "64",
+  "meaning": "of which N>=2",
+  "source": "tables"
+ },
+ "YfMwCoarse": {
+  "value": "3.3",
+  "meaning": "coarse m_w = median m6 3.3 x new factor (was 3.3 x 1.24 = 4.0)",
+  "source": "r55 L M1 x c56"
+ },
+ "YfDriftNWin": {
+  "value": "1\\,258",
+  "meaning": "coarse windows (record config: coarse-only + coarse windows of fine systems)",
+  "source": "c56_drift"
+ },
+ "YfDriftLtOnePct": {
+  "value": "93",
+  "meaning": "coarse windows where the largest searched drift moves < 1 channel over the observation (per cent)",
+  "source": "c56_drift"
+ },
+ "YfDriftChanMed": {
+  "value": "0.65",
+  "meaning": "median channels moved by the largest searched drift",
+  "source": "c56_drift"
+ },
+ "YfDriftChanMax": {
+  "value": "3.2",
+  "meaning": "largest channels moved",
+  "source": "c56_drift"
+ },
+ "YfDriftChanNinetyFive": {
+  "value": "1.1",
+  "meaning": "95th percentile channels moved",
+  "source": "c56_drift"
+ },
+ "YfDriftMaxKHz": {
+  "value": "2.9",
+  "meaning": "median largest searched drift (kHz/s)",
+  "source": "result json"
+ },
+ "YfDriftSpanMin": {
+  "value": "60",
+  "meaning": "median observation span (minutes)",
+  "source": "result json"
+ },
+ "YfDriftNTrialsMed": {
+  "value": "4",
+  "meaning": "median number of drift trials in a coarse window",
+  "source": "result json"
+ },
+ "YfDriftNTrialsMin": {
+  "value": "2",
+  "meaning": "fewest drift trials",
+  "source": "result json"
+ },
+ "YfDriftNTrialsMax": {
+  "value": "14",
+  "meaning": "most drift trials",
+  "source": "result json"
+ },
+ "YfDriftCarrLtOnePct": {
+  "value": "99",
+  "meaning": "injected coarse carriers (uniform drift) that move < 1 channel, averaged over windows (per cent)",
+  "source": "c56_drift"
+ }
+}
