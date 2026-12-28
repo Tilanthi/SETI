@@ -1,0 +1,66 @@
+{
+ "eb": "A002_X1294347_X1af7f",
+ "system": "HD 31392",
+ "version": "p2_selfcal r42 v1 + r46 L46-2 compact=3.0",
+ "attempts": [
+  {
+   "kind": "cont",
+   "source": "star",
+   "beam_arcsec": [
+    6.988375663757324,
+    4.061331272125244
+   ],
+   "peak_before_Jy": 0.0009629653068259358,
+   "rms_before_Jy": 0.0002064400761692468,
+   "snr_before": 4.6646238690420905,
+   "peak_pix": [
+    62,
+    65
+   ],
+   "offset_from_pred_arcsec": 2.545606042653141,
+   "status": "S/N < 10"
+  },
+  {
+   "kind": "cont",
+   "source": "background",
+   "status": "no peak with S/N >= 10 in the image (rms 0.000206 Jy)",
+   "fov_radius_arcsec": 72.86187036771334
+  },
+  {
+   "kind": "chk",
+   "source": "check",
+   "status": "no check-source data in this block"
+  }
+ ],
+ "line_flags": {
+  "cont": 40
+ },
+ "cont_ms": "<deposit>/SETI/r46/L/coh/eb/A002_X1294347_X1af7f_selfcal/sc/cont_all.ms",
+ "chk_ms": null,
+ "geom": {
+  "nfield": 1,
+  "fmean_GHz": 238.85986917649075,
+  "bmax_m": 45.479145867718884,
+  "beam_est_arcsec": 5.692333622477604,
+  "dish_m": 7.0,
+  "pb_fwhm_arcsec": 41.79102748473556,
+  "spw_GHz": [
+   232.97436917649074,
+   244.97436917649074,
+   246.97436917649074,
+   230.51636917649074
+  ]
+ },
+ "star_offset_from_nearest_field_arcsec": 8.347281151148054e-05,
+ "app_minus_bary_arcsec": 0.03336018601714827,
+ "imaging": {
+  "cell_arcsec": 1.1384667244955209,
+  "imsize": 128,
+  "mosaic": false,
+  "fov_radius_arcsec": 72.86187036771334
+ },
+ "background_candidates": [],
+ "verified": false,
+ "reason": "star: S/N < 10; background: no peak with S/N >= 10 in the image (rms 0.000206 Jy); check: no check-source data in this block",
+ "seconds": 13
+}

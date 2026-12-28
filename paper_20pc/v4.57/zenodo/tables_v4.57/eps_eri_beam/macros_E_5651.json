@@ -1,0 +1,85 @@
+{
+ "macros": {
+  "YxProxUL": {
+   "value": "6.6",
+   "meaning": "Proxima Cen coarse limit after C56-R2 (1e13 W; Table 7 and text); v4.55 8.1",
+   "source": "L tab_coarse_rows_L56.csv ul_W"
+  },
+  "YxProxOverArecibo": {
+   "value": "3.30",
+   "meaning": "Proxima Cen limit / Arecibo EIRP 2e13 W",
+   "source": "derived"
+  },
+  "YxAcenAUL": {
+   "value": "1.2",
+   "meaning": "alpha Cen A coarse limit after C56-R2 (1e13 W; Table 7 and text); v4.55 1.5",
+   "source": "L tab_coarse_rows_L56.csv ul_W"
+  },
+  "YxAcenAOverArecibo": {
+   "value": "0.61",
+   "meaning": "alpha Cen A limit / Arecibo EIRP 2e13 W",
+   "source": "derived"
+  },
+  "YxAcenBUL": {
+   "value": "1.3",
+   "meaning": "alpha Cen B coarse limit after C56-R2 (1e13 W; Table 7 and text); v4.55 1.6",
+   "source": "L tab_coarse_rows_L56.csv ul_W"
+  },
+  "YxAcenBOverArecibo": {
+   "value": "0.65",
+   "meaning": "alpha Cen B limit / Arecibo EIRP 2e13 W",
+   "source": "derived"
+  },
+  "YxAcenBelowArecibo": {
+   "value": "yes",
+   "meaning": "alpha Cen A and B both below the Arecibo EIRP after C56-R2",
+   "source": "derived"
+  },
+  "YxAcenBandSixRatioSame": {
+   "value": "yes",
+   "meaning": "alpha Cen A Band 6 vs Band 3: same C56-R2 factor (both N = 1) -> \"about ten times higher\" unchanged",
+   "source": "C coarse_window_limits_record_r56"
+  },
+  "YxBlMaxChanKHz": {
+   "value": "1953",
+   "meaning": "widest channel among the 19 BL comparison windows (kHz); all fine-channel limit windows",
+   "source": "r48 bl_threshold_L.csv"
+  },
+  "YxBlAffected": {
+   "value": "no",
+   "meaning": "BL comparison uses E_trig/(A eta) of fine windows (no m_w, no coarse window) -> unchanged by C56-R2",
+   "source": "r54 Z / r52 BLRESP"
+  }
+ },
+ "audit": {
+  "Proxima Cen": {
+   "old": 81000000000000.0,
+   "new": 65971470770506.74,
+   "factor": 0.8144626021050215,
+   "arec_old": 4.05,
+   "arec_new": 3.298573538525337
+  },
+  "alpha Cen A": {
+   "old": 15000000000000.0,
+   "new": 12216939031575.322,
+   "factor": 0.8144626021050215,
+   "arec_old": 0.75,
+   "arec_new": 0.6108469515787661
+  },
+  "alpha Cen B": {
+   "old": 16000000000000.0,
+   "new": 13031401633680.344,
+   "factor": 0.8144626021050215,
+   "arec_old": 0.8,
+   "arec_new": 0.6515700816840172
+  }
+ },
+ "acen_factors": {
+  "A002_X85dcf7_X69d": [
+   "0.8144626021050215"
+  ],
+  "A002_X973763_X9c": [
+   "0.8144626021050215"
+  ]
+ }
+}

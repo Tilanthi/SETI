@@ -1,0 +1,95 @@
+{
+ "file": "pipeline_text_v56",
+ "width_pt": 513.1160888671875,
+ "height_in": 4.590777777777778,
+ "titles_mtime": 1798411522.1273654,
+ "macros": {
+  "NCtrl": "512",
+  "MaskHalfKms": "50",
+  "StageNullTrig": "5",
+  "RqThrH": "5.5",
+  "QgCleanT": "6",
+  "KvGridCoef": "12"
+ },
+ "geometry": {
+  "back": "2",
+  "back_label": "same search",
+  "coarse_label": "coarse channels",
+  "outputs": [
+   "Features (Section 4)",
+   "Limits and coverage (Section 5)"
+  ]
+ },
+ "titles": {
+  "1": "The spectrum at the star",
+  "2": "Trial paths",
+  "3": "Lines, noise and blank sky",
+  "4": "How faint a carrier we could have found",
+  "5": "Testing the strongest features",
+  "6": "Coarse channels: a search for a steady excess"
+ },
+ "items": {
+  "1": [
+   "calibrated ALMA visibilities, observatory flags",
+   "phased to the star and to \\NCtrl blank-sky positions",
+   "noise of each channel from the blank-sky scatter"
+  ],
+  "2": [
+   "spectra summed along each trial path: statistic $T$",
+   "drifts up to \\KvGridCoef Hz s$^{-1}$ per GHz",
+   "feature: $T \\ge$ \\StageNullTrig"
+  ],
+  "3": [
+   "features within $\\pm$\\MaskHalfKms km s$^{-1}$ of molecular lines not counted",
+   "star compared with blank sky",
+   "features counted at $T \\ge$ \\StageNullTrig"
+  ],
+  "4": [
+   "synthetic carriers added at the star",
+   "recovered if $T \\ge$ \\QgCleanT",
+   "limit: EIRP recovered nine times in ten"
+  ],
+  "5": [
+   "features with $T \\ge$ \\RqThrH sought in other observations",
+   "simulated carriers on orbits that fit the slope",
+   "antenna, interference and phase-centre tests"
+  ],
+  "6": [
+   "channels too wide to follow a drift",
+   "excess in one channel at the star",
+   "searched in every system"
+  ]
+ },
+ "drawn": {
+  "1": [
+   "calibrated ALMA visibilities, observatory flags",
+   "phased to the star and to 512 blank-sky positions",
+   "noise of each channel from the blank-sky scatter"
+  ],
+  "2": [
+   "spectra summed along each trial path: statistic $T$",
+   "drifts up to 12 Hz s$^{-1}$ per GHz",
+   "feature: $T \\geq 5$"
+  ],
+  "3": [
+   "features within $\\pm$50 km s$^{-1}$ of molecular lines not counted",
+   "star compared with blank sky",
+   "features counted at $T \\geq 5$"
+  ],
+  "4": [
+   "synthetic carriers added at the star",
+   "recovered if $T \\geq 6$",
+   "limit: EIRP recovered nine times in ten"
+  ],
+  "5": [
+   "features with $T \\geq 5.5$ sought in other observations",
+   "simulated carriers on orbits that fit the slope",
+   "antenna, interference and phase-centre tests"
+  ],
+  "6": [
+   "channels too wide to follow a drift",
+   "excess in one channel at the star",
+   "searched in every system"
+  ]
+ }
+}

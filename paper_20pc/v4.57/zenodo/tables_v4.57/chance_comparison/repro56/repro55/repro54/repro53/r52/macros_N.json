@@ -1,0 +1,707 @@
+{
+ "QnFeatObs": {
+  "value": "32",
+  "meaning": "features (T>=5) at the stars away from the main lines (287 windows; v4.51 sample)",
+  "source": "n_r52.py"
+ },
+ "QnFeatExp": {
+  "value": "30.3",
+  "meaning": "expected from blank sky, adopted noise estimate (287 windows)",
+  "source": "n_r52.py"
+ },
+ "QnFeatP": {
+  "value": "0.40",
+  "meaning": "chance of as many or more (287 windows)",
+  "source": "n_r52.py"
+ },
+ "QnPeakObs": {
+  "value": "6",
+  "meaning": "strongest features (T>=5.5) at the stars (287 windows)",
+  "source": "n_r52.py"
+ },
+ "QnPeakExp": {
+  "value": "2.9",
+  "meaning": "expected strongest features (287 windows)",
+  "source": "n_r52.py"
+ },
+ "QnTailK": {
+  "value": "28",
+  "meaning": "blank-sky surveys (of 512) with at least as many strongest features (287 windows)",
+  "source": "n_r52.py"
+ },
+ "QnTailN": {
+  "value": "512",
+  "meaning": "number of blank-sky surveys",
+  "source": "n_r52.py"
+ },
+ "QnAltFeatExp": {
+  "value": "34.2",
+  "meaning": "features expected with the all-positions noise estimate (287 windows)",
+  "source": "n_r52.py"
+ },
+ "QnAltPeakExp": {
+  "value": "3.4",
+  "meaning": "strongest features expected with the all-positions noise estimate (287 windows)",
+  "source": "n_r52.py"
+ },
+ "QnRawLoboFrac": {
+  "value": "0.75",
+  "meaning": "raw blank-sky features, all-positions / leave-one-beam-out estimate (287 windows, T>=5): including neighbours lowers the raw count",
+  "source": "n_r52.py"
+ },
+ "QnStarSame": {
+  "value": "300",
+  "meaning": "windows (of those with both readings) where the star reading is identical under both noise estimates",
+  "source": "n_r52.py"
+ },
+ "QnStarN": {
+  "value": "302",
+  "meaning": "windows with both readings stored",
+  "source": "n_r52.py"
+ },
+ "QnOutCur": {
+  "value": "1",
+  "meaning": "99 windows: off-line features at the star in the final extraction",
+  "source": "n_r52.py"
+ },
+ "QnOutOld": {
+  "value": "7",
+  "meaning": "99 windows: off-line features at the star in the earlier record extraction",
+  "source": "n_r52.py"
+ },
+ "QnOutOldExp": {
+  "value": "5.4",
+  "meaning": "99 windows: blank-sky expectation of the earlier record extraction (raw)",
+  "source": "n_r52.py"
+ },
+ "QnCtlOtherObs": {
+  "value": "11",
+  "meaning": "other observations of the same stars: features",
+  "source": "n_r52.py"
+ },
+ "QnCtlOtherExp": {
+  "value": "13.1",
+  "meaning": "other observations: expected features (like-for-like)",
+  "source": "n_r52.py"
+ },
+ "QnCtlOtherPeakObs": {
+  "value": "0",
+  "meaning": "other observations: strongest features",
+  "source": "n_r52.py"
+ },
+ "QnCtlOtherPeakExp": {
+  "value": "1.4",
+  "meaning": "other observations: expected strongest features",
+  "source": "n_r52.py"
+ },
+ "QnCtlCompObs": {
+  "value": "2",
+  "meaning": "comparison stars: features",
+  "source": "n_r52.py"
+ },
+ "QnCtlCompExp": {
+  "value": "4.4",
+  "meaning": "comparison stars: expected features (like-for-like)",
+  "source": "n_r52.py"
+ },
+ "QnCtlCompPeakObs": {
+  "value": "0",
+  "meaning": "comparison stars: strongest features",
+  "source": "n_r52.py"
+ },
+ "QnCtlCompPeakExp": {
+  "value": "1.2",
+  "meaning": "comparison stars: expected strongest features",
+  "source": "n_r52.py"
+ },
+ "QnCtlObs": {
+  "value": "13",
+  "meaning": "other observations + comparison stars: features",
+  "source": "n_r52.py"
+ },
+ "QnCtlExp": {
+  "value": "17.5",
+  "meaning": "other observations + comparison stars: expected features",
+  "source": "n_r52.py"
+ },
+ "QnSfObs": {
+  "value": "3",
+  "meaning": "fields without a nearby star: features at the phase centre",
+  "source": "n_r52.py"
+ },
+ "QnSfExp": {
+  "value": "3.0",
+  "meaning": "fields without a nearby star: expected features",
+  "source": "n_r52.py"
+ },
+ "QnSfPeakObs": {
+  "value": "1",
+  "meaning": "fields without a nearby star: strongest features",
+  "source": "n_r52.py"
+ },
+ "QnSfPeakExp": {
+  "value": "0.4",
+  "meaning": "fields without a nearby star: expected strongest features",
+  "source": "n_r52.py"
+ },
+ "QnSfWin": {
+  "value": "128",
+  "meaning": "fields without a nearby star: windows",
+  "source": "n_r52.py"
+ },
+ "QnSfFields": {
+  "value": "85",
+  "meaning": "fields without a nearby star: observations (one per field)",
+  "source": "n_r52.py"
+ },
+ "QnSfFieldsSeven": {
+  "value": "43",
+  "meaning": "fields without a nearby star: 7 m observations",
+  "source": "n_r52.py"
+ },
+ "QnSfFieldsTwelve": {
+  "value": "42",
+  "meaning": "fields without a nearby star: 12 m observations",
+  "source": "n_r52.py"
+ },
+ "QnRuleSixOff": {
+  "value": "0",
+  "meaning": "off-line star tracks with T>=6 in any window with a full list",
+  "source": "n_r52.py"
+ },
+ "QnRuleMissing": {
+  "value": "0",
+  "meaning": "off-line star tracks with T>=5.5 not among the seven",
+  "source": "n_r52.py"
+ },
+ "QnAllWin": {
+  "value": "384",
+  "meaning": "all non-emission windows in the one comparison",
+  "source": "n_r52.py"
+ },
+ "QnAllFeatObs": {
+  "value": "38",
+  "meaning": "features, all windows",
+  "source": "n_r52.py"
+ },
+ "QnAllFeatExp": {
+  "value": "41.5",
+  "meaning": "expected features, all windows",
+  "source": "n_r52.py"
+ },
+ "QnAllFeatP": {
+  "value": "0.73",
+  "meaning": "chance of as many or more features, all windows",
+  "source": "n_r52.py"
+ },
+ "QnAllPeakObs": {
+  "value": "9",
+  "meaning": "strongest features, all windows",
+  "source": "n_r52.py"
+ },
+ "QnAllPeakExp": {
+  "value": "4.7",
+  "meaning": "expected strongest features, all windows",
+  "source": "n_r52.py"
+ },
+ "QnAllPeakP": {
+  "value": "0.05",
+  "meaning": "chance of as many or more strongest features, all windows",
+  "source": "n_r52.py"
+ },
+ "QnAllTailK": {
+  "value": "20",
+  "meaning": "blank-sky surveys (of 512) with at least as many strongest features, all windows",
+  "source": "n_r52.py"
+ },
+ "QnAllFeatLo": {
+  "value": "36.1",
+  "meaning": "expected features, all windows, low end (bootstrap over observations)",
+  "source": "n_r52.py"
+ },
+ "QnAllFeatHi": {
+  "value": "47.5",
+  "meaning": "expected features, all windows, high end",
+  "source": "n_r52.py"
+ },
+ "QnAllPeakLo": {
+  "value": "3.8",
+  "meaning": "expected strongest, all windows, low end",
+  "source": "n_r52.py"
+ },
+ "QnAllPeakHi": {
+  "value": "5.8",
+  "meaning": "expected strongest, all windows, high end",
+  "source": "n_r52.py"
+ },
+ "QnScaledWin": {
+  "value": "84",
+  "meaning": "windows whose blank-sky strengths are carried over from other 12 m windows",
+  "source": "n_r52.py"
+ },
+ "QnScaledObs": {
+  "value": "3",
+  "meaning": "features at the stars in those windows",
+  "source": "n_r52.py"
+ },
+ "QnScaledExp": {
+  "value": "6.7",
+  "meaning": "features expected in those windows",
+  "source": "n_r52.py"
+ },
+ "QnNoTwaWin": {
+  "value": "382",
+  "meaning": "windows without the two TWA 3A disc-line windows",
+  "source": "n_r52.py"
+ },
+ "QnNoTwaFeatObs": {
+  "value": "36",
+  "meaning": "features, TWA 3A windows left out",
+  "source": "n_r52.py"
+ },
+ "QnNoTwaFeatExp": {
+  "value": "41.1",
+  "meaning": "expected features, TWA 3A windows left out",
+  "source": "n_r52.py"
+ },
+ "QnNoTwaFeatP": {
+  "value": "0.80",
+  "meaning": "chance of as many or more features, TWA 3A windows left out",
+  "source": "n_r52.py"
+ },
+ "QnNoTwaPkObs": {
+  "value": "7",
+  "meaning": "strongest features, TWA 3A windows left out",
+  "source": "n_r52.py"
+ },
+ "QnNoTwaPkExp": {
+  "value": "4.7",
+  "meaning": "expected strongest, TWA 3A windows left out",
+  "source": "n_r52.py"
+ },
+ "QnNoTwaPkP": {
+  "value": "0.19",
+  "meaning": "chance of as many or more strongest, TWA 3A windows left out",
+  "source": "n_r52.py"
+ },
+ "QnNoTwaK": {
+  "value": "88",
+  "meaning": "blank-sky surveys (of 512) with at least as many strongest, TWA 3A windows left out",
+  "source": "n_r52.py"
+ },
+ "QnNoTwaOneIn": {
+  "value": "6",
+  "meaning": "one in N blank-sky surveys, TWA 3A windows left out",
+  "source": "n_r52.py"
+ },
+ "QnGasOut": {
+  "value": "23",
+  "meaning": "distinct fine windows left out by the stated gas test (line T0>=5 at zero drift anywhere, or TWA 3A)",
+  "source": "n_r52.py"
+ },
+ "QnGasWin": {
+  "value": "380",
+  "meaning": "N52-GAS comparison (stated gas test): Win",
+  "source": "n_r52.py"
+ },
+ "QnGasFeatObs": {
+  "value": "36",
+  "meaning": "N52-GAS comparison (stated gas test): FeatObs",
+  "source": "n_r52.py"
+ },
+ "QnGasFeatExp": {
+  "value": "40.7",
+  "meaning": "N52-GAS comparison (stated gas test): FeatExp",
+  "source": "n_r52.py"
+ },
+ "QnGasFeatP": {
+  "value": "0.78",
+  "meaning": "N52-GAS comparison (stated gas test): FeatP",
+  "source": "n_r52.py"
+ },
+ "QnGasPkObs": {
+  "value": "7",
+  "meaning": "N52-GAS comparison (stated gas test): PkObs",
+  "source": "n_r52.py"
+ },
+ "QnGasPkExp": {
+  "value": "4.6",
+  "meaning": "N52-GAS comparison (stated gas test): PkExp",
+  "source": "n_r52.py"
+ },
+ "QnGasPkP": {
+  "value": "0.19",
+  "meaning": "N52-GAS comparison (stated gas test): PkP",
+  "source": "n_r52.py"
+ },
+ "QnGasK": {
+  "value": "85",
+  "meaning": "N52-GAS comparison (stated gas test): K",
+  "source": "n_r52.py"
+ },
+ "QnGasOneIn": {
+  "value": "6",
+  "meaning": "N52-GAS comparison (stated gas test): OneIn",
+  "source": "n_r52.py"
+ },
+ "QnOffShift": {
+  "value": "0.023",
+  "meaning": "the one 12 m offset added to the all-positions maxima of the carried-over windows",
+  "source": "n_r52.py"
+ },
+ "QnOffRatio": {
+  "value": "1.10",
+  "meaning": "measured ratio of blank-sky positions at T>=5, adopted / all-positions, in the data-blind 12 m windows",
+  "source": "n_r52.py"
+ },
+ "QnOffRatioWin": {
+  "value": "12",
+  "meaning": "data-blind 12 m windows behind that ratio",
+  "source": "n_r52.py"
+ },
+ "QnOffRatioObs": {
+  "value": "7",
+  "meaning": "observations (EBs) behind that ratio",
+  "source": "n_r52.py"
+ },
+ "QnOffNoFeatExp": {
+  "value": "40.1",
+  "meaning": "expected features without the offset (compared set)",
+  "source": "n_r52.py"
+ },
+ "QnOffNoPkExp": {
+  "value": "4.6",
+  "meaning": "expected strongest without the offset (compared set)",
+  "source": "n_r52.py"
+ },
+ "QnOffNoPkP": {
+  "value": "0.18",
+  "meaning": "chance of seven or more strongest without the offset",
+  "source": "n_r52.py"
+ },
+ "QnOffNoK": {
+  "value": "83",
+  "meaning": "blank-sky surveys reaching seven without the offset",
+  "source": "n_r52.py"
+ },
+ "QnOffNoOneIn": {
+  "value": "6",
+  "meaning": "one in N without the offset",
+  "source": "n_r52.py"
+ },
+ "QnOffMeasWin": {
+  "value": "298",
+  "meaning": "compared windows with measured adopted blank-sky maxima",
+  "source": "n_r52.py"
+ },
+ "QnOffMeasFeatObs": {
+  "value": "34",
+  "meaning": "features in those windows",
+  "source": "n_r52.py"
+ },
+ "QnOffMeasFeatExp": {
+  "value": "34.4",
+  "meaning": "expected features in those windows",
+  "source": "n_r52.py"
+ },
+ "QnOffMeasPkObs": {
+  "value": "6",
+  "meaning": "strongest in those windows",
+  "source": "n_r52.py"
+ },
+ "QnOffMeasPkExp": {
+  "value": "4.0",
+  "meaning": "expected strongest in those windows",
+  "source": "n_r52.py"
+ },
+ "QnOffMeasPkP": {
+  "value": "0.22",
+  "meaning": "chance of as many strongest in those windows (Poisson)",
+  "source": "n_r52.py"
+ },
+ "QnGasLineOut": {
+  "value": "19",
+  "meaning": "windows with a molecular line at the star reaching T0>=5 at zero drift",
+  "source": "n_r52.py"
+ },
+ "QnGasScaledWin": {
+  "value": "82",
+  "meaning": "carried-over windows inside the compared set",
+  "source": "n_r52.py"
+ },
+ "QnGasScaledExp": {
+  "value": "6.3",
+  "meaning": "expected features in the carried-over windows of the compared set",
+  "source": "n_r52.py"
+ },
+ "QnGasScaledPkExp": {
+  "value": "0.6",
+  "meaning": "expected strongest in the carried-over windows of the compared set",
+  "source": "n_r52.py"
+ },
+ "QnGasScaledObs": {
+  "value": "2",
+  "meaning": "features at the stars in the carried-over windows of the compared set",
+  "source": "n_r52.py"
+ },
+ "QnGasLupusTzero": {
+  "value": "4.9",
+  "meaning": "Lupus star, observation A002_Xf8f6a9_X10359: zero-drift CO(2-1) T0",
+  "source": "n_r52.py"
+ },
+ "QnScaledPkObs": {
+  "value": "2",
+  "meaning": "strongest features at the stars in the carried-over windows",
+  "source": "n_r52.py"
+ },
+ "QnScaledPkExp": {
+  "value": "0.6",
+  "meaning": "strongest expected in the carried-over windows",
+  "source": "n_r52.py"
+ },
+ "QnAllPeakOnLine": {
+  "value": "3",
+  "meaning": "strongest features at the stars lying on a line of the longer list",
+  "source": "n_r52.py"
+ },
+ "QnTabOtherWin": {
+  "value": "119",
+  "meaning": "counts table (no line test either side): other windows",
+  "source": "n_r52.py"
+ },
+ "QnTabOtherObs": {
+  "value": "16",
+  "meaning": "counts table: other features",
+  "source": "n_r52.py"
+ },
+ "QnTabOtherExp": {
+  "value": "14.1",
+  "meaning": "counts table: other expected features",
+  "source": "n_r52.py"
+ },
+ "QnTabOtherPeakObs": {
+  "value": "4",
+  "meaning": "counts table: other strongest",
+  "source": "n_r52.py"
+ },
+ "QnTabOtherPeakExp": {
+  "value": "1.7",
+  "meaning": "counts table: other expected strongest",
+  "source": "n_r52.py"
+ },
+ "QnTabCompWin": {
+  "value": "73",
+  "meaning": "counts table (no line test either side): comparison windows",
+  "source": "n_r52.py"
+ },
+ "QnTabCompObs": {
+  "value": "6",
+  "meaning": "counts table: comparison features",
+  "source": "n_r52.py"
+ },
+ "QnTabCompExp": {
+  "value": "6.8",
+  "meaning": "counts table: comparison expected features",
+  "source": "n_r52.py"
+ },
+ "QnTabCompPeakObs": {
+  "value": "2",
+  "meaning": "counts table: comparison strongest",
+  "source": "n_r52.py"
+ },
+ "QnTabCompPeakExp": {
+  "value": "1.6",
+  "meaning": "counts table: comparison expected strongest",
+  "source": "n_r52.py"
+ },
+ "QnTabOtherXWin": {
+  "value": "114",
+  "meaning": "counts table (no line test either side): other_noemis windows",
+  "source": "n_r52.py"
+ },
+ "QnTabOtherXObs": {
+  "value": "11",
+  "meaning": "counts table: other_noemis features",
+  "source": "n_r52.py"
+ },
+ "QnTabOtherXExp": {
+  "value": "13.3",
+  "meaning": "counts table: other_noemis expected features",
+  "source": "n_r52.py"
+ },
+ "QnTabOtherXPeakObs": {
+  "value": "0",
+  "meaning": "counts table: other_noemis strongest",
+  "source": "n_r52.py"
+ },
+ "QnTabOtherXPeakExp": {
+  "value": "1.4",
+  "meaning": "counts table: other_noemis expected strongest",
+  "source": "n_r52.py"
+ },
+ "QnTabCompXWin": {
+  "value": "69",
+  "meaning": "counts table (no line test either side): comparison_noemis windows",
+  "source": "n_r52.py"
+ },
+ "QnTabCompXObs": {
+  "value": "2",
+  "meaning": "counts table: comparison_noemis features",
+  "source": "n_r52.py"
+ },
+ "QnTabCompXExp": {
+  "value": "4.5",
+  "meaning": "counts table: comparison_noemis expected features",
+  "source": "n_r52.py"
+ },
+ "QnTabCompXPeakObs": {
+  "value": "0",
+  "meaning": "counts table: comparison_noemis strongest",
+  "source": "n_r52.py"
+ },
+ "QnTabCompXPeakExp": {
+  "value": "0.4",
+  "meaning": "counts table: comparison_noemis expected strongest",
+  "source": "n_r52.py"
+ },
+ "QnCtlTwoOtherWin": {
+  "value": "115",
+  "meaning": "counts table (stated test): other windows",
+  "source": "n_r52.py"
+ },
+ "QnCtlTwoOtherObs": {
+  "value": "12",
+  "meaning": "counts table (stated test): other features",
+  "source": "n_r52.py"
+ },
+ "QnCtlTwoOtherExp": {
+  "value": "13.4",
+  "meaning": "counts table (stated test): other expected features",
+  "source": "n_r52.py"
+ },
+ "QnCtlTwoOtherPkObs": {
+  "value": "0",
+  "meaning": "counts table (stated test): other strongest",
+  "source": "n_r52.py"
+ },
+ "QnCtlTwoOtherPkExp": {
+  "value": "1.4",
+  "meaning": "counts table (stated test): other expected strongest",
+  "source": "n_r52.py"
+ },
+ "QnCtlTwoCompWin": {
+  "value": "67",
+  "meaning": "counts table (stated test): comparison windows",
+  "source": "n_r52.py"
+ },
+ "QnCtlTwoCompObs": {
+  "value": "4",
+  "meaning": "counts table (stated test): comparison features",
+  "source": "n_r52.py"
+ },
+ "QnCtlTwoCompExp": {
+  "value": "5.6",
+  "meaning": "counts table (stated test): comparison expected features",
+  "source": "n_r52.py"
+ },
+ "QnCtlTwoCompPkObs": {
+  "value": "0",
+  "meaning": "counts table (stated test): comparison strongest",
+  "source": "n_r52.py"
+ },
+ "QnCtlTwoCompPkExp": {
+  "value": "0.6",
+  "meaning": "counts table (stated test): comparison expected strongest",
+  "source": "n_r52.py"
+ },
+ "QnCtlTwoOtherOut": {
+  "value": "4",
+  "meaning": "other-observation windows left out by the stated test",
+  "source": "n_r52.py"
+ },
+ "QnCtlTwoCompOut": {
+  "value": "2",
+  "meaning": "comparison-star fine windows left out by the stated test",
+  "source": "n_r52.py"
+ },
+ "QnCtlTwoCompFine": {
+  "value": "69",
+  "meaning": "comparison-star fine windows with a search product",
+  "source": "n_r52.py"
+ },
+ "QnTabSfObs": {
+  "value": "3",
+  "meaning": "counts table: fields without a nearby star, features",
+  "source": "n_r52.py"
+ },
+ "QnTabSfExp": {
+  "value": "3.1",
+  "meaning": "counts table: fields without a nearby star, expected features (same correction as the stars)",
+  "source": "n_r52.py"
+ },
+ "QnTabSfPeakObs": {
+  "value": "1",
+  "meaning": "counts table: fields without a nearby star, strongest",
+  "source": "n_r52.py"
+ },
+ "QnTabSfPeakExp": {
+  "value": "0.5",
+  "meaning": "counts table: fields without a nearby star, expected strongest",
+  "source": "n_r52.py"
+ },
+ "QnWinFine": {
+  "value": "403",
+  "meaning": "fine-channel windows of the observations compared with blank sky (duplicate entry removed)",
+  "source": "n_r52.py"
+ },
+ "QnWinCoarse": {
+  "value": "1256",
+  "meaning": "low-resolution windows of the observations compared with blank sky (duplicate removed)",
+  "source": "n_r52.py"
+ },
+ "QnWinTotal": {
+  "value": "1659",
+  "meaning": "all spectral windows of the observations compared with blank sky",
+  "source": "n_r52.py"
+ },
+ "QnStars": {
+  "value": "89",
+  "meaning": "stars in the observations compared with blank sky (duplicate removed)",
+  "source": "n_r52.py"
+ },
+ "QnSelStars": {
+  "value": "89",
+  "meaning": "Fig. 2: stars with ALMA data (duplicate removed; was 90)",
+  "source": "n_r52.py"
+ },
+ "QnSelColourStars": {
+  "value": "79",
+  "meaning": "Fig. 2: stars with a colour class (was 80)",
+  "source": "n_r52.py"
+ },
+ "QnSelMStars": {
+  "value": "40",
+  "meaning": "Fig. 2: M stars (was 41)",
+  "source": "n_r52.py"
+ },
+ "QnCovMainWin": {
+  "value": "387",
+  "meaning": "main-observation fine windows with a limit in the union coverage (L 389 minus the 2 duplicate rows)",
+  "source": "n_r52.py"
+ },
+ "QnValWin": {
+  "value": "92",
+  "meaning": "12 m windows with both noise readings used to validate the one-offset conversion",
+  "source": "n_r52.py"
+ },
+ "QnValFeatPct": {
+  "value": "1",
+  "meaning": "conversion vs measured expected features (T>=5), per cent difference",
+  "source": "n_r52.py"
+ },
+ "QnValPeakPct": {
+  "value": "4",
+  "meaning": "conversion vs measured expected strongest (T>=5.5), per cent difference",
+  "source": "n_r52.py"
+ }
+}

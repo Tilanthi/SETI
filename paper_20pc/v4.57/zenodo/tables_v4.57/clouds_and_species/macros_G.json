@@ -1,0 +1,102 @@
+{
+ "ZgGLim": {
+  "value": "16",
+  "meaning": "G magnitude limit of the Gaia DR3 work list",
+  "source": "record get_nearby_gaia.py"
+ },
+ "ZgNCensus": {
+  "value": "17,566",
+  "meaning": "Gaia DR3 sources within 40 pc (parallax to 20 per cent) brighter than G = 16",
+  "source": "Gaia TAP 2026-12-28 = record"
+ },
+ "ZgNFaint": {
+  "value": "6,500",
+  "meaning": "same cuts, G >= 16 or no G (rounded to 100)",
+  "source": "Gaia TAP 2026-12-28"
+ },
+ "ZgNFaintExact": {
+  "value": "6505",
+  "meaning": "same, exact",
+  "source": "Gaia TAP 2026-12-28"
+ },
+ "ZgNFaintGood": {
+  "value": "3,500",
+  "meaning": "of them with parallax to 10 per cent and RUWE < 1.4 (rounded)",
+  "source": "POSTHOC quality view"
+ },
+ "ZgNFaintWDGood": {
+  "value": "1,300",
+  "meaning": "of the good ones, white-dwarf-like by colour (rounded)",
+  "source": "colour rule"
+ },
+ "ZgNFaintLateGood": {
+  "value": "1,900",
+  "meaning": "of the good ones, late M / L dwarfs by colour (rounded)",
+  "source": "colour rule"
+ },
+ "ZgNWDFortyPc": {
+  "value": "1,076",
+  "meaning": "white dwarfs within 40 pc (O'Brien et al. 2024)",
+  "source": "MNRAS 527, 8687 abstract"
+ },
+ "ZgNNoRV": {
+  "value": "3",
+  "meaning": "stars in the sample without a catalogued radial velocity",
+  "source": "record t4_clean_r39 / unmask_r26 / vsys_r27"
+ },
+ "ZgNNoRVWord": {
+  "value": "three",
+  "meaning": "same, word",
+  "source": ""
+ },
+ "ZgNNoRVWordCap": {
+  "value": "Three",
+  "meaning": "same, word, sentence start",
+  "source": ""
+ },
+ "ZgNoRVVel": {
+  "value": "0",
+  "meaning": "velocity adopted for them (km/s, barycentric)",
+  "source": "record maskframe_v411 ZERO_VSYS_LABEL; anycell_r36 v_sys 0"
+ },
+ "ZgNoRVNWD": {
+  "value": "2",
+  "meaning": "of them white dwarfs (Wolf 219, LSPM J0343+1958)",
+  "source": "record vsys_r27 supersede note; Gaia colours"
+ },
+ "ZgLupCloudBary": {
+  "value": "-2",
+  "meaning": "Lupus cloud line velocity in the frame adopted for the Lupus star (km/s)",
+  "source": "Table 2 vLSR +3.8 minus LSRK correction"
+ },
+ "ZgNoRVFracSpread": {
+  "value": "0.001",
+  "meaning": "largest change of a fine window unmasked fraction over -50..+50 km/s",
+  "source": "record unmask_r26 functions"
+ },
+ "ZgLupCloudOff": {
+  "value": "2",
+  "meaning": "distance of the Lupus cloud line from the centre of its line band (km/s)",
+  "source": "same"
+ },
+ "ZgNoRVFracSpreadPct": {
+  "value": "0.1",
+  "meaning": "same spread in per cent of the channels",
+  "source": "same"
+ },
+ "ZgRVFracLeFifty": {
+  "value": "89",
+  "meaning": "per cent of 40 pc Gaia stars (G<16) with |RV| <= 50 km/s",
+  "source": "Gaia DR3"
+ },
+ "ZgBlRest": {
+  "value": "5.5",
+  "meaning": "median EIRP ratio over the median square-root channel factor",
+  "source": "r54 bl_gain_Z + r53 bl_Z"
+ },
+ "ZgBlRestStarMed": {
+  "value": "4.4",
+  "meaning": "same, median of per-star ratios",
+  "source": "same"
+ }
+}

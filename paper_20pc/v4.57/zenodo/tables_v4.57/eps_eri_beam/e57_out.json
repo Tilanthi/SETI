@@ -1,0 +1,332 @@
+{
+ "sirius": [
+  {
+   "system": "Sirius A",
+   "eb": "A002_Xcc626d_X579",
+   "band": "4",
+   "freq": "144.9649",
+   "C_self": "0.9847",
+   "notes": "phase transfer not possible: no held-out scan with data (folds: {'A': 'no bracketed held-out scan', 'B': 'no bracketed held-out scan'})"
+  },
+  {
+   "system": "alf CMa B",
+   "eb": "A002_Xd0fb35_X90dc",
+   "band": "5",
+   "freq": "197.9649",
+   "C_self": "0.9902",
+   "notes": "phase transfer not possible: no held-out scan with data (folds: {'A': 'no bracketed held-out scan', 'B': 'no bracketed held-out scan'})"
+  }
+ ],
+ "pairs": [
+  {
+   "system": "51 Eri",
+   "band": "6",
+   "ratio": 3.782290820471162
+  },
+  {
+   "system": "alpha Cen A",
+   "band": "3",
+   "ratio": 1.149615474248427
+  },
+  {
+   "system": "gam Lep",
+   "band": "6",
+   "ratio": 1.1779508687837028
+  }
+ ],
+ "gate": [
+  {
+   "system": "LSR J18353259",
+   "printed": "0.82",
+   "est": 0.9825,
+   "C_e": 0.8227,
+   "ok": true
+  },
+  {
+   "system": "chi01 Ori",
+   "printed": "0.83",
+   "est": 0.996,
+   "C_e": 0.834,
+   "ok": true
+  },
+  {
+   "system": "gam Vir",
+   "printed": "0.82",
+   "est": 0.983,
+   "C_e": 0.8231,
+   "ok": true
+  },
+  {
+   "system": "LP 349-25",
+   "printed": "0.78",
+   "est": 0.9326,
+   "C_e": 0.7809,
+   "ok": true
+  },
+  {
+   "system": "2MASS J05241914-1601153 551040",
+   "printed": "0.77",
+   "est": 0.9211,
+   "C_e": 0.7713,
+   "ok": true
+  },
+  {
+   "system": "HIP10679",
+   "printed": "0.64",
+   "est": 0.7586,
+   "C_e": 0.6352,
+   "ok": true
+  },
+  {
+   "system": "kappa CrB",
+   "printed": "0.82",
+   "est": [
+    0.9823,
+    0.9823,
+    0.9823
+   ],
+   "C_e": [
+    0.8225,
+    0.8225,
+    0.8225
+   ],
+   "ok": true
+  }
+ ],
+ "test": [
+  {
+   "system": "51 Eri",
+   "eb": "A002_Xb95160_X3e24",
+   "band": "6",
+   "nu_self": 230.5251,
+   "nu_window": 230.525,
+   "C_self": 0.9312,
+   "C_self_at_window": 0.9312,
+   "est": 0.9039,
+   "est_source": "window_limits eta_decor (imputed)",
+   "C_pred": 0.7569,
+   "ratio": 0.8128297490419595,
+   "ratio_raw": 0.9707262701590976
+  },
+  {
+   "system": "alpha Cen A",
+   "eb": "A002_X85dcf7_X69d",
+   "band": "3",
+   "nu_self": 90.5274,
+   "nu_window": 90.495,
+   "C_self": 0.9866,
+   "C_self_at_window": 0.9866,
+   "est": 0.9946,
+   "est_source": "coarse_window_limits ul6_nodecor/ul6 (T5 set)",
+   "C_pred": 0.8329,
+   "ratio": 0.8441565617128458,
+   "ratio_raw": 1.0081384835479712
+  },
+  {
+   "system": "Sirius A",
+   "eb": "A002_Xcc626d_X579",
+   "band": "4",
+   "nu_self": 144.9649,
+   "nu_window": 144.924,
+   "C_self": 0.9847,
+   "C_self_at_window": 0.9847,
+   "est": 0.991,
+   "est_source": "coarse_window_limits ul6_nodecor/ul6 (T5 set)",
+   "C_pred": 0.8298,
+   "ratio": 0.8427267837140328,
+   "ratio_raw": 1.0064309635346114
+  },
+  {
+   "system": "alf CMa B",
+   "eb": "A002_Xd0fb35_X90dc",
+   "band": "5",
+   "nu_self": 197.9649,
+   "nu_window": 197.932,
+   "C_self": 0.9902,
+   "C_self_at_window": 0.9902,
+   "est": 0.9889,
+   "est_source": "coarse_window_limits ul6_nodecor/ul6 (coarse set)",
+   "C_pred": 0.8281,
+   "ratio": 0.8362529619735409,
+   "ratio_raw": 0.9986995673360477
+  },
+  {
+   "system": "gam Lep",
+   "eb": "A002_Xd28a9e_Xbcdf",
+   "band": "6",
+   "nu_self": 225.9859,
+   "nu_window": 226.0,
+   "C_self": 0.983,
+   "C_self_at_window": 0.983,
+   "est": 0.9839,
+   "est_source": "coarse_window_limits ul6_nodecor/ul6 (coarse set)",
+   "C_pred": 0.8238,
+   "ratio": 0.8380775407717154,
+   "ratio_raw": 1.000878580313182
+  }
+ ],
+ "verdict_b": "AGREE (all ratios within 0.8-1.25)",
+ "t28": {
+  "n": 28,
+  "median": 0.8373418686904809,
+  "p16": 0.5234083565583848,
+  "min": 0.13254968947489318,
+  "n_below_080": 11,
+  "n_below_050": 4,
+  "kap_crb_sibling": {
+   "eb": "A002_Xe5808e_X68ec",
+   "system": "kap CrB",
+   "band": "6",
+   "freq_GHz": "230.5691",
+   "transferred": "0.1302",
+   "transferred_err": "0.1105",
+   "estimate": "0.9822731423649375",
+   "estimate_source": "s14 further-window calibrator estimate",
+   "ratio": "0.13254968947489318"
+  }
+ },
+ "barnard": {
+  "K": "0.90",
+  "sigma_tab": "2.30",
+  "reread": [
+   {
+    "eb": "A002_Xfdf45f_X478e",
+    "nu_lo_GHz": "223.085939",
+    "ul_nodecor_ratio": "0.90281",
+    "noise_ratio": "0.90281",
+    "m6_ratio": "1.00000",
+    "source": "X46 re-read"
+   },
+   {
+    "eb": "A002_Xfdf45f_X478e",
+    "nu_lo_GHz": "225.085939",
+    "ul_nodecor_ratio": "0.89935",
+    "noise_ratio": "0.89935",
+    "m6_ratio": "1.00000",
+    "source": "X46 re-read"
+   },
+   {
+    "eb": "A002_Xfdf45f_X478e",
+    "nu_lo_GHz": "239.085936",
+    "ul_nodecor_ratio": "0.90181",
+    "noise_ratio": "0.90181",
+    "m6_ratio": "1.00000",
+    "source": "X46 re-read"
+   },
+   {
+    "eb": "A002_Xfdf45f_X478e",
+    "nu_lo_GHz": "241.085936",
+    "ul_nodecor_ratio": "0.90556",
+    "noise_ratio": "0.90556",
+    "m6_ratio": "1.00000",
+    "source": "X46 re-read"
+   }
+  ],
+  "best_key": "NAME Barnards star|A002_Xfdf45f_X478e|223.085939"
+ },
+ "g272": {
+  "reext_reason": [
+   "left out (response below 0.5)"
+  ],
+  "reext_frame": [
+   "apparent"
+  ],
+  "early_fit": {
+   "eb": "A002_X877e41_X14c1",
+   "star": "G 272-61B",
+   "mjd": "56861.456",
+   "source": "r42/P1/targets/G27261B_A002_X877e41_X14c1/products/A002_X877e41_X14c1_posfit.json",
+   "snr": "21.9",
+   "beam_arcsec": "0.542",
+   "app_minus_bary_arcsec": "0.371",
+   "peak_minus_apparent_arcsec": "0.377",
+   "peak_minus_bary_arcsec": "0.056",
+   "on_grid_edge": "False",
+   "qualifies": "True",
+   "frame_fit": "barycentric",
+   "in_x46_queue": "False",
+   "frame_adopted": "barycentric",
+   "basis": "own fit"
+  },
+  "gauss_response_at_seen_position": 0.2614702329846773,
+  "r40_reason": "r40-I pass 2b / k1_r41: \"B's re-read used A's position\" (superseded: r42 P1 re-extracted B at its own apparent position)",
+  "sep_AB_arcsec": 2.2771823049952014,
+  "r40_product_offset_from_A_arcsec": 5.740189821467221e-05,
+  "A_row": {
+   "row": "G~272-61~A",
+   "system": "G 272-61A",
+   "d_pc": "2.72",
+   "nu_GHz": "92",
+   "sigma_mJy": "0.24",
+   "m_w_v455": "4.02",
+   "m_w_record_old": "4.016",
+   "m_w": "3.27",
+   "K": "1.00",
+   "A_beam": "1.00",
+   "coherence": "0.95",
+   "coh_class": "t",
+   "ul_v455_W": "71000000000000.0",
+   "ul_W": "57614916972904.92",
+   "ul_rule_old_W": "70739794342915.36",
+   "ul_rule_new_W": "57614916972904.92",
+   "factor": "0.8144626021050215",
+   "best_key_old": "G 272-61A|A002_X877e41_X14c1|91.564887",
+   "best_key_new": "G 272-61A|A002_X877e41_X14c1|91.564887",
+   "switched": "False",
+   "printed_v455": "7.1\\times10^{13}",
+   "printed_new": "5.8\\times10^{13}",
+   "printed_changed_vs_naive": "False",
+   "eq2_printed_W": "57131309945002.09",
+   "eq2_over_ul": "0.9916062184359259",
+   "all_GHz_v455": "6.90",
+   "B6_GHz_v455": "0.00",
+   "q_v455": "1.00",
+   "all_GHz": "6.90",
+   "B6_GHz": "0.00",
+   "q": "1.00",
+   "m6_B_stem": "",
+   "m6_A_own": ""
+  },
+  "A_plx_loss": 0.5174264435522797,
+  "A_ul_if_loss_applied_W": 111348999825679.81
+ },
+ "vega": {
+  "row": "Vega$^{\\circ}$ & 7.7 & 230.55 & 488 & -- & -- & 15.16 & 3.62 & 1.00 & 1.00 & 0.96 & t & 9.9 & -- & -- & -- \\\\",
+  "note": "$^{\\circ}$ Vega is outside the statistical sample (a bright star); it is not used in the coverage columns.",
+  "nu_c": 230.54557113443423,
+  "E_trig": 261080022463294.9,
+  "ul": 983464808862775.9,
+  "inputs": {
+   "star": "Vega",
+   "band": "6",
+   "array": "7m",
+   "d_pc": "7.68",
+   "chan_kHz": "488.28125",
+   "N": "1",
+   "sigma_mJy": "15.158",
+   "on_source_min": "33.8",
+   "E_trig_W": "2.611e+14",
+   "E_trig_product_W": "2.611e+14",
+   "m_w": "3.62",
+   "K": "1.0",
+   "A": "1.0",
+   "C": "0.961",
+   "coh_class": "transferred",
+   "UL_W": "9.85e+14",
+   "best_key": "T5|Vega|A002_Xb83979_X761|A002_Xb83979_X761_spw16"
+  },
+  "hdr": {
+   "source": "hyd r39/T5/targets/Vega_A002_Xb83979_X761/products/A002_Xb83979_X761_spw16_{srcspec.npz,result.json}",
+   "freq_axis_lo_Hz": 229545815275.05923,
+   "freq_axis_hi_Hz": 231545326993.80923,
+   "searched_lo_GHz": 229.62540511880923,
+   "searched_hi_GHz": 231.46573715005923,
+   "chanwidth_Hz": 488281.25,
+   "rms_combined_mJy": 15.158098191022873,
+   "distance_pc": 7.678722260615834,
+   "EIRP_min_W": 261080022516239.6,
+   "primary_beam_atten": 0.999999999797209,
+   "n_fields": 6
+  }
+ }
+}

@@ -1,0 +1,357 @@
+{
+ "ZrTwaRotN": {
+  "value": "400",
+  "meaning": "rotating-disc simulations (fresh noise each)",
+  "source": "twa57_count.json"
+ },
+ "ZrTwaRotNThree": {
+  "value": "15",
+  "meaning": "simulations with a CO-band peak matching strength, slope and weak zero-drift response together (T>=6.33, |slope|>=492 Hz/s, T0<=2.55, same channel, either sign)",
+  "source": "twa57_count.json pri.n3_either"
+ },
+ "ZrTwaRotNThreeSame": {
+  "value": "8",
+  "meaning": "... with the same (positive) slope sign",
+  "source": "twa57_count.json"
+ },
+ "ZrTwaRotNThreeBandMax": {
+  "value": "11",
+  "meaning": "... where the matching peak is also the strongest in the CO band",
+  "source": "twa57_count.json"
+ },
+ "ZrTwaRotNThreeLit": {
+  "value": "19",
+  "meaning": "... with the rounded values 6.3 / 492 / 2.5",
+  "source": "twa57_count.json lit"
+ },
+ "ZrTwaRotNStrength": {
+  "value": "173",
+  "meaning": "simulations with a CO-band peak at least as strong as the feature (T>=6.33), any slope",
+  "source": "twa57_count.json"
+ },
+ "ZrTwaRotNTS": {
+  "value": "34",
+  "meaning": "... strength and slope together",
+  "source": "twa57_count.json"
+ },
+ "ZrTwaRotNTZ": {
+  "value": "18",
+  "meaning": "... strength and weak zero-drift response together",
+  "source": "twa57_count.json"
+ },
+ "ZrTwaRotPct": {
+  "value": "3.8",
+  "meaning": "n3 as per cent of simulations",
+  "source": "derived"
+ },
+ "ZrTwaRotStrengthPct": {
+  "value": "43",
+  "meaning": "strength-alone count as per cent",
+  "source": "derived"
+ },
+ "ZrTwaRotVerdict": {
+  "value": "rarely reproduces",
+  "meaning": "C57-TWAROT verdict bin (>=20 / 1-19 / 0)",
+  "source": "RULES_r57 C57-TWAROT"
+ },
+ "ZrTwaSmoothNThree": {
+  "value": "14",
+  "meaning": "record smooth-source model: three-property count (r56)",
+  "source": "r56 twa56_count.json"
+ },
+ "ZrTwaSmoothNStrength": {
+  "value": "144",
+  "meaning": "record smooth-source model: strength-alone count (r56)",
+  "source": "r56 twa56_count.json"
+ },
+ "ZrTwaRotNoiseT": {
+  "value": "4.6",
+  "meaning": "noiseless rotating model: largest T in the CO band",
+  "source": "twa57_count.json noiseless"
+ },
+ "ZrTwaRotNoiseSlope": {
+  "value": "-19",
+  "meaning": "... slope of its best trial path (Hz/s)",
+  "source": "twa57_count.json noiseless"
+ },
+ "ZrTwaRotNoiseTzero": {
+  "value": "4.6",
+  "meaning": "... its zero-drift T",
+  "source": "twa57_count.json noiseless"
+ },
+ "ZrTwaRotNoiseTFeat": {
+  "value": "2.8",
+  "meaning": "noiseless rotating model: T at the feature channel",
+  "source": "twa57_count.json noiseless"
+ },
+ "ZrTwaRotNoiseSlopeFeat": {
+  "value": "+862",
+  "meaning": "... slope there (Hz/s)",
+  "source": "twa57_count.json noiseless"
+ },
+ "ZrTwaRotGateRatio": {
+  "value": "0.88",
+  "meaning": "noiseless model / observed zero-drift line peak at the star (gate within 0.20)",
+  "source": "twa_R_build.json"
+ },
+ "ZrTwaRotModelPeak": {
+  "value": "10.6",
+  "meaning": "model zero-drift line peak at the star (mJy)",
+  "source": "twa_R_build.json"
+ },
+ "ZrTwaRotObsPeak": {
+  "value": "12.0",
+  "meaning": "observed zero-drift line peak at the star (mJy)",
+  "source": "twa_R_build.json"
+ },
+ "ZrTwaRotFlux": {
+  "value": "0.45",
+  "meaning": "model integrated CO(2-1) flux (Jy km/s); Czekala et al. measured 0.526",
+  "source": "twa_R_build.json"
+ },
+ "ZrTwaRotTau": {
+  "value": "61",
+  "meaning": "model CO(2-1) line-centre optical depth at r_c",
+  "source": "twa_R_build.json"
+ },
+ "ZrTwaRotRninefive": {
+  "value": "8.9",
+  "meaning": "radius holding 95 per cent of the model gas mass (au); Czekala et al. 8.5",
+  "source": "twa_R_build.json"
+ },
+ "ZrTwaRotParMass": {
+  "value": "0.534",
+  "meaning": "rotating disc input (Czekala et al. 2021, Table 2): stellar mass (Msun)",
+  "source": "Czekala et al. 2021"
+ },
+ "ZrTwaRotParIncl": {
+  "value": "48.8",
+  "meaning": "rotating disc input (Czekala et al. 2021, Table 2): disc inclination (deg)",
+  "source": "Czekala et al. 2021"
+ },
+ "ZrTwaRotParPA": {
+  "value": "116.5",
+  "meaning": "rotating disc input (Czekala et al. 2021, Table 2): disc position angle (deg)",
+  "source": "Czekala et al. 2021"
+ },
+ "ZrTwaRotParVsys": {
+  "value": "1.22",
+  "meaning": "rotating disc input (Czekala et al. 2021, Table 2): systemic velocity LSRK (km/s)",
+  "source": "Czekala et al. 2021"
+ },
+ "ZrTwaRotParRc": {
+  "value": "6.8",
+  "meaning": "rotating disc input (Czekala et al. 2021, Table 2): Nuker critical radius (au)",
+  "source": "Czekala et al. 2021"
+ },
+ "ZrTwaRotParTemp": {
+  "value": "38",
+  "meaning": "rotating disc input (Czekala et al. 2021, Table 2): gas temperature (K)",
+  "source": "Czekala et al. 2021"
+ },
+ "ZrTwaRotParXi": {
+  "value": "0.60",
+  "meaning": "rotating disc input (Czekala et al. 2021, Table 2): non-thermal line width (km/s)",
+  "source": "Czekala et al. 2021"
+ },
+ "ZrTwaRotParDist": {
+  "value": "36.62",
+  "meaning": "rotating disc input (Czekala et al. 2021, Table 2): distance used by Czekala et al. (pc)",
+  "source": "Czekala et al. 2021"
+ },
+ "ZrTwaRotAnt": {
+  "value": "43",
+  "meaning": "antennas of the discovery observation (ASDM) used for the uv tracks",
+  "source": "twa_R_build.json"
+ },
+ "ZrTwaRotHitChanMin": {
+  "value": "830",
+  "meaning": "band channel range of the matching simulated peaks: lowest",
+  "source": "twa57_count.json"
+ },
+ "ZrTwaRotHitChanMax": {
+  "value": "933",
+  "meaning": "... highest (feature at 897)",
+  "source": "twa57_count.json"
+ },
+ "ZrTwaSmoothBaseline": {
+  "value": "yes",
+  "meaning": "the record smooth-source simulations went through the same running-median baseline subtraction (v54_twa.py search() -> r8_window.drift_stat l.87 spectral_baseline(I, MEDWIN=65))",
+  "source": "code"
+ },
+ "ZrCoWin": {
+  "value": "364",
+  "meaning": "searched fine-channel windows whose band contains a 12CO line at the star",
+  "source": "coverchk_r55 (V57-3)"
+ },
+ "ZrCoWinAll": {
+  "value": "699",
+  "meaning": "searched fine-channel windows in total",
+  "source": "coverchk_r55"
+ },
+ "ZrCoSys": {
+  "value": "62",
+  "meaning": "systems with such windows",
+  "source": "coverchk_r55"
+ },
+ "ZrCoWinMain": {
+  "value": "247",
+  "meaning": "... main statistical configuration only",
+  "source": "coverchk_r55"
+ },
+ "ZrCoWinMainAll": {
+  "value": "405",
+  "meaning": "main configuration windows in total",
+  "source": "coverchk_r55"
+ },
+ "ZrCoWinBand": {
+  "value": "364",
+  "meaning": "variant: +-50 km/s CO band overlapping the window",
+  "source": "coverchk_r55"
+ },
+ "ZrCoWinIso": {
+  "value": "449",
+  "meaning": "variant: 13CO and C18O lines added",
+  "source": "coverchk_r55"
+ },
+ "ZrCoWinCoarse": {
+  "value": "0",
+  "meaning": "coarse windows containing a 12CO line at the star",
+  "source": "coverchk_r55"
+ },
+ "ZrBbPairs": {
+  "value": "0",
+  "meaning": "pairs among the seven Table 4 features whose baseband-frequency paths overlap (record rule)",
+  "source": "derived (V57-4)"
+ },
+ "ZrBbPairsWord": {
+  "value": "none",
+  "meaning": "... in words",
+  "source": "derived"
+ },
+ "ZrBbP": {
+  "value": "0.21",
+  "meaning": "chance of at least one overlapping pair among seven features placed at random in their basebands",
+  "source": "MC 100,000 draws seed 5710"
+ },
+ "ZrBbMeanPairs": {
+  "value": "0.23",
+  "meaning": "mean number of overlapping pairs by chance",
+  "source": "MC"
+ },
+ "ZrBbVegaOtherT": {
+  "value": "5.22",
+  "meaning": "T of the (non-Table 4) HD 14055 feature whose baseband path overlaps Vega's",
+  "source": "record r45 tables"
+ },
+ "ZrBbVegaOtherEb": {
+  "value": "A002_X1001fdc_X29ae",
+  "meaning": "... its observation",
+  "source": "record r45 tables"
+ },
+ "ZrTwaSkyOverlaps": {
+  "value": "0",
+  "meaning": "record features (35 + Vega) whose sky-frequency path overlaps the TWA 3A path",
+  "source": "derived"
+ },
+ "ZrTwaSkyNearMHz": {
+  "value": "93",
+  "meaning": "gap to the nearest other feature path in sky frequency (MHz)",
+  "source": "derived"
+ },
+ "ZrTwaSkyNearStar": {
+  "value": "LHS 1140",
+  "meaning": "... its star",
+  "source": "derived"
+ },
+ "ZrTwaTellMHz": {
+  "value": "741",
+  "meaning": "topocentric offset of the TWA 3A feature from the nearest selected telluric line (MHz)",
+  "source": "calib_r15 telluric list"
+ },
+ "ZrTwaTellSpecies": {
+  "value": "O3",
+  "meaning": "... its species",
+  "source": "calib_r15"
+ },
+ "ZrTwaTellGHz": {
+  "value": "231.2815",
+  "meaning": "... its frequency (GHz)",
+  "source": "calib_r15"
+ },
+ "ZrTwaLOone": {
+  "value": "225.510",
+  "meaning": "first local oscillator of the TWA 3A observation (GHz, ASDM)",
+  "source": "if_twa.csv"
+ },
+ "ZrTwaSideband": {
+  "value": "USB",
+  "meaning": "sideband of the TWA 3A window",
+  "source": "if_twa.csv"
+ },
+ "ZrTwaImageGHz": {
+  "value": "220.480",
+  "meaning": "image-sideband frequency of the TWA 3A feature (GHz)",
+  "source": "derived"
+ },
+ "ZrTwaImageGapMHz": {
+  "value": "82",
+  "meaning": "gap from the image frequency to the nearest CO isotopologue line at the disc velocity (MHz)",
+  "source": "derived"
+ },
+ "ZrTwaImageGapLine": {
+  "value": "13CO(2-1)",
+  "meaning": "... that line",
+  "source": "derived"
+ },
+ "ZrTwaImageGapKms": {
+  "value": "111",
+  "meaning": "... the gap as a velocity (km/s)",
+  "source": "derived"
+ },
+ "ZrTwaBbOverlaps": {
+  "value": "0",
+  "meaning": "Table 4 features whose baseband path overlaps the TWA 3A path",
+  "source": "derived"
+ },
+ "ZrTwaBbNearMHz": {
+  "value": "18",
+  "meaning": "gap to the nearest Table 4 feature path in baseband frequency (MHz)",
+  "source": "derived"
+ },
+ "ZrTwaBbNearStar": {
+  "value": "HD 14055",
+  "meaning": "... its star",
+  "source": "derived"
+ },
+ "ZrTwaBbPos": {
+  "value": "3429",
+  "meaning": "baseband frequency of the TWA 3A feature start (MHz)",
+  "source": "if_twa.csv"
+ },
+ "ZrTwaPcArcsec": {
+  "value": "0.72",
+  "meaning": "TWA 3A offset from the phase centre (arcsec)",
+  "source": "record srcspec/result"
+ },
+ "ZrTwaPcBeams": {
+  "value": "3.0",
+  "meaning": "... in synthesized beams",
+  "source": "record srcspec/result"
+ },
+ "ZrTwaAsdmGB": {
+  "value": "20.4",
+  "meaning": "size of the discovery ASDM that a per-antenna or visibility fit would need (GB; > 10 GB rule)",
+  "source": "r39/T7 meta"
+ },
+ "ZrTwaRingT": {
+  "value": "8.7",
+  "meaning": "POSTHOC: largest T at the feature channel among the record source-region positions one beam (0.23 arcsec) from the star",
+  "source": "record search.npz best_src"
+ },
+ "ZrTwaRingSlope": {
+  "value": "+1390",
+  "meaning": "... slope of its best trial path (Hz/s)",
+  "source": "record search.npz"
+ }
+}

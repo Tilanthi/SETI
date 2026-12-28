@@ -1,0 +1,372 @@
+{
+ "ZmNLimWinNOne": {
+  "value": "45",
+  "meaning": "fine-channel systems whose limit window has N=1 (no online averaging)",
+  "source": "limitwin_N_r57.csv"
+ },
+ "ZmNLimWinNTwo": {
+  "value": "14",
+  "meaning": "fine-channel systems whose limit window has N=2",
+  "source": "limitwin_N_r57.csv"
+ },
+ "ZmNLimWinNFour": {
+  "value": "1",
+  "meaning": "fine-channel systems whose limit window has N=4 (51 Eri)",
+  "source": "limitwin_N_r57.csv"
+ },
+ "ZmNLimWinAvg": {
+  "value": "15",
+  "meaning": "fine-channel systems whose limit window was averaged online (N>=2), eps Eri included",
+  "source": "limitwin_N_r57.csv"
+ },
+ "ZmMwNOneMed": {
+  "value": "3.20",
+  "meaning": "median record multiple m_w of N=1 limit windows",
+  "source": "limitwin_N_r57.csv"
+ },
+ "ZmMwNTwoMed": {
+  "value": "2.17",
+  "meaning": "median record multiple m_w of N=2 limit windows",
+  "source": "limitwin_N_r57.csv"
+ },
+ "ZmMwNTwoLo": {
+  "value": "1.83",
+  "meaning": "smallest m_w of the averaged (N>=2) limit windows",
+  "source": "limitwin_N_r57.csv"
+ },
+ "ZmMwNTwoHi": {
+  "value": "2.41",
+  "meaning": "largest m_w of the averaged (N>=2) limit windows",
+  "source": "limitwin_N_r57.csv"
+ },
+ "ZmRhoNTwo": {
+  "value": "0.65",
+  "meaning": "record ratio of the 90%% point with the true N=2 channel response to that with the unaveraged profile (spectrum domain, T>=6; r41 K1)",
+  "source": "cvis_by_N.json"
+ },
+ "ZmRhoNOne": {
+  "value": "0.93",
+  "meaning": "same for N=1",
+  "source": "cvis_by_N.json"
+ },
+ "ZmNFineWin": {
+  "value": "405",
+  "meaning": "fine windows in the record window configuration",
+  "source": "c57_N_windows.csv.gz"
+ },
+ "ZmNFineWinNTwo": {
+  "value": "114",
+  "meaning": "of which N=2",
+  "source": "c57_N_windows.csv.gz"
+ },
+ "ZmNFineWinNFour": {
+  "value": "1",
+  "meaning": "of which N=4",
+  "source": "c57_N_windows.csv.gz"
+ },
+ "ZmNCoarseWin": {
+  "value": "1258",
+  "meaning": "coarse windows in the record coarse configuration",
+  "source": "c57_N_windows.csv.gz"
+ },
+ "ZmNCoarseWinNTwo": {
+  "value": "32",
+  "meaning": "of which N=2 (all TRAPPIST-1)",
+  "source": "c57_N_windows.csv.gz"
+ },
+ "ZmNCoarseRowsNTwo": {
+  "value": "64",
+  "meaning": "coarse limit rows with N>=2 (record + coarse windows of fine systems + VMA), all TRAPPIST-1",
+  "source": "r56 C tables"
+ },
+ "ZmNCoarseRowsAll": {
+  "value": "1438",
+  "meaning": "coarse limit rows in the r56 corrected tables",
+  "source": "r56 C tables"
+ },
+ "ZmNCoarseEbNTwo": {
+  "value": "8",
+  "meaning": "TRAPPIST-1 observations (EBs) with averaged coarse windows",
+  "source": "r56 C tables"
+ },
+ "ZmFineNOne": {
+  "value": "1.03",
+  "meaning": "fine visibility/spectrum factor at the 90% point (T>=6), N1 at-star campaign windows",
+  "source": "c57_c2.json"
+ },
+ "ZmFineNOneLo": {
+  "value": "0.98",
+  "meaning": "5%% window bootstrap",
+  "source": "c57_c2.json"
+ },
+ "ZmFineNOneHi": {
+  "value": "1.07",
+  "meaning": "95%% window bootstrap",
+  "source": "c57_c2.json"
+ },
+ "ZmFineNOneNWin": {
+  "value": "23",
+  "meaning": "campaign windows in this group (at star)",
+  "source": "c57_c2.json"
+ },
+ "ZmFineNTwo": {
+  "value": "1.03",
+  "meaning": "fine visibility/spectrum factor at the 90% point (T>=6), N2 at-star campaign windows",
+  "source": "c57_c2.json"
+ },
+ "ZmFineNTwoLo": {
+  "value": "1.01",
+  "meaning": "5%% window bootstrap",
+  "source": "c57_c2.json"
+ },
+ "ZmFineNTwoHi": {
+  "value": "1.06",
+  "meaning": "95%% window bootstrap",
+  "source": "c57_c2.json"
+ },
+ "ZmFineNTwoNWin": {
+  "value": "15",
+  "meaning": "campaign windows in this group (at star)",
+  "source": "c57_c2.json"
+ },
+ "ZmFinePooled": {
+  "value": "1.03",
+  "meaning": "pooled fine factor (record, applied to every fine limit)",
+  "source": "c57_c2.json"
+ },
+ "ZmFineNTwoNWinAll": {
+  "value": "17",
+  "meaning": "N=2 windows among all 49 campaign windows",
+  "source": "c57_c2.json"
+ },
+ "ZmFineVerdict": {
+  "value": "keep",
+  "meaning": "C57-AVG fine verdict (keep pooled 1.03)",
+  "source": "rule"
+ },
+ "ZmOwnNTwo": {
+  "value": "1.04",
+  "meaning": "record own-response campaign vis/spectrum factor, N=2 windows (T>=6)",
+  "source": "cvis_by_N.json"
+ },
+ "ZmOwnNTwoNWin": {
+  "value": "12",
+  "meaning": "its N=2 windows",
+  "source": "cvis_by_N.json"
+ },
+ "ZmOwnNOne": {
+  "value": "1.03",
+  "meaning": "same, N=1 windows",
+  "source": "cvis_by_N.json"
+ },
+ "ZmCoarseRhoVis": {
+  "value": "0.41",
+  "meaning": "TRAPPIST-1 vis carriers: 90%% point with own N=2 response / with unaveraged profile (T>=5)",
+  "source": "c57.json"
+ },
+ "ZmCoarseNTwoTFive": {
+  "value": "1.01",
+  "meaning": "TRAPPIST-1 vis/spectrum factor at the trigger (T>=5), record carriers",
+  "source": "c57.json"
+ },
+ "ZmCoarseNTwoSetA": {
+  "value": "1.20",
+  "meaning": "coarse vis/spectrum factor (T>=6, packing matched), N2 windows, carrier set paired",
+  "source": "c57.json"
+ },
+ "ZmCoarseNTwoSetALo": {
+  "value": "1.15",
+  "meaning": "5%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseNTwoSetAHi": {
+  "value": "1.30",
+  "meaning": "95%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseNTwoSetB": {
+  "value": "1.00",
+  "meaning": "coarse vis/spectrum factor (T>=6, packing matched), N2 windows, carrier set indep",
+  "source": "c57.json"
+ },
+ "ZmCoarseNTwoSetBLo": {
+  "value": "0.98",
+  "meaning": "5%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseNTwoSetBHi": {
+  "value": "1.08",
+  "meaning": "95%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseNTwoBoth": {
+  "value": "1.17",
+  "meaning": "coarse vis/spectrum factor (T>=6, packing matched), N2 windows, carrier set both",
+  "source": "c57.json"
+ },
+ "ZmCoarseNTwoBothLo": {
+  "value": "1.13",
+  "meaning": "5%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseNTwoBothHi": {
+  "value": "1.26",
+  "meaning": "95%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseNOneSetA": {
+  "value": "1.01",
+  "meaning": "coarse vis/spectrum factor (T>=6, packing matched), N1 windows, carrier set paired",
+  "source": "c57.json"
+ },
+ "ZmCoarseNOneSetALo": {
+  "value": "0.96",
+  "meaning": "5%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseNOneSetAHi": {
+  "value": "1.05",
+  "meaning": "95%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseNOneSetB": {
+  "value": "1.07",
+  "meaning": "coarse vis/spectrum factor (T>=6, packing matched), N1 windows, carrier set indep",
+  "source": "c57.json"
+ },
+ "ZmCoarseNOneSetBLo": {
+  "value": "1.02",
+  "meaning": "5%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseNOneSetBHi": {
+  "value": "1.09",
+  "meaning": "95%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseNOneBoth": {
+  "value": "1.05",
+  "meaning": "coarse vis/spectrum factor (T>=6, packing matched), N1 windows, carrier set both",
+  "source": "c57.json"
+ },
+ "ZmCoarseNOneBothLo": {
+  "value": "1.00",
+  "meaning": "5%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseNOneBothHi": {
+  "value": "1.07",
+  "meaning": "95%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseAllSetA": {
+  "value": "1.00",
+  "meaning": "coarse vis/spectrum factor (T>=6, packing matched), all windows, carrier set paired",
+  "source": "c57.json"
+ },
+ "ZmCoarseAllSetALo": {
+  "value": "0.97",
+  "meaning": "5%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseAllSetAHi": {
+  "value": "1.04",
+  "meaning": "95%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseAllSetB": {
+  "value": "1.06",
+  "meaning": "coarse vis/spectrum factor (T>=6, packing matched), all windows, carrier set indep",
+  "source": "c57.json"
+ },
+ "ZmCoarseAllSetBLo": {
+  "value": "1.02",
+  "meaning": "5%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseAllSetBHi": {
+  "value": "1.09",
+  "meaning": "95%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseAllBoth": {
+  "value": "1.03",
+  "meaning": "coarse vis/spectrum factor (T>=6, packing matched), all windows, carrier set both",
+  "source": "c57.json"
+ },
+ "ZmCoarseAllBothLo": {
+  "value": "1.00",
+  "meaning": "5%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseAllBothHi": {
+  "value": "1.06",
+  "meaning": "95%% window bootstrap",
+  "source": "c57.json"
+ },
+ "ZmCoarseNTwoSetBTFive": {
+  "value": "1.18",
+  "meaning": "N=2, second carrier set, at the trigger T>=5",
+  "source": "c57.json"
+ },
+ "ZmCoarseNTwoSetBRecord": {
+  "value": "1.03",
+  "meaning": "N=2, second carrier set vs single-carrier spectrum injections (record)",
+  "source": "c57.json"
+ },
+ "ZmCtrueNTwo": {
+  "value": "1.17",
+  "meaning": "adopted N=2 coarse factor (both carrier sets pooled, floor 1.00)",
+  "source": "c57.json"
+ },
+ "ZmCappliedNTwo": {
+  "value": "1.20",
+  "meaning": "N=2 coarse factor applied in v4.56",
+  "source": "r56 C tables"
+ },
+ "ZmCorrNTwo": {
+  "value": "0.976",
+  "meaning": "multiplier on every N=2 (TRAPPIST-1) coarse limit",
+  "source": "c57.json"
+ },
+ "ZmCorrNTwoPct": {
+  "value": "2.4",
+  "meaning": "TRAPPIST-1 coarse limits fall by this percentage",
+  "source": "c57.json"
+ },
+ "ZmNVisCarrPerSet": {
+  "value": "1\\,716",
+  "meaning": "vis carriers per set below the positive-control rung (11 windows x 13 power steps x 12)",
+  "source": "response_injection_trials.csv"
+ },
+ "ZmNTrialsRungWin": {
+  "value": "12",
+  "meaning": "vis carriers per power step per window in each set (one 12-carrier pass)",
+  "source": "c57_N2_rungs.csv"
+ },
+ "ZmCappliedNOne": {
+  "value": "1.01",
+  "meaning": "N=1 coarse factor applied in v4.56",
+  "source": "r56 C tables"
+ },
+ "ZmCtrueNOneOptB": {
+  "value": "1.05",
+  "meaning": "N=1 coarse factor if both carrier sets are pooled (option B, not adopted by C)",
+  "source": "c57.json"
+ },
+ "ZmCorrNOneOptB": {
+  "value": "1.035",
+  "meaning": "option B multiplier on every N=1 coarse limit",
+  "source": "c57.json"
+ },
+ "ZmTrapCoarseBestOld": {
+  "value": "1.23e+16",
+  "meaning": "TRAPPIST-1 best coarse window limit (record set), v4.56 factor",
+  "source": "r56 C table"
+ },
+ "ZmTrapCoarseBestNew": {
+  "value": "1.20e+16",
+  "meaning": "same with the r57 factor",
+  "source": "coarse_window_limits_record_r57.csv.gz"
+ }
+}
