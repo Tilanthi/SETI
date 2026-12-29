@@ -1,0 +1,35 @@
+Notes on tables_v4.58 (details that the paper states only briefly)
+
+1. TRAPPIST-1 coarse windows: two sets of injected carriers.
+   For the coarse windows of TRAPPIST-1, the only coarse windows whose channels the correlator averaged, carriers injected into
+   the visibilities need more power to be found than carriers added to the spectra. The two sets of injected carriers give factors
+   of 1.20 and 1.00; pooled, 1.17, the value used in the paper (coarse_windows_fine_systems/).
+
+2. TWA 3A: noise on the carbon monoxide line at the feature's own channel.
+   In the simulations of the line plus noise (features_and_vetting/), a peak as strong as the observed one (T >= 6.33) appears
+   somewhere in the searched CO band in 43 per cent (rotating-disc line), 36 per cent (smooth line) and 18 per cent (line taken
+   from the observed spectrum) of 400 realisations each. Within two channels of the feature's own channel the fractions are
+   0/400, 2/400 and 1/400. That channel was selected by the feature itself.
+   A variant of the third model with one smoothing loss undone, defined after the first three were computed, gives 25 per cent
+   (100/400) band-wide and 1/400 at the feature's channel; it was not used in the paper.
+
+3. Blank-sky positions: spacing and thinning.
+   On the 7 m array the blank-sky positions are 0.17 beams apart (correlation of the maximum T between nearest neighbours 0.44);
+   on the 12 m array 1.1 beams (0.06). Beyond half a beam the correlation is 0.01 or less on both arrays. The fractions quoted in
+   the paper use positions at least two beams apart: blank sky gives at least as many features with T >= 5.5 as the six at the
+   stars in 5.3-15.4 per cent of trials, and at least seven (with Vega's bright-star windows) in 1.7-7.4 per cent. The survey-level
+   effective number of independent trials is about 385 of 512. With the thinned positions the 61 Vir repeat threshold is
+   T = 5.64 (5.37 with all positions) and a carrier at that strength is found again in 383 of 400 trials (385 with all positions);
+   at HD 23484 the found-again count becomes 210 of 400 (205 with all positions; the paper keeps 205).
+
+4. Carriers near window edges.
+   In the windows that together give at least half of the Band 6 width (39 windows), injected carriers whose track passes within
+   two channels of a window edge or a masked channel were found in 0.816 of trials against 0.841 from the fitted recovery curves;
+   carriers in the interior in 0.847 against 0.846 (powers 0.8-1.25 times each window's 90 per cent power). The effect on the
+   expected number of detections is at most 0.14 per cent (coarse_windows_fine_systems/edge_*_c58.csv).
+
+5. TWA 3A antenna and position tests: features_and_vetting/twa3a_antenna_position/ (summary tables of the antenna split and the
+   position fit along the feature's path).
+
+6. Repeat-test orbits: orbit_configuration/ gives, per target, the stellar mass and its source, the radius range, the inclination
+   and phase sampling, the reference time of the slope match and its tolerance.

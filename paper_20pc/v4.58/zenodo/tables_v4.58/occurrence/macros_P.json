@@ -1,0 +1,152 @@
+{
+ "WpFninefive": {
+  "value": "11.4",
+  "meaning": "f95 at 1e15 W, per cent, one decimal (unrounded q_i; use everywhere, \"about\")",
+  "source": "L qi_E_L.csv, Eq. 3"
+ },
+ "WpFninefiveTwo": {
+  "value": "11.39",
+  "meaning": "f95 at 1e15 W, two decimals (check only)",
+  "source": "same"
+ },
+ "WpFninefiveSixteen": {
+  "value": "5.3",
+  "meaning": "f95 at 1e16 W, per cent",
+  "source": "same"
+ },
+ "WpSumq": {
+  "value": "24.9",
+  "meaning": "sum of q_i at 1e15 W",
+  "source": "same"
+ },
+ "WpNeff": {
+  "value": "25",
+  "meaning": "perfectly sensitive systems giving the same bound at 1e15 W",
+  "source": "same"
+ },
+ "WpFloorPct": {
+  "value": "4.9",
+  "meaning": "floor 1-0.05^(1/N), per cent",
+  "source": "N"
+ },
+ "WpNSys": {
+  "value": "60",
+  "meaning": "systems in Eq. 3",
+  "source": "L"
+ },
+ "WpFninefiveCohUp": {
+  "value": "10.8",
+  "meaning": "f95(1e15) at the upper edge of the Fig. occurrence coherence shading (L r50 q_i)",
+  "source": "L qi_variants_L.csv q_fav"
+ },
+ "WpFninefiveCohDown": {
+  "value": "13.0",
+  "meaning": "f95(1e15) at the lower edge of the Fig. occurrence coherence shading (L r50 q_i)",
+  "source": "L qi_variants_L.csv q_adv"
+ },
+ "WpLzeroAtEleven": {
+  "value": "0.0557",
+  "meaning": "L0 at f = 0.11 (above 0.05, so \"below 11\" is wrong)",
+  "source": "Eq. 3"
+ },
+ "WpFninefiveCohOne": {
+  "value": "10.8",
+  "meaning": "f95(1e15) with every coherence set to 1 (L r50 variant)",
+  "source": "L qi_variants_L.csv"
+ },
+ "WpSliceMed": {
+  "value": "1.4",
+  "meaning": "median unmasked slice of the limit window (GHz), the frequency domain of Eq. 3",
+  "source": "slices_P.csv"
+ },
+ "WpSliceMin": {
+  "value": "0.1",
+  "meaning": "narrowest slice (GHz)",
+  "source": "slices_P.csv"
+ },
+ "WpSliceMax": {
+  "value": "1.8",
+  "meaning": "widest slice (GHz)",
+  "source": "slices_P.csv"
+ },
+ "WpSliceNBelowOne": {
+  "value": "8",
+  "meaning": "systems whose slice is narrower than 1 GHz",
+  "source": "slices_P.csv"
+ },
+ "WpFullMed": {
+  "value": "1.7",
+  "meaning": "median full width of the limit window (GHz)",
+  "source": "slices_P.csv"
+ },
+ "WpCovMed": {
+  "value": "1.8",
+  "meaning": "median total distinct sky frequency of a system's fine-channel windows, all its EBs, line bands included (GHz) = the abstract's \"in all\"",
+  "source": "window catalogue intervals, 1 MHz union, 60 systems"
+ },
+ "WpCovMedUnmasked": {
+  "value": "1.7",
+  "meaning": "the same after removing the bands around the longer line list (GHz)",
+  "source": "same, minus the record line mask"
+ },
+ "WpChanMinKHz": {
+  "value": "122",
+  "meaning": "narrowest channel of a limit window (kHz)",
+  "source": "slices_P.csv"
+ },
+ "WpChanMaxKHz": {
+  "value": "1953",
+  "meaning": "widest channel of a limit window (kHz)",
+  "source": "slices_P.csv"
+ },
+ "WpNOtherObs": {
+  "value": "6",
+  "meaning": "systems whose limit window is in another observation of the star",
+  "source": "L system_limits"
+ },
+ "WpBandSixExp": {
+  "value": "about a third of a detection",
+  "meaning": "expected detections if every system had a 1e15 W transmitter anywhere in Band 6 (0.362), per-system slices",
+  "source": "slices_P.csv"
+ },
+ "WpAllBandNum": {
+  "value": "0.05",
+  "meaning": "expected detections over Bands 3-10 as a number",
+  "source": "slices_P.csv"
+ },
+ "WpAllBandGHz": {
+  "value": "680",
+  "meaning": "summed sky frequency of ALMA Bands 3-10 (GHz, nearest 10)",
+  "source": "ALMA Technical Handbook band edges"
+ },
+ "WpBandSixNSys": {
+  "value": "34",
+  "meaning": "systems whose limit slice lies in Band 6 (the only ones that contribute to the Band-6 case)",
+  "source": "slices_P.csv"
+ },
+ "WpBandSixNum": {
+  "value": "0.36",
+  "meaning": "expected detections, Band-6 case, as a number",
+  "source": "slices_P.csv"
+ },
+ "WpAllBandExp": {
+  "value": "about one detection in 20",
+  "meaning": "same over Bands 3-10, 676 GHz (0.050)",
+  "source": "slices_P.csv"
+ },
+ "WpSelTmax": {
+  "value": "5.7",
+  "meaning": "largest T away from the longer line list in any of the 60 limit windows",
+  "source": "zero_P.csv"
+ },
+ "WpAllTmax": {
+  "value": "5.95",
+  "meaning": "largest T away from the longer line list in any window able to set a limit",
+  "source": "zero_P.csv"
+ },
+ "WpNLimWin": {
+  "value": "541",
+  "meaning": "windows able to set a limit that were checked (record + other observations)",
+  "source": "zero_P.csv"
+ }
+}

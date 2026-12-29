@@ -1,0 +1,1139 @@
+MNRAS 000, 1–9 (2024)
+
+Preprint 2 December 2024
+
+Compiled using MNRAS LATEX style file v3.0
+
+Conducting High Frequency Radio SETI Searches using ALMA
+Louisa A. Mason1 , Michael A. Garrett,1,2 , Kelvin Wandia 1 and Andrew P. V. Siemion 1,3,4,5,6
+1 Jodrell Bank Centre for Astrophysics, Department of Physics and Astronomy, Alan Turing Building, University of Manchester, Oxford Road, M13 9PL, UK
+2 Leiden Observatory, Leiden University, P.O. Box 9513, NL-2300 RA Leiden, The Netherlands
+3 Astrophysics Sub-Department, Department of Physics, University of Oxford, Denys Wilkinson Building, Keble Road, Oxford OX1 3RH, UK
+4 SETI Institute, 339 Bernardo Avenue, Suite 200, Mountain View, CA 94043, USA
+5 Berkeley SETI Research Center, University of California, Berkeley, CA 94720, USA
+
+arXiv:2411.19827v1 [astro-ph.IM] 29 Nov 2024
+
+6 University of Malta, Institute of Space Sciences and Astronomy, Msida, MSD2080, Malta
+
+28th November 2024
+
+ABSTRACT
+
+The Atacama Millimeter/Submillimeter Array (ALMA) remains unparalleled in sensitivity at radio frequencies above 35
+GHz. In this paper, we explore ALMA’s potential for narrowband technosignature detection, considering factors such as the
+interferometer’s undistorted field of view, signal dilution due to significant drift rates at high frequencies and the possibility of
+spectral confusion. We present the first technosignature survey using archival ALMA data in Band 3, focusing on two spectral
+windows centred on 90.642 GHz and 93.151 GHz. Our survey places new limits at these frequencies on the prevalence of
+extraterrestrial transmitters for 28 galactic stars, selected from the Gaia DR3 catalogue. We employ a stellar ’bycatch’ method
+to sample these objects within the undistorted field of view of four ALMA calibrators. For the closest star in our sample, we find
+no evidence of transmitters with 𝐸 𝐼 𝑅𝑃𝑚𝑖𝑛 > 7 × 1017 W. To the best of our knowledge, this represents the first technosignature
+search conducted using ALMA data.
+Key words: extraterrestrial intelligence – radio lines: stars – submillimetre: stars
+
+1 INTRODUCTION
+The search for extraterrestrial intelligence (SETI) has yet to detect
+conclusive evidence of intelligent life beyond Earth. Despite this,
+there are continuing efforts to expand the volume of space surveyed.
+Increasingly sensitive radio telescopes (in particular through the use
+of distributed arrays) have provided the opportunity to detect unintentional leakage from civilisations within our vicinity, as well as
+searching for high-powered beacons detectable on galactic scales.
+The Breakthrough Listen project (Worden et al. 2017) has also transformed the field with the installation of state-of-the-art commensal
+backends and dedicated observing time enabling SETI surveys to be
+conducted at 100-m Robert C. Byrd Green Bank Telescope, 64-m
+CSIRO Parkes telescope, MeerKAT and most recently the VLA via
+the COSMIC project (see Enriquez et al. (2017), Price et al. (2018),
+Czech et al. (2021) & Tremblay et al. (2023)).
+Electromagnetic waves at radio frequencies remain optimum for
+interstellar communication since they travel at the speed of light and
+propagate unimpeded through interstellar dust (Cocconi & Morrison 1959). Radio technosignatures include both intentional beacons
+and unintentional communication leakage from an extraterrestrial
+civilisation; technosignatures are most easily discernible if they are
+narrowband in frequency and therefore distinct against the natural
+broadband emission associated with our own galaxy and more distant cosmic radio sources. Other potential forms of technosignatures,
+such as negatively-dispersed broadband signals (Gajjar et al. 2022)
+or energy-efficient pulsating beacons (Cullers 1986), remain challenging profiles to search for due to computational limitations. SETI
+also considers the potential for technosignature detection at infrared
+© 2024 The Authors
+
+(Townes 1983) and optical wavelengths (Wright et al. 2018), especially in the search for waste heat leakage through anomaly detection
+(Zuckerman 2022).
+A technosignature, for successful detection, must overcome noise
+from both the sky background and the telescope receivers themselves
+(Kardashev 1964). The sky background is a minimum at frequencies
+around a few GHz - at lower frequencies, the sky becomes very
+bright due to galactic emission and at higher frequencies, the cosmic microwave background and a receiver’s quantum noise become
+dominant. In addition, molecular absorption within the Earth’s atmosphere becomes problematic above 10 GHz (Steffes 1993). Searches
+for extraterrestrial life have therefore been restricted to the ‘water
+hole’, defined as the frequency range bounded by the Hydrogen line
+at 1.42 GHz and Hydroxyl emission at 1.660 GHz (Oliver & Billingham 1971). For decades, SETI researchers have assumed that other
+technical civilisation would also consider this a special part of the
+electromagnetic spectrum since H and OH are the dissociation products of water, and water is recognised as essential to the development
+of life as we know it (Oliver 1979).
+To date, SETI surveys have therefore concentrated on L-Band
+observations, with more recent efforts expanding the search up to
+20 GHz (see Choza et al. (2024), Price et al. (2020), Sheikh et al.
+(2020) and Shirai et al. (2004)). Besides a small number of surveys
+centred around the spectral line for positronium at 203 GHz (see
+Steffes & Deboer (1993) & Mauersberger et al. (1996)), the millimetre and submillimetre band is largely unexplored.
+Radio frequency interference (RFI) continues to hamper singledish SETI observations, with false positives dominating data analy-
+
+2
+
+L. Mason et al.
+
+sis, especially at cm-wavelengths. Long-baseline interferometry suppresses the response of RFI and also increases robustness to ETI
+signal detection (Garrett 2018). Early VLBI SETI surveys - Rampadarath et al. (2012) & more recently Wandia et al. (2023) - demonstrate interferometry’s capacity for both targeted and commensal
+surveys.
+We also note that the impact of the ionised interstellar medium
+(ISM) and interplanetary medium (IPM) on technosignature searches
+is significantly reduced at millimetre and submillimetre wavelengths.
+At centimetre wavelengths, such as those around the water hole, temporal and spectral broadening, as well as other propagation effects
+caused by ionised gas, can distort and broaden extraterrestrial signals
+significantly (Cordes & Lazio 1993). In principle, intrinsically narrowband signals artificially generated at millimetre and submillimetre wavelengths with milli-Hz bandwidths, should remain detectable
+as narrow drifting sub-Hz signals, even after propagating across the
+ISM of the Galaxy. This allows much larger signal processing gains to
+be achieved, as one can productively channelize to finer bandwidths
+(Brzycki et al. 2023).
+The emergence of large public data archives also permits SETI to
+be conducted in a commensal mode, re-utilising data observed for
+other astronomical projects. For any given field of view, a sample
+of stars (Wlodarczyk-Sroka et al. 2020) and exotic objects (Garrett
+& Siemion 2023) will always be present, and this permits much
+tighter constraints to be placed on the prevalence of extraterrestrial
+transmitters, such as by Wlodarczyk-Sroka et al. (2020).
+The Atacama Large Millimeter/Submillimeter Array (ALMA)
+provides a high resolution window on the universe from 35 to
+950 GHz. Located in the Chajnantor Plateau, ALMA offers extensive
+coverage across the radio spectrum above 35 GHz due to minimal
+water vapour being present at this altitude. The main interferometer
+is a homogeneous array consisting of 54 12-m dishes, each antenna
+fitted with 10 receiver bands (at present, 8 receivers are operational,
+with Band 1 in its first cycle of observations and Band 2 still under
+development).
+ALMA’s current science goals focus on understanding the origins of the universe and continues to drive research in the fields
+of protoplanetary disks, galaxy evolution/kinematics and the polarisation of dust. So far as we are aware, no SETI observations have
+been conducted by ALMA. Shifting SETI studies towards millimetre
+and submillimetre wavelengths using ALMA offers several obvious
+advantages: (i) the RFI environment is vastly superior to that at cmwavelengths, (ii) the sensitivity of the ALMA interferometer at these
+wavelengths is unparalleled, and (iii) it opens up a new and potentially very important window for SETI observations, significantly
+broadening the surveyed parameter space.
+In this paper, we describe the first SETI results obtained from data
+generated by the ALMA telescope. In Section 2, we outline the challenges associated with conducting SETI at these frequencies. Section
+3 details the ALMA data we have retrieved from the archive and the
+stellar sample associated with these observations. Section 4 presents
+the results of a search for narrowband signals in these data, focusing
+on 28 stars located within the field of view of 4 calibrator scans.
+In Section 5, we place limits on the prevalence of extraterrestrial
+transmitters and compare this work against other SETI surveys. In
+Section 6, we present our conclusions.
+
+tion interferometer such as ALMA. These include (i) field of view of
+the interferometer array, (ii) the high drift rate of narrowband signals
+at millimetre and sub-millimetre wavelengths and (iii) the potential
+for spectral confusion. We consider these three issues in turn.
+2.1 Antenna Primary Beam Width and Interferometer Field of
+View
+The field of view of radio telescopes at millimetre and submillimetre
+wavelengths are usually significantly smaller than telescopes operating at longer wavelengths. For SETI, the field of view is an increasingly important part of discovery space and it is especially crucial
+for studies that make use of archival data - a large field of view
+maximises the number of stars that are potential targets in a SETI
+analysis.
+The field of view of ALMA is dependent on various factors, including the Full Width at Half Maximum (FWHM) of the individual
+antenna primary beam 𝜃 𝑃𝐵 :
+1.22𝜆
+(1)
+𝐷
+where 𝐷 is the diameter of a single dish and 𝜆 is the observing
+wavelength.
+The FWHM of the primary beam sets the ultimate field of view for
+a telescope. However, for interferometers like ALMA, other factors
+such as bandwidth and time-average smearing must also be considered. For a given array configuration and observing frequency 𝜈0 ,
+the severity of these effects depends on the bandwidth (𝛿𝜈) and integration time (𝜏𝑎𝑣 ) of the correlated data - poor frequency and time
+resolution will suppress the interferometer’s sensitivity to sources
+located towards the edge of the field of view (Wrobel 1995). The
+better the time and frequency resolution, the larger the undistorted
+field of view. The severity of bandwidth and time-average smearing will limit the number of stars located within an interferometer’s
+instantaneous field of view.
+The undistorted field of view due to bandwidth smearing, 𝜃 𝑏𝑤 , is
+based on the spectral resolution 𝛿𝜈 and central observing frequency
+𝜈0 . The undistorted field of view is defined as the limit within which
+smearing results in less than a 10% reduction in the point source
+response, such that,
+𝜈
+(2)
+𝜃 𝑏𝑤 ≈ 0.8 0 𝜃 𝑠𝑦𝑛
+𝛿𝜈
+𝜃 𝑃𝐵 =
+
+where 𝜃 𝑠𝑦𝑛 is the width of the synthesised beam (Wrobel 1995).
+The synthesised beam, 𝜃 𝑠𝑦𝑛 , depends on the maximum baseline
+length 𝐵 𝑚𝑎𝑥 and can be estimated by equation 3,
+𝑐
+𝜃 𝑠𝑦𝑛 =
+(3)
+𝐵 𝑚𝑎𝑥 𝜈
+For all practical purposes, the large fractional bandwidth of ALMA
+𝜈0
+6
+𝛿𝜈 > 3×10 means that frequency smearing is not a major limitation
+
+on the interferometer’s field of view at any frequency band or in any
+array configuration.
+Time-average smearing is a more serious effect. The limit of distortion due to time-average smearing, 𝜃 𝑡 , resulting in a 10% reduction
+in the point source response is,
+𝜃 𝑡 ≈ 9000
+
+2 MOTIVATION FOR HIGH FREQUENCY SETI
+There are at least three main issues that need to be considered before
+embarking on a SETI search with a high frequency and high resoluMNRAS 000, 1–9 (2024)
+
+𝜃 𝑠𝑦𝑛
+𝜏𝑎𝑣
+
+(4)
+
+where 𝜏𝑎𝑣 is the correlator averaging time (Wrobel 1995).
+The maximum field of view due to time-average smearing is presented in Table 1, assuming a typical correlator integration time of
+6 s and the longest ALMA baseline length of 16 km. The field of
+
+Conducting High Frequency Radio SETI Searches using ALMA
+Table 1. Estimates of the antenna primary beam size and undistorted interferometer field of view are presented for ALMA Band 3, 6 and 10.
+𝜈 (GHz)
+
+𝜃 𝑃𝐵 (arcsec)
+
+𝜃𝑡 (arcsec)
+
+100
+
+62.9
+
+58.5
+
+250
+
+25.2
+
+22.5
+
+800
+
+7.8
+
+7.5
+
+view defined by the primary beam 𝜃 𝑃𝐵 and time smearing 𝜃 𝑡 are very
+similar; time-average smearing does not notably diminish ALMA’s
+sensitivity across the antenna’s primary beam. In a SETI analysis
+using archival data, this implies that ALMA can detect signals from
+other stars across the FWHM of the antenna’s primary beam.
+2.2 Drift Rate at High Frequencies
+An artificial narrowband signal will change its central frequency
+due to the relative acceleration between the transmitter and receiver
+(Sheikh et al. 2019),
+𝜈¤ =
+
+𝑑𝑣 𝑟 𝜈rest
+𝑑𝑡 𝑐
+
+(5)
+
+where 𝜈¤ is the drift rate, 𝜈rest is the rest frequency of the signal, and
+𝑑𝑣𝑟
+𝑑𝑡 is the total relative radial acceleration between the transmitter
+and receiver.
+The time taken for a drifting signal to pass through a channel
+bandwidth of 𝛿𝜈 is
+𝛿𝜈
+𝑡=
+(6)
+𝜈¤
+where 𝛿𝜈 is the channel bandwidth, in units of Hz.
+The maximum drift rate 𝜈¤ of a narrowband SETI signal will depend
+on the frequency observed, 𝜈0 (in GHz), such that,
+𝜈¤ 𝑚𝑎𝑥 = 𝜈¤1GHz × 𝜈0 /1 GHz
+
+(7)
+
+where 𝜈¤ 𝑚𝑎𝑥 is the maximum drift rate (Hz/s) at observing frequency
+𝜈0 and 𝜈¤1GHz the maximum drift rate in units of Hz/s at 1 GHz.
+We assume maximum drift rates of ±4 Hz/s following the current
+Breakthrough Listen campaigns made at L-band (Price et al. 2020).
+The maximum drift rate of a signal therefore scales with frequency
+multiplicatively, resulting in drift rates 1000 times larger in ALMA
+Band 10 than for signals typically observed at 1 GHz (within the
+water hole). The rapidly scaling drift rate at high radio frequencies
+is a potential problem for SETI observations.
+From equation 7, measurements made using ALMA’s Band 3
+would have a maximum drift rate of ∼ ±400 Hz/sec. For the minimum channel bandwidth of 30 kHz in our archive data set, equation
+6 predicts that a narrowband signal will cross frequency channels
+on time scales of ∼ 75 seconds. Therefore, rapidly-drifting signal
+dilution can be mitigated by integrating over timescales less than
+75 seconds for Band 3; this timescale will decrease with increasing
+frequency.
+2.3 Spectral Confusion
+Spectral confusion is a significant consideration when using ALMA
+for astronomical observations, including SETI. ALMA operates
+
+3
+
+across a wide range of frequencies, where the presence of numerous
+spectral lines from natural astrophysical sources can complicate data
+interpretation. These spectral lines arise from various molecular and
+atomic transitions in interstellar and circumstellar environments, contributing to a dense spectral landscape above 100 GHz (see Remĳan
+& Markwick-Kemper (2007) & McGuire (2022)). Efforts to mitigate
+spectral confusion in archival data could include a careful selection
+of target sources that are not expected to show complex spectral line
+emission, e.g. extragalactic calibration sources. However, it’s important to note that even at millimetre and submillimetre wavelengths,
+SETI narrowband radio technosignatures are expected to be much
+narrower in frequency width than any naturally occurring spectral
+line emission.
+
+3 OBSERVATIONS OF THE STELLAR SAMPLE &
+INITIAL DATA ANALYSIS
+Given the previous discussion, we searched the ALMA archive for
+observations made with the very highest spectral resolution. We also
+focused on data that included continuum calibrator scans associated
+with targets lying relatively close to the Galactic Plane. This maximises the stellar bycatch within the field of view. Observations were
+restricted to galactic latitudes of |𝑏| < 5◦ and 𝛿𝜈 < 35 kHz. Mosaic
+observations were avoided as their targets were often associated with
+spatially distributed and complex molecular cloud regions. We decided to focus our attention on Band 3 observations (84 - 116 GHz),
+as these had the largest field of view (53” − 74”).
+Eventually, we converged on ALMA project 2017.1.01794.S, a
+Band 3 observation of 12 star-forming clumps. This observation
+employed very high spectral resolution in order to observe molecular
+tracers N2H & HNC in two spectral windows (90.608 - 90.667 GHz)
+and (93.117 - 93.175 GHz). The data were correlated with 3840
+frequency points, each channel being 30.52 kHz wide. This project
+used a configuration of 45 antennas, with the 5th percentile baseline
+length of 24 m and a maximum baseline of 314 m.
+We performed a search of the Gaia DR3 catalogue (Gaia Collaboration et al. 2016, 2023) using astroquery to identify stars located
+within the 59" field of view. Figure 1 presents the positions of these
+stars relative to the central calibrator and the reliability of their distance estimates. The accuracy of the distance estimate for each star
+is dependent on the fractional parallax uncertainty ( 𝑓 = 𝜎𝜔𝜔 ). For
+stars with 0 < f < 0.2, the distance to the star is the inverse of the
+parallax. For stars with 0.2 < f < 1, Bailer-Jones et al. (2021) provides
+geometric distance estimations for stars in Gaia DR3. Stars with f
+< 0 or f > 1 were excluded from our sample. The basic properties
+of the stars in our sample, including their estimated distances, are
+presented in Table 2.
+Data were taken during five observing runs, from 2nd July 2017
+and 12 July 2017, using the 12m array. For four observational
+runs, J1751+0939 was used as the flux and bandpass calibrator and
+J1851+0035 was used as the phase calibrator. For the fifth observational run, J2000-1748 was used as the flux and bandpass calibrator
+and J1832-1035 was used as a phase calibrator. Initial sampling
+constraints along the Galactic Plane apply to the phase calibrators
+located in close proximity to the target fields; the flux calibrators do
+not necessarily lie within latitudes of |𝑏| < 5◦ but have been included
+nevertheless.
+ALMA calibrators make ideal candidates for commensal SETI
+research as they are usually bright continuum sources with simple
+structure and accurate positions (see also section 2.3). The properties
+of these calibrators are presented in Table 3.
+MNRAS 000, 1–9 (2024)
+
+4
+
+L. Mason et al.
+
+Table 2. Properties of stars surveyed and their associated 𝐸 𝐼 𝑅𝑃𝑚𝑖𝑛 . Estimations of the 𝐸 𝐼 𝑅𝑃𝑚𝑖𝑛 were based from the median r.m.s noise within each field
+of 27 mJy (J1751+0939), 38 mJy (J1851+0035), 25 mJy (J200-1748) & 37 mJy (J1832-1035). The stars have been numbered based on Gaia DR3 Source ID.
+Field
+
+No.
+
+J1751+0939
+
+J1851+0035
+
+J2000-1748
+
+J1832-1035
+
+Gaia DR3 Source ID
+
+Right Ascension
+
+Declination
+
+(hms)
+
+(dms)
+
+Magnitude
+
+Distance
+
+𝐸 𝐼 𝑅𝑃𝑚𝑖𝑛
+
+(kpc)
+
+(W)
+
+0
+
+4488787487759680128
+
+17:51:31.802
+
++09:39:13.308
+
+19.016
+
+3.037
+
+4.55 ×1018
+
+1
+
+4488787492055460992
+
+17:51:31.673
+
++09:39:14.968
+
+19.576
+
+2.126
+
+2.23 ×1018
+
+0
+
+4266512759708638208
+
+18:51:47.961
+
++00:35:14.637
+
+19.415
+
+4.843
+
+1.63 ×1019
+
+1
+
+4266512759708640896
+
+18:51:45.871
+
++00:35:17.610
+
+19.674
+
+3.064
+
+6.52 ×1018
+
+2
+
+4266512759708643968
+
+18:51:45.073
+
++00:35:19.904
+
+18.777
+
+3.787
+
+9.96 ×1018
+
+3
+
+4266512759708662912
+
+18:51:45.851
+
++00:35:34.722
+
+18.444
+
+5.165
+
+1.85 ×1019
+
+4
+
+4266512759708669440
+
+18:51:45.398
+
++00:35:39.214
+
+18.146
+
+3.491
+
+8.46 ×1018
+
+5
+
+4266512759715601408
+
+18:51:46.136
+
++00:35:38.292
+
+20.677
+
+3.757
+
+9.80 ×1019
+
+6
+
+4266512764004977280
+
+18:51:45.986
+
++00:35:06.588
+
+20.498
+
+4.298
+
+1.28 ×1019
+
+7
+
+4266512798366410624
+
+18:51:46.569
+
++00:35:50.826
+
+19.895
+
+3.438
+
+8.21 ×1018
+
+8
+
+4266512832730076672
+
+18:51:45.176
+
++00:35:47.238
+
+16.421
+
+1.401
+
+1.36 ×1018
+
+9
+
+4266512862787902208
+
+18:51:46.213
+
++00:35:52.284
+
+16.491
+
+1.102
+
+8.44 ×1017
+
+10
+
+4266512764010583936
+
+18:51:46.726
+
++00:35:10.391
+
+17.505
+
+1.416
+
+1.39 ×1018
+
+11
+
+4266512764010585984
+
+18:51:46.556
+
++00:35:16.526
+
+17.675
+
+3.025
+
+6.35 ×1018
+
+12
+
+4266512764010592512
+
+18:51:46.600
+
++00:35:39.936
+
+16.480
+
+3.792
+
+9.98 ×1018
+
+13
+
+4266512794075341440
+
+18:51:46.460
+
++00:35:52.262
+
+19.398
+
+3.822
+
+1.01 ×1019
+
+0
+
+6867841551725448832
+
+20:00:57.123
+
+-17:48:36.224
+
+16.665
+
+2.939
+
+3.96 ×1018
+
+1
+
+6867841551726377984
+
+20:00:58.176
+
+-17:48:37.290
+
+19.255
+
+2.218
+
+2.26 ×1018
+
+0
+
+4154920816345457536
+
+18:32:21.224
+
+-10:34:55.946
+
+13.155
+
+2.694
+
+4.91 ×1018
+
+1
+
+4154920816349239168
+
+18:32:20.412
+
+-10:35:12.462
+
+18.850
+
+4.702
+
+1.50 ×1019
+
+2
+
+4154920820643410176
+
+18:32:21.185
+
+-10:35:28.802
+
+20.061
+
+6.025
+
+2.46 ×1019
+
+3
+
+4154920820659120000
+
+18:32:21.186
+
+-10:35:34.198
+
+18.235
+
+2.032
+
+2.79 ×1018
+
+4
+
+4154920820659124352
+
+18:32:20.571
+
+-10:35:23.106
+
+17.992
+
+1.839
+
+2.29 ×1018
+
+5
+
+4154920820659128192
+
+18:32:20.683
+
+-10:35:07.615
+
+16.606
+
+1.010
+
+6.91 ×1017
+
+6
+
+4154920820659128320
+
+18:32:19.356
+
+-10:35:25.518
+
+17.501
+
+1.873
+
+2.38 ×1018
+
+7
+
+4154920820659131520
+
+18:32:20.510
+
+-10:34:51.911
+
+17.166
+
+1.579
+
+1.69 ×1018
+
+8
+
+4154921576557696768
+
+18:32:19.611
+
+-10:34:54.803
+
+19.821
+
+1.965
+
+2.61 ×1018
+
+Table 3. Properties of four targeted calibrators. The flux density of each calibrator is taken from the most recent observation taken at Band 3 (91.5 GHz) in the
+ALMA Calibrator Catalogue.
+Calibrator
+
+Type
+
+RA
+(hms)
+
+Dec
+(dms)
+
+Redshift
+
+Flux Density
+(Jy)
+
+Cubes Produced
+
+J1751+0939
+J1851+0035
+J2000-1748
+J1832-1035
+
+BL Lac
+Radio
+QSO
+QSO
+
+17:51:32.819
+18:51:46.723
+20:00:57.090
+18:32:20.836
+
++09:39:00.728
++00:35:32.365
+-17:48:57.673
+-10:35:11.197
+
+0.322
+0.652
+-
+
+2.90
+0.43
+2.60
+0.54
+
+5 × 60s
+7 × 30s
+5 × 60s
+7 × 30s
+
+MNRAS 000, 1–9 (2024)
+
+Conducting High Frequency Radio SETI Searches using ALMA
+The associated visibility data were downloaded from the ALMA
+Archive and calibrated using the ALMA pipeline in CASA 5.6, as
+recommended for Cycle 7 data. The calibrators followed the same
+standard interferometric calibration procedure as the science target fields, correcting for fluctuations in system temperature, antenna
+position and water vapour radiometer measurements. The pipeline
+derives a bandpass correction from the flux calibrators and phase offsets in the spectral windows are also derived. These calibration tables
+are also applied to the phase calibrators. The sources were also selfcalibrated with a point source model using flux densities interpolated
+from ALMA’s Calibrator Catalogue. Two rounds of self-calibration
+are performed - phase only and then amplitude only.
+We attempted further self-calibration of the calibrators but could
+not achieve any significant improvement beyond the pipeline calibration. Continuum images of the calibrators were made using CASA
+6.5 and visually inspected. The clean images are shown in Fig. 1. The
+r.m.s noise in the continuum maps, ranging from 280-340 𝜇Jy/beam,
+is consistent with theoretical estimates.
+
+4 SETI DATA ANALYSIS & RESULTS
+We subtracted clean component models of the continuum sources
+from the uv-data using CASA task uvsub. To avoid the dilution of
+a drifting narrowband signal across multiple frequency channels,
+the calibrator subtracted uv-data were split into multiple data sets
+with total scan lengths limited to < 75 seconds. The flux calibrators,
+J1751+0939 and J2000-1748, were observed for 5 minutes each and
+were therefore separated into 5 x 1 minute data sets. The phase
+calibrators, J1851+0035 and J1832-1035, were each observed for 30
+seconds on 7 separate occasions, separated by ∼ 10 minutes.
+For each data set, channel maps were generated and stored as
+image cubes - no cleaning was performed on the data. The r.m.s noise
+level for each channel map was estimated using CASA’s imstat. For
+example, the r.m.s noise levels we measured within a single channel
+map is ∼ 34 mJy/beam. Fig. 2 presents a visualisation of a data cube
+(in this case for J1751+0939) showing some of the channel maps and
+the pixel associated with Gaia DR3 4488787487759680128.
+For each pixel corresponding to a star in our sample and for each
+channel map, the ratio of the pixel intensity to image r.m.s was
+estimated, as shown in Figure 3. We assumed a Gaussian distribution
+for a pixel across all frequency channels and used 𝑆𝑁 𝑅 > 5 as our
+detection threshold.
+Across the 120 data cubes, no signals were detected with a 𝑆𝑁 𝑅 >
+5. We also search for signals in adjacent pixels, covering a diameter
+of 1.1" centred on each star in our sample. No signals with a 𝑆𝑁 𝑅 >
+5 were observed in these surrounding regions. We calculated the
+associated 𝐸 𝐼 𝑅𝑃𝑚𝑖𝑛 for each star in our sample,
+𝐸 𝐼 𝑅𝑃𝑚𝑖𝑛 = 4𝜋𝑑 2 𝑆 𝑚𝑖𝑛 𝛿𝜈
+
+(8)
+
+where d is the distance to the source, 𝑆 𝑚𝑖𝑛 is minimum detectable
+flux density and 𝛿𝜈 is the spectral resolution. We estimated the minimum detectable flux density, 𝑆 𝑚𝑖𝑛 , as the SNR threshold multiplied
+by the r.m.s measured within the field of view of each calibrator.
+These limits are presented for our sample of stars in Table 2. For
+assumed isotropic emission, the smallest minimum detectable power
+(𝐸 𝐼 𝑅𝑃𝑚𝑖𝑛 ) our measurements are sensitive to is 6.91 × 1017 W for
+the closest target star (Gaia DR3 4154920820659128192). The sensitivity of this survey assumes the technosignature is continuous in
+nature; a pulsed signal would still be detectable with our method,
+but would be diluted by a factor depending on the duty cycle of the
+signal.
+
+5
+
+In summary, we detect no signals with an 𝐸 𝐼 𝑅𝑃𝑚𝑖𝑛 > 6.91 ×
+1017 W.
+
+5 DISCUSSION
+Clearly, ALMA opens up a new and important area of parameter
+space for SETI studies. We have demonstrated that archival ALMA
+data can be used to place interesting constraints on the prevalence of
+extraterrestrial transmitters at millimetre wavelengths.
+It is interesting to compare the sensitivity of ALMA with other
+telescopes currently or anticipated to be involved in SETI surveys.
+Following Siemion et al. (2014) & Croft et al. (2018), Fig. 4 presents
+each telescope’s 𝐸 𝐼 𝑅𝑃𝑚𝑖𝑛 in a given frequency band. We assume an
+integration time of 10 minutes, a channel width of 0.5 Hz, a source
+distance of 15 pc and a SNR > 15. Clearly, ALMA significantly
+expands the potential frequency coverage for detecting narrowband
+technosignatures by over an order of magnitude and with good sensitivity.
+While ALMA’s raw sensitivity aligns well with other SETI facilities, achieving Hz spectral resolution would necessitate a specialised
+backend, similar to that of the COSMIC VLA project (Tremblay
+et al. 2023) or the BLUSE system on MeerKAT (Czech et al. 2021).
+A beamforming approach would be required in order to keep the
+output data rates manageable.
+It is also interesting to consider the merit of this archival investigation using ALMA, in comparison with other SETI surveys. We
+use the continuous wave transmitter figure of merit (CWFTM) as
+defined by Enriquez et al. (2017) and adopted thereafter by many
+other authors,
+𝐶𝑊𝑇 𝐹 𝑀 = 𝜁 𝐴0
+
+𝐸 𝐼 𝑅𝑃𝑚𝑖𝑛
+𝑁∗ 𝜈 𝑓 𝑟 𝑎𝑐
+
+(9)
+
+where 𝑁∗ is the number of stars surveyed and 𝜈 𝑓 𝑟 𝑎𝑐 is the ratio of
+the total bandwidth to the central frequency, Δ𝜈
+𝜈0 . Note that 𝜁 𝐴0 is
+the normalisation constant such that CWFTM = 1 relates to a survey
+of 1000 stars with 𝜈 𝑓 𝑟 𝑎𝑐 = 0.5 to detect a transmitter of equivalent
+power to Arecibo (1013 W).
+Following Enriquez et al. (2017) and subsequent SETI papers,
+Figure 5 plots the 𝐸 𝐼 𝑅𝑃𝑚𝑖𝑛 against transmitter rate, (𝑁∗ 𝜈𝑟 𝑒𝑙 ) −1 , for
+the archival investigation using 2017.1.01794.S against other SETI
+surveys.
+It is important to note that the figure of merit of this paper’s archival
+investigation is not fully indicative of ALMA’s potential use as a SETI
+instrument, if it were equipped with a SETI backend system similar
+in performance to the COSMIC VLA or BLUSE MeerKAT systems.
+However, we also note that there are still some challenges for ALMA
+to overcome. Probably the biggest limitation is the large signal drift
+rates (±400 Hz/s) that need to be corrected for in order to extend the
+coherence time of narrowband signals beyond very short integration
+times (see section 2.2). In particular, current algorithms can only deal
+with Doppler drift rates that are two orders of magnitude smaller than
+the values expected for ALMA (Sheikh et al. 2019).
+One possibility is to correct the data to a fiducial reference frame
+at a few hundred Hz/s and conduct searches across a small bandwidth
+within this frame. This follows the approach of the Mega-Channel
+Extraterrestrial Assay (META) & Billion-Channel Extraterrestrial
+Assay (BETA) - see Horowitz & Sagan (1993) & Leigh & Horowitz
+(2000). By correcting to different inertial frames across a bandwidth
+encapsulating the calculated doppler shift, it would be possible to
+mitigate smearing losses. While this approach does not reduce the
+overall computational burden, it does ensure that high drift rates can
+MNRAS 000, 1–9 (2024)
+
+6
+
+L. Mason et al.
+
+Figure 1. The stellar samples located within each 59 arcsecond field of view superimposed on clean images of the four calibrators associated with spectral
+window 90.608 − 90.666 GHz. The sample of stars surveyed include stars with distances calculated by the inverse parallax (square markers) or geometric
+distance estimations from Bailer-Jones (triangle markers). Stars with circular markers have a poor fractional parallax error and were not included in the sample.
+Stars are numbered based on the Gaia DR3 Source ID, corresponding to the star properties given in Table 2.
+
+be effectively searched while preserving sensitivity. This strategy
+would enable high spectral resolution searches without a significant
+loss in detection performance, although it requires substantial computational resources to implement.
+Another issue is the limited number of stars (𝑁∗ ) with known distances located within the telescope’s field of view. ALMA’s field of
+view is significantly smaller than that of the VLA (42’ at 1 GHz) and
+MeerKAT (approx 1 square degree). We estimate that at 5.5 degrees
+above or below the Galactic Plane, the number of stars in the Gaia
+DR3 catalogue with good astrometric accuracy (0 < f < 1) is approximately 13 per square arcminute. We therefore expect approximately
+10 stars within the field of view for Band 3 observations, but this is
+much reduced for Band 9 & 10. Indeed, it is probable that no stars
+with Gaia distances fall within the FoV at these high frequencies.
+ALMA’s use for SETI may therefore not challenge the ’terra
+incognito’ of CWFTM plots (Garrett & Siemion 2023) but ALMA’s
+MNRAS 000, 1–9 (2024)
+
+strength lies in the expansion to higher radio frequencies that have
+hitherto not been probed.
+
+6 CONCLUSION
+We have conducted the first SETI survey with ALMA using archival
+data from project 2017.1.01794.S. We identified 28 stars within the
+field of view of four calibrator fields using Gaia DR3. We searched
+for signals with a SNR > 5 within the pixels containing these stars,
+and adjacent pixels up to 1.1" away. No extraterrestrial transmitter
+signals were detected with an 𝐸 𝐼 𝑅𝑃𝑚𝑖𝑛 > 6.91 × 1017 W. Further
+progress can still be achieved through continuing a deeper analysis of
+archival interferometer data. The analysis of ALMA’s archival data
+correlated with 35 kHz spectral resolution at significantly higher
+frequencies, such as in Band 6 and Band 7, may be promising.
+
+Conducting High Frequency Radio SETI Searches using ALMA
+
+7
+
+for extraterrestrial intelligence. By demonstrating ALMA’s capability for SETI research, we encourage other high frequency technosignature surveys. We believe that ALMA presents a promising new
+avenue for SETI, unlocking an entirely new frequency window for
+technosignature detection.
+
+ACKNOWLEDGEMENTS
+We would like to thank contributions from George Bendo, the UK
+ALMA Arc Node and ESO ALMA Helpdesk for assistance with
+ALMA data calibration and the use of computer resources.
+
+Figure 2. Frequency slices of the calibrator-subtracted data cube
+for J1751+0939, highlighting the pixel containing Gaia DR3
+4488787487759680128. The signal-to-noise ratio is calculated for
+each channel map for a given pixel.
+
+DATA AVAILABILITY
+
+Figure 3. The flux:r.m.s noise ratio for one of the stars in our sample, Gaia
+DR3 4488787487759680128 plotted as a function of channel frequency and
+the corresponding signal-to-noise histogram. Random emission from thermal
+noise will result in a Gaussian distribution of intensities, whereas a potential
+ETI signal would have a 𝑆 𝑁 𝑅 > 5.
+
+REFERENCES
+
+We have presented the performance of ALMA as a SETI instrument, in comparison with other SETI surveys and telescopes, and
+suggest several steps for future ALMA-SETI exploration. There are
+several advantages to moving the search to higher frequencies in
+terms of propagation effects that distort and broaden narrowband signals at lower frequencies e.g. 1-2 GHz. Further progress with ALMA
+can be made via the the introduction of a specialised SETI backend to
+generate finer spectral resolution data and employing beamforming
+approaches to target galactic stars of known distance lying within
+the antenna field of view. Additional computational resources would
+also facilitate the implementation of more sophisticated Doppler correction techniques, such as correcting to a fiducial reference frame
+at a few hundred Hz/s and conducting searches within a small range
+around this frame. These advancements would enable deeper and
+more sensitive SETI searches using ALMA and other millimetre
+telescopes.
+Finally, SETI surveys at millimetre and submillimetre wavelengths
+offer exciting opportunities to expand the parameter space explored
+
+This paper makes use of the following ALMA data:
+ADS/JAO.ALMA 2017.1.01704.S ALMA is a partnership of ESO
+(representing its member states), NSF (USA) and NINS (Japan), together with NRC (Canada), MOST and ASIAA (Taiwan), and KASI
+(Republic of Korea), in cooperation with the Republic of Chile.
+The Joint ALMA Observatory is operated by ESO, AUI/NRAO and
+NAOJ. This work presents results from the European Space Agency
+(ESA) space mission Gaia. Gaia data are being processed by the
+Gaia Data Processing and Analysis Consortium (DPAC). Funding
+for the DPAC is provided by national institutions, in particular the institutions participating in the Gaia MultiLateral Agreement (MLA).
+The Gaia mission website is https://www.cosmos.esa.int/gaia. The
+Gaia archive website is https://archives.esac.esa.int/gaia. This research has made use of the VizieR catalogue access tool, CDS, Strasbourg, France (Ochsenbein 2000). This work made use of astropy,
+a community-developed core python package and an ecosystem of
+tools and resources for astronomy (Astropy Collaboration (Astropy
+Collaboration et al. 2013), (Astropy Collaboration et al. 2018), (Astropy Collaboration et al. 2022)).
+
+Astropy Collaboration et al., 2013, A&A, 558, A33
+Astropy Collaboration et al., 2018, AJ, 156, 123
+Astropy Collaboration et al., 2022, ApJ, 935, 167
+Bailer-Jones C. A. L., Rybizki J., Fouesneau M., Demleitner M., Andrae R.,
+2021, The Astronomical Journal, 161, 147
+Brzycki B., Siemion A. P. V., de Pater I., Cordes J. M., Gajjar V., Lacki B.,
+Sheikh S., 2023, The Astrophysical Journal, 952, 46
+Choza C., Croft S., Siemion A. P. V., Sheikh S., Lebofsky M., MacMahon
+D. H. E., Drew J., Worden S. P., 2024, Research Notes of the American
+Astronomical Society, 8, 37
+Cocconi G., Morrison P., 1959, Nature, 184, 844
+Cordes J., Lazio J., 1993, in Shostak G. S., ed., Astronomical Society of the
+Pacific Conference Series Vol. 47, Third Decennial US-USSR Conference
+on SETI. p. 143
+Croft S., Siemion A. P. V., Cordes J. M., Morrison I. S., Paragi Z., Tarter J.,
+2018, Science with an ngVLA: SETI Searches for Evidence of Intelligent
+Life in the Galaxy, doi:10.48550/arXiv.1810.06568, http://arxiv.
+org/abs/1810.06568
+Cullers D. K., 1986, Acta Astronautica, 13, 31
+Czech D., et al., 2021, Publications of the Astronomical Society of the Pacific,
+133, 064502
+Enriquez J. E., et al., 2017, The Astrophysical Journal, 849, 104
+Gaia Collaboration et al., 2016, Astronomy and Astrophysics, 595, A1
+Gaia Collaboration et al., 2023, Astronomy and Astrophysics, 674, A1
+Gajjar V., et al., 2022, The Astrophysical Journal, 932, 81
+MNRAS 000, 1–9 (2024)
+
+8
+
+L. Mason et al.
+
+Figure 4. Comparison of the potential sensitivity of telescopes to perform SETI searches for narrowband transmitters against frequency coverage (following
+Siemion et al. (2014) & Croft et al. (2018)). The telescope’s minimum detectable 𝐸 𝐼 𝑅𝑃𝑚𝑖𝑛 is based on an integration time of 10 minutes, a significance
+threshold of 15, channel width of 0.5 Hz and distances up to 15 pc. ALMA operates at a higher frequency range than previously explored and is sensitive to
+radio powers similar to the Arecibo planetary radar system.
+
+Figure 5. The 𝐸 𝐼 𝑅𝑃𝑚𝑖𝑛 and transmitter rate for a sample of SETI surveys
+above 1 GHz, including our own work using ALMA (amended from figure by
+Tremblay et al. (2023)). The EIRP can be compared against potential limits
+for an Arecibo planetary radar (1013 W) and a Kardashev Type I civilisation
+(1017 W). The suggested ’Terra Incognito’ limit - denoted in the slanted gray
+line - challenges the limits of telescopes and the breadth of surveys conducted
+to date.
+
+Garrett M. A., 2018, SETI surveys of the nearby and distant universe employing wide-field radio interferometry techniques, doi:10.48550/arXiv.1810.07235, http://arxiv.org/abs/
+1810.07235
+Garrett M. A., Siemion A. P. V., 2023, Monthly Notices of the Royal Astronomical Society, 519, 4581
+Horowitz P., Sagan C., 1993, ApJ, 415, 218
+Kardashev N. S., 1964, Soviet Astronomy, 8, 217
+MNRAS 000, 1–9 (2024)
+
+Leigh D., Horowitz P., 2000, in Lemarchand G., Meech K., eds, Astronomical
+Society of the Pacific Conference Series Vol. 213, Bioastronomy 99.
+p. 459
+Mauersberger R., Wilson T. L., Rood R. T., Bania T. M., Hein H., Linhart A.,
+1996, Astronomy and Astrophysics, 306, 141
+McGuire B. A., 2022, The Astrophysical Journal Supplement Series, 259, 30
+Ochsenbein F. e. a., 2000, The VizieR database of astronomical catalogues ,
+doi:10.26093/cds/vizier
+Oliver B. M., 1979, in Billingham J., Pešek R., eds, , Communication with
+Extraterrestrial Intelligence. Pergamon, pp 71–79, doi:10.1016/B9780-08-024727-4.50011-1,
+https://www.sciencedirect.com/
+science/article/pii/B9780080247274500111
+Oliver B. M., Billingham J., 1971, The 1971 NASA/ASEE Summer Fac.
+Fellowship Program (NASA-CR-114445
+Price D. C., et al., 2018, Publications of the Astronomical Society of Australia,
+35, e041
+Price D. C., et al., 2020, The Astronomical Journal, 159, 86
+Rampadarath H., Morgan J. S., Tingay S. J., Trott C. M., 2012, AJ, 144, 38
+Remĳan A., Markwick-Kemper A., 2007, Bulletin of the American Astronomical Society, 39, 963
+Sheikh S. Z., Wright J. T., Siemion A. P., Enriquez J. E., 2019, The Astrophysical Journal, 884, 14
+Sheikh S. Z., Siemion A., Enriquez J. E., Price D. C., Isaacson H., Lebofsky
+M., Gajjar V., Kalas P., 2020, The Astronomical Journal, 160, 29
+Shirai T., Oyama T., Imai H., Abe S., 2004, in Norris R., Stootman F., eds,
+IAU Symposium Vol. 213, Bioastronomy 2002: Life Among the Stars.
+p. 423
+Siemion A. P. V., et al., 2014, Searching for Extraterrestrial Intelligence with
+the Square Kilometre Array, http://arxiv.org/abs/1412.4867
+Steffes P., 1993, in Shostak G. S., ed., Astronomical Society of the Pacific
+Conference Series Vol. 47, Third Decennial US-USSR Conference on
+SETI. p. 367
+Steffes P., Deboer D., 1993, Icarus, 107, 215
+Townes C. H., 1983, Proceedings of the National Academy of Sciences, 80,
+1147
+
+Conducting High Frequency Radio SETI Searches using ALMA
+
+9
+
+Tremblay C. D., et al., 2023, COSMIC: An Ethernet-based Commensal,
+Multimode Digital Backend on the Karl G. Jansky Very Large Array for
+the Search for Extraterrestrial Intelligence, http://arxiv.org/abs/
+2310.09414
+Wandia K., et al., 2023, Monthly Notices of the Royal Astronomical Society,
+522, 3784
+Wlodarczyk-Sroka B. S., Garrett M. A., Siemion A. P. V., 2020, Monthly
+Notices of the Royal Astronomical Society, 498, 5720
+Worden S. P., et al., 2017, Acta Astronautica, 139, 98
+Wright S. A., et al., 2018, in Evans C. J., Simard L., Takami H., eds, Society
+of Photo-Optical Instrumentation Engineers (SPIE) Conference Series
+Vol. 10702, Ground-based and Airborne Instrumentation for Astronomy
+VII.
+Wrobel J. M., 1995, in Zensus J. A., Diamond P. J., Napier P. J., eds, Astronomical Society of the Pacific Conference Series Vol. 82, Very Long
+Baseline Interferometry and the VLBA. p. 411, https://ui.adsabs.
+harvard.edu/abs/1995ASPC...82..411W
+Zuckerman B., 2022, MNRAS, 514, 227
+This paper has been typeset from a TEX/LATEX file prepared by the author.
+
+MNRAS 000, 1–9 (2024)
+
+
