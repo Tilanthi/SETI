@@ -1,0 +1,1234 @@
+                                                Draft version March 3, 2021
+                                                Typeset using LATEX twocolumn style in AASTeX63
+
+
+
+
+                                                         A coplanar circumbinary protoplanetary disk in the TWA 3 triple M dwarf system
+                                                         Ian Czekala,1, 2, 3, 4, 5, ∗ Álvaro Ribas,6 Nicolás Cuello,7 Eugene Chiang,5, 8 Enrique Macı́as,9, 6
+                                                                  Gaspard Duchêne,5, 7 Sean M. Andrews,10 and Catherine C. Espaillat11
+                                              1 Department of Astronomy and Astrophysics, 525 Davey Laboratory, The Pennsylvania State University, University Park, PA 16802,
+
+                                                                                                            USA
+                                              2 Center for Exoplanets and Habitable Worlds, 525 Davey Laboratory, The Pennsylvania State University, University Park, PA 16802,
+
+                                                                                                            USA
+arXiv:2102.11875v2 [astro-ph.EP] 2 Mar 2021
+
+
+
+
+                                                    3 Center for Astrostatistics, 525 Davey Laboratory, The Pennsylvania State University, University Park, PA 16802, USA
+                                                      4 Institute for Computational & Data Sciences, The Pennsylvania State University, University Park, PA 16802, USA
+                                                            5 Department of Astronomy, 501 Campbell Hall, University of California, Berkeley, CA 94720-3411, USA
+                                                      6 European Southern Observatory (ESO), Alonso de Córdova 3107, Vitacura, Casilla 19001, Santiago de Chile, Chile
+                                                                         7 Univ. Grenoble Alpes, CNRS, IPAG (UMR 5274), F-38000 Grenoble, France
+                                                       8 Department of Earth and Planetary Science, University of California at Berkeley, Berkeley, CA 94720-4767, USA
+                                                                        9 Joint ALMA Observatory, Alonso de Córdova 3107, Vitacura, Santiago, Chile
+                                                              10 Center for Astrophysics | Harvard & Smithsonian, 60 Garden Street, Cambridge, MA 02138, USA
+                                                             11 Department of Astronomy, Boston University, 725 Commonwealth Avenue, Boston, MA 02215, USA
+
+
+
+                                                                                                      ABSTRACT
+                                                         We present sensitive ALMA observations of TWA 3, a nearby, young (∼10 Myr) hierarchical system
+                                                      composed of three pre-main sequence M3–M4.5 stars. For the first time, we detected 12 CO and
+                                                      13
+                                                         CO J=2-1 emission from the circumbinary protoplanetary disk around TWA 3A. We jointly fit the
+                                                      protoplanetary disk velocity field, stellar astrometric positions, and stellar radial velocities to infer the
+                                                      architecture of the system. The Aa and Ab stars (0.29 ± 0.01 M and 0.24 ± 0.01 M , respectively)
+                                                      comprising the tight (P = 35 days) eccentric (e = 0.63 ± 0.01) spectroscopic binary are coplanar
+                                                      with their circumbinary disk (misalignment < 6◦ with 68% confidence), similar to other short-period
+                                                      binary systems. From models of the spectral energy distribution, we found the inner radius of the
+                                                      circumbinary disk (rinner = 0.50 − 0.75 au) to be consistent with theoretical predictions of dynamical
+                                                      truncation rcav /ainner ≈ 3. The outer orbit of the tertiary star B (0.40 ± 0.28 M , a ∼ 65 ± 18 au,
+                                                      e = 0.3 ± 0.2) is not as well constrained as the inner orbit, however, orbits coplanar with the A system
+                                                      are still preferred (misalignment < 20◦ ). To better understand the influence of the B orbit on the
+                                                      TWA 3A circumbinary disk, we performed SPH simulations of the system and found that the outer
+                                                      edge of the gas disk (router = 8.5 ± 0.2 au) is most consistent with truncation from a coplanar, circular
+                                                      or moderately eccentric orbit, supporting the preference from the joint orbital fit.
+
+                                                      Keywords: protoplanetary disks – stars: pre-main sequence – orbits – classical T Tauri stars – Trinary
+                                                                stars – M dwarf stars
+
+                                                                1. INTRODUCTION                                   are preferentially coplanar, while disks around longer pe-
+                                                The distribution of pre-main sequence multiple system             riod binaries exhibit a wide range of mutual inclinations,
+                                              architectures informs our understanding of the mecha-               including polar configurations (θ ≈ 90◦ ). These trends
+                                              nisms that govern star and planet formation. Recently,              might be manifestations of the same physical mecha-
+                                              Czekala et al. (2019) found that the degree of alignment            nisms that produce close binaries. Because it is diffi-
+                                              between the disk and its host binary (the mutual inclina-           cult to directly fragment stars on scales < 5 au (Larson
+                                              tion, θ) is a strong function of orbital period. Circumbi-          1969; Bate et al. 2002; Offner et al. 2016), it is believed
+                                              nary disks around short-period binaries (P < 40 days)               that tight binaries are instead produced from wider bi-
+                                                                                                                  naries that have hardened through star-disk interactions
+                                                                                                                  (Offner et al. 2010; Bate 2019). What mechanisms me-
+                                              Corresponding author: Ian Czekala                                   diate this evolution, whether migration affects mutual
+                                              iczekala@berkeley.edu                                               inclination, and whether initial mutual inclination af-
+                                              ∗ NASA Hubble Fellowship Program Sagan Fellow
+                                                                                                                  fects migration efficiency are all open questions.
+2
+
+   Typically, a nearly coplanar disk surrounding a low                    emission to an upper limit of 0.6 Jy beam−1 integrated
+eccentricity binary will precess around the binary an-                    over a 0.7 km s−1 channel. Based upon the fit of an ellip-
+gular momentum vector as dissipative forces damp the                      tical Gaussian to the visibilities, Andrews et al. (2010)
+angular momentum vectors of the disk and the binary                       derived a disk inclination of idisk = 36◦ ±10◦ (relative to
+into alignment (Foucart & Lai 2013). If the binary is                     the sky plane) and disk orientation of Ωdisk = 169◦ ±15◦
+sufficiently eccentric, however, then the disk can pre-                   (the position angle of the ascending node measured east
+cess around the eccentricity vector1 (Aly et al. 2015;                    of north).2
+Martin & Lubow 2017; Zanazzi & Lai 2018; Cuello &                            More recent orbital solutions suggested that the in-
+Giuppone 2019) and access polar mutual inclinations.                      ner binary orbit, circumbinary disk, and outer ter-
+Indeed, highly misaligned disks are preferentially found                  tiary orbit may be misaligned. Kellogg et al. (2017)
+around highly eccentric (e > 0.7) binaries (Kennedy                       combined an astrometric observation of the inner bi-
+et al. 2019; Czekala et al. 2019). There are, however,                    nary (Anthonioz et al. 2015) with their double-lined ra-
+several disks around eccentric short period binaries that                 dial velocity solution to constrain the position angle of
+are coplanar, such as AK Sco, DQ Tau, and UZ Tau E                        the ascending node Ωinner ∈ [93◦ , 123◦ ] and inclination
+(Czekala et al. 2015, 2016, 2019). Our understanding of                   iinner ∈ [32◦ , 63◦ ] or iinner ∈ [118◦ , 149◦ ]. These orbital
+how these period and eccentricity trends interrelate is                   parameters, together with the disk parameters reported
+limited by the sample size of circumbinary disk systems                   in Andrews et al. (2010), suggested that the planes of
+with well-measured architectures.                                         the spectroscopic binary and the circumbinary disk were
+   The pre-main sequence system TWA 3 represents an                       misaligned by at least θ ∼ 30◦ (Kellogg et al. 2017).
+opportunity to expand this sample to aid in the in-                          We acquired ALMA observations of the TWA 3A cir-
+terpretation of binary formation and evolution mecha-                     cumbinary disk to better understand its size and orien-
+nisms. TWA 3 consists of three young (10 ± 3 Myr; Bell                    tation relative the stellar orbits. In §2 we describe the
+et al. 2015), pre-main sequence M3–M4.5 stars in a hi-                    ALMA observations and data reduction. In §3 we dy-
+erarchical configuration; their spectral types correspond                 namically model the gas rotation curve of the TWA 3A
+to ∼ 0.3 M (Herczeg & Hillenbrand 2014; Tofflemire                        circumbinary disk, fit the spectral energy distribution
+et al. 2019). The inner Aa–Ab binary has an orbital                       (SED) of TWA 3A, and perform a joint stellar orbital
+period of P = 34.8785 ± 0.0009 days, an eccentricity of                   fit to the radial velocities and astrometric measurements
+e = 0.628±0.006, and spectral types of M4 and M4.5, re-                   of the Aa, Ab, and B stars. In §4 we describe our
+spectively (Kellogg et al. 2017). The Gaia DR2 parallax                   smoothed-particle hydrodynamics (SPH) simulations of
+is $ = 27.31 ± 0.12 mas (including a 0.02 mas system-                     the TWA 3 system and discuss how they support our
+atic term, Lindegren et al. 2018) corresponding to a dis-                 interpretation of the circumbinary disk as nearly copla-
+tance of 36.62 ± 0.16 pc (Gaia Collaboration et al. 2018;                 nar and dynamically truncated both internally and ex-
+Bailer-Jones et al. 2018). Tofflemire et al. (2019) noted                 ternally by binary companions. We also briefly review
+that the A and B components suffer from significant                       similar analog protoplanetary and exoplanetary systems
+excess astrometric noise—possibly due to photometric                      in our discussion of mutual inclination and disk trunca-
+variability—but the parallax distances for each source                    tion. We conclude in §5.
+are consistent with each other and the A–B orbit arcs
+in Kellogg et al. (2017). Time-series photometry and                                                2. DATA
+emission line spectroscopy revealed that accretion from                      We obtained deep Atacama Large Millimeter Array
+the circumbinary disk to the inner binary is phased with                  (ALMA) observations of the TWA 3 system in 2018.
+periastron, and that material is preferentially accreted                  We used a correlator setup that assigned two 2 GHz
+onto the primary star, TWA 3Aa (Tofflemire et al. 2017,                   wide spectral windows to the dust continuum (centered
+2019). The gradual movement of the outer triple com-                      on 220 GHz and 232 GHz) and two spectral windows at
+panion (projected separation 1.00 55 or 57 au; Tokovinin                  122 kHz (0.16 km s−1 ) resolution to target the 12 CO and
+et al. 2015) over a ∼ 20 yr baseline suggests an orbital                  13
+                                                                             CO J = 2 − 1 transitions. Two sets of observations
+period of ∼ 200 − 800 yr (Kellogg et al. 2017).                           (project code 2018.1.01545.S) were executed on Oct 16th
+   Andrews et al. (2010) used the Submillimeter Array                     and 27th, 2018 (JD 2458408.1404 and 2458419.0483, re-
+(SMA) to localize the submillimeter emission in the                       spectively) using 44 and 43 antennas of the main array,
+TWA 3 system to the A binary, measuring a flux density                    respectively. The array was similarly configured for each
+of 75 mJy at 340 GHz. As demonstrated by fits to the                      observation, with baselines ranging from 15 m to 2.4 km.
+deprojected and azimuthally averaged baselines, the cir-                  Both observing sequences used the J1107-4449 quasar
+cumbinary disk itself was only marginally resolved (1.00 11               as an amplitude and bandpass calibrator and used the
+× 0.00 74 beam), but found to have a radius of ∼ 20 au.                   J1126-3828 quasar as a phase calibrator. Each execution
+Andrews et al. (2010) did not detect 12 CO J = 3 − 2
+
+                                                                            2 The lack of a gas detection meant degenerate “flipped” solutions
+    1 The eccentricity vector is drawn from binary apoapse to periapse.
+                                                                             were also valid: idisk = 144◦ ± 10◦ and Ωdisk = 349◦ ± 15◦ .
+                                                                                                                                       3
+
+                    Table 1. Image properties                        spectral-window dependent solves with intervals {60 s,
+                                                                     30 s, and 18 s}. We then cleaned to a final depth of
+                   beam dimensions, P.A.        RMS [mJy beam−1 ]    0.02 mJy beam−1 and performed one round of phase and
+                                                                     amplitude gain solutions over the scan length (8 min-
+ 226 GHz cont.        0.00 24 × 0.00 19, -64◦         0.013
+                                                                     utes, solint=‘inf’). We monitored the peak flux, to-
+ 12
+      CO J=2−1        0.00 24 × 0.00 19, -64◦          1.1           tal flux, and RMS of the images throughout the process
+ 13                    00        00        ◦
+      CO J=2−1        0. 25 × 0. 20, -63               1.3           (Brogan et al. 2018) and found the peak continuum S/N
+                                                                     improved to 2130 from an initial value of 260.
+Note—The RMS noise levels for the spectral line cubes correspond
+                                                                        We then used the applycal task to apply the self-
+ to the values per 0.8 km s−1 channel. All images were synthesized
+                                                                     calibration solutions to channels containing the spectral
+ with robust=0.5.
+                                                                     line observations5 (without propagating flags for failed
+                                                                     solutions, applymode=calonly). We estimated the con-
+                                                                     tinuum from nearby line-free channels and subtracted it
+                                                                     from the spectral line observations using the uvcontsub
+  spent 47.4 minutes on-source, for a total on-source time           CASA task. The line channels were imaged using
+  of 1 hr 34.8 m. The mean precipitable water vapor for              the tclean task with the auto-multithresh mask-
+  each observation was 1.9mm and 0.4mm, respectively.                ing algorithm with cell="0.015arcsec", gain=0.1,
+      We began our data reduction with the                           deconvolver="multiscale",              scales=[0, 10, 30,
+  pipeline-calibrated measurement set provided by                    100, 200, 300] pixels, robust=0.5, and deconvolved
+  ALMA/NAASC staff. We used the CASA 5.4 (Mc-                        to a depth of threshold="0.1mJy". The beam dimen-
+  Mullin et al. 2007) facility software and followed com-            sions (FWHM) and image-plane RMS are described in
+  mon calibration and imaging procedures (e.g., the                  Table 1.
+  DSHARP reduction scripts, Andrews et al. 2018)3 , the                 We summed the pixels within the continuum CLEAN
+  pertinent details of which we now describe. To assess              mask to measure a total continuum flux of 36.7 mJy.
+  the quality of each execution block we first reduced each          The dust continuum emission is compact, with nearly
+  observation individually. We excised the channels with             all of the flux contained within the central beam. We
+  line-emission to create a continuum-only measurement               fit elliptical Gaussians to the continuum emission with
+  set with a total bandwidth of 4.6 GHz. We performed                the uvmodelfit and imfit tasks and derived FWHM
+  an initial round of continuum imaging using the CASA               dimensions of (0.00 12 × 0.00 12) and (0.00 16 × 0.00 10), respec-
+  tclean task with robust=0.5, an image size of 512×512              tively. Since these dimensions are on the order of the
+  pixels, 0.00 015 pixel size, deconvolver="multiscale",             beam size, to better quantify whether we resolved the
+  scales=[0, 15, 30, 45, 75] pixels, a threshold of                  dust continuum we also deprojected and azimuthally av-
+  0.6 mJy, and an elliptical mask with position angle                eraged the continuum visibilities using the uvplot pack-
+  110◦ , semi-major axis of 0.00 45 and semi-minor axis of           age (Tazzari 2017), shown in Figure 2. We used de-
+  0.00 36.                                                           projection values of idisk = 49◦ and Ωdisk = 116.5◦ ,
+      We fit the continuum emission with an elliptical               which were derived from our modeling effort of the 12 CO
+  Gaussian using the imfit and uvmodelfit tasks. We                  J = 2−1 line emission, since the more extended emission
+  found excellent astrometric agreement between exe-                 provided better constraints for these parameters than
+  cutions, with the emission centroid located at ICRS                the dust continuum emission (see §3.1). The declining
+  11:10:27.731 -37.31.51.84, coincident with the Gaia po-            visibility profile demonstrates that the outer extent of
+  sition of TWA 3A to within 0.00 05. We found adequate              the disk is resolved: if the deprojected continuum emis-
+  agreement between the total continuum fluxes (31.9 mJy             sion profile is represented by a Gaussian, then a Fourier-
+  and 36.1 mJy, respectively), only slightly more differ-            domain FWHM ≈ 1200 kλ implies that the image plane
+  ent than the expected 10% amplitude calibration uncer-             Gaussian has FWHM ≈ 0.00 15, or 5.5 au.
+  tainty.4                                                              In preliminary line imaging, we identified 12 CO emis-
+      We proceeded to self-calibrate the combined measure-           sion from [-9, 10] km s−1 (LSRK). To save computational
+  ment set through a series of applications of tclean to             complexity, we used the task mstransform to average
+  the continuum visibilities using threshold depths {0.6,            the channels to 0.8 km s−1 width. The 12 CO emission
+  0.15, and 0.15} mJy beam−1 interleaved with applica-               was strongly detected across this velocity range (peak
+  tions of the gaincal and applycal CASA tasks using                 channel S/N= 30, see Figure 3, top panel); the 13 CO
+
+       3 https://bulk.cv.nrao.edu/almadata/lp/DSHARP/                  5 Though part of a standard self-calibration workflow, we noticed
+
+       4 Seethe ALMA Technical Handbook (Remijan et al. 2019)           that the S/N of the line channels did not measurably improve af-
+        and ALMA Memo 594 https://science.nrao.edu/facilities/          ter applying the self-calibration solutions. We believe that this is
+        alma/aboutALMA/Technology/ALMA Memo Series/alma594/             because the fine resolution channels are thermal-noise dominated
+        memo594.pdf                                                     and not limited by residual phase errors.
+4
+                                    mJy beam−1                Jy beam−1 · km s−1       Jy beam−1 · km s−1          Jy beam−1 · km s−1
+                         0           10      20         0.0      0.2   0.4     0.6   0.00     0.05     0.10     −0.02    0.00      0.02
+
+                             dust                         dust + 12 CO               12
+                                                                                          CO                      13
+                                                                                                                       CO
+                   0.5
+ ∆δ [00 ]
+
+
+
+
+                   0.0
+
+
+          −0.5
+
+                              0.5       0.0      −0.5
+                                    ∆α cos δ [00 ]
+
+Figure 1. from left to right: the 226 GHz dust continuum; the channels centered on the 12 CO emission (including the dust continuum)
+integrated over the full range of the 12 CO emission; the continuum-subtracted 12 CO emission; and the continuum-subtracted 13 CO emission.
+The FWHM beam is shown in the lower left of each panel. Full channel maps for 12 CO and 13 CO are in §3.1 and the Appendix, respectively.
+
+
+
+                                                                                             We noticed a central cavity in the moment maps of
+                                                                                          the continuum-subtracted line emission, corresponding
+                   30                                                                     to the location of peak dust continuum. The depression
+                                                                                          is most apparent in the 12 CO emission but is also visible
+                                                                                          in the 13 CO emission (Figure 1, third and fourth pan-
+      real [mJy]
+
+
+
+
+                   20                                                                     els). To investigate whether this may be a continuum
+                                                                                          subtraction artefact, we produced channel maps and a
+                                                                                          moment map for the non-continuum subtracted 12 CO
+                   10                                                                     spectral channels (Figure 1, second panel). This mo-
+                                                                                          ment map does not exhibit a central cavity, suggesting
+                                                                                          that the feature seen in 12 CO and 13 CO is indeed a con-
+                    0                                                                     tinuum subtraction artefact. In protoplanetary disks,
+    imag [mJy]
+
+
+
+
+                                                                                          such an artefact can arise when gas emission on the near-
+                    1 0              250      500       750     1000
+                                                                                          side of the disk is optically thick and absorbs continuum
+                    0
+                                                                                          emission originating from the disk midplane. When the
+                   −1                                                                     continuum emission (estimated from channels offset in
+                      0              250      500     750       1000                      velocity from the line emission) is subtracted, most if
+                                           uv-distance [kλ]                               not all of the line flux is also (erroneously) subtracted
+                                                                                          (for a full description of the effect, see Weaver et al.
+Figure 2. The continuum visibilities deprojected from the disk
+                                                                                          2018). For this artefact to be significant, the continuum
+                                                                                          emission needs to have a brightness temperature compa-
+inclination. That the flux drops with increasing uv distance in-
+                                                                                          rable to the line emission, suggesting that the continuum
+dicates that the continuum emission is spatially resolved. The
+                                                                                          emission is also optically thick, or nearly so.
+Gaussian profile with FWHM ≈ 1200 kλ implies an image plane
+                                                                                             No noticeable continuum or gas emission is present in
+morphology with FWHM ≈ 0.00 15, or 5.5 au.
+                                                                                          the system beyond the disk surrounding TWA 3A. We
+                                                                                          used an aperture approximately three times the area
+emission was detected at lower but still significant levels                               of the beam to extract continuum photometry at the
+(peak channel S/N= 6, see Appendix A). We used the                                        location of B (see §3.3; Mason et al. 2018), and did not
+immoments CASA task to sum all flux in each channel                                       detect anything (37 ± 27 µJy).
+across the velocity dimension, producing the moment                                                            3. ANALYSIS
+maps in the third and fourth panels of Figure 1. We
+                                                                                                        3.1. Dynamical gas analysis
+used the imstat CASA task to sum all flux within the
+CLEAN mask across the velocity and and spatial dimen-                                       Following the approach in Czekala et al. (2015),
+sions, yielding integrated fluxes of 526 mJy km s−1 and                                   we constructed a forward model of the continuum-
+86 mJy km s−1 for 12 CO and 13 CO, respectively.                                          subtracted 12 CO J = 2 − 1 visibilities to derive con-
+                                                                                          straints on the disk architecture and velocity field.
+                                                                                          Briefly, a 3D model of the disk density, temperature,
+                                                                                                                                5
+
+and velocity is parametrically defined and then ray-                              Table 2. Inferred Disk Parameters
+traced using RADMC-3D (Dullemond 2012) to produce
+image cubes. These cubes are Fourier-transformed and                                    Parameter                  Value
+sampled at the spatial frequencies corresponding to the                       MA      [M ]                      0.534 ± 0.010
+baselines of the ALMA measurement set to compute the
+                                                                              rc [au]                             6.8 ± 0.2
+likelihood of the dataset.6 The posterior of the model
+parameters, defined by the data likelihood and any ad-                        T10 [K]                              38 ± 1
+ditional prior probability distributions, is explored using                   γ                                  −3.5 ± 0.5
+Markov Chain Monte Carlo (MCMC).                                              q                                    ≤ 0.05
+   We initially explored models with self-similar surface
+                                                                              log10 α                              ≥ 1.6
+density profiles Σ(r) of the form described in Czekala
+et al. (2015) and references therein (see also Sheehan                        β                                    ≥ 9.8
+et al. 2019). We found that the gradual exponential ta-                       log10 Mdisk          log10 [M ]   −6.37 ± 0.09
+per of this profile at large radii was not well-matched to                    ξ [km s−1 ]                        0.60 ± 0.03
+the TWA 3A 12 CO J = 2−1 emission, which appears to                           idisk       ◦
+                                                                                        [ ]                      48.8 ± 0.7a
+decay quickly at large radii (see Figure 1). Drawing in-                              ◦
+                                                                              Ωdisk [ ]                          116.5 ± 0.4
+spiration from dust continuum studies which flexibly pa-
+rameterized the surface brightness profile I(r) using the                     vr [km s    −1
+                                                                                               ]                1.22 ± 0.02b
+Nuker function (e.g., Tripathi et al. 2017), we adapted                     a Ambiguity with i                          ◦
+                                                                                                      disk = 131.2 ± 0.7
+this to a surface density profile as
+                                                                            b LSRK reference frame.
+                          −γ     α (γ−β)/α
+                        r           r                                       Note—Using 12 CO. The 1D marginal pos-
+       Σ(r) = Σc                1+               .        (1)
+                        rc          rc                                       teriors are well-described by a Gaussian,
+                                                                             so we report symmetric error bars here
+We followed Tripathi et al. (2017) and chose to sample in                    (statistical uncertainties only). These pa-
+log10 α and imposed priors on shape parameters log10 α,                      rameters were inferred using a distance of
+β, and γ. We restricted log10 α and β with uniform
+                                                                             d = 36.62 pc.
+probability to the ranges of 0 ≤ log10 α ≤ 2 and 2 ≤
+β ≤ 10, respectively, and imposed a tapered prior on γ
+of the form
+                        1               1
+          p(γ) =                −               .         (2)       intervals are quoted for these parameters instead. Fig-
+                   1 + e−5(γ+3)   1 + e−15(γ−2)
+                                                                    ure 3 shows a realization of the model and residual visi-
+As discussed in Tripathi et al. (2017), these priors are            bilities drawn from the posterior distribution, imaged in
+practically motivated to allow a broad range of surface             the same way as the data. The residual channel maps are
+density profiles, including those with interior cavities            broadly consistent with residual thermal noise, demon-
+and sharp outer edges, while restricting the parameter              strating that the synthesized model is a good fit to the
+space sufficiently to avoid pathological surface density            data. We define the outer edge of the disk using the
+profiles ill-suited to protoplanetary disks. Because the            radius that contains 95% of the mass: router = 8.5 ± 0.2
+Nuker profile increases the dimensionality of the poste-            au. That the 226 GHz continuum emission (Figure 1) is
+rior by adding two new parameters, we kept computa-                 more compact than the extent of the gas emission is con-
+tional demands tractable by zeroing out the phase-center            sistent with the expectation that radial drift has moved
+offsets δα , δδ typically used with the standard model.             large dust grains (mm or cm sized) inward (Andrews
+  We sampled the posterior distribution using the                   2020).
+DiskJockey package (Czekala et al. 2015) and assessed                  The inferred surface density profile constrains the
+convergence both visually and by applying the Gelman-               peak density to approximately 7 au in radius; the q ≈ 0
+Rubin convergence diagnostic to independent chain en-               temperature exponent indicates that the gas in the ring
+sembles. The resulting marginal posteriors on the disk              is nearly constant temperature across its narrow radial
+model parameters are listed in Table 2. Most marginal               extent. However, the gas-depleted central cavity implied
+distributions are well-described by Gaussians. The pos-             by this surface density profile is not real, but instead re-
+teriors on the temperature profile exponent q and Nuker             flects the continuum-subtraction artefact that removed
+                                                                    12
+shape parameters log10 α and β ran up against the range                CO J = 2 − 1 emission from central radii. As shown
+of their prior bounds, so 68% upper or lower confidence             in Figure 3, the flexible Nuker profile provided an ex-
+                                                                    cellent fit to the continuum-subtracted 12 CO J = 2 − 1
+                                                                    emission and allowed us to achieve our primary objec-
+  6 Using the DiskJockey.jl package (Czekala et al. 2015), https:
+                                                                    tives of inferring the disk velocity field and measuring
+   //github.com/iancze/DiskJockey                                   the outer extent of the circumbinary disk. A joint dust
+ 6
+
+
+
+
+                      -8.4 km s−1      -7.6   -6.8    -6.0          -5.2       -4.4           -3.6             -2.8
+
+
+
+
+                      -2.0             -1.2   -0.4    0.4           1.2        2.0            2.8              3.6
+           data
+
+
+
+
+                      4.4              5.2    6.0     6.8           7.6        8.4            9.2              10.0
+
+
+
+
+                      -8.4 km s−1      -7.6   -6.8    -6.0          -5.2       -4.4           -3.6             -2.8
+
+
+
+
+                      -2.0             -1.2   -0.4    0.4           1.2        2.0            2.8              3.6
+           model
+
+
+
+
+                      4.4              5.2    6.0     6.8           7.6        8.4            9.2              10.0
+
+
+
+
+                      -8.4 km s−1      -7.6   -6.8    -6.0          -5.2       -4.4           -3.6             -2.8
+
+
+
+
+                      -2.0             -1.2   -0.4    0.4           1.2        2.0            2.8              3.6
+           residual
+
+
+
+
+                0.5   4.4              5.2    6.0     6.8           7.6        8.4            9.2              10.0
+∆δ [00 ]
+
+
+
+
+                0.0
+
+           −0.5
+
+                      0.5 0.0 −0.5                                                     −30   −20     −10   0    10     20     30 × RMS
+
+                      ∆α cos δ [00 ]                                                    −30 −20 −10        0    10    20     30
+                                                                                                                            mJy beam−1
+
+Figure 3. Continuum-subtracted 12 CO J = 2 − 1 data, model, and residual channel maps. Model and residual visibilities were imaged
+the same way as the data. Velocity scale is labeled in the LSRK frame.
+                                                                                                                                      7
+
+and gas model simultaneously fit to the dust continuum
+and 12 CO J = 2−1 emission could in principle recover a
+more accurate gas surface density profile. However, the
+                                                                                             10-9
+
+
+
+
+                                                                   νF ν [erg cm −2 s −1 ]
+behavior of the surface density profile at small radii is
+effectively a nuisance component to our dynamical anal-                                     10-10
+ysis and does not justify a more sophisticated model, es-
+pecially since its significantly expanded computational                                     10-11
+requirements would curtail our ability to thoroughly ex-
+plore the posterior distributions of key parameters (MA ,                                   10-12
+idisk , and Ωdisk ) via MCMC.
+   We constrained the disk position angle to be Ωdisk =                                     10-13
+116.5◦ ± 0.4◦ , which is significantly different from the
+value found by Andrews et al. (2010) (Ωdisk = 144◦ ±                                                100   101        102        103
+10◦ ). We constrained the disk inclination to be either                                                     λ [µm]
+idisk = 48.8◦ ± 0.7◦ or idisk = 131.2◦ ± 0.7◦ , which is
+also in disagreement with the values found by Andrews               Figure 4. The SED of TWA 3A: Photometric observations are
+et al. (2010) (idisk = 36◦ ±10◦ or idisk = 144◦ ±10◦ ). An-         shown in red, and the Spitzer /IRS spectrum in orange. The Q-
+drews et al. (2010) derived the disk inclination and posi-          band observation (black empty circle) from Jayawardhana et al.
+tion angle by fitting an elliptical Gaussian to marginally          (1999) was not used during the fitting. The best-fit model is shown
+resolved sub-mm continuum observations, so it is only
+                                                                    in blue along with the 100 highest likelihood SED models (grey).
+mildly surprising that their simplistic model deviates
+from the new values we derived using a more realistic dy-
+namical gas model fit to higher quality observations. We            the continuum subtraction artifact described in §2. If
+constrained the central stellar mass to be MA = MAa +               the maximum grain size in the disk is between 500 µm
+MAb = 0.534 ± 0.010 M and the systemic velocity of                  and 1 cm, self-scattering from high albedo dust grains
+the TWA 3A circumbinary disk to be 1.22 ± 0.02 km s−1               can reduce the (sub)mm-wave emission from an opti-
+in the LSRK frame (10.48 ± 0.02 km s−1 in the BARY                  cally thick region and produce α < 2 (Zhu et al. 2019).
+frame).7 This is fully consistent with the radial velocity             Motivated by the near-infrared dip (λ ∼ 10 µm) in the
+of the TWA 3A barycenter vLSRK = 0.91 ± 0.40 km s−1                 SED, we followed Andrews et al. (2010) and constructed
+(γA = 10.17 ± 0.40 km s−1 on the CfA system, Kellogg                a simple disk model with two zones: an inner cavity
+et al. 2017).                                                       with a constant surface density from rin to rcav , and a
+    3.2. SED modeling and (sub)mm spectral index                    disk with surface density profile Σ(r) ∝ 1/r from rcav
+                                                                    to rout . We fixed rin to 0.2 au, following Kellogg et al.
+   In light of our new 226 GHz ALMA flux density mea-               (2017)’s constraint on the inner binary semi-major axis
+surement, we updated the spectral energy distribution               of 0.19 au. We fixed rout = 8.5 au and idisk = 49◦ fol-
+(SED) of the TWA 3A system to learn about the prop-                 lowing our analysis of the 12 CO J = 2 − 1 line emission.
+erties of the circumbinary disk and its interior cavity.            Our model had five free parameters: total disk dust mass
+We sourced photometric fluxes from the SED compila-                 Mdust , cavity radius rcav , cavity depletion factor δ, flar-
+tion in Kellogg et al. (2017). We also incorporated the             ing parameter β, and scale height at 10 au H10 . The
+mid-IR spectrum from the IRS spectrograph onboard                   surface density within the cavity (rin < r < rcav ) was
+the Spitzer Space Telescope (Andrews et al. 2010) with              set to a constant surface density Σcav = δ Σdisk (rcav ).
+the contribution from the B component subtracted. The               The scale height as a function of radius is defined as
+SED (shown in Figure 4) continuously decreases red-                                                 r β
+ward of ∼20 µm, suggesting that the circumbinary disk                                H(r) = H10               .               (4)
+is truncated at larger radii, highly settled, or both. The                                           10 au
+observed spectral slope between the SMA 880 µm and                     We followed the approach in Andrews et al. (2010) and
+the 1.3 mm ALMA data is:                                            combined the Aa and Ab components into a single stel-
+                      d log Fν                                      lar photosphere with an effective temperature of 3350 K
+                 α=            = 1.7 ± 0.3,                  (3)    and radius of 1 R (updated to the new Gaia distance),
+                       d log ν
+                                                                    equivalent to 0.11 L . We adopted the dust composition
+where the uncertainty is calculated by adopting a 10 %              values used in Pinte et al. (2016): the grain size distri-
+calibration uncertainty for both points. That the spec-             bution followed dn/da ∝ a−3.5 , where a is the grain
+tral index is α . 2 suggests the dust continuum emission            size. The distribution ranged from amin = 0.01 µm to
+is optically thick at these wavelengths, consistent with            amax =1 cm. We computed model SEDs using the MC-
+                                                                    FOST radiative transfer code (Pinte et al. 2006) assum-
+                                                                    ing no interstellar extinction (McJunkin et al. 2014).
+  7 In the direction of TWA 3, v                           −1 .
+                                   LSRK = vBARY − 9.26 km s         Our grid of models spanned parameter ranges Mdust :
+8
+
+[0.5, 1, 2, 4, 8, 16, 32, 64, 128] ×10−6 M ; rcav : [0.2,                are provided through the Theano framework (Theano
+0.5, 0.75, 1, 1.5, 2] au; δ: 1/[1, 10, 100, 1000]; β : [1.025,           Development Team 2016), enabling the usage of pow-
+1.05, 1.075]; and H10 : [0.2, 0.3, 0.4, 0.5, 0.6] au.                    erful MCMC samplers like Hamiltonian Monte Carlo
+   For each model, we calculated a χ2 figure of merit us-                (HMC; Hoffman & Gelman 2011) to efficiently explore
+ing the observed photometry and IRS spectrum. Since                      high dimensional spaces. To fit the TWA 3 datasets,
+we were only interested in disk properties, we only                      we extended exoplanet to include functionality for as-
+used photometric points λ > 1 µm in the following                        trometric orbits; these routines have been available in
+SED fit. We also excluded the Q-band (18.2 µm) ob-                       the main exoplanet package as of v0.2.0. We con-
+servation from Jayawardhana et al. (1999) from the fit                   structed the hierarchical model by nesting a Keplerian
+since it is an outlier compared to the other photometric                 orbit for Aa–Ab (“inner”) inside of a wider orbit for
+points. A set of consistently calibrated photometric and                 A–B (“outer”). In the following analysis, we adopted
+spectroscopic covariance matrices does not exist for the                 orbital conventions where the argument of periastron ω
+TWA 3A spectroscopic dataset, and so we were unable                      is reported as the value of the “primary” star and Ω de-
+to use per-datapoint flux uncertainties in our construc-                 scribes the position angle of the ascending node, which
+tion of a χ2 fit metric. Instead, we explored the con-                   is the node where the secondary is receding from the ob-
+sistency of the model grid with the SED data by the                      server. For the inner orbit, ωAa refers to the argument
+following procedure.                                                     of periastron of TWA 3Aa and Ωinner refers to the po-
+   First, because adjacent pixels in spectroscopic fluxes                sition angle of the TWA 3Aa–Ab ascending node. For
+are frequently correlated due to residual calibration er-                the outer orbit, ωA refers to the argument of periastron
+rors, we subsampled the spectrum and only fit every                      of TWA 3A (under the assumption that the Aa and Ab
+third point. Then, we explored the consistency of the                    stars can be treated as a single star, A) and Ωouter refers
+model grid with the SED data by assigning relative un-                   to the position angle of the TWA 3A–B ascending node.
+certainties of 5%, 10%, and 20% for each photometric                        Following standard radial velocity analysis, we in-
+and spectroscopic datapoint and calculated the χ2 met-                   cluded “jitter” and offset terms for each of the instru-
+ric. We found that rcav = 0.20 au was excluded at high                   ments. In keeping with Kellogg et al. (2017), we de-
+significance (> 99% probability) for all choices of un-                  rived orbital parameters using the CfA radial veloc-
+certainty reweighting factors. The 20% reweighting for                   ity reference scale. Because there may be a small but
+both photometric and spectroscopic datasets yielded the                  unknown systematic radial velocity offset between the
+lowest reduced χ2ν of 1.16. Based on the models with                     CfA and ALMA velocity scales, we did not use the sys-
+high figures of merit (see Figure 4) we conclude that the                temic velocity of the TWA 3A circumbinary disk (at the
+disk around TWA 3A has a dust mass of 1−8×10−6 M                         epoch of the ALMA measurement) in the joint model.
+and a disk cavity rcav of ≈0.5-0.75 au. The other model                  We applied uniform priors on the following quantities:
+parameters were not well constrained.                                    log Pinner , log Pouter , cos iinner , cos iouter , and log jitter
+                                                                         terms. We applied broad Gaussian priors on the sam-
+                       3.3. Stellar orbits                               pled stellar masses of MAb of 0.29 ± 0.50 M and MB
+  From the literature, we collected a diverse orbital                    of 0.3 ± 0.5 M , loosely corresponding to the spectral
+dataset including radial velocity and astrometric mea-                   types, and truncated to positive values only. We also
+surements of all three stars in the TWA 3 hierarchical                   applied broad Gaussian priors of 0.0 ± 5.0 km s−1 on the
+triple (Reipurth & Zinnecker 1993; Webb et al. 1999;                     instrument offset terms.
+Weintraub et al. 2000; Brandeker et al. 2003; Correia                       Table 3 lists a full description of the inferred orbital
+et al. 2006; Janson et al. 2014; Tokovinin et al. 2015;                  parameters, where posterior means and standard devi-
+Anthonioz et al. 2015; Kellogg et al. 2017; Knapp & Nan-                 ations are provided for parameters whose posteriors are
+son 2018; Mason et al. 2018).8 Our goal was to extend                    approximately Gaussian. Table 3 covers two scenarios:
+the comprehensive analysis of Kellogg et al. (2017) by                   1) the “primary” solution where iinner > 90◦ and 2) the
+incorporating the new disk-based dynamical constraint                    “alternate” solution where iinner < 90◦ . The alternate
+on MA (see §3.1) into a joint hierarchical triple fit with               solution yields retrograde orbits between the inner and
+the extant radial velocity and astrometric datasets and                  outer orbits. We show the phase-folded spectroscopic
+Gaia parallax.                                                           binary orbit (identical for both scenarios) in Figure 5,
+  We modelled these diverse datasets using the                           which is in good agreement with that found by Kel-
+exoplanet software package (Foreman-Mackey et al.                        logg et al. (2017). The joint hierarchical fit delivered
+2020). Briefly, exoplanet is designed to unify routines                  more precise posteriors for many outer orbital parame-
+needed for orbital parameter inference within the PyMC3                  ters, though some of the degeneracies noted in Kellogg
+(Salvatier et al. 2016) framework. Posterior gradients                   et al. (2017) still remain.
+                                                                            Three outer orbit parameters have bimodal posterior
+                                                                         distributions: ωA , Ωouter , and T0,outer . The posteriors
+    8 Following Kellogg et al. (2017), we assigned a date of 1992.0216   for these outer orbit parameters are identical between
+     to the observation by Reipurth & Zinnecker (1993).                  the primary and alternate solutions, so the single cor-
+                                                                                                                                                        9
+
+                                 Table 3. Orbital parameters
+                                                                                                                 CfA
+
+
+
+
+                                                                                        vAa [kms−1 ]
+                                                                                                                 Keck
+                Parameter                 primary solution     alternate solution                    25          FEROS
+                                                                                                                 du Pont
+
+
+                                                                                                       0
+                Sampled
+
+                                                                                             10
+
+
+
+
+                                                                                      O−C
+ Pinner [days]                             34.879 ± 0.001       34.879 ± 0.001
+ ainner [mas]                                4.63 ± 0.04          4.63 ± 0.04                 0
+ MAb [M ]                                    0.24 ± 0.01          0.24 ± 0.01
+                                                                                            −10
+ einner                                      0.63 ± 0.01          0.63 ± 0.01
+
+
+
+
+                                                                                      vAb [kms−1 ]
+ iinner [◦ ]                                 131.5 ± 0.8          48.5 ± 0.8                         25
+ ωAa a [◦ ]                                    81 ± 1               81 ± 1
+                                                                                                       0
+ Ωinner b [◦ ]                                104 ± 9               112 ± 9
+ T0,inner [JD - 2,450,000]                 2704.57 ± 0.07       2704.57 ± 0.07              −25
+ Pouter [yrs]                                548 ± 244             555 ± 249                 10
+
+
+
+
+                                                                                      O−C
+ MB [M ]                                     0.41 ± 0.28          0.40 ± 0.28                 0
+                                                                                            −10
+ eouter                                       0.3 ± 0.2            0.3 ± 0.2
+ iouter [ ] ◦
+                                              139 ± 13             139 ± 13                                0.0     0.2     0.4     0.6   0.8   1.0
+ ωA a [◦ ]                                      ··· c                ··· c                                                    phase
+ Ωouter b [◦ ]                                  ··· c                ··· c            Figure 5. The phase-folded inner binary orbit and radial veloc-
+ T0,outer [JD - 2,450,000]                      ··· c                ··· c            ity residuals. In blue are ten realizations of the inner orbit with
+ $[ ] 00
+                                            27.31 ± 0.12         27.31 ± 0.12         the velocity trend from B removed. The small scatter demon-
+                                                                                      strates that the inner orbital parameters are tightly constrained
+ σρ [00 ]                                   0.009 ± 0.004        0.009 ± 0.004
+                                                                                      by the data.
+ σθ [◦ ]                                    0.024 ± 0.008        0.024 ± 0.008
+ σCfA [km s−1 ]                               3.8 ± 0.3            3.8 ± 0.3
+ σKeck [km s       −1
+                        ]                     0.8 ± 0.1            0.8 ± 0.1          ner plot in Figure 6 is valid for both scenarios. Rep-
+                     −1                                                               resentative outer orbits drawn from the posterior dis-
+ σFEROS [km s               ]                 3.4 ± 0.6            3.4 ± 0.6
+                        −1
+                                                                                      tribution are shown in Figure 7. Although the formal
+ σdu Pont [km s              ]                2.1 ± 0.4            2.1 ± 0.4          uncertainties and inferred jitter values of the Keck vB
+ (Keck - CfA) [km s−1 ]                      −1.3 ± 0.5           −1.3 ± 0.5          measurements are large (0.59 km s−1 and 0.82 km s−1 ,
+ (FEROS - CfA) [km s−1 ]                      1.3 ± 1.0            1.3 ± 1.0          respectively), the actual scatter of the four measured
+ (du Pont - CfA) [km s−1 ]                   −0.2 ± 0.7           −0.2 ± 0.7
+                                                                                      values is substantially smaller. The first two measure-
+                                                                                      ments (separated by 48 days in 2002/2003) differ by only
+                                                                                      0.05 km s−1 . The second two measurements (separated
+                 Derived                                                              by one year in 2009/2010) differ by only 0.15 km s−1 .
+                                                                                      While circumstantial, this does raise the possibility that
+ MAa [M ]                                    0.29 ± 0.01          0.29 ± 0.01         the uncertainties on the vB measurements are overes-
+ MA [M ]                                     0.53 ± 0.01          0.53 ± 0.01         timated (potentially driven by the scatter in vAa and
+ ainner [au]                                0.170 ± 0.001        0.170 ± 0.001        vAb ) and that the increase in vB over the Keck measure-
+                                                                                      ment baseline (≈ 0.5 km s−1 over 8 years) may be sig-
+ aouter [au]                                  63 ± 18               64 ± 19
+                                                                                      nificant. If true, a monotonically increasing vB clearly
+ rp,outer [au]                                45 ± 21               45 ± 21           favors a single posterior mode, highlighted in blue in
+a The argument of periastron of the primary. ω                                        Figures 6 & 7 (the mode corresponding to decreas-
+                                                             secondary = ωprimary +
+ π.
+                                                                                      ing vB is highlighted in orange). The MCMC samples
+b The ascending node is identified as the point where the secondary                   and PyMC3 models corresponding to both scenarios are
+                                                                                      available online.9
+  body crosses the sky plane receding from the observer.                                We used these orbital posteriors and the inferred val-
+c Posterior is non-Gaussian and not accurately represented by a sum-                  ues of idisk and Ωdisk to calculate the mutual inclina-
+ mary statistic; see Figure 6
+                                                                                            9 https://zenodo.org/record/4568830#.YDvTb11Kida         Czekala
+                                                                                                 (2021) and https://github.com/iancze/TWA-3-orbit
+ 10
+
+                                                                                     As established in §3.3, the inner binary Aa–Ab or-
+                                                                                  bit and circumbinary disk are very nearly coplanar
+                                                                                  with each other: across all scenarios listed in Table 4,
+                                                                                  θdisk−inner . 6◦ under a flat mutual inclination prior
+                                        vB ↑
+                                                                                  (θdisk−inner . 13◦ under sin θdisk−inner prior). Czekala
+                                        vB ↓                                      et al. (2019) found that circumbinary planets, debris
+                                                                                  disks, and protoplanetary disks around short-period bi-
+                                                                                  naries (P . 40 days) all have low mutual inclinations.
+                                                                                  So, the low mutual inclination for the TWA 3A is con-
+0 50 00 50
+     1 1
+Ωouter [◦ ]
+
+
+
+
+                                                                                  sistent with expectations given its 35-day orbital period.
+                                                                                     That circumbinary disk mutual inclination trends
+                                                                                  with binary period is likely a byproduct of the formation
+                                                                                  mechanism for tight binary stars, which requires forma-
+  00 50 00 50 00 50
+
+
+
+
+                                                                                  tion at larger distances and migration to present-day
+18 19 21 22 24 −
+     T0,outer [yr]
+
+
+
+
+                                                                                  configurations (Bate et al. 2002). The close binary frac-
+                                                                                  tions of T Tauri stars and field stars are similar (Kounkel
+                                                                                  et al. 2019), implying that this migration occurs quickly,
+                                                                                  before the class II T Tauri phase. It is unlikely that
+                                                                                  tertiary interactions (e.g., Fabrycky & Tremaine 2007)
+                      − 0
+                       80
+                         0
+                                 80
+
+                                  0
+                                 50
+                                  0
+                                          50
+
+                                                0
+                                                     0
+                                                          00
+
+                                                               21 0
+                                                               22 0
+                                                               24 0
+                                                                 00
+
+
+
+                                                                                  are responsible for the majority of tight binaries (Moe &
+                      16
+
+
+
+
+                               16
+
+
+
+
+                                               10
+                                                    15
+
+
+
+                                                                 5
+                                                                 0
+                                                                 5
+                               −
+
+
+
+
+                                                         18
+                                                              19
+                      −
+
+
+
+
+                          ωA [◦ ]      Ωouter [◦ ]            T0,outer [yr]       Kratter 2018); rather, migration via a circumbinary disk
+                                                                                  appears to be the dominant pathway (Tokovinin & Moe
+Figure 6. Corner plot of the sampled outer orbital parameters                     2020). TWA 3A represents both the lowest mass binary
+that have bimodal posterior distributions; contours are 1σ and                    (MA = 0.53 ± 0.01 M ) hosting a circumbinary disk and
+2σ within each mode. This figure is identical for both the “pri-                  the longest period binary (Pinner = 34.879 ± 0.001 days)
+mary” and “alternate” solutions. Samples are color-coded based                    before the population of mutual inclinations transitions
+on whether they deliver increasing (blue) or decreasing (orange)                  from entirely coplanar systems to a broad dispersion of
+vB velocities over the Keck measurement baseline (see Figure 7).                  mutual inclinations (see Figure 14, Czekala et al. 2019).
+Note that the full posterior (the sum of the blue and orange con-                 Though the range of binary periods over which this tran-
+tours) was sampled simultaneously, the samples have been bifur-                   sition occurs is not yet well defined, recent observations
+cated for plotting purposes only.                                                 have shed light on the dispersion of mutual inclinations
+                                                                                  at slightly longer binary periods of several months. The
+                                                                                  recent measurements of WW Cha by VLTI/GRAVITY
+tions θ between the disk and the stellar orbits (e.g.,                            have demonstrated that coplanar, truly low mutual in-
+Equation 1, Czekala et al. 2019) under different com-                             clination (θ < 8◦ ) circumbinary disks can and do still
+binations of the degenerate orientations.10 As discussed
+in Czekala et al. (2019), the sensible imposition of                                        Table 4. Inferred mutual inclinations
+spherically isotropic priors (i.e., the uniform priors on
+cos idisk and cos iinner ) results in effective mutual incli-                      idisk   vB   p(θ)     θdisk−inner   θinner−outer   θdisk−outer
+nation priors of p(θ) ∝ sin(θ). These isotropic priors
+                                                                                    [◦ ]                     [◦ ]          [◦ ]           [◦ ]
+have the consequence of strongly disfavoring coplanar
+architectures—simply because of the small phase space                              < 90    ↑    sin(θ)      <8           99+17
+                                                                                                                           −16          99+18
+                                                                                                                                          −17
+volume. To quantify the constraining power of the data                             < 90    ↑     flat       <3           100+17
+                                                                                                                            −16        100+18
+                                                                                                                                          −18
+only, we also report the posteriors re-weighted such that                          < 90    ↓    sin(θ)      <8           140+10        143+7
+                                                                                                                            −10           −10
+the effective prior is flat (i.e., similar to the marginal
+                                                                                   < 90    ↓     flat       <3           142+10        145+7
+likelihood p(data| θ)).                                                                                                     −11           −10
+                                                                                   > 90    ↑    sin(θ)     < 13          22+14
+                                                                                                                            −10         20+19
+                                                                                                                                          −12
+                                                                                   > 90    ↑     flat       <6            < 20          < 15
+                                    4. DISCUSSION                                  > 90    ↓    sin(θ)     < 13          76+14
+                                                                                                                           −17          82+13
+                                                                                                                                          −16
+
+                               4.1. Mutual inclinations                            > 90    ↓     flat       <6           75+15
+                                                                                                                           −17          82+14
+                                                                                                                                          −17
+
+                                                                                  Note—One σ asymmetric error bars are reported for all uni-
+                                                                                   modal distributions. Sixty eight percent confidence upper
+     10 Technically there are yet two more degenerate scenarios where
+                                                                                   limits are reported for one-sided distributions.
+        idisk < 90◦ but iinner > 90◦ , or vice-versa. Since the inferred
+             inclinations of the inner binary and circumbinary disk are already
+             so similar (modulo the degeneracy), we do not consider these
+             scenarios.
+                                                                                                                                                    11
+
+                         vBARY      [km s−1 ]
+                 5.0    7.5      10.0   12.5      15.0
+
+                                                                              1.6
+
+                                                                              1.5
+
+
+
+
+                                                                 ρ [00 ]
+            2
+                                                                              1.4
+            1
+∆δ [00 ]
+
+
+
+
+                                                                θ [◦ ]
+            0                                                              220
+
+
+           −1                                                              200
+
+
+
+
+                                                                  [km s−1 ]
+                                                                                          Keck
+                                                                            10
+
+           −2                                                                  8
+
+
+
+                                                                   vB
+                                                                               6
+                2        1        0          −1          −2                    1990        1995     2000 2005 2010              2015      2020
+                              ∆α cos δ [00 ]                                                            Epoch [yr]
+
+Figure 7. Thirty representative outer orbits drawn from the highlighted posterior modes in Figure 6. left: the sky plane, centered on
+TWA 3A (Aa and Ab are represented by the black star), with the the velocity field of the surrounding circumbinary disk. right: the
+astrometric data and Kellogg et al. (2017) Keck measurements of vB . Orbits in blue correspond to solutions that deliver increasing vB
+over the Keck observation baseline; orange orbits are decreasing.
+
+exist around longer period (P = 207 days), eccentric                           or flat).11 These separate into a coplanar configu-
+(e = 0.45) binaries (GRAVITY Collaboration et al.                              ration (θinner−outer ≈ 0◦ ), two orthogonal configura-
+2021). The measurement of WW Cha’s orbital prop-                               tions (θinner−outer ≈ 90◦ ) and a retrograde configuration
+erties is important because it enhances the contrast of                        (θinner−outer > 90◦ ). The field population of triples with
+the stark transition from coplanar systems to a broad                          projected outer separations < 50 au exhibits a high de-
+distribution of mutual inclinations. As a rule, all plan-                      gree of alignment between inner and outer orbital planes
+ets and disks orbiting binaries with P . 40 days are                           (average mutual inclination < 20◦ ; Tokovinin 2017).
+coplanar, yet at binary periods of ∼ 6 − 10 months there                       Considering this backdrop, we suspect that the TWA 3
+already exists both a coplanar system (WW Cha) and                             Aa–Ab and A–B orbital planes are nearly coplanar as
+a polar-oriented system (HD 98800B, P = 315 days;                              well. We provide further hydrodynamical evidence for
+Kennedy et al. 2019). Discovering new circumbinary                             this scenario in the next subsection.
+disks with host binary periods near the “transition re-
+gion” (P = 30 − 300 days) and measuring their mutual                                                  4.2. Disk truncation
+inclinations will help map out the regimes where migra-                          The time-dependent gravitational potential of a bi-
+tion may deliver a coplanar system.                                            nary star will influence the radial extent of a protoplan-
+  Substantial degeneracies remain in the relationship                          etary disk—clearing an interior cavity in a circumbinary
+between the inner and outer stellar orbits of TWA 3.                           configuration and truncating the outer edge in a cir-
+These degeneracies stem from two unknowns: 1)                                  cumstellar configuration. TWA 3 is noteworthy because
+whether the circumbinary disk and inner binary are                             both types of disk truncation are present in the same
+i < 90◦ or i > 90◦ and 2) which mode of the                                    system.
+(ωA , Ωouter , T0,outer ) posterior is correct. The inferred                     Several analytical and numerical works have derived
+mutual inclinations corresponding to the four permu-                           the radius (usually conveyed as a ratio relative to the bi-
+tations of these degeneracies are delineated in Ta-                            nary semimajor axis, r/a) to which an interior, coplanar,
+ble 4, under two different prior assumptions (sin(θ)                           and eccentric binary like Aa–Ab (einner = 0.63 ± 0.01)
+
+                                                                                    11 Since the value of θ
+                                                                                                           disk−inner is low, values of θinner−outer and
+                                                                                      θdisk−outer are similar in all cases. We will refer to θinner−outer in
+                                                                                      what follows but the points apply equally to θdisk−outer as well.
+12
+
+is predicted to clear the inner edge of circumbinary disk       For equal mass binaries, nearly circular (e . 0.1),
+(Artymowicz & Lubow 1994; Miranda & Lai 2015; Mi-            coplanar orbits are expected to truncate the outer edge
+randa et al. 2017; Thun et al. 2017; Hirsh et al. 2020).     of a circumstellar disk at radii router /aouter ∼ 0.32−0.38
+Using an edge definition where the density falls to 50% of   (Artymowicz & Lubow 1994; Miranda & Lai 2015).
+its peak value, Artymowicz & Lubow (1994) found that         More eccentric binaries are more effective at truncat-
+r/a ∼ 2 − 3, though they also noted that nonaxisym-          ing the disk: router /aouter ∼ 0.20 − 0.25 for e = 0.2 −
+metric waves at the rim of the disk make it difficult to     0.4. Coplanar configurations are also the most effec-
+define the edge location uniquely. Miranda & Lai (2015)      tive at truncating the disk: as the mutual inclination
+studied circumbinary disk truncation across a range of       θinner−outer increases, router also increases (about 20%
+mutual inclinations, finding that the truncation radius      larger for θinner−outer = 90◦ and about 40% larger for
+was smaller for more misaligned systems. For coplanar        θinner−outer = 135◦ ; see Figure 4 of Miranda & Lai
+systems, their results agreed with Artymowicz & Lubow        2015). Using the 95% enclosed mass limit of 8.5 ± 0.2 au
+(1994). Using a suite of numerical simulations, Miranda      from the CO modeling and our orbital constraint of
+et al. (2017) found that the truncation radius of copla-     aouter = 63±18 au means that router /aouter ≈ 0.10−0.19
+nar circumbinary disks is r/a ∼ 1.7 − 2.6 (using a 10%       for TWA 3.
+of peak density definition) though there is ambiguity in        To further investigate the role of external disk trun-
+both the sharpness of the inner edge and peak location.      cation in the TWA 3 system, we performed 3D SPH
+Thun et al. (2017) used a 2D grid based setup to de-         simulations of the interactions between the TWA 3A bi-
+rive scalings for various inner edge thresholds. For an      nary, circumbinary disk, and TWA 3B using the Phan-
+e ≈ 0.6 binary, they found that the inner edge scales        tom code (Price et al. 2018a). The SPH method is well
+as r/a ∼ 3.5 for a 10% of peak definition, but found         suited for misaligned disk simulations given that there
+that the 50% location scales like r/a ∼ 4 − 6. More          is no preferred geometry and angular momentum is con-
+recently, Hirsh et al. (2020) used a smoothed-particle       served to the accuracy of the time-stepping scheme (see
+hydrodynamics (SPH) setup to derive 50% thresholds           e.g. Price 2012). We used 106 gas particles to model
+for an e ≈ 0.6 binary, and found values more in line         the circumbinary disc and set the initial inner and outer
+with the studies by Artymowicz & Lubow (1994) and            radii of the disk to rin = 2 au and rout = 20 au, respec-
+Miranda & Lai (2015): rinner /ainner ≈ 3.0 − 3.5. Hirsh      tively. The surface density initially followed a power-law
+et al. (2020) noted that Thun et al. (2017)’s discrep-       profile (Σ ∝ R−1 ) and the temperature profile followed
+ancy with previous results could be attributable to their    the power law profile T = 34 K (r/10 au)−0.5 , as in Price
+choice of inner polar grid boundary. For the TWA 3A          et al. (2018b). The disc total mass was set to 0.01 M ,
+circumbinary disk, the best-fit interior cavity radius of    which allowed us to neglect the disk self-gravity. Fur-
+rcav /ainner ≈ 3 inferred from SED modeling (§3.2) is        thermore, we assumed that the disc is locally isothermal,
+squarely near the median of the aforementioned theoret-      where the sound speed follows a power-law cs ∝ r−1/4
+ical predictions, though solutions with rcav /ainner ≈ 4.5   with H/r = 0.05 at r = 10 au. Finally, we adopted a
+are still consistent with the SED data.                      mean Shakura-Sunyaev disc viscosity αSS ≈ 5 × 10−3 .
+   The inner edge of a circumbinary disk is also expected       We included all three stars in the simulation
+to be eccentric due to resonant interactions between the     (TWA 3Aa, Ab, and B, each represented by a sink par-
+binary and the disk. For an einner = 0.63 binary, Thun       ticle), which interact with the gas via gravity and accre-
+et al. (2017) found the inner edge would have edisk ≈ 0.4;   tion (Bate et al. 1995). The accretion radii of Aa and
+Ragusa et al. (2020) (using SPH simulations of more          Ab were set equal to 0.01 au, while the accretion radius
+extreme mass ratio binaries) also found similar results:     of B was set equal to 10% of the Hill radius. These val-
+edisk ≈ 0.05 − 0.35. Muñoz & Lithwick (2020) used           ues ensure that the inner and outer regions of the disk
+linear theory of perturbed, pressure-supported disks to      are properly modeled while keeping computational costs
+solve for the eccentricity profile and showed that the ec-   reasonable (see e.g. Price et al. 2018b, Cuello et al. 2019
+centric modes are concentrated to within r/a < 2 and         and Ménard et al. 2020).
+drop off exponentially after r/a ∼ 10 (corresponding to         The masses and orbits of stars Aa and Ab were ini-
+1.7 au for TWA 3A). In simulations, the disk eccentricity    tialized to the best-fit values listed in Table 3. The cir-
+is edisk < 0.05 after r/a = 10 (Thun et al. 2017; Ragusa     cumbinary disc around Aa and Ab was initially in the
+et al. 2020). Unfortunately, the scale of the inner rim of   same plane as the Aa–Ab binary orbit. The outer com-
+the circumbinary disk is below the resolution that can       panion B was set on a circular (eouter = 0) orbit with
+be meaningfully probed by the current ALMA obser-            semi-major axis aouter and mutual inclination with re-
+vations. If the outer disk (r & 4 au) were eccentric, it     spect to the binary orbital plane of θinner−outer . In prin-
+would be readily observable as a strong flux asymmetry       ciple, the stellar orbits are allowed to change as mass is
+between the redshifted and blueshifted sides of the disk     accreted, but since an insignificant amount of material
+(Czekala et al. 2015). Such an effect is not seen in these   was accreted throughout the simulation, the change in
+observations.                                                stellar orbits was negligible. We ran six simulations cor-
+                                                             responding to the coplanar, orthogonal, and retrograde
+                                                                                                                                        13
+
+
+
+
+                      i0o-a45au                               i90o-a45au                              i130o-a45au
+
+
+
+
+                         20 au                                   20 au                                    20 au
+
+                      i0o-a80au                               i90o-a80au                              i130o-a80au
+
+
+
+
+                         20 au                                   20 au                                    20 au
+
+
+
+Figure 8. Gas surface density in SPH simulations of the TWA 3A binary, circumbinary disk, and exterior companion TWA 3B, over a
+range of θinner−outer mutual inclinations (i) and semi-major axes aouter (a). The red dots at the center of the circumbinary disk represent
+the positions of the stars Aa and Ab (on top of each other) after 5 orbits of the outer companion B (not shown in frame). The images are
+convolved with an 8 au Gaussian beam (white circle in the top left) for better comparison with the observations shown in Fig. 1. The orbit
+of B which most closely reproduces the outer radius of the circumbinary disk corresponds to the coplanar one with the smaller semi-major
+axis (θinner−outer = 0◦ , aouter = 45 au; i0◦ -a45). Each representation is shown from the perspective of an Earth observer.
+
+orbits of θinner−outer = [0◦ , 90◦ , 130◦ ] and two different              The HD 98800 multiple system, coincidentally in the
+values of aouter = [45 au, 80 au]. We used MB = 0.4 M                    same TW Hydra association as TWA 3 (and thus,
+and eouter = 0 for all simulations. A visualization of                   similarly aged at ∼ 10 Myr), is an apt analog sys-
+the results (convolved with an 8 au beam) is provided                    tem to TWA 3. Because the HD 98800B circumbi-
+in Figure 8, showing that the outer edge of the disk                     nary disk is in a hierarchical multiple system, it also
+is sensitive to choices of θinner−outer and aouter . The                 experiences both interior and exterior disk truncation
+smallest disks were produced in the coplanar simula-                     forces (from the Ba–Bb binary and from the wider A
+tions (θinner−outer = 0◦ ). The simulation parameters                    companion, respectively). Kennedy et al. (2019) spa-
+corresponding to the idisk > 90◦ and vB ↑ scenario                       tially resolved the circumbinary disk with ALMA and
+(θinner−outer = 0◦ , a = 45 au, e = 0: i0◦ -a45au) deliver               convincingly demonstrated that it is in a circumpo-
+an outer disk edge (10 au) that most closely matches the                 lar (θdisk−inner ≈ 90◦ ) configuration. Franchini et al.
+ALMA observations. This suggests that the true semi-                     (2019) demonstrated that the relatively small cavity size
+major axis of the A–B binary lies closer to the lower                    (rcav /ainner ∼ 1.5 − 2.5) is a consequence of the reduced
+range of its estimate (aouter = 63 ± 18 au), the true                    torques from an orthogonally-oriented binary (see also
+eccentricity of the A–B binary is significantly non-zero                 Miranda & Lai 2015).
+(eouter = 0.3 ± 0.2), or both.                                             The exterior companion HD 98800A (which is itself
+                                                                         a spectroscopic binary Aa–Ab, but here is effectively
+                                                                         treated as a single star) orbits with aouter = 54 au,
+            4.3. Comparison to other systems
+14
+
+e = 0.52 and θouter ≈ 65◦ .12 The HD 98800B disk                                          5. CONCLUSIONS
+outer edge is . 7 au, suggesting that the eccentric outer                 Our main conclusions from this study of the TWA 3
+companion is much more effective at outer disk trunca-                  system are as follows.
+tion (router /aouter ∼ 0.13), even though the disk and the
+outer companion are substantially misaligned. The disk
+may have survived as long as it has due to the combined
+effect of the inner binary stopping the accretion onto
+the central source (Kuruwita & Federrath 2019) and the
+outer companion(s) stopping the viscous spreading of                       • We detected 12 CO J = 2 − 1 and 13 CO J = 2 − 1
+the disk (Ribas et al. 2018).                                                emission from the TWA 3A circumbinary disk for
+   The HD 100453 multiple system is also a useful refer-                     the first time.
+ence point for exterior disk truncation with a misaligned
+companion. The primary star HD 100453A (1.7 M
+A9Ve; Dominik et al. 2003) is surrounded by a disk
+whose 1.4 mm continuum emission extends to ≈ 40 au
+and whose CO emission extends to ≈ 100 au (Wagner
+et al. 2018; van der Plas et al. 2019). Scattered light ob-
+servations of the disk revealed spiral arms (Wagner et al.                 • We forward modeled the 12 CO J = 2 − 1 visibili-
+2015) and narrow-lane shadows (Benisty et al. 2017).                         ties to derive an updated disk orientation (Ωdisk =
+HD 100453B is an external 0.2 M companion located                            116.5±0.4 and idisk = 48.8±0.7) and infer the stel-
+at ≈ 100 au projected distance (Chen et al. 2006; Collins                    lar mass enclosed by the disk MA = MAa +MAb =
+et al. 2009). Definitive conclusions about the influence                     0.534 ± 0.010.
+of B on the disk are made difficult by the uncertainty
+in its orbit; however, recent analysis by Gonzalez et al.
+(2020) supports a scenario where the disk and binary
+plane are substantially misaligned (60◦ ), since coplanar
+orbits consistent with the astrometric data would be oth-
+erwise inconsistent with the disk morphology, including
+the spirals and observed velocity field. The spiral fea-                   • We combined the disk dynamical constraints with
+tures and narrow lane shadows seen in scattered light                        extant radial velocity and astrometric measure-
+also suggest a complicated inner disk structure induced                      ments of TWA 3Aa, Ab, and B to infer individual
+by an undetected, substellar companion interior to the                       stellar masses 0.29 ± 0.01 M , 0.24 ± 0.01 M , and
+disk (van der Plas et al. 2019; Rosotti et al. 2020; Nealon                  0.40 ± 0.28 M , respectively.
+et al. 2020). The misalignments in this potentially triple
+system can be explained as being driven by the outer B,
+which drives the outer disk, substellar companion, and
+inner disk to precess and occasionally undergo Kozai-
+Lidov oscillations (Nealon et al. 2020).
+   The LTT 1445ABC triple system, which hosts a tran-                      • We drew constraints on the orbital architecture
+siting exoplanet (Winters et al. 2019), also bears men-                      of the system, and inferred that the plane of the
+tioning in the context of TWA 3. LTT 1445ABC consists                        inner Aa–Ab binary and its circumbinary disk
+of three mid to late M dwarfs in a hierarchical configu-                     are coplanar (misalignment < 6◦ with 68% confi-
+ration: B–C forms the inner binary and A is an outer                         dence). There are several degenerate solutions for
+tertiary and the most massive star in the system. The                        the mutual inclination between the orbital planes
+planet transits A; the entire stellar system is co-planar.                   of the inner (Aa–Ab) and outer (A–B) stellar or-
+The TWA 3 system is something of a pre-main sequence                         bits, however, SPH simulations lend support to the
+counterpoint to LTT 1445ABC, in particular the config-                       coplanar solution.
+uration of its circumbinary disk contrasts with the fact
+that in LTT 1445A the planet transits the single star.
+Though if the TWA 3Aa-Ab stars were considered to-
+gether, TWA 3A would also be the primary star in the
+system.
+
+  12 Kennedy et al. (2019) were unable to break the i            ◦
+                                                                           • We found the inner and outer radii of the circumbi-
+                                                      disk < 90 or           nary disk (0.50 − 0.75 au and 8.5 ± 0.2 au, respec-
+     idisk > 90◦ degeneracy, but the computed value of θouter is sim-
+     ilar for both cases.                                                    tively) to be consistent with theoretical predictions
+                                                                             of dynamical truncation from coplanar orbits.
+                                                         15
+
+              ACKNOWLEDGMENTS
+   IC would like to thank Rob De Rosa and Eric
+Nielsen for help with questions about orbital infer-
+ence; Brian Mason for assistance with the Wash-
+ington Double Star Catalog (Mason et al. 2001);
+Ryan Loomis for assistance with self-calibration; and
+Christophe Pinte for assistance with MCFOST. IC
+and AR would like to thank Elise Furlan for provid-
+ing the calibrated IRS/Spitzer spectrum of TWA 3.
+IC was supported by NASA through the NASA Hub-
+ble Fellowship grant HST-HF2-51405.001-A awarded by
+the Space Telescope Science Institute, which is oper-
+ated by the Association of Universities for Research
+in Astronomy, Inc., for NASA, under contract NAS5-
+26555. This project has received funding from the
+European Union’s Horizon 2020 research and inno-
+vation programme under the Marie Sklodowska-Curie
+grant agreement No 210021. EC acknowledges NASA
+grants 80NSSC19K0506 and NNX15AD95G/NEXSS.
+The National Radio Astronomy Observatory is a fa-
+cility of the National Science Foundation operated un-
+der cooperative agreement by Associated Universities,
+Inc. This paper makes use of the following ALMA
+data: ADS/JAO.ALMA#2018.1.01545.S. ALMA is a
+partnership of ESO (representing its member states),
+NSF (USA) and NINS (Japan), together with NRC
+(Canada), MOST and ASIAA (Taiwan), and KASI (Re-
+public of Korea), in cooperation with the Republic of
+Chile. The Joint ALMA Observatory is operated by
+ESO, AUI/NRAO and NAOJ. This research has made
+use of NASA’s Astrophysics Data System Bibliographic
+Services.
+
+  Software: CASA (v4.4; McMullin et al. 2007),
+DiskJockey (Czekala et al. 2015; Czekala et al.
+2019), RADMC-3D (Dullemond 2012), emcee (Foreman-
+Mackey et al. 2013), Astropy (Astropy Collaboration
+et al. 2013), PyMC3 (Salvatier et al. 2016), Theano
+(Theano Development Team 2016), MCFOST (Pinte
+et al. 2006), Phantom (Price et al. 2018a), splash
+(Price 2007), uvplot (Tazzari 2017) .
+16
+
+                                                       REFERENCES
+Aly, H., Dehnen, W., Nixon, C., & King, A. 2015, MNRAS,         Czekala, I., Chiang, E., Andrews, S. M., et al. 2019, ApJ,
+  449, 65, doi: 10.1093/mnras/stv128                              883, 22, doi: 10.3847/1538-4357/ab287b
+Andrews, S. M. 2020, ARA&A, 58, 483,                            Czekala, I., Jensen, E., & Huang, J. 2019,
+  doi: 10.1146/annurev-astro-031220-010302                        iancze/DiskJockey: Upgrades to Julia v1.0,
+Andrews, S. M., Czekala, I., Wilner, D. J., et al. 2010, ApJ,     doi: 10.5281/zenodo.3235028
+  710, 462, doi: 10.1088/0004-637X/710/1/462                    Dominik, C., Dullemond, C. P., Waters, L. B. F. M., &
+Andrews, S. M., Huang, J., Pérez, L. M., et al. 2018, ApJ,       Walch, S. 2003, A&A, 398, 607,
+  869, L41, doi: 10.3847/2041-8213/aaf741                         doi: 10.1051/0004-6361:20021629
+Anthonioz, F., Ménard, F., Pinte, C., et al. 2015, A&A,        Dullemond, C. P. 2012, RADMC-3D: A multi-purpose
+  574, A41, doi: 10.1051/0004-6361/201424520                      radiative transfer tool, Astrophysics Source Code
+Artymowicz, P., & Lubow, S. H. 1994, ApJ, 421, 651,               Library. http://ascl.net/1202.015
+  doi: 10.1086/173679                                           Fabrycky, D., & Tremaine, S. 2007, ApJ, 669, 1298,
+Astropy Collaboration, Robitaille, T. P., Tollerud, E. J.,        doi: 10.1086/521702
+  et al. 2013, A&A, 558, A33,                                   Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman,
+  doi: 10.1051/0004-6361/201322068                                J. 2013, PASP, 125, 306, doi: 10.1086/670067
+Bailer-Jones, C. A. L., Rybizki, J., Fouesneau, M.,             Foreman-Mackey, D., Luger, R., Czekala, I., et al. 2020,
+  Mantelet, G., & Andrae, R. 2018, AJ, 156, 58,                   exoplanet-dev/exoplanet v0.3.2,
+  doi: 10.3847/1538-3881/aacb21                                   doi: 10.5281/zenodo.1998447
+Bate, M. R. 2019, MNRAS, 484, 2341,
+                                                                Foucart, F., & Lai, D. 2013, ApJ, 764, 106,
+  doi: 10.1093/mnras/stz103
+                                                                  doi: 10.1088/0004-637X/764/1/106
+Bate, M. R., Bonnell, I. A., & Bromm, V. 2002, MNRAS,
+                                                                Franchini, A., Lubow, S. H., & Martin, R. G. 2019, ApJL,
+  336, 705, doi: 10.1046/j.1365-8711.2002.05775.x
+                                                                  880, L18, doi: 10.3847/2041-8213/ab2fd8
+Bate, M. R., Bonnell, I. A., & Price, N. M. 1995, MNRAS,
+                                                                Gaia Collaboration, Brown, A. G. A., Vallenari, A., et al.
+  277, 362, doi: 10.1093/mnras/277.2.362
+                                                                  2018, A&A, 616, A1, doi: 10.1051/0004-6361/201833051
+Bell, C. P. M., Mamajek, E. E., & Naylor, T. 2015,
+                                                                Gonzalez, J.-F., van der Plas, G., Pinte, C., et al. 2020,
+  MNRAS, 454, 593, doi: 10.1093/mnras/stv1981
+                                                                  MNRAS, 499, 3837, doi: 10.1093/mnras/staa2938
+Benisty, M., Stolker, T., Pohl, A., et al. 2017, A&A, 597,
+                                                                GRAVITY Collaboration, Eupen, F., Labadie, L., et al.
+  A42, doi: 10.1051/0004-6361/201629798
+                                                                  2021, arXiv e-prints, arXiv:2102.00122.
+Brandeker, A., Jayawardhana, R., & Najita, J. 2003, AJ,
+                                                                  https://arxiv.org/abs/2102.00122
+  126, 2009, doi: 10.1086/378057
+                                                                Herczeg, G. J., & Hillenbrand, L. A. 2014, ApJ, 786, 97,
+Brogan, C. L., Hunter, T. R., & Fomalont, E. B. 2018,
+                                                                  doi: 10.1088/0004-637X/786/2/97
+  arXiv e-prints, arXiv:1805.05266.
+                                                                Hirsh, K., Price, D. J., Gonzalez, J.-F., Ubeira-Gabellini,
+  https://arxiv.org/abs/1805.05266
+Chen, X. P., Henning, T., van Boekel, R., & Grady, C. A.          M. G., & Ragusa, E. 2020, MNRAS, 498, 2936,
+  2006, A&A, 445, 331, doi: 10.1051/0004-6361:20054122            doi: 10.1093/mnras/staa2536
+Collins, K. A., Grady, C. A., Hamaguchi, K., et al. 2009,       Hoffman, M. D., & Gelman, A. 2011, arXiv e-prints,
+  ApJ, 697, 557, doi: 10.1088/0004-637X/697/1/557                 arXiv:1111.4246. https://arxiv.org/abs/1111.4246
+Correia, S., Zinnecker, H., Ratzka, T., & Sterzik, M. F.        Janson, M., Bergfors, C., Brandner, W., et al. 2014, ApJS,
+  2006, A&A, 459, 909, doi: 10.1051/0004-6361:20065545            214, 17, doi: 10.1088/0067-0049/214/2/17
+Cuello, N., & Giuppone, C. A. 2019, A&A, 628, A119,             Jayawardhana, R., Hartmann, L., Fazio, G., et al. 1999,
+  doi: 10.1051/0004-6361/201833976                                ApJL, 521, L129, doi: 10.1086/312200
+Cuello, N., Dipierro, G., Mentiplay, D., et al. 2019,           Kellogg, K., Prato, L., Torres, G., et al. 2017, ApJ, 844,
+  MNRAS, 483, 4114, doi: 10.1093/mnras/sty3325                    168, doi: 10.3847/1538-4357/aa7c60
+Czekala, I. 2021, MCMC samples for TWA 3 orbital                Kennedy, G. M., Matrà, L., Facchini, S., et al. 2019, Nature
+  analysis, Zenodo, doi: 10.5281/zenodo.4568830                   Astronomy, 3, 230, doi: 10.1038/s41550-018-0667-x
+Czekala, I., Andrews, S. M., Jensen, E. L. N., et al. 2015,     Knapp, W., & Nanson, J. 2018, Journal of Double Star
+  ApJ, 806, 154, doi: 10.1088/0004-637X/806/2/154                 Observations, 14, 503
+Czekala, I., Andrews, S. M., Torres, G., et al. 2016, ApJ,      Kounkel, M., Covey, K., Moe, M., et al. 2019, AJ, 157, 196,
+  818, 156, doi: 10.3847/0004-637X/818/2/156                      doi: 10.3847/1538-3881/ab13b1
+                                                                                                                          17
+
+Kuruwita, R. L., & Federrath, C. 2019, MNRAS, 486, 3647,        Ragusa, E., Alexander, R., Calcino, J., Hirsh, K., & Price,
+ doi: 10.1093/mnras/stz1053                                       D. J. 2020, MNRAS, 499, 3362,
+Larson, R. B. 1969, MNRAS, 145, 271,                              doi: 10.1093/mnras/staa2954
+  doi: 10.1093/mnras/145.3.271                                  Reipurth, B., & Zinnecker, H. 1993, A&A, 278, 81
+Lindegren, L., Hernández, J., Bombrun, A., et al. 2018,        Remijan, A., Biggs, A., Cortes, P., et al. 2019, ALMA Cycle
+  A&A, 616, A2, doi: 10.1051/0004-6361/201832727                  7 Technical Handbook, doi: 10.5281/zenodo.4511522
+Martin, R. G., & Lubow, S. H. 2017, ApJL, 835, L28,             Ribas, Á., Macı́as, E., Espaillat, C. C., & Duchêne, G.
+ doi: 10.3847/2041-8213/835/2/L28                                 2018, ApJ, 865, 77, doi: 10.3847/1538-4357/aad81b
+Mason, B. D., Hartkopf, W. I., Miles, K. N., et al. 2018,       Rosotti, G. P., Benisty, M., Juhász, A., et al. 2020,
+ AJ, 155, 215, doi: 10.3847/1538-3881/aab9b8                      MNRAS, 491, 1335, doi: 10.1093/mnras/stz3090
+Mason, B. D., Wycoff, G. L., Hartkopf, W. I., Douglass,         Salvatier, J., Wiecki, T. V., & Fonnesbeck, C. 2016, PeerJ
+ G. G., & Worley, C. E. 2001, AJ, 122, 3466,                      Computer Science, 2, e55
+ doi: 10.1086/323920                                            Sheehan, P. D., Wu, Y.-L., Eisner, J. A., & Tobin, J. J.
+McJunkin, M., France, K., Schneider, P. C., et al. 2014,          2019, ApJ, 874, 136, doi: 10.3847/1538-4357/ab09f9
+ ApJ, 780, 150, doi: 10.1088/0004-637X/780/2/150                Tazzari, M. 2017, mtazzari/uvplot: v0.1.1,
+McMullin, J. P., Waters, B., Schiebel, D., Young, W., &           doi: 10.5281/zenodo.1003113
+ Golap, K. 2007, in Astronomical Society of the Pacific         Theano Development Team. 2016, arXiv e-prints,
+ Conference Series, Vol. 376, Astronomical Data Analysis          abs/1605.02688. http://arxiv.org/abs/1605.02688
+                                                                Thun, D., Kley, W., & Picogna, G. 2017, A&A, 604, A102,
+ Software and Systems XVI, ed. R. A. Shaw, F. Hill, &
+                                                                  doi: 10.1051/0004-6361/201730666
+ D. J. Bell, 127
+                                                                Tofflemire, B. M., Mathieu, R. D., Herczeg, G. J., Akeson,
+Ménard, F., Cuello, N., Ginski, C., et al. 2020, A&A, 639,
+                                                                  R. L., & Ciardi, D. R. 2017, ApJ, 842, L12,
+ L1, doi: 10.1051/0004-6361/202038356
+                                                                  doi: 10.3847/2041-8213/aa75cb
+Miranda, R., & Lai, D. 2015, MNRAS, 452, 2396,
+                                                                Tofflemire, B. M., Mathieu, R. D., & Johns-Krull, C. M.
+ doi: 10.1093/mnras/stv1450
+                                                                  2019, AJ, 158, 245, doi: 10.3847/1538-3881/ab4f7d
+Miranda, R., Muñoz, D. J., & Lai, D. 2017, MNRAS, 466,
+                                                                Tokovinin, A. 2017, ApJ, 844, 103,
+ 1170, doi: 10.1093/mnras/stw3189
+                                                                  doi: 10.3847/1538-4357/aa7746
+Moe, M., & Kratter, K. M. 2018, ApJ, 854, 44,
+                                                                Tokovinin, A., Mason, B. D., Hartkopf, W. I., Mendez,
+ doi: 10.3847/1538-4357/aaa6d2
+                                                                  R. A., & Horch, E. P. 2015, AJ, 150, 50,
+Muñoz, D. J., & Lithwick, Y. 2020, ApJ, 905, 106,
+                                                                  doi: 10.1088/0004-6256/150/2/50
+ doi: 10.3847/1538-4357/abc74c
+                                                                Tokovinin, A., & Moe, M. 2020, MNRAS, 491, 5158,
+Nealon, R., Cuello, N., Gonzalez, J.-F., et al. 2020,
+                                                                  doi: 10.1093/mnras/stz3299
+  MNRAS, 499, 3857, doi: 10.1093/mnras/staa2721
+                                                                Tripathi, A., Andrews, S. M., Birnstiel, T., & Wilner, D. J.
+Offner, S. S. R., Dunham, M. M., Lee, K. I., Arce, H. G., &       2017, ApJ, 845, 44, doi: 10.3847/1538-4357/aa7c62
+  Fielding, D. B. 2016, ApJL, 827, L11,                         van der Plas, G., Ménard, F., Gonzalez, J. F., et al. 2019,
+  doi: 10.3847/2041-8205/827/1/L11                                A&A, 624, A33, doi: 10.1051/0004-6361/201834134
+Offner, S. S. R., Kratter, K. M., Matzner, C. D., Krumholz,     Wagner, K., Apai, D., Kasper, M., & Robberto, M. 2015,
+  M. R., & Klein, R. I. 2010, ApJ, 725, 1485,                     ApJL, 813, L2, doi: 10.1088/2041-8205/813/1/L2
+  doi: 10.1088/0004-637X/725/2/1485                             Wagner, K., Dong, R., Sheehan, P., et al. 2018, ApJ, 854,
+Pinte, C., Dent, W. R. F., Ménard, F., et al. 2016, ApJ,         130, doi: 10.3847/1538-4357/aaa767
+  816, 25, doi: 10.3847/0004-637X/816/1/25                      Weaver, E., Isella, A., & Boehler, Y. 2018, ApJ, 853, 113,
+Pinte, C., Ménard, F., Duchêne, G., & Bastien, P. 2006,         doi: 10.3847/1538-4357/aaa481
+  A&A, 459, 797, doi: 10.1051/0004-6361:20053275                Webb, R. A., Zuckerman, B., Platais, I., et al. 1999, ApJL,
+Price, D. J. 2007, PASA, 24, 159, doi: 10.1071/AS07022            512, L63, doi: 10.1086/311856
+—. 2012, Journal of Computational Physics, 231, 759,            Weintraub, D. A., Saumon, D., Kastner, J. H., & Forveille,
+ doi: 10.1016/j.jcp.2010.12.011                                   T. 2000, ApJ, 530, 867, doi: 10.1086/308402
+Price, D. J., Wurster, J., Tricco, T. S., et al. 2018a, PASA,   Winters, J. G., Medina, A. A., Irwin, J. M., et al. 2019, AJ,
+  35, e031, doi: 10.1017/pasa.2018.25                             158, 152, doi: 10.3847/1538-3881/ab364d
+Price, D. J., Cuello, N., Pinte, C., et al. 2018b, MNRAS,       Zanazzi, J. J., & Lai, D. 2018, MNRAS, 473, 603,
+  477, 1270, doi: 10.1093/mnras/sty647                            doi: 10.1093/mnras/stx2375
+18
+
+     Zhu, Z., Zhang, S., Jiang, Y.-F., et al. 2019, ApJL, 877,
+       L18, doi: 10.3847/2041-8213/ab1f8c
+                                                                                                                                             19
+
+
+                                                                   APPENDIX
+
+
+                                                     A. 13 CO J = 2 − 1 CHANNEL MAPS
+
+
+                  -8.4 km s−1      -7.6       -6.8          -6.0          -5.2          -4.4          -3.6              -2.8
+
+
+
+
+                  -2.0             -1.2       -0.4          0.4           1.2           2.0           2.8               3.6
+
+
+
+
+            0.5   4.4              5.2        6.0           6.8           7.6           8.4           9.2               10.0
+∆δ [00 ]
+
+
+
+
+            0.0
+
+           −0.5
+
+                  0.5 0.0 −0.5                                                                 −6    −4      −2   0       2     4       6 × RMS
+
+                  ∆α cos δ [00 ]                                                               −7.5 −5.0 −2.5     0.0    2.5   5.0     7.5
+                                                                                                                                     mJy beam−1
+
+                  Figure 9. Continuum-subtracted 13 CO J = 2 − 1 data channel maps. Velocity scale is labeled in the LSRK frame.
+

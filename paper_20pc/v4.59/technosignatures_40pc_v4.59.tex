@@ -1,0 +1,2427 @@
+\documentclass[twocolumn]{openjournal}
+
+\ifdefined\pdftrailerid
+  \pdftrailerid{alma-narrowband-carrier-search-40pc}
+\fi
+
+\ifdefined\pdfsuppressptexinfo
+  \pdfsuppressptexinfo=-1
+\fi
+
+\makeatletter
+\AtBeginDocument{%
+  \renewcommand{\theHtable}{\thesection.\arabic{table}}%
+  \renewcommand{\theHfigure}{\thesection.\arabic{figure}}%
+  \renewcommand{\theHequation}{\thesection.\arabic{equation}}%
+}
+\makeatother
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdfauthor={Glenn J. White, Robin Dey},pdftitle={An Archival ALMA Search for Narrowband Radio Signals from Stars within 40 pc}}
+\usepackage{array}
+\usepackage{needspace}
+\newcommand{\keepheading}{\needspace{6\baselineskip}}
+%
+\makeatletter
+\@ifpackagelater{array}{2024/06/01}{%
+  \def\oj@pboxfix{%
+    \def\@startpbox##1{\unexpanded\expandafter{\expandafter\@startpbox@action\expandafter{##1}}}%
+    \def\@startpbox@action##1{\unexpanded{\@startpbox@action{##1}}}%
+    \let\@endpbox\relax\let\do@row@strut\relax\let\ar@align@mcell\relax}%
+  \g@addto@macro\@mkpream@relax{\oj@pboxfix}}{}
+\makeatother
+
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{booktabs}
+\usepackage{rotating}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\end@rotdblfloat}{\vbox to \textheight}%
+  {\hsize\textwidth\linewidth\textwidth\vbox to \textheight}%
+  {}{\ClassError{technosignatures}{rotating's \string\end@rotdblfloat\space
+      could not be patched: the sideways ledger would print off the page}{}}
+\makeatother
+
+\submitted{}
+\journalinfo{}
+\makeatletter
+\renewenvironment{bottompar}{\setbox\z@\vbox\bgroup}{\egroup}
+\long\def\frontmatter@title@above{%
+  \vspace*{-\headsep}\vspace*{\headheight}%
+  \footnotesize
+  {\footnotesize\textsc{\@journalinfo}}\par
+  \par\vspace*{-\baselineskip}\vspace*{0.625in}%
+}%
+\makeatother
+
+\makeatletter
+\def\@pvlt{<}\def\@pvgt{>}\def\@pveq{=}
+\def\@pvfirst#1#2\@nil{%
+  \def\@pvA{#1}%
+  \ifx\@pvA\@pvlt <#2%
+  \else\ifx\@pvA\@pvgt >#2%
+  \else\ifx\@pvA\@pveq =#2%
+  \else =#1#2\fi\fi\fi}
+\DeclareRobustCommand{\pv}[1]{p\,\expandafter\@pvfirst#1\@nil}
+\makeatother
+\shorttitle{An archival ALMA search for narrowband signals within 40\,pc}
+\shortauthors{White \& Dey}
+
+%
+\newcommand{\NSystems}{83}
+\newcommand{\NEB}{407}
+\newcommand{\NCtrl}{512}
+\space%
+%
+
+%
+\space%
+%
+
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\newcommand{\PlxAdqlPct}{20}
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\newcommand{\BenchDiam}{12}
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\newcommand{\StageNullTrig}{5}
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+
+\space%
+%
+%
+\space%
+%
+\DeclareRobustCommand{\LedgerLegend}{%
+\textbf{A} attributed \; \textbf{U1} unattributed, below rank screen \; \textbf{U2} unattributed, rank-flagged, tested and does not recur. Frequencies marked * are window centres, the crossing frequency not being recorded. Block identifiers omit the constant \texttt{A002\_} prefix. Rows marked \emph{n.f.} are UNTESTED: the visibility fit is outstanding, not negative. $^{\dagger}$ marks an adopted-epoch verdict whose residual to the extraction epoch is bounded rather than verified.}
+\space%
+%
+\newcommand{\HaystackFrac}{$6\times10^{-18}$}
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+\newcommand{\PeffRatioLo}{1.06}
+\newcommand{\PeffRatioHi}{3.63}
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+\newcommand{\NRegenProducts}{530}
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\newcommand{\SfCensusGLim}{16}
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\newcommand{\EvADrift}{+3182}
+\newcommand{\EvADate}{2017 May 20}
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\newcommand{\StTelHours}{302}
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+
+%
+%
+\space%
+
+%
+\space%
+
+%
+%
+\space%
+
+%
+\space%
+
+%
+\space%
+
+%
+%
+\space%
+
+%
+\newcommand{\YeLupName}{Gaia~DR3~6015967739554000768}
+%
+\space%
+
+%
+\space%
+%
+%
+\space%
+
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\newcommand{\QgCleanT}{6}
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\newcommand{\QhNEbSearched}{27}
+\newcommand{\QhNWinA}{12}
+\newcommand{\QhNWinB}{132}
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\space%
+
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+\newcommand{\YpNoLimitName}{HIP~10679}%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\providecommand{\ZqObsFirstYear}{}\renewcommand{\ZqObsFirstYear}{2013}%
+\providecommand{\ZqObsLastYear}{}\renewcommand{\ZqObsLastYear}{2025}%
+\providecommand{\ZqVerNumpy}{}\renewcommand{\ZqVerNumpy}{2.2.6}%
+\providecommand{\ZqVerScipy}{}\renewcommand{\ZqVerScipy}{1.15.3}%
+\providecommand{\ZqVerAstropy}{}\renewcommand{\ZqVerAstropy}{6.1.7}%
+\providecommand{\ZqVerAstroquery}{}\renewcommand{\ZqVerAstroquery}{0.4.11}%
+\providecommand{\ZqVerMatplotlib}{}\renewcommand{\ZqVerMatplotlib}{3.10.8}%
+\providecommand{\ZqVerPandas}{}\renewcommand{\ZqVerPandas}{2.3.3}%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\space%
+%
+\providecommand{\RqBrightNWord}{}\renewcommand{\RqBrightNWord}{five} %
+\providecommand{\RqThrH}{}\renewcommand{\RqThrH}{5.5} %
+\space%
+%
+\space%
+%
+\providecommand{\KvGridCoef}{}\renewcommand{\KvGridCoef}{12}%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\providecommand{\KiFurHours}{}\renewcommand{\KiFurHours}{181}%
+\space%
+%
+\providecommand{\KwBenchFracWord}{}\renewcommand{\KwBenchFracWord}{about a third}
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+%
+\space%
+%
+\space%
+%
+\providecommand{\GwGridAccelRound}{}\renewcommand{\GwGridAccelRound}{3.6}
+\providecommand{\GwDiscProposalWord}{}\renewcommand{\GwDiscProposalWord}{nine in ten}
+\providecommand{\GwTopRatioWord}{}\renewcommand{\GwTopRatioWord}{fifty}
+\space%
+%
+%
+%
+%
+%
+%
+%
+\newcommand{\JlBenchEirp}{5.9\times10^{14}}%
+\newcommand{\JlCovFineGHz}{47.7}%
+\newcommand{\JlTabFurEB}{211}%
+\newcommand{\JlTabFurCoarse}{667}%
+\newcommand{\JlTabFurSys}{43}%
+\newcommand{\JlTabFurStars}{43}%
+\newcommand{\JlTabBrightHours}{9}%
+\newcommand{\JlULEpsEri}{3.6\times10^{13}}%
+%
+%
+%
+\providecommand{\JoBrNStars}{}\renewcommand{\JoBrNStars}{5}%
+\providecommand{\JoBrNSysNew}{}\renewcommand{\JoBrNSysNew}{1}%
+\providecommand{\JoFomCName}{}\renewcommand{\JoFomCName}{LP~876-10}%
+\providecommand{\JoBenchEta}{}\renewcommand{\JoBenchEta}{0.7}%
+\providecommand{\JoEeBenchKWRound}{}\renewcommand{\JoEeBenchKWRound}{60}%
+%
+%
+%
+%
+%
+\space%
+%
+%
+%
+\providecommand{\UvHdOneThreeNineRingN}{}\renewcommand{\UvHdOneThreeNineRingN}{24}%
+\providecommand{\UvHdOneThreeNineRingHit}{}\renewcommand{\UvHdOneThreeNineRingHit}{13}%
+%
+%
+%
+%
+%
+\providecommand{\UlEvTint}{}\renewcommand{\UlEvTint}{10}%
+\providecommand{\UlEvIntPerRow}{}\renewcommand{\UlEvIntPerRow}{25}%
+\providecommand{\UlLineFigIntPerRow}{}\renewcommand{\UlLineFigIntPerRow}{5}%
+%
+%
+%
+\providecommand{\UoHzNSysCap}{}\renewcommand{\UoHzNSysCap}{Seven}%
+%
+%
+%
+%
+%
+%
+%
+\providecommand{\UwBetPicBWord}{}\renewcommand{\UwBetPicBWord}{two-thirds}%
+%
+%
+%
+%
+%
+\providecommand{\WvOwStarWin}{}\renewcommand{\WvOwStarWin}{119}%
+\providecommand{\WvFigEightDvA}{}\renewcommand{\WvFigEightDvA}{0.64}%
+\providecommand{\WvFigEightDvB}{}\renewcommand{\WvFigEightDvB}{0.42}%
+\providecommand{\WvFigEightDvC}{}\renewcommand{\WvFigEightDvC}{0.16}%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\providecommand{\WwHostRatioWord}{}\renewcommand{\WwHostRatioWord}{ten}%
+%
+
+
+%
+\providecommand{\BenchDiam}{}\renewcommand{\BenchDiam}{12}
+\providecommand{\BenchFreqGHz}{}\renewcommand{\BenchFreqGHz}{230}
+\providecommand{\MaskHalfKms}{}\renewcommand{\MaskHalfKms}{50}
+%
+%
+%
+\space%
+%
+%
+%
+%
+%
+%
+%
+\newcommand{\HlFineMaxMHz}{2}
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\newcommand{\QnSfWin}{128}%
+\newcommand{\QnSfFields}{85}%
+\newcommand{\QnWinFine}{403}%
+\newcommand{\QnStars}{89}%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\providecommand{\PnMaskEuMax}{}\renewcommand{\PnMaskEuMax}{150}%
+\providecommand{\PnMaskMedPct}{}\renewcommand{\PnMaskMedPct}{12}%
+\providecommand{\PnTellRadMHz}{}\renewcommand{\PnTellRadMHz}{62.5}%
+%
+%
+%
+\providecommand{\PlBSixGHz}{}\renewcommand{\PlBSixGHz}{64}%
+\providecommand{\PlCovWidthMed}{}\renewcommand{\PlCovWidthMed}{1.7}%
+\providecommand{\PlMedLim}{}\renewcommand{\PlMedLim}{1.7\times10^{15}}%
+\providecommand{\PlTrRatioMin}{}\renewcommand{\PlTrRatioMin}{1.15}%
+\providecommand{\PlAcSixChanMHz}{}\renewcommand{\PlAcSixChanMHz}{15.6}%
+\providecommand{\PlTrigT}{}\renewcommand{\PlTrigT}{5}%
+\providecommand{\PlBeamFloor}{}\renewcommand{\PlBeamFloor}{0.22}%
+\providecommand{\PlNSysData}{}\renewcommand{\PlNSysData}{83}%
+\providecommand{\PlNSysLim}{}\renewcommand{\PlNSysLim}{60}%
+\providecommand{\PlNSysLowOnly}{}\renewcommand{\PlNSysLowOnly}{22}%
+%
+%
+\providecommand{\PzBlSqrtChan}{}\renewcommand{\PzBlSqrtChan}{420}%
+\providecommand{\PzMybDminPc}{}\renewcommand{\PzMybDminPc}{234}%
+\providecommand{\PzMybLoGHz}{}\renewcommand{\PzMybLoGHz}{25}%
+\providecommand{\PzMybHiGHz}{}\renewcommand{\PzMybHiGHz}{50}%
+\providecommand{\PzCasaVer}{}\renewcommand{\PzCasaVer}{6.7.0.31}%
+%
+%
+%
+%
+\providecommand{\PkLupusFeatOffset}{}\renewcommand{\PkLupusFeatOffset}{20}%
+%
+%
+\providecommand{\PwTrRatioMid}{}\renewcommand{\PwTrRatioMid}{1.18}%
+\providecommand{\PwMedOverArecibo}{}\renewcommand{\PwMedOverArecibo}{90}%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\newcommand{\AeEpsOffLo}{17.4}%
+\newcommand{\AeEpsOffHi}{18.0}%
+\newcommand{\AeEpsA}{0.27}%
+%
+%
+%
+%
+%
+%
+\providecommand{\AzBlN}{}\renewcommand{\AzBlN}{19}%
+\providecommand{\AzBlSnr}{}\renewcommand{\AzBlSnr}{5}%
+\providecommand{\AzGainRefGHz}{}\renewcommand{\AzGainRefGHz}{230}%
+%
+%
+\providecommand{\AwLowCohCut}{}\renewcommand{\AwLowCohCut}{0.6}%
+%
+%
+%
+\providecommand{\BvOrbN}{}\renewcommand{\BvOrbN}{400}%
+\providecommand{\BvOrbStraightCh}{}\renewcommand{\BvOrbStraightCh}{one}%
+\providecommand{\BvOrbFalseWord}{}\renewcommand{\BvOrbFalseWord}{one time in twenty}%
+\providecommand{\BvTwaSecDays}{}\renewcommand{\BvTwaSecDays}{11}%
+%
+%
+%
+\providecommand{\BbVtwoNu}{}\renewcommand{\BbVtwoNu}{216}%
+%
+%
+%
+%
+%
+\providecommand{\BlVisNWin}{}\renewcommand{\BlVisNWin}{49}%
+\providecommand{\BlVisNCar}{}\renewcommand{\BlVisNCar}{9,610}%
+\providecommand{\BlVisFactor}{}\renewcommand{\BlVisFactor}{1.03}%
+\providecommand{\BlGainTwoThirty}{}\renewcommand{\BlGainTwoThirty}{5,900}%
+\providecommand{\BlBlRatioMed}{}\renewcommand{\BlBlRatioMed}{2,300}%
+\providecommand{\BlFineNSys}{}\renewcommand{\BlFineNSys}{60}%
+\providecommand{\BlAllNSys}{}\renewcommand{\BlAllNSys}{83}%
+%
+%
+%
+\providecommand{\BlCoarseWinTabOne}{}\renewcommand{\BlCoarseWinTabOne}{1,259}%
+%
+%
+\providecommand{\BxContMean}{}\renewcommand{\BxContMean}{0.93}%
+\providecommand{\BxContSE}{}\renewcommand{\BxContSE}{0.05}%
+\providecommand{\BxContOffPct}{}\renewcommand{\BxContOffPct}{7}%
+\providecommand{\BxCohRatioMax}{}\renewcommand{\BxCohRatioMax}{3.8}%
+%
+%
+\providecommand{\BtLineNTransMol}{}\renewcommand{\BtLineNTransMol}{106}%
+\providecommand{\BtLineNRecombWord}{}\renewcommand{\BtLineNRecombWord}{five}%
+\providecommand{\BtLupusNObs}{}\renewcommand{\BtLupusNObs}{three}%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\providecommand{\YvTwaDv}{}\renewcommand{\YvTwaDv}{$-$2.5}%
+\providecommand{\YvRepHdbN}{}\renewcommand{\YvRepHdbN}{205}%
+\providecommand{\YvRepVegaN}{}\renewcommand{\YvRepVegaN}{385}%
+\providecommand{\YvRepVegaNobs}{}\renewcommand{\YvRepVegaNobs}{11}%
+\providecommand{\YvPickLo}{}\renewcommand{\YvPickLo}{0.92}%
+\providecommand{\YvPickHi}{}\renewcommand{\YvPickHi}{1.04}%
+\providecommand{\YvPickT}{}\renewcommand{\YvPickT}{5.5}%
+%
+%
+%
+%
+%
+%
+\newcommand{\YfNWin}{11}%
+\newcommand{\YfDriftLtOnePct}{93}%
+%
+%
+\newcommand{\YlEpsEriOverAreciboWord}{about twice}%
+\newcommand{\YlShortOnSourceMin}{5}%
+%
+%
+%
+%
+%
+\providecommand{\YxEbResp}{}\renewcommand{\YxEbResp}{0.36}%
+\providecommand{\YxEbSep}{}\renewcommand{\YxEbSep}{0.9}%
+\providecommand{\YxEbDate}{}\renewcommand{\YxEbDate}{2019 December 22}%
+\providecommand{\YxEpsCoh}{}\renewcommand{\YxEpsCoh}{0.98}%
+\providecommand{\YxEpsCohCorrPct}{}\renewcommand{\YxEpsCohCorrPct}{2}%
+\providecommand{\YxNFineBandSeven}{}\renewcommand{\YxNFineBandSeven}{26}%
+\providecommand{\YxNFine}{}\renewcommand{\YxNFine}{60}%
+\providecommand{\YxEpsBeamPct}{}\renewcommand{\YxEpsBeamPct}{14}%
+%
+%
+%
+%
+%
+\providecommand{\YgNPlanet}{}\renewcommand{\YgNPlanet}{53}%
+\providecommand{\YgNPlanetNinety}{}\renewcommand{\YgNPlanetNinety}{44}%
+\providecommand{\YgNeaAccess}{}\renewcommand{\YgNeaAccess}{2026 December 27}%
+\providecommand{\YgAStarRatioWord}{}\renewcommand{\YgAStarRatioWord}{seventeen}%
+\providecommand{\YgAStarNWord}{}\renewcommand{\YgAStarNWord}{five}%
+\providecommand{\YgAreciboEirp}{}\renewcommand{\YgAreciboEirp}{2\times10^{13}}%
+\providecommand{\YgAreciboGHz}{}\renewcommand{\YgAreciboGHz}{2.38}%
+%
+%
+\providecommand{\YhEpsUL}{}\renewcommand{\YhEpsUL}{3.6}%
+\providecommand{\YhEpsStarT}{}\renewcommand{\YhEpsStarT}{4.46}%
+\providecommand{\YhEpsNctrl}{}\renewcommand{\YhEpsNctrl}{512}%
+\providecommand{\YhEpsNctrlGe}{}\renewcommand{\YhEpsNctrlGe}{147}%
+\providecommand{\YhEpsNinj}{}\renewcommand{\YhEpsNinj}{4\,000}%
+\providecommand{\YhEpsSpanMin}{}\renewcommand{\YhEpsSpanMin}{64}%
+\providecommand{\YhEpsSigma}{}\renewcommand{\YhEpsSigma}{0.75}%
+\providecommand{\YhEpsDmaxKHz}{}\renewcommand{\YhEpsDmaxKHz}{2.8}%
+\providecommand{\YhEpsNdrift}{}\renewcommand{\YhEpsNdrift}{45}%
+\providecommand{\YhCapEpsWalk}{}\renewcommand{\YhCapEpsWalk}{$\epsilon$~Eri followed through the search, in the window that sets its limit (a single observation of \YhEpsSpanMin{}~min). (a)~The spectrum at the star with no drift applied. The shaded band round the CO(2--1) line is left out of the search. (b)~The dynamic spectrum with one synthetic carrier added at the power recovered nine times in ten. The dashed lines enclose its trial path. (c)~The largest $T$ in the window at each of the \YhEpsNctrl{} blank-sky positions. The star reaches $T = \YhEpsStarT$, which \YhEpsNctrlGe{} positions equal or exceed. (d)~The fraction of \YhEpsNinj{} synthetic carriers recovered at $T \geq 6$ against their EIRP. The nine-in-ten point, \YhEpsUL$\times10^{13}$\,W, is the limit.}%
+%
+%
+%
+%
+\providecommand{\YwNreoWord}{}\renewcommand{\YwNreoWord}{five}%
+\providecommand{\YwCoarseRatioWord}{}\renewcommand{\YwCoarseRatioWord}{five}%
+\providecommand{\YwHalfStep}{}\renewcommand{\YwHalfStep}{half}%
+\providecommand{\YwCdName}{}\renewcommand{\YwCdName}{CD$-$38~10980}%
+\providecommand{\YhEpsNinj}{}\renewcommand{\YhEpsNinj}{4,000}%
+%
+%
+%
+\newcommand{\ZrTwaRotN}{400}
+\newcommand{\ZrTwaRotNThree}{15}
+\newcommand{\ZrTwaSmoothNThree}{14}
+\newcommand{\ZrTwaPcBeams}{3.0}
+%
+%
+%
+\providecommand{\ZkNoFreqWin}{}\renewcommand{\ZkNoFreqWin}{99}%
+%
+%
+%
+%
+%
+%
+\newcommand{\ZsCoarseCorrOne}{1.05}%
+\newcommand{\ZsCoarseCorrTwo}{1.17}%
+\newcommand{\ZsAcenAUl}{1.2\times10^{13}}%
+\newcommand{\ZsAcenBUl}{1.3\times10^{13}}%
+\newcommand{\ZsTFiveFivePct}{8}%
+\newcommand{\ZsTrappistUlRound}{2}%
+\newcommand{\ZsTrappistFreq}{347}%
+%
+%
+%
+\providecommand{\ZhPredNWord}{}\renewcommand{\ZhPredNWord}{five}%
+\providecommand{\ZhPredLowPctLo}{}\renewcommand{\ZhPredLowPctLo}{16}%
+\providecommand{\ZhPredLowPctHi}{}\renewcommand{\ZhPredLowPctHi}{19}%
+\providecommand{\ZhFluxPctBSixSeven}{}\renewcommand{\ZhFluxPctBSixSeven}{5}%
+\providecommand{\ZhBarnNoisePct}{}\renewcommand{\ZhBarnNoisePct}{10}%
+%
+%
+%
+\providecommand{\ZgGLim}{}\renewcommand{\ZgGLim}{16}%
+\providecommand{\ZgNFaintGood}{}\renewcommand{\ZgNFaintGood}{3,500}%
+\providecommand{\ZgNNoRVWordCap}{}\renewcommand{\ZgNNoRVWordCap}{Three}%
+\providecommand{\ZgLupCloudOff}{}\renewcommand{\ZgLupCloudOff}{2}%
+%
+%
+\providecommand{\ZoConvFive}{3.3}%
+\providecommand{\ZoConvTen}{1.6}%
+%
+%
+%
+%
+\providecommand{\ZyTauCetGHz}{}\renewcommand{\ZyTauCetGHz}{231}%
+\providecommand{\ZySnrMargot}{}\renewcommand{\ZySnrMargot}{10}%
+\providecommand{\ZySnrMason}{}\renewcommand{\ZySnrMason}{5}%
+\providecommand{\ZyCarrDef}{}\renewcommand{\ZyCarrDef}{a signal far narrower than any natural line}%
+%
+%
+%
+\newcommand{\UtNullRPct}{43}%
+\newcommand{\UtNullGPct}{36}%
+\newcommand{\UtNullCPct}{18}%
+\newcommand{\UtThrT}{6.3}%
+\newcommand{\UtThrTzero}{2.5}%
+\newcommand{\UtObsPathMean}{15.7}%
+\newcommand{\UtLinePathLo}{4.1}%
+\newcommand{\UtLinePathHi}{7.5}%
+\newcommand{\UtExcessLo}{3.3}%
+\newcommand{\UtExcessHi}{4.7}%
+\newcommand{\UtImageGapMHz}{82}%
+%
+%
+%
+\newcommand{\UtAntNant}{43}
+\newcommand{\UtAntOffBeams}{0.7}
+\newcommand{\UtAntDir}{west-north-west}
+\newcommand{\UtAntErrBeams}{0.09}
+\newcommand{\UtAntLineDir}{west-south-west}
+\newcommand{\UtAntZeroOffBeams}{0.9}
+%
+%
+\providecommand{\UbMassSigmaPct}{}\renewcommand{\UbMassSigmaPct}{10}%
+\providecommand{\UbRmaxFactor}{}\renewcommand{\UbRmaxFactor}{1.2}%
+%
+%
+%
+\providecommand{\UkSpacingSevenM}{}\renewcommand{\UkSpacingSevenM}{0.17}%
+\providecommand{\UkThinMainPctLo}{}\renewcommand{\UkThinMainPctLo}{5.3}%
+\providecommand{\UkThinMainPctHi}{}\renewcommand{\UkThinMainPctHi}{15}%
+\providecommand{\UkThinSevenPctLo}{}\renewcommand{\UkThinSevenPctLo}{1.7}%
+\providecommand{\UkThinSevenPctHi}{}\renewcommand{\UkThinSevenPctHi}{7.4}%
+\providecommand{\UkNoncoNWordCap}{}\renewcommand{\UkNoncoNWordCap}{Three}%
+\providecommand{\UkNoncoLoboMaxStar}{}\renewcommand{\UkNoncoLoboMaxStar}{HD~161868}%
+\providecommand{\UkHdSixRepObsWord}{}\renewcommand{\UkHdSixRepObsWord}{seven}%
+\providecommand{\UkTabFineFiveObs}{}\renewcommand{\UkTabFineFiveObs}{31}%
+\providecommand{\UkTabFineFiveExpLo}{}\renewcommand{\UkTabFineFiveExpLo}{26.7}%
+\providecommand{\UkTabFineFiveExpHi}{}\renewcommand{\UkTabFineFiveExpHi}{35.3}%
+\providecommand{\UkTabFineHalfObs}{}\renewcommand{\UkTabFineHalfObs}{6}%
+\providecommand{\UkTabFineHalfExpLo}{}\renewcommand{\UkTabFineHalfExpLo}{2.6}%
+\providecommand{\UkTabFineHalfExpHi}{}\renewcommand{\UkTabFineHalfExpHi}{3.5}%
+\providecommand{\UkTabFineWin}{}\renewcommand{\UkTabFineWin}{384}%
+\providecommand{\UkTabCoarseFiveObs}{}\renewcommand{\UkTabCoarseFiveObs}{0}%
+\providecommand{\UkTabCoarseFiveExpLo}{}\renewcommand{\UkTabCoarseFiveExpLo}{0.1}%
+\providecommand{\UkTabCoarseFiveExpHi}{}\renewcommand{\UkTabCoarseFiveExpHi}{0.2}%
+\providecommand{\UkTabCoarseHalfObs}{}\renewcommand{\UkTabCoarseHalfObs}{0}%
+\providecommand{\UkTabCoarseHalfExpLo}{}\renewcommand{\UkTabCoarseHalfExpLo}{0.0}%
+\providecommand{\UkTabBrightFiveObs}{}\renewcommand{\UkTabBrightFiveObs}{1}%
+\providecommand{\UkTabBrightFiveExpLo}{}\renewcommand{\UkTabBrightFiveExpLo}{0.0}%
+\providecommand{\UkTabBrightFiveExpHi}{}\renewcommand{\UkTabBrightFiveExpHi}{1.2}%
+\providecommand{\UkTabBrightHalfObs}{}\renewcommand{\UkTabBrightHalfObs}{1}%
+\providecommand{\UkTabBrightHalfExpLo}{}\renewcommand{\UkTabBrightHalfExpLo}{0.0}%
+\providecommand{\UkTabBrightHalfExpHi}{}\renewcommand{\UkTabBrightHalfExpHi}{0.1}%
+\providecommand{\UkTabBrightWin}{}\renewcommand{\UkTabBrightWin}{143}%
+\providecommand{\UkTabFreeFiveObs}{}\renewcommand{\UkTabFreeFiveObs}{3}%
+\providecommand{\UkTabFreeFiveExpLo}{}\renewcommand{\UkTabFreeFiveExpLo}{3.1}%
+\providecommand{\UkTabFreeHalfObs}{}\renewcommand{\UkTabFreeHalfObs}{1}%
+\providecommand{\UkTabFreeHalfExpLo}{}\renewcommand{\UkTabFreeHalfExpLo}{0.5}%
+\providecommand{\UkTabFreeWin}{}\renewcommand{\UkTabFreeWin}{128}%
+\providecommand{\UkNoSOFiveObs}{}\renewcommand{\UkNoSOFiveObs}{33}%
+\providecommand{\UkNoSOHalfObs}{}\renewcommand{\UkNoSOHalfObs}{7}%
+\providecommand{\UkFineAllWin}{}\renewcommand{\UkFineAllWin}{403}%
+\providecommand{\UkFineLineWinWord}{}\renewcommand{\UkFineLineWinWord}{nineteen}%
+%
+%
+%
+%
+%
+%
+\newcommand{\UsCombExp}{2.2}%
+\newcommand{\UsPNinetyFive}{1.9\times10^{15}}%
+\newcommand{\UsFineCombExpTwo}{0.56}%
+\newcommand{\UsFineCombNonePct}{57}%
+\newcommand{\UsEqThreeCombPct}{11}%
+\newcommand{\UsGtwoBUl}{5.9\times10^{13}}%
+\newcommand{\UsAllExp}{2.1}%
+\newcommand{\UsAllNonePct}{11}%
+\newcommand{\UsAllWidthMed}{6.9}%
+%
+%
+%
+\providecommand{\UhLowCohNWordCap}{}\renewcommand{\UhLowCohNWordCap}{Six}%
+\providecommand{\UhMedFineCone}{}\renewcommand{\UhMedFineCone}{1.5\times10^{15}}%
+\providecommand{\UhMaxCohFactor}{}\renewcommand{\UhMaxCohFactor}{4.1}%
+%
+%
+\providecommand{\UgTrapbAccel}{}\renewcommand{\UgTrapbAccel}{4.0}%
+\providecommand{\UgTrapbPhasePct}{}\renewcommand{\UgTrapbPhasePct}{29}%
+\providecommand{\UgSheikhFactor}{}\renewcommand{\UgSheikhFactor}{17}%
+\providecommand{\UgMasonOneGHz}{}\renewcommand{\UgMasonOneGHz}{4}%
+\providecommand{\UgGridMargin}{}\renewcommand{\UgGridMargin}{3}%
+%
+%
+%
+%
+%
+%
+%
+\providecommand{\UyNPlanetFarRestWord}{}\renewcommand{\UyNPlanetFarRestWord}{six}%
+\providecommand{\UyNinety}{}\renewcommand{\UyNinety}{90}%
+\providecommand{\UyNinetyFive}{}\renewcommand{\UyNinetyFive}{95}%
+\providecommand{\UyGainLowGHz}{}\renewcommand{\UyGainLowGHz}{3}%
+\providecommand{\UyProxWord}{}\renewcommand{\UyProxWord}{about three}%
+\providecommand{\UyBarnWolfWord}{}\renewcommand{\UyBarnWolfWord}{more than ten}%
+\providecommand{\UyFourOfFiveWord}{}\renewcommand{\UyFourOfFiveWord}{four}%
+\providecommand{\UyNWithinFive}{}\renewcommand{\UyNWithinFive}{16}%
+\providecommand{\UyPosAudPc}{}\renewcommand{\UyPosAudPc}{10}%
+\providecommand{\UyBThreeLo}{}\renewcommand{\UyBThreeLo}{84}%
+\providecommand{\UyBThreeHi}{}\renewcommand{\UyBThreeHi}{116}%
+\providecommand{\UyBSixLo}{}\renewcommand{\UyBSixLo}{211}%
+\providecommand{\UyBSixHi}{}\renewcommand{\UyBSixHi}{275}%
+\providecommand{\UyBSevenHi}{}\renewcommand{\UyBSevenHi}{373}%
+\providecommand{\UyNeedLines}{}\renewcommand{\UyNeedLines}{12}%
+\providecommand{\UyOneInTen}{}\renewcommand{\UyOneInTen}{one time in ten}%
+%
+
+
+\setlength{\emergencystretch}{1.2em}
+
+
+\usepackage{enumitem}
+
+
+
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\dblfloatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\setcounter{dbltopnumber}{3}
+\extrafloats{80}
+\newcommand{\DeyAffil}{OpenKalki, P73 CIT Road, Entally, Kolkata 700014, West Bengal, India}
+\makeatletter\def\fnum@figure{{\footnotesize{\@eapj@cap@font~~\mbox{\@eapj@figname~\thefigure.}~}}}\makeatother
+\let\epsilon\varepsilon
+\begin{document}
+
+\newcommand{\PaperTitle}{An Archival ALMA Search for Narrowband Radio Signals
+from Stars within 40\,pc}
+\title{\PaperTitle}
+
+\author{Glenn J. White\altaffilmark{1,2} and Robin Dey\altaffilmark{3}}
+\altaffiltext{1}{School of Physical Sciences, The Open University, Walton Hall, Milton Keynes, MK7 6AA, UK; glenn.white@open.ac.uk}
+\altaffiltext{2}{RAL Space, STFC Rutherford Appleton Laboratory, Harwell Campus, Didcot, OX11 0QX, UK}
+\altaffiltext{3}{\DeyAffil; openkalki@proton.me; ORCID \mbox{0009-0008-5169-2461}}
+
+\begin{abstract}
+Has ALMA recorded an artificial radio transmitter while observing nearby stars? We searched archival spectra of \BlAllNSys{} stellar
+systems within 40\,pc for narrowband signals, including drifting ones, and found none attributable to technology. The bright
+features are carbon monoxide, in the disc of $\beta$~Pic and in interstellar clouds. Towards TWA~3A, noise on the carbon monoxide
+line of its disc often gives a peak as strong as the feature found there. Carbon monoxide bands are excluded from our
+limits. A few of the stronger features are slightly more numerous than noise predicts, but none returned in the \YwNreoWord{} systems observed
+again. For the \BlFineNSys{} systems observed at high spectral resolution, the median power needed to recover \UyNinety{} per cent of
+injected carriers, in each system's most sensitive window, was $\PlMedLim$\,W, about \PwMedOverArecibo{} times the equivalent
+isotropic radiated power (EIRP) of the Arecibo planetary radar. Towards $\epsilon$~Eri the limit is \YlEpsEriOverAreciboWord{} the
+Arecibo EIRP, and towards $\alpha$~Cen~A and B, from coarse channels that cannot resolve a drift, it is below it. These limits hold
+only at the frequencies recorded, a median of \UsAllWidthMed\,GHz per system. If every system beamed a continuous carrier at us at
+a random frequency in ALMA Band~6, at least one would have been detected, at \UyNinetyFive{} per cent confidence, above
+$\UsPNinetyFive$\,W, mostly through coarse channels. Most of the millimetre spectrum of even the nearest stars remains unexamined.
+\end{abstract}
+
+\keywords{Technosignatures, Search for extraterrestrial intelligence, Submillimeter astronomy, Radio spectroscopy, Debris disks}
+%
+\section{Introduction}\label{sec:intro}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[b]{\columnwidth}\centering
+\includegraphics[width=\columnwidth]{figures/eirp_context_a_v58.pdf}\\
+{\footnotesize (a)}
+\end{minipage}\hfill
+\begin{minipage}[b]{\columnwidth}\centering
+\includegraphics[width=\columnwidth]{figures/eirp_context_b_v54.pdf}\\
+{\footnotesize (b)}
+\end{minipage}
+\caption{This survey among published technosignature searches. (a)~The 90 per cent limit on EIRP against distance for each
+system (Section~\ref{sec:sensitivity}), in blue where it has fine channels and in grey where it has coarse channels only. The bright
+stars with their own limits (Section~\ref{sec:sample}) are included. The inset enlarges the systems between 10 and 20\,pc, and the
+dashed line marks the benchmark dish. The two squares are the limits \citet{Margot2023} quote from the Green Bank Telescope (GBT)
+for transmitters at 100\,pc and 6.1\,kpc, and the triangle is \citet{Mason2025}. These points are signal-to-noise (S/N) thresholds of \ZySnrMargot{} and \ZySnrMason, while ours are nine-in-ten recovery limits,
+typically \ZoConvTen{} times the power that reaches S/N~=~\ZySnrMargot{} in one channel and \ZoConvFive{} times the power that
+reaches S/N~=~\ZySnrMason. (b)~Native
+channel width, as delivered by the correlator, of every searched window against observing frequency.}
+\label{fig:context}
+\end{figure*}
+
+The Atacama Large Millimeter/submillimeter Array (ALMA) has spent thousands of hours on dusty discs and young planetary systems,
+and many of these fields contain a nearby star. Had one of those stars hosted a transmitter beamed towards the Earth, at a
+frequency and a time that ALMA happened to observe, the archive would hold a record of it. The public data are therefore a free,
+if haphazard, search for technosignatures, the detectable signs of technology \citep{Sheikh2020,SETIreview2025}, in a part of
+the radio spectrum that has hardly been examined.
+
+Narrowband carriers are the natural target. A carrier, \ZyCarrDef, puts a transmitter's power into a bandwidth that
+collects very little noise, and a dish of a given size has far more gain at millimetre than at centimetre
+wavelengths. The interplanetary plasma hardly broadens such a carrier. Broadening in the wind of the host star falls steeply
+with frequency and is negligible at ALMA's channel widths \citep{GajjarBrown2026}. \citet{Mason2026} argue that directed
+links at high data rates are best placed at millimetre and submillimetre wavelengths, where both the gain and the usable
+bandwidth are larger. A transmitter on the ground of an Earth-like planet would also be confined to the atmospheric windows
+between the oxygen and water lines, which is where ALMA's receiver bands lie \citep{ALMAHandbook}. The Earth itself already
+radiates in these windows, through the cloud-profiling radars of meteorological satellites \citep{CloudSat2002,EarthCARE2023}.
+
+The high gain has a price. Millimetre receivers are noisier than centimetre ones, and a narrow beam has to be pointed at the
+Earth while ALMA is watching. We therefore give every limit as an equivalent isotropic radiated power (EIRP), the power that an
+antenna radiating equally in all directions would need to produce the same flux density at the Earth.
+
+Since the proposals of \citet{CocconiMorrison1959} and \citet{Drake1960}, almost all searches for artificial radio signals have
+been made at centimetre wavelengths. Breakthrough Listen and others have searched many nearby stars there for drifting carriers
+\citep{Tarter2001,Enriquez2017,Price2020,Margot2023}, and by 2018 the searches considered by \citet{Wright2018} had together
+covered about \HaystackFrac{} of their space of transmitter properties. The millimetre band has received far less attention.
+\citet{Steffes1994} and \citet{Mauersberger1996} observed a few dozen stars at single millimetre frequencies, with no allowance
+for drift, and four of their stars, $\tau$~Cet, $\epsilon$~Eri, HD~69830 and Vega, are also searched here. ALMA data have been
+searched in Band~3 towards distant stars in calibrator fields \citep{Mason2025}, and the Karl G. Jansky Very Large Array has
+searched stars at \PzMybLoGHz--\PzMybHiGHz\,GHz, the nearest of them at \PzMybDminPc\,pc \citep{Myburgh2026}. As far as we know,
+this is the first millimetre search of nearby stars in which the data are summed along trial drift rates.
+
+The stars are those that ALMA happened to observe, most of them for their debris discs. What the archive offers is depth towards
+individual nearby stars, among them $\alpha$~Cen, $\epsilon$~Eri, $\tau$~Cet and Vega, at almost no cost. What it lacks is
+breadth, since only a narrow part of the spectrum was recorded towards any one star, usually for less than an hour.
+Fig.~\ref{fig:context} places the survey among earlier searches.
+
+Towards each star we search the spectrum for narrow signals that drift in frequency, and we run the same search on the blank sky
+beside the star to learn what noise alone produces. To find the faintest transmitter that the search would have caught, we add
+synthetic carriers to the data and search again. We ask four questions.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=0pt,topsep=2pt]
+\item Did ALMA record any narrowband signal that we can attribute to a transmitter?
+\item If not, how powerful would a transmitter beamed at the Earth have had to be for us to detect it, star by star?
+\item How much of the spectrum did we search, and what does that say about how common such transmitters can be?
+\item How do these millimetre limits compare with centimetre searches of the same stars?
+\end{enumerate}
+Section~\ref{sec:sample} describes the stars and the data, and Section~\ref{sec:method} follows one star, $\epsilon$~Eri, through
+the search. Sections~\ref{sec:results} to~\ref{sec:discussion} take the four questions in turn, and Section~\ref{sec:conclusions}
+gives the answers in brief.
+%
+\section{The stars and the data}\label{sec:sample}
+
+%
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{The data. The observations compared with blank sky were made between \ZqObsFirstYear{} and \ZqObsLastYear. Hours are
+on-source time, with each EB counted once. Every row is searched in the same way.}
+\label{tab:datasets}
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Data set & EBs & Spectral windows & Stars / systems & Hours \\
+ & & (fine / coarse) & & \\
+\hline
+Observations searched for features & \NEB & \QnWinFine{} / \BlCoarseWinTabOne & \QnStars{} / \NSystems & \StTelHours \\
+Other observations of the same stars & \JlTabFurEB & \WvOwStarWin{} / \JlTabFurCoarse & \JlTabFurStars{} / \JlTabFurSys & \KiFurHours \\
+Fields without a nearby star & \QnSfFields & \QnSfWin{} / -- & -- & -- \\
+Bright stars without a Gaia parallax & \QhNEbSearched & \QhNWinA{} / \QhNWinB & \JoBrNStars{} / \JoBrNSysNew & \JlTabBrightHours \\
+\hline
+\multicolumn{5}{@{}p{0.95\textwidth}@{}}{\rule{0pt}{2.7ex}Among the bright stars only Vega adds a new system. The second row holds further observations of the same stars, used to see whether a signal returns.\rule[-1.2ex]{0pt}{0pt}} \\
+\hline
+\end{tabular}
+\end{table*}
+\space%
+
+A star enters the sample if Gaia~DR3 places it within 40\,pc with a parallax measured to better than \PlxAdqlPct\,per cent
+\citep{GaiaDR3}, if it is brighter than $G=\ZgGLim$, and if a public ALMA execution block (EB, one continuous observation) covered
+its position at no less than \PlBeamFloor{} of the on-axis sensitivity (the primary-beam response at the star). Beyond that the
+Gaussian model of the primary beam is unreliable. We count systems rather than stars, so that a bound group counts once however many of its stars were observed. The magnitude limit, that of the Gaia list we matched
+against the archive, leaves out about \ZgNFaintGood{} fainter objects within 40\,pc, most of them the coolest M and L~dwarfs or white
+dwarfs. Of the stars that meet these rules, \PlNSysData{} systems
+have ALMA data (Table~\ref{tab:datasets}).
+One of them, the M~dwarf \YeLupName, lies by chance in fields aimed at the Lupus clouds, and we call it the Lupus star.
+
+Most windows lie in ALMA Band~3 (\UyBThreeLo--\UyBThreeHi\,GHz), Band~6 (\UyBSixLo--\UyBSixHi\,GHz) or
+Band~7 (\UyBSixHi--\UyBSevenHi\,GHz). The spectral windows are of two kinds. Fine-channel windows have channels narrow enough, no wider than \HlFineMaxMHz\,MHz, to follow a drifting
+carrier, and come from both the 12\,m array and the 7\,m Atacama Compact Array. The other windows have channels too coarse to
+follow one, and we search them for a steady excess in one channel. In \BlFineNSys{} systems at least one fine-channel window
+sets a limit, and we call them the fine-channel sample. The other \PlNSysLowOnly{} systems,
+among them Proxima Centauri, Barnard's Star and Wolf~359, were observed only with coarse channels. A further system,
+\YpNoLimitName, has fine channels only inside the bands around molecular lines that the search leaves out, so its limit is
+from coarse channels.
+
+We used \NEB{} observations to look for signals, and \JlTabFurEB{} others of the same stars, searched in the same way, to see whether a signal found in one
+observation returned (Section~\ref{sec:peaks}). Public single-pointing observations of extragalactic fields show what the search finds where
+no nearby star can transmit.
+
+The stars were not chosen at random, since \GwDiscProposalWord{} were targets of debris-disc or planet-formation proposals.
+Fig.~\ref{fig:selection} compares the sample with the Gaia stars that meet the same cuts. The nearest stars are over-represented by
+up to a factor of about \GwTopRatioWord, and the A~stars, which host bright debris discs, by about \YgAStarRatioWord, although only
+\YgAStarNWord{} A~stars are in the sample. The M~dwarfs, the commonest stars in the volume, are under-represented, probably because
+few of them have discs bright enough to attract a proposal. Planet hosts are about \WwHostRatioWord{} times over-represented.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{figures/selection_v52.pdf}
+\caption{How the archive selected the sample. Each bar is the share of a class among the stars with ALMA data divided by its share
+among the Gaia~DR3 stars within 40\,pc with $G<\SfCensusGLim$, counting a star only where its class is known. Every row counts
+stars, including those with only coarse channels. The numbers give the stars with ALMA data and the Gaia stars in each class.
+Colour classes are bins in Gaia BP$-$RP colour. The stars within five parsecs include G~272-61~B but not
+$\alpha$~Cen~A and B or Sirius~A, which lack Gaia parallaxes (Section~\ref{sec:sample}).}
+\label{fig:selection}
+\end{figure}
+
+Some of the most interesting nearby stars are too bright for a Gaia~DR3 parallax. For \RqBrightNWord{} of them the positions come
+from the orbit of \citet{Akeson2021} for $\alpha$~Cen~A and B, from Hipparcos \citep{vanLeeuwen2007} for Vega and Fomalhaut, and
+from the orbit of \citet{Bond2017} for Sirius~A, anchored on Gaia's position of Sirius~B. These stars have their own limits but
+are not part of the statistical sample, the \PlNSysData{} systems that meet the rules above. Except for Vega, each belongs to a system already in the sample, $\alpha$~Cen through
+Proxima Centauri, Sirius through Sirius~B and Fomalhaut through Fomalhaut~C (\JoFomCName; \citealt{Mamajek2013}). 
+%
+\section{What a transmitter would look like}\label{sec:method}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{figures/pipeline_v58.pdf}
+\caption{The search. The numbered boxes are the subsections of Section~\ref{sec:method}. The left column finds and tests features
+at each star, and the right column measures what the search could have found.}
+\label{fig:pipeline}
+\end{figure}
+
+A carrier from a transmitter is much narrower than an ALMA channel, and it appears at the star but not on the blank sky around it
+\citep{Sheikh2021}. It drifts slowly in frequency, because a transmitter on a rotating or orbiting body accelerates. At millimetre
+wavelengths the drift grows with frequency, so a wide range of drift rates has to be tried, and the spectrum is crowded with
+molecular lines that can mimic a carrier \citep{Mason2025}. Fig.~\ref{fig:pipeline} maps the search, with one box for each
+subsection below. We follow $\epsilon$~Eri through it, in the window that sets its limit, the deepest from fine channels in the
+survey (Fig.~\ref{fig:limit}). $\beta$~Pic shows what gas looks like. The search statistic $T$ (Section~\ref{sec:drift}) is the
+signal-to-noise ratio of a narrow signal summed along a trial drift.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/eps_walk_v56.pdf}
+\caption{\YhCapEpsWalk}
+\label{fig:limit}
+\end{figure*}
+
+\subsection{The spectrum at the star}\label{sec:calib}
+
+To search a star we need its dynamic spectrum, the spectrum in every integration. We start from the calibrated visibilities,
+the correlated signals of each pair of antennas, delivered by ALMA, with the
+observatory's flags applied, and process them with \textsc{casa} \citep{CASA2022}. The visibilities of every integration and
+channel are phased to the star's Gaia~DR3 position, so that the star lies at the centre of the field, carried forward for proper motion and parallax to the middle of the EB, and
+averaged. The earliest archive observations already place a star at its position without parallax, and there we form the spectrum at
+that position. For the stars closer than \UyPosAudPc\,pc the spectrum is then formed within a tenth of a beam of the star. The
+exceptions are two early observations of $\epsilon$~Eri and $\tau$~Cet, where the star lies a quarter to a third of a beam away and
+the coverage uses the lower response. The continuum is removed by
+subtracting a running median taken over blocks of channels, which leaves features a few channels wide untouched.
+
+$\epsilon$~Eri was observed on \YxEbDate{} in a mosaic of six overlapping pointings arranged around the star, each
+\AeEpsOffLo--\AeEpsOffHi\,arcsec from it, so that the star lies at about a quarter of the peak response of each. We combine
+the six pointings, weighting each by the square of its response at the star, and scale the result to the response of the nearest
+one, \AeEpsA. Fig.~\ref{fig:limit}(a) shows the resulting spectrum, averaged over the \YhEpsSpanMin{}~min of the observation, with a
+noise of \YhEpsSigma\,mJy per channel.
+
+The same spectra are formed at \NCtrl{} blank-sky positions around the star, which play the part of the off-source position of a
+single-dish observer. They lie several synthesised beams, the angular resolution of the array, from the star, so none of them shares the star's beam. The noise of one
+channel in one integration, $\sigma(t,\nu)$, is the scatter of the blank-sky spectra, leaving out those within one beam of the
+position being tested. The search runs on the frequencies observed at the telescope, as delivered by ALMA, and features are compared with lines and
+with other observations in the star's frame, using the star's radial velocity from SIMBAD \citep{SIMBAD2000}. \ZgNNoRVWordCap{} stars
+have no catalogued radial velocity, the Lupus star and the white dwarfs Wolf~219 and PM~J03433+1958. We place them at zero
+barycentric velocity (Table~\ref{tab:nearline}).
+
+Residual phase errors reduce the measured amplitude of a point source. The coherence, the fraction of the amplitude that survives
+them, therefore enters every limit. For all but two of the fine-channel limits it is transferred from the phase calibrator.
+Antenna phases solved on some calibrator scans are tested on the others, and the loss is scaled to the star's separation and
+frequency \citep{Richards2022}. The exceptions are 51~Eri, self-calibrated (its antenna phases solved on a compact source in its own field), and $\kappa$~CrB,
+whose coherence is predicted from the calibrator's phase scatter. Towards $\epsilon$~Eri the transferred coherence is
+\YxEpsCoh, a correction of about \YxEpsCohCorrPct\,per cent.
+
+\subsection{Trial paths}\label{sec:drift}
+
+Over a long observation the power of a drifting carrier is spread across many channels. Each integration's spectrum is therefore
+shifted along a trial drift before the integrations are added. The search statistic at position $\mathbf{x}$ is
+\begin{equation}
+T(\mathbf{x},\nu)=\max_{\dot\nu}\;
+\frac{\sum_{t} I\!\left(\mathbf{x},t,\nu+\dot\nu t\right)
+       \big/\sigma^{2}(t,\nu+\dot\nu t)}
+     {\left[\sum_{t}1\big/\sigma^{2}(t,\nu+\dot\nu t)\right]^{1/2}},
+\end{equation}
+where $I$ is the spectrum in integration $t$ at frequency $\nu$ and $\dot\nu$ is the trial drift rate. In words, $T$ is the
+signal-to-noise ratio of the best straight path through the dynamic spectrum that starts at frequency $\nu$.
+
+The drift range is set by an acceleration $a$, through $\dot\nu=\nu a/c$, so that it covers the same motions in every band. The
+largest drift tried is about \KvGridCoef\,Hz\,s$^{-1}$ per GHz of the window's frequency. This corresponds to an acceleration of
+about \GwGridAccelRound\,m\,s$^{-2}$, roughly that of a transmitter orbiting a solar-type star at a few hundredths of an au. The
+range is the $\pm$\UgMasonOneGHz\,Hz\,s$^{-1}$ per GHz that \citet{Mason2025} used for ALMA, widened by a factor of
+\UgGridMargin. It covers the spin of an Earth-like planet, zero drift and every known planet in the sample except TRAPPIST-1\,b,
+which reaches about \UgTrapbAccel\,m\,s$^{-2}$ and leaves our range for about \UgTrapbPhasePct{} per cent of each orbit.
+\citet{Sheikh2019} recommend a range about \UgSheikhFactor{} times wider \citep[see also][]{Margot2021}.
+Successive trial drifts differ by half a channel over the length of the EB. In the $\epsilon$~Eri window the drifts reach
+\YhEpsDmaxKHz\,kHz\,s$^{-1}$ either way, in \YhEpsNdrift{} steps in all, and Fig.~\ref{fig:limit}(b) shows one trial path, drawn by a
+synthetic carrier added to the dynamic spectrum.
+
+Adjacent start channels with $T\ge\StageNullTrig$ count as one \emph{feature}, placed at its largest value. Its slope is that of its
+best trial path. Noise also has a best path, so the slope is not a measured drift.
+
+\subsection{Lines, noise and blank sky}\label{sec:gas}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{figures/lines_example_v57.pdf}
+\caption{CO(1--0) towards $\beta$~Pic in one observation, against velocity in the star's frame. (a)~The dynamic spectrum at the
+star in units of its noise, each row averaging \UlLineFigIntPerRow{} integrations. The sloping dashed line marks the steepest drift
+searched. (b)~The search statistic $T$. The shaded band, also marked by dashed lines in (a), is the $\pm$\MaskHalfKms\,km\,s$^{-1}$
+within which a feature lies on the line.}
+\label{fig:lines}
+\end{figure}
+
+Is a feature a line of gas, noise, or something else? Gas keeps a fixed velocity, unlike a transmitter on a moving planet, so its
+features lie at the frequencies of known lines and near zero drift. Fig.~\ref{fig:lines}
+shows this for the carbon monoxide (CO) of $\beta$~Pic. We compare each feature, in the star's frame, with lines of CO,
+$^{13}$CO, C$^{18}$O, HCN, HCO$^+$, CS, CN, SiO, H$_2$CO, SO and [C\,\textsc{i}], and with \BtLineNRecombWord{} hydrogen
+recombination lines. Lines of sulphur monoxide (SO) were added to the list after the spectra had been inspected. Without them \UkNoSOFiveObs{} rather than
+\UkTabFineFiveObs{} windows of the statistical sample would reach $T=\StageNullTrig$, and \UkNoSOHalfObs{} rather than
+\UkTabFineHalfObs{} would reach $T=\RqThrH$ (Section~\ref{sec:weak}). The transitions come from the Cologne Database for Molecular Spectroscopy \citep{CDMS2005},
+queried through Splatalogue \citep{Splatalogue2007}. We take the \BtLineNTransMol{} transitions of these species with upper-level energies below \PnMaskEuMax\,K and Einstein coefficients within two orders of
+magnitude of the strongest of their species.
+
+A feature lies on a line if it falls within \MaskHalfKms\,km\,s$^{-1}$ of a listed transition, or within $\pm$\PnTellRadMHz\,MHz of
+an atmospheric line of oxygen, water or ozone \citep{Pickett1998}. Such a feature is not counted, at the star or at any blank-sky
+position, because gas can produce it. The line bands are also left out of the limits, and in a system's most sensitive window they
+remove a median of \PnMaskMedPct\,per cent of the channels. In the $\epsilon$~Eri window this is the band around CO(2--1)
+(Fig.~\ref{fig:limit}a). A window in which a line at the star reaches $T=\StageNullTrig$ even at zero drift is dominated by that
+line. It takes no part in the comparison with blank sky, but it still sets limits outside the line bands.
+
+Noise alone will sometimes produce a feature that looks like a drifting carrier, and the blank sky tells us how often. In each
+window the strongest feature away from the line bands at the star is compared with the strongest away from them at each blank-sky
+position. The fraction of
+positions that reach a given $T$ is the chance that noise alone gives the star such a feature, and the sum over windows is the
+number expected. In the 7\,m fields neighbouring positions lie only \UkSpacingSevenM{} beams apart and share much of their noise,
+so the chances quoted in Section~\ref{sec:weak} use only positions at least two beams apart. Towards $\epsilon$~Eri the strongest value in the window is $T=\YhEpsStarT$, below the level of a feature. Of the
+\YhEpsNctrl{} blank-sky positions, \YhEpsNctrlGe{} reach it (Fig.~\ref{fig:limit}c). Each blank-sky position, taken across all windows, gives one mock survey made of noise alone, to compare with the survey of
+the stars.
+
+\subsection{How faint a carrier we could have found}\label{sec:sensitivity}
+
+To turn a non-detection into a limit we need to know how faint a carrier the search would have found. Synthetic carriers are added
+to the dynamic spectrum at the star and the unchanged search is run again, so that each window keeps its own noise and time
+sampling. Several thousand carriers go into every window, \YhEpsNinj{} of them into the $\epsilon$~Eri window. A carrier counts as
+recovered if a feature reaches $T=\QgCleanT$ within two channels of its starting channel. We set limits at $T=\QgCleanT$, just above
+the strongest feature away from molecular lines. We also count stronger features, at $T\ge\RqThrH$, a level we chose after inspection of the spectra, and at that level the limits
+would be about \ZsTFiveFivePct\,per cent lower. A narrow carrier leaves on average about
+half its power in its strongest channel, or nearly three-quarters where the correlator averaged pairs of adjacent channels before delivery, and the injections
+include this loss.
+
+The limits refer to a carrier at the stellar position, present throughout the observation. We average its recovery over unmasked
+starting frequencies and over constant drifts drawn uniformly across the trial range, and the coverage of Section~\ref{sec:occ}
+inherits this average. Each carrier starts at a frequency drawn uniformly from the unmasked channels, and carriers whose track
+runs off the window or across a line band stay in the count, so their losses are part of the recovery. The limit of a window is the EIRP at which
+nine carriers in ten are recovered \citep{Brady2004}, and the limit of a star is that of its most sensitive window.  A window gives no limit when most of its blank-sky positions reach $T=\QgCleanT$ with no carrier added.
+
+Carriers added instead to the calibrated visibilities, \BlVisNCar{} of them in \BlVisNWin{} fine-channel windows, need \BlVisFactor{}
+times the power found from the spectra, whether or not the correlator averaged pairs of channels, and every fine-channel limit
+includes this factor.
+
+For a window at distance $d$ with channel width $\Delta\nu$ the limit is
+\begin{equation}
+\mathrm{UL}=\frac{K\,m_w}{A\,C}\;E_{\rm trig},
+\qquad E_{\rm trig}=4\pi d^{2}\,\PlTrigT\,\bar\sigma\,\Delta\nu ,
+\label{eq:ul}
+\end{equation}
+where $E_{\rm trig}$ is the EIRP of a steady carrier that would just reach $T=\PlTrigT$ if all of it fell in one channel, and
+$\bar\sigma$ is the noise of one channel averaged over the EB. The multiple $m_w$, measured by the injections, takes a carrier from
+$E_{\rm trig}$ to nine recoveries in ten at $T=\QgCleanT$, including the factor above. $A$ is the primary-beam response at the star of the nearest pointing and
+$C$ the coherence. $K$ is close to one. It collects small losses from the carrier's motion within an integration,
+from errors in the star's position and from the beam model, and the noise of the spectrum used relative to $\bar\sigma$.
+Tables~\ref{tab:persys} and~\ref{tab:coarse} list these inputs for every system and for Vega. For $\epsilon$~Eri the nine-in-ten point of
+Fig.~\ref{fig:limit}(d) gives a limit of $\JlULEpsEri$\,W (Section~\ref{sec:nearest}).
+
+\subsection{Testing the strongest features}\label{sec:return}
+
+If a feature were a transmitter on an orbiting planet, would we have seen it again? We ask this of every feature with
+$T\ge\RqThrH$ whose star was observed again. Since the slope is not a measured drift (Section~\ref{sec:drift}), the test concerns a population of
+carriers that could have produced the feature. We drew circular orbits and kept the first
+\BvOrbN{} whose acceleration gives that slope to within \YwHalfStep{} a trial step and whose path stays within \BvOrbStraightCh{}
+channel of a straight line during the discovery observation, and these orbits define the simulated population. Orientations
+are isotropic, phases are uniform at the middle of the discovery observation, and radii are spread evenly in logarithm from the
+orbit with a period of half a day to \UbRmaxFactor{} times the widest orbit that can give the slope. Each orbit takes the star's mass with a
+\UbMassSigmaPct{} per cent spread about the value in Table~\ref{tab:peaks}, and the observatory's own acceleration is added to it.
+
+Each simulated carrier is given the strength at which the discovery observation would pick it out half the time, with
+$T\ge\YvPickT$ within two channels of its path. These strengths are \YvPickLo--\YvPickHi{} times those of the features. The carrier
+is followed through the dates of the star's other observations, added to those spectra and sought by the same search over every
+frequency that the orbits reach. It is found again if the strongest value there lies within two channels of its path and passes a repeat
+threshold, the value that noise exceeds in the star's other observations only \BvOrbFalseWord.
+
+The strongest features are also tested against the instrument and interference. We split the signal along each path by antenna
+and fit a point source to the visibilities along it. Each path is compared with those of the other features and with telluric (atmospheric)
+frequencies and with image-sideband frequencies, at which a receiver picks up signals from the mirror-image band, since interference would affect every star observed at the same sky or receiver frequency. An artefact
+of the correlator or the calibration would be strongest at the phase centre, the pointing centre of the field, where most stars lie but no blank-sky position does.
+We therefore run the same search at the phase centres of the fields without a nearby star.
+
+\subsection{Coarse channels: a search for a steady excess}\label{sec:coarse}
+
+What do the windows with coarse channels add? Their channels are too coarse to follow a drifting carrier. Even the fastest drift we search moves a carrier by less than one channel over a whole observation in
+\YfDriftLtOnePct\,per cent of coarse windows. These windows therefore give a search for a steady excess in one channel. Carriers are injected with the same spread of drifts as in the fine-channel windows. Every coarse window is searched in this way, including those of the fine-channel
+systems. Carriers added to the calibrated visibilities of \YfNWin{} coarse windows need \ZsCoarseCorrOne{} times the power found from the
+spectra. For the averaged coarse windows of TRAPPIST-1, the only coarse windows whose channels the correlator averaged, carriers
+added to the visibilities need \ZsCoarseCorrTwo{} times the power found from the spectra. The coarse limits include these factors. In the fine-channel systems the coarse
+windows give limits typically \YwCoarseRatioWord{} times weaker than the fine channels. They change no limit in
+Table~\ref{tab:persys}, but they add much to the coverage.
+%
+\section{Signals at the stars}\label{sec:results}
+
+ALMA recorded no signal that we can attribute to a transmitter. The bright features are carbon monoxide, faint features are as
+common as noise predicts, the few stronger ones are only slightly more common, and none of the strongest returned when its star was
+observed again.
+
+\subsection{Carbon monoxide}\label{sec:co}
+
+\begin{table*}[t]
+\centering
+\caption{Features on CO lines, one row per star. $N$ is the number of observations whose strongest feature in the CO band is listed.
+$\Delta v$ is the velocity of the strongest feature relative to the star's systemic velocity (for TWA~3A the centre of its disc)
+and $v_{\rm LSR}$ its velocity relative to the local
+standard of rest, both in the radio convention (velocity proportional to frequency offset). Slope is that of its best trial path and $T_0$ its $T$ at zero drift.
+$^{a}$\,Gaia DR3 6015967739554000768, placed at zero barycentric velocity because no radial velocity is known. The cloud
+line then lies about \ZgLupCloudOff\,km\,s$^{-1}$ from the centre of its band. $^{b}$\,In one of the four observations the strongest feature in the CO band is a
+weak one about \PkLupusFeatOffset\,km\,s$^{-1}$ from the cloud line.}
+\label{tab:nearline}
+\footnotesize
+%
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrrrl@{}}
+\hline
+Star & Line & $N$ & $\Delta v$ & $v_{\rm LSR}$ & $T$ & Slope & $T_0$ & Origin \\
+ & & & (km\,s$^{-1}$) & (km\,s$^{-1}$) & & (Hz\,s$^{-1}$) & & \\
+\hline
+$\beta$~Pic & CO(1--0), CO(2--1) & 11 & +0.1 & +1.5 & 35.6 & $-$266 & 35.2 & disc of the star \\
+HD 48370 & CO(2--1) & 1 & +17.8 & +23.9 & 26.4 & $-$9 & 26.4 & Galactic cloud in the line of sight \\
+Lupus star$^{a}$ & CO(2--1) & 4 & -- & +3.8 & 9.4 & $-$27 & 9.4 & Lupus cloud in the line of sight$^{b}$ \\
+HD 139084 & CO(3--2) & 1 & $-$23.7 & $-$20.8 & 6.7 & $-$95 & 6.7 & Galactic cloud in the line of sight \\
+TWA 3A & CO(2--1) & 2 & \YvTwaDv & $-$1.3 & 6.3 & +492 & 2.5 & on the line of the disc \\
+HD 285968 & CO(2--1) & 3 & $-$8.7 & +5.4 & 6.1 & $-$50 & 6.1 & Taurus cloud behind the star \\
+\hline
+\end{tabular}
+\space%
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/cofeat_v54.pdf}
+\caption{Three of the CO features of Table~\ref{tab:nearline}: HD~285968, HD~139084 and TWA~3A. (a)~Spectrum at the star, averaged
+over each observation at zero drift, and for TWA~3A also summed along the feature's best trial path. Dashed lines mark the feature,
+and dotted lines the velocity of CO in the Taurus cloud and the Galactic plane \citep{Dame2001} or of the centre of the TWA~3A disc
+\citep{Czekala2021}. Velocities are relative to the kinematic local standard of rest (radio convention), with channels of
+\WvFigEightDvA, \WvFigEightDvB{} and \WvFigEightDvC\,km\,s$^{-1}$ from left to right. (b)~CO emission in the ALMA archive images,
+integrated over the velocities of the feature, with the star (cross), the beam (ellipse) and contours at $\pm3\sigma$. The images
+are corrected for the primary beam, and $\sigma$ is the noise inside the half-power circle in line-free channels.
+\citet{CroninColtsmann2023} studied the HD~139084 field at the velocity of its companion, well away from this line.}
+\label{fig:cofeat}
+\end{figure*}
+
+Every bright feature is carbon monoxide in the beam towards the star, from the disc of $\beta$~Pic or from a cloud in front of the
+star or behind it (Table~\ref{tab:nearline}). The feature towards TWA~3A also lies on a CO line and is discussed in
+Section~\ref{sec:twa}. Most of these lines reach the threshold for a feature even at zero drift.
+The circumstellar CO of $\beta$~Pic \citep{Dent2014,Matra2017} appears in every EB that covers it. It is strong in the 7\,m data
+and weak in the deeper 12\,m data, where the disc is resolved and little of its emission falls on the star.
+
+The interstellar lines give themselves away in two ways. Their velocities match those of CO in the Galactic survey of
+\citet{Dame2001}, and the archive images show the emission spreading well beyond the star (Fig.~\ref{fig:cofeat}). Towards
+HD~285968 the line comes from the Taurus clouds, far behind this nearby star, and returns at the same velocity in all three
+observations. Towards HD~139084, near the Galactic plane, the image shows positive and negative structure across the field, as an
+interferometer gives when it filters out smooth, extended emission. On a ring of positions just over a beam from the star,
+\UvHdOneThreeNineRingHit{} of \UvHdOneThreeNineRingN{} reach the threshold for a feature, far more than a point source at the star
+would give. Towards HD~48370 the emission fills the field, and towards the Lupus star the line of the Lupus clouds returns in
+\BtLupusNObs{} of its four observations.
+Two weaker features in the CO band, towards HIP~10679 and HR~1010, are strongest far from zero drift and are as weak as noise
+features.
+
+Other molecules add almost nothing. \UkNoncoNWordCap{} further features lie in the bands we mask around lines of SO and SiO, and none
+in those of recombination or atmospheric lines. None of the three shows its line in the time-averaged spectrum, and blank sky gives
+as many in these bands. The strongest, towards \UkNoncoLoboMaxStar, did not return in \UkHdSixRepObsWord{} later observations.
+
+\keepheading\subsection{Faint features}\label{sec:weak}
+
+\begin{table}[tb]
+\centering
+\caption{Windows at the stars and in the fields without a nearby star whose strongest feature away from every listed line reaches
+$T\ge\StageNullTrig$ or $T\ge\RqThrH$, and the numbers expected from blank sky. Where the frequency of a blank-sky peak is not known,
+the range runs from assuming that all such peaks lie on lines to assuming that none does. $^{a}$\,Excluding one Vega window at \BbVtwoNu\,GHz, where a step between sections of the
+window, left by the correlator, raises the blank sky as much as the star. $^{b}$\,Chances in Section~\ref{sec:weak} use only blank-sky
+positions at least two beams apart. Blank sky then gives six fine-channel windows at $T\ge\RqThrH$ in
+\UkThinMainPctLo--\UkThinMainPctHi\,per cent of trials, and seven with Vega in \UkThinSevenPctLo--\UkThinSevenPctHi\,per cent.}
+\label{tab:counts}
+\footnotesize
+%
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+ & Windows & \multicolumn{2}{c}{$T\ge\StageNullTrig$} & \multicolumn{2}{c}{$T\ge\RqThrH$} \\
+ & & found & expected & found & expected \\
+\hline
+Stars, fine & \UkTabFineWin & \UkTabFineFiveObs & \UkTabFineFiveExpLo--\UkTabFineFiveExpHi & \UkTabFineHalfObs & \UkTabFineHalfExpLo--\UkTabFineHalfExpHi \\
+Stars, coarse & \BlCoarseWinTabOne & \UkTabCoarseFiveObs & \UkTabCoarseFiveExpLo--\UkTabCoarseFiveExpHi & \UkTabCoarseHalfObs & \UkTabCoarseHalfExpLo \\
+Bright stars$^{a}$ & \UkTabBrightWin & \UkTabBrightFiveObs & \UkTabBrightFiveExpLo--\UkTabBrightFiveExpHi & \UkTabBrightHalfObs & \UkTabBrightHalfExpLo--\UkTabBrightHalfExpHi \\
+No nearby star & \UkTabFreeWin & \UkTabFreeFiveObs & \UkTabFreeFiveExpLo & \UkTabFreeHalfObs & \UkTabFreeHalfExpLo \\
+\hline
+\end{tabular}
+
+\space%
+\end{table}
+
+At $T\ge\StageNullTrig$ faint features are as common at the stars as on the blank sky beside them. Of the \UkFineAllWin{}
+fine-channel windows at the stars, \UkFineLineWinWord{} are dominated by a molecular line and are left out of this comparison. Away
+from the listed lines, \UkTabFineFiveObs{} of the others contain a feature, where blank sky predicts \UkTabFineFiveExpLo{} to
+\UkTabFineFiveExpHi{} (Table~\ref{tab:counts}). For \ZkNoFreqWin{} windows only the strongest value at each blank-sky position is
+known, not its frequency, so blank sky gives a range. The coarse windows hold no feature, the fields without a nearby star are
+consistent with blank sky, and no window away from the lines reaches $T=\QgCleanT$ at any star.
+
+The few stronger features are slightly more numerous than noise predicts. Six windows in the statistical sample reach $T=\RqThrH$,
+where blank sky predicts \UkTabFineHalfExpLo{} to \UkTabFineHalfExpHi, and blank sky does as well in \UkThinMainPctLo{} to
+\UkThinMainPctHi{} per cent of trials (Table~\ref{tab:counts}, note b). With the feature towards Vega, outside the sample, there are
+seven, and the chance falls to \UkThinSevenPctLo--\UkThinSevenPctHi{} per cent. For the reason given in
+Section~\ref{sec:sensitivity}, we give this excess little weight. The stronger test is whether the features return when the
+star is observed again.
+
+\keepheading\subsection{Do the strongest features return?}\label{sec:peaks}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/event_crossings_v54.pdf}
+\caption{The strongest feature, towards 61~Vir on \EvADate. (a)~The dynamic spectrum at the star against the offset from the
+feature's frequency, with the trial path of largest $T$ dashed (\EvADrift\,Hz\,s$^{-1}$, observatory frame). (b)~The same rows
+shifted along that path. For display each row averages \UlEvIntPerRow{} integrations of \UlEvTint\,s. (c)~The statistic $T$ along
+that path, at the star (orange) and at blank-sky positions (grey), with the threshold for a feature dashed. (d)~$T$ at the \NCtrl{}
+blank-sky positions, with the value at the star (solid) and the largest blank-sky value (dotted).}
+\label{fig:event}
+\end{figure*}
+
+\begin{table}[tb]
+\centering
+\caption{The strongest features. $M_\star$ is the stellar mass used for the simulated orbits, $\nu_\star$ the frequency in the
+star's frame, $T$ the maximum along trial paths and Slope that of the trial path with the largest $T$, in the observatory frame.
+Other obs.\ is the number of the star's other observations that cover the feature's frequency. Largest $T$ is the strongest value
+found at the star in the searched range of those observations, and Threshold the value it would have had to pass. Found again is
+how many of the \BvOrbN{} simulated carriers of Section~\ref{sec:return} would have passed it. Carriers that drift outside the frequencies of
+all later observations count as not found. $^{a}$\,Outside the statistical sample.}
+\label{tab:peaks}
+\scriptsize
+%
+\setlength{\tabcolsep}{1.3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\hline
+Star & $M_\star$ & $\nu_\star$ & $T$ & Slope & Other & Largest & Thres- & Found \\
+ & (M$_\odot$) & (GHz) & & (Hz\,s$^{-1}$) & obs. & $T$ & hold & again \\
+\hline
+61 Vir & 0.94 & 346.3232 & 5.88 & +3182 & 6 & 4.68 & 5.64 & 383 \\
+HD 61005 & -- & 871.0920 & 5.73 & +2390 & 0 & -- & -- & -- \\
+HD 23484 & 0.79 & 230.8006 & 5.69 & $-$1422 & 1 & 4.25 & 4.61 & 205 \\
+HD 14055 & 2.33 & 331.7664 & 5.69 & $-$3857 & 28 & 5.35 & 5.86 & 400 \\
+HD 172555 & 1.77 & 341.5536 & 5.65 & $-$2902 & 2 & 4.69 & 5.37 & 298 \\
+HD 10647 & 1.10 & 344.5205 & 5.54 & +2598 & 9 & 4.99 & 5.43 & 345 \\
+\hline
+Vega$^{a}$ & 2.15 & 230.7027 & 5.67 & $-$2496 & 11 & 4.78 & 5.30 & 385 \\
+\hline
+\end{tabular}
+\space%
+\end{table}
+
+None of the strongest features returned. Table~\ref{tab:peaks} lists the six strongest of the statistical sample and the one
+towards Vega, and Fig.~\ref{fig:event} shows the strongest, towards 61~Vir. Five of the six stars were observed again at the
+frequency of their feature, and at \UyFourOfFiveWord{} of them a continuous carrier on one of the simulated orbits of
+Section~\ref{sec:return} would have been found again in about three-quarters or more of the simulations. At HD~23484, observed again only
+once, it would have been found in \YvRepHdbN{} of \BvOrbN, an even chance. HD~61005 has not been observed again at the frequency of
+its feature. Vega's feature did not return in \YvRepVegaNobs{} further observations within about five weeks, which would have found
+such a carrier in \YvRepVegaN{} of \BvOrbN{} simulations.
+
+Nothing in the data ties these features to gas or to the instrument. None is carried by a single antenna or shares its sky
+frequency with another feature, a telluric line or an image-sideband frequency. No two of the seven share a receiver baseband
+frequency, and the point source fitted along the path of each of the six features of the sample lies on the star.
+
+\subsection{The feature towards TWA~3A}\label{sec:twa}
+
+The strongest feature towards TWA~3A lies on the low-velocity shoulder of the CO(2--1) line of the star's resolved disc
+\citep{Czekala2021}, at \YvTwaDv\,km\,s$^{-1}$ from the disc centre (Table~\ref{tab:nearline}). Its best trial path climbs the line and
+reaches $T=\UtThrT$, but at zero drift it has only $T_0=\UtThrTzero$. Neither the antenna split nor the frequency tests point to the
+instrument. The signal is spread over all \UtAntNant{} antennas, as a source in the sky would be, no other feature or telluric line
+shares its sky frequency, and its image frequency lies \UtImageGapMHz\,MHz from the $^{13}$CO(2--1) line, outside its masked band.
+The star lies \ZrTwaPcBeams{} beams from the phase centre, where artefacts of the correlator would be strongest
+(Section~\ref{sec:return}). Both the source of the signal and the line emission lie to the west of the star. A point source fitted
+along the path lies \UtAntOffBeams~$\pm$~\UtAntErrBeams{} beams \UtAntDir{} of the star, and the line emission at zero drift, fitted in
+the same way, peaks \UtAntZeroOffBeams{} beams to the \UtAntLineDir. The signal therefore comes from the sky close to the star, like
+the disc emission, rather than from the star itself.
+
+Because $T$ is measured from zero flux, much of this signal is the disc's CO line. Our disc models supply
+\UtLinePathLo--\UtLinePathHi\,mJy of the \UtObsPathMean\,mJy along the path, leaving \UtExcessLo--\UtExcessHi{} times the noise, the
+largest of many trial paths and channels. We model the line in three ways, as the rotating disc of \citet{Czekala2021}, as a smooth
+source and as the observed profile. Passed with fresh noise through the same continuum subtraction and search as the data, these
+models give a peak at least as strong somewhere in the CO band in \UtNullRPct, \UtNullGPct{} and \UtNullCPct{} per cent of simulations,
+respectively. A peak at least as strong, on a slope at least as steep and with a zero-drift response as weak as the feature's, a
+combination defined from the feature itself, after it was found, appears in \ZrTwaRotNThree{} of \ZrTwaRotN{} disc simulations and \ZrTwaSmoothNThree{} of
+\ZrTwaRotN{} smooth ones. In the other observation of TWA~3A, made \BvTwaSecDays{} days earlier, the strongest CO-band feature also
+lies on the disc line. We cannot distinguish the feature from disc emission, and no search of this kind can identify a transmitter
+inside a CO band.
+%
+\keepheading\section{Limits on transmitter power}\label{sec:limits}
+
+\begin{table}[t]
+\centering
+\caption{Limits towards the nearest and best-known systems, from Tables~\ref{tab:persys} and~\ref{tab:coarse}. Ratio is the limit
+divided by the EIRP of the Arecibo planetary radar. Vega is outside the statistical sample.}
+\label{tab:nearby}
+\footnotesize
+%
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrcrrrr@{}}
+\hline
+Star & $d$ & Band & $\nu$ & $\Delta\nu$ & UL & Ratio \\
+ & (pc) & & (GHz) & & ($10^{13}$\,W) & \\
+\hline
+$\alpha$~Cen~A & 1.33 & 3 & 90 & 15.6 MHz & 1.2 & 0.62 \\
+$\alpha$~Cen~B & 1.33 & 3 & 90 & 15.6 MHz & 1.3 & 0.66 \\
+Proxima Cen & 1.30 & 6 & 226 & 15.6 MHz & 6.8 & 3.4 \\
+G~272-61~A & 2.72 & 3 & 92 & 15.6 MHz & 6.0 & 3.0 \\
+Barnard's Star & 1.83 & 6 & 224 & 15.6 MHz & 22 & 11 \\
+Wolf~359 & 2.41 & 6 & 224 & 15.6 MHz & 26 & 13 \\
+$\epsilon$~Eri & 3.2 & 6 & 230 & 977 kHz & 3.6 & 1.8 \\
+$\tau$~Cet & 3.7 & 6 & 231 & 488 kHz & 9.5 & 4.8 \\
+Luyten's Star & 3.8 & 6 & 226 & 15.6 MHz & 64 & 32 \\
+TRAPPIST-1 & 12.5 & 7 & 347 & 488 kHz & 20 & 10 \\
+Vega & 7.7 & 6 & 231 & 488 kHz & 99 & 50 \\
+\hline
+\end{tabular}
+\space%
+\end{table}
+
+\subsection{The nearest stars}\label{sec:nearest}
+
+Of the \UyNWithinFive{} stars within five parsecs that have limits, only $\alpha$~Cen~A and B lie below the EIRP of the Arecibo radar,
+and $\epsilon$~Eri comes within a factor of two (Table~\ref{tab:nearby}). Arecibo reached about $\YgAreciboEirp$\,W at
+\YgAreciboGHz\,GHz, a centimetre wavelength far from the ALMA bands \citep{EarthDetectingEarth2025}.
+
+$\alpha$~Cen~A and B were observed only with coarse channels, and the Band~3 observation gives limits of $\ZsAcenAUl$\,W towards A
+and $\ZsAcenBUl$\,W towards B. For $\alpha$~Cen even the fastest injected drift moves the carrier by less than a fifth of a channel.
+Our limits average over these drifts, which the coarse spectra cannot resolve. A shorter Band~6 observation of $\alpha$~Cen~A, with
+only two phase-calibrator scans, gives a limit about ten times higher.
+
+Towards $\epsilon$~Eri the limit is $\JlULEpsEri$\,W. The star lies far out in every
+pointing of the mosaic, where the response depends on the width of the beam. With the relative pointing accuracy of 0.6\,arcsec
+\citep{ALMAHandbook} and an assumed 5 per cent uncertainty in the beam width, the limit is uncertain by about \YxEpsBeamPct\,per cent.
+On the date of the observation the orbit of \citet{Thompson2025} places $\epsilon$~Eri~b \YxEbSep\,arcsec north-west of the star,
+where the search keeps \YxEbResp{} of its response (the response $R$ of Section~\ref{sec:excl}), so a transmitter at the planet would
+need about $10^{14}$\,W.
+
+The other nearby systems need more. Proxima Centauri and the two stars of G~272-61 would need \UyProxWord{} times the Arecibo EIRP,
+and Barnard's Star and Wolf~359 \UyBarnWolfWord{} times (Table~\ref{tab:nearby}).
+
+\subsection{The typical star}\label{sec:typical}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/occ_limits_v55.pdf}
+\caption{Number of systems with a 90 per cent limit at or below a given EIRP, in the fine-channel sample (\PlNSysLim{} systems).
+Dotted lines mark the Arecibo planetary radar and $10^{15}$\,W.}
+\label{fig:limits}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{Limits of the fine-channel systems, in order of limit (UL). $d$ is the distance, and $\nu$ and $\Delta\nu$ the centre frequency and
+channel width of the most sensitive window. All is the width searched in all fine-channel windows, Band~6 the effective width in
+Band~6 at $10^{15}$\,W (Section~\ref{sec:occ}) and $q$ the mean chance of recovering a $10^{15}$\,W carrier over All, counting at each frequency only the most
+sensitive observation. Band~6$^{c}$ and $q^{c}$ are the same quantities over all windows, coarse included. Summed over the \BlAllNSys{} systems, the
+Band~6$^{c}$ column here and the Band~6 column of Table~\ref{tab:coarse} give \UsAllExp{} expected detections and an \UsAllNonePct{} per
+cent chance of none, counting only the best observation at each frequency. Counting every visit (Section~\ref{sec:occ}) gives
+\UsCombExp{} and \UyOneInTen. The other columns are the inputs of Eq.~(\ref{eq:ul}): the noise $\bar\sigma$ of one
+channel, the multiple $m_w$, the small corrections $K$, the primary-beam response $A$ and the coherence $C$, transferred (t),
+self-calibrated (s) or predicted (e). $^{a}$\,Outside the statistical sample. $^{\dagger}$\,Known planet in the optimistic habitable zone \citep{Kopparapu2014}.
+$^{\ddagger}$\,In the zone from which the Earth is seen to transit the Sun. $^{\ast}$\,Observed with the 7\,m array, the others with
+the 12\,m array. $^{\flat}$\,Coherence below \AwLowCohCut, so that the correction $1/C$ is large.}
+\label{tab:persys}
+\scriptsize
+%
+
+
+
+
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}lrrrrrrrrrcrrrrr@{}}
+\hline
+System & $d$ & $\nu$ & $\Delta\nu$ & All & Band~6 & $\bar\sigma$ & $m_w$ & $K$ & $A$ & $C$ &  & UL & $q$ & Band~6$^{c}$ & $q^{c}$ \\
+ & (pc) & (GHz) & (kHz) & (GHz) & (GHz) & (mJy) &  &  &  &  &  & ($10^{14}$\,W) & & (GHz) &  \\
+\hline
+$\epsilon$~Eri & 3.2 & 229.97 & 977 & 2.28 & 2.28 & 0.75 & 2.06 & 1.02 & 0.27 & 0.98 & t & 0.36 & 1.00 & 10.10 & 0.91 \\
+$\tau$~Cet$^{\ast}$ & 3.7 & 230.55 & 488 & 1.76 & 1.76 & 7.40 & 3.14 & 1.03 & 1.00 & 0.98 & t & 0.95 & 1.00 & 13.26 & 1.00 \\
+LP 876-10 (Fomalhaut C) & 7.7 & 345.83 & 488 & 1.40 & 0.00 & 1.57 & 3.22 & 1.03 & 1.00 & 0.92 & t & 0.97 & 1.00 & 0.00 & 1.00 \\
+HD 69830$^{\dagger}$ & 12.6 & 335.38 & 244 & 3.32 & 3.00 & 2.13 & 2.17 & 1.05 & 1.00 & 0.87 & t & 1.3 & 1.00 & 5.87 & 0.84 \\
+61 Vir & 8.5 & 345.79 & 488 & 1.52 & 0.00 & 1.67 & 3.18 & 1.03 & 1.00 & 0.83 & t & 1.4 & 0.94 & 0.00 & 0.81 \\
+AU Mic & 9.7 & 230.56 & 488 & 3.34 & 1.65 & 1.41 & 3.26 & 1.03 & 1.00 & 0.89 & t & 1.5 & 1.00 & 6.65 & 0.68 \\
+AT Mic AB & 9.8 & 346.04 & 488 & 1.40 & 0.00 & 1.99 & 3.24 & 1.03 & 1.00 & 0.94 & t & 2.0 & 1.00 & 0.00 & 0.74 \\
+TRAPPIST-1$^{\dagger}$ & 12.5 & 346.59 & 488 & 1.31 & 0.00 & 1.27 & 3.21 & 1.03 & 1.00 & 0.95 & t & 2.0 & 1.00 & 0.00 & 0.55 \\
+$\beta$~Pic & 19.6 & 241.77 & 122 & 3.79 & 2.88 & 2.19 & 3.10 & 1.04 & 1.00 & 0.97 & t & 2.0 & 0.98 & 2.88 & 0.31 \\
+HD 207129 & 15.6 & 230.57 & 488 & 1.76 & 1.67 & 0.93 & 3.18 & 1.04 & 1.00 & 0.92 & t & 2.4 & 0.95 & 2.64 & 0.39 \\
+GJ 3379$^{\ast}$ & 5.2 & 229.96 & 488 & 1.81 & 1.81 & 9.31 & 3.14 & 1.03 & 1.00 & 0.99 & t & 2.4 & 1.00 & 3.97 & 0.56 \\
+HD 38858 & 15.2 & 230.50 & 488 & 1.78 & 1.65 & 1.08 & 3.30 & 1.04 & 1.00 & 0.94 & t & 2.7 & 0.93 & 3.79 & 0.56 \\
+GJ 14 & 14.7 & 227.22 & 488 & 3.00 & 3.00 & 1.64 & 3.17 & 1.04 & 1.00 & 0.96 & t & 3.6 & 1.00 & 3.00 & 0.47 \\
+HD 139664 & 17.4 & 230.55 & 488 & 1.65 & 1.65 & 1.19 & 3.24 & 1.03 & 1.00 & 0.99 & t & 3.6 & 1.00 & 1.69 & 0.26 \\
+HN Lib$^{\ast}$$^{\dagger}$ & 6.3 & 229.99 & 488 & 1.76 & 1.76 & 11.2 & 3.15 & 1.03 & 1.00 & 0.98 & t & 4.2 & 1.00 & 1.77 & 0.25 \\
+HD 53143 & 18.3 & 230.53 & 977 & 1.76 & 1.67 & 0.90 & 2.22 & 1.03 & 1.00 & 0.96 & t & 4.2 & 0.95 & 1.72 & 0.16 \\
+HD 10647$^{\dagger}$ & 17.3 & 345.79 & 488 & 5.50 & 1.65 & 1.62 & 3.18 & 1.05 & 1.00 & 0.99 & t & 4.8 & 0.96 & 1.65 & 0.32 \\
+HD 202628 & 23.8 & 230.51 & 488 & 1.79 & 1.65 & 1.34 & 2.02 & 1.03 & 1.00 & 0.80 & t & 5.7 & 0.92 & 1.65 & 0.23 \\
+TWA 3A & 37.1 & 230.54 & 122 & 0.28 & 0.28 & 2.46 & 2.15 & 1.03 & 1.00 & 0.83 & t & 6.6 & 1.00 & 0.28 & 0.08 \\
+GJ 849$^{\ast}$ & 8.8 & 230.02 & 488 & 1.76 & 1.76 & 9.87 & 3.14 & 1.03 & 1.00 & 0.96 & t & 7.5 & 1.00 & 1.76 & 0.25 \\
+HD 92945 & 21.5 & 345.00 & 977 & 3.24 & 0.00 & 1.49 & 2.05 & 1.03 & 1.00 & 0.99 & t & 8.6 & 0.91 & 0.00 & 0.45 \\
+HD 285968$^{\ast}$ & 9.5 & 229.97 & 488 & 1.80 & 1.65 & 11.4 & 3.13 & 1.03 & 1.00 & 0.98 & t & 9.8 & 0.92 & 1.65 & 0.23 \\
+HD 161868 & 29.7 & 227.22 & 488 & 6.45 & 2.36 & 1.27 & 3.16 & 1.03 & 1.00 & 0.99 & t & 11 & 0.37 & 2.36 & 0.18 \\
+$\eta$~Crv & 18.2 & 343.34 & 488 & 6.36 & 0.00 & 3.40 & 3.16 & 1.05 & 1.00 & 0.96 & t & 11 & 0.39 & 0.00 & 0.15 \\
+TX PsA & 20.8 & 346.03 & 488 & 1.40 & 0.00 & 2.16 & 3.14 & 1.03 & 1.00 & 0.71 & t & 12 & 0.51 & 0.00 & 0.11 \\
+HIP 490 & 38.8 & 230.53 & 244 & 0.79 & 0.18 & 1.99 & 3.15 & 1.03 & 1.00 & 0.98 & t & 14 & 0.23 & 0.18 & 0.03 \\
+HR 1010$^{\ast}$ & 12.0 & 230.53 & 977 & 2.48 & 0.53 & 7.38 & 2.21 & 1.03 & 1.00 & 0.97 & t & 15 & 0.21 & 0.53 & 0.04 \\
+HD 110411 & 38.9 & 219.58 & 244 & 4.34 & 0.13 & 1.85 & 3.21 & 1.03 & 0.99 & 0.90 & t & 15 & 0.03 & 0.13 & 0.01 \\
+HD 107146 & 27.5 & 355.14 & 488 & 3.24 & 0.00 & 2.06 & 3.24 & 1.03 & 1.00 & 0.98 & t & 15 & 0.10 & 0.00 & 0.02 \\
+LP 476-207 & 23.8 & 346.02 & 488 & 1.40 & 0.00 & 2.85 & 3.25 & 1.03 & 1.00 & 0.92 & t & 17 & 0.07 & 0.00 & 0.01 \\
+$\kappa$~CrB & 30.0 & 230.57 & 977 & 1.68 & 0.24 & 1.11 & 2.40 & 1.03 & 1.00 & 0.82 & e & 17 & 0.14 & 0.24 & 0.03 \\
+\hline
+\end{tabular}
+\space%
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\scriptsize
+\textbf{Table~\ref{tab:persys}} (continued).\par\smallskip
+{\renewcommand{\arraystretch}{0.97}%
+%
+
+
+
+
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}lrrrrrrrrrcrrrrr@{}}
+\hline
+System & $d$ & $\nu$ & $\Delta\nu$ & All & Band~6 & $\bar\sigma$ & $m_w$ & $K$ & $A$ & $C$ &  & UL & $q$ & Band~6$^{c}$ & $q^{c}$ \\
+ & (pc) & (GHz) & (kHz) & (GHz) & (GHz) & (mJy) &  &  &  &  &  & ($10^{14}$\,W) & & (GHz) &  \\
+\hline
+HD 170773 & 36.9 & 227.24 & 488 & 6.52 & 0.07 & 1.41 & 3.09 & 1.04 & 1.00 & 0.98 & t & 18 & 0.01 & 0.07 & 0.00 \\
+LP 736-15 & 21.2 & 345.82 & 977 & 1.40 & 0.00 & 1.88 & 2.09 & 1.03 & 0.52 & 0.96 & t & 21 & 0.01 & 0.00 & 0.00 \\
+51 Eri & 29.9 & 230.53 & 1953 & 1.65 & 0.00 & 1.06 & 1.88 & 1.09 & 1.00 & 0.93 & s & 24 & 0.00 & 0.00 & 0.00 \\
+HD 14055 & 35.7 & 227.22 & 488 & 6.28 & 0.00 & 2.17 & 3.09 & 1.03 & 1.00 & 0.98 & t & 26 & 0.00 & 0.00 & 0.00 \\
+LHS 1140$^{\ast}$$^{\dagger}$ & 15.0 & 230.00 & 488 & 1.78 & 0.00 & 9.61 & 3.15 & 1.03 & 1.00 & 0.77 & t & 26 & 0.00 & 0.00 & 0.00 \\
+GJ 2006A & 35.0 & 346.02 & 488 & 1.40 & 0.00 & 2.21 & 3.22 & 1.03 & 1.00 & 0.98 & t & 27 & 0.00 & 0.00 & 0.00 \\
+HD 23484$^{\ast}$ & 16.2 & 230.53 & 977 & 1.77 & 0.00 & 8.11 & 2.13 & 1.03 & 1.00 & 1.00 & t & 27 & 0.00 & 0.00 & 0.00 \\
+HD 61005 & 36.5 & 230.52 & 244 & 18.18 & 0.00 & 3.19 & 3.14 & 1.03 & 1.00 & 0.73 & t & 27 & 0.00 & 0.00 & 0.00 \\
+L 836-122 & 28.7 & 346.00 & 488 & 1.40 & 0.00 & 2.95 & 3.12 & 1.03 & 1.00 & 0.82 & t & 28 & 0.00 & 0.00 & 0.00 \\
+HD 155555C & 30.4 & 346.01 & 488 & 1.40 & 0.00 & 2.62 & 3.21 & 1.03 & 1.00 & 0.82 & t & 28 & 0.00 & 0.00 & 0.00 \\
+CP$-$72 2713 & 36.7 & 345.12 & 488 & 5.22 & 0.00 & 2.14 & 3.15 & 1.03 & 1.00 & 0.97 & t & 28 & 0.00 & 0.00 & 0.00 \\
+HD 172555$^{\flat}$ & 28.8 & 340.94 & 488 & 4.64 & 0.00 & 2.00 & 3.18 & 1.03 & 1.00 & 0.51 & t & 31 & 0.00 & 0.00 & 0.00 \\
+CD$-$57 1054 & 26.9 & 345.99 & 488 & 1.40 & 0.00 & 3.77 & 3.19 & 1.03 & 1.00 & 0.82 & t & 32 & 0.00 & 0.00 & 0.00 \\
+TYC 2211-1309-1 & 35.4 & 346.00 & 488 & 1.40 & 0.00 & 2.55 & 3.20 & 1.03 & 1.00 & 0.81 & t & 38 & 0.00 & 0.00 & 0.00 \\
+Barta 161 12 & 37.3 & 346.02 & 488 & 1.40 & 0.00 & 2.79 & 3.21 & 1.03 & 1.00 & 0.95 & t & 39 & 0.00 & 0.00 & 0.00 \\
+UCAC3 176-23654 & 34.3 & 346.02 & 488 & 1.40 & 0.00 & 2.73 & 3.16 & 1.03 & 1.00 & 0.71 & t & 43 & 0.00 & 0.00 & 0.00 \\
+TWA 7$^{\flat}$ & 34.1 & 345.99 & 244 & 0.66 & 0.00 & 3.14 & 3.13 & 1.12 & 0.71 & 0.58 & t & 46 & 0.00 & 0.00 & 0.00 \\
+Wolf 219 & 18.9 & 230.13 & 488 & 1.65 & 0.00 & 8.04 & 3.35 & 1.03 & 0.99 & 0.62 & t & 47 & 0.00 & 0.00 & 0.00 \\
+PM J03433+1958$^{\ddagger}$ & 20.8 & 230.13 & 488 & 1.65 & 0.00 & 7.99 & 3.35 & 1.03 & 1.00 & 0.60 & t & 58 & 0.00 & 0.00 & 0.00 \\
+HD 139084 & 38.7 & 346.01 & 488 & 1.40 & 0.00 & 3.12 & 3.28 & 1.03 & 0.77 & 0.99 & t & 61 & 0.00 & 0.00 & 0.00 \\
+HD 45184$^{\ast}$ & 21.9 & 230.53 & 977 & 1.66 & 0.00 & 10.7 & 2.13 & 1.03 & 1.00 & 0.95 & t & 69 & 0.00 & 0.00 & 0.00 \\
+WD 0407+179 & 34.1 & 230.13 & 488 & 1.65 & 0.00 & 8.11 & 3.34 & 1.03 & 1.00 & 0.93 & t & 100 & 0.00 & 0.00 & 0.00 \\
+HD 31392$^{\ast}$ & 25.8 & 230.52 & 977 & 1.65 & 0.00 & 11.1 & 2.18 & 1.03 & 1.00 & 0.92 & t & 104 & 0.00 & 0.00 & 0.00 \\
+UCAC2 20312880$^{\flat}$ & 33.8 & 345.96 & 488 & 1.40 & 0.00 & 3.22 & 3.20 & 1.03 & 1.00 & 0.30 & t & 120 & 0.00 & 0.00 & 0.00 \\
+Lupus star & 35.0 & 345.98 & 488 & 12.36 & 0.00 & 6.59 & 3.17 & 1.03 & 0.73 & 0.81 & t & 130 & 0.00 & 0.00 & 0.00 \\
+LP 353-51$^{\flat}$ & 27.1 & 346.02 & 488 & 1.40 & 0.00 & 5.75 & 3.13 & 1.03 & 1.00 & 0.24 & t & 160 & 0.00 & 0.00 & 0.00 \\
+HD 48370$^{\ast}$ & 36.0 & 219.48 & 488 & 2.18 & 0.00 & 13.2 & 3.68 & 1.03 & 1.00 & 0.96 & t & 200 & 0.00 & 0.00 & 0.00 \\
+HD 89452$^{\ast}$ & 36.2 & 230.53 & 977 & 1.65 & 0.00 & 11.1 & 2.17 & 1.03 & 1.00 & 0.93 & t & 200 & 0.00 & 0.00 & 0.00 \\
+HD 377$^{\ast}$ & 38.4 & 230.54 & 977 & 1.65 & 0.00 & 12.4 & 2.23 & 1.03 & 1.00 & 0.84 & t & 290 & 0.00 & 0.00 & 0.00 \\
+\hline
+\rule{0pt}{2.3ex}Vega$^{a}$ & 7.7 & 230.55 & 488 & -- & -- & 15.2 & 3.62 & 1.00 & 1.00 & 0.96 & t & 9.9 & -- & -- & -- \\
+\hline
+\end{tabular}
+}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Limits from coarse windows, for every system without a fine-channel limit and for the bright stars other than Vega. The
+columns are as in Table~\ref{tab:persys} (with $C$ transferred, t, self-calibrated, s, or predicted, e), for the window that
+sets the limit, and every such window has \PlAcSixChanMHz\,MHz
+channels. $^{\dagger}$\,Known planet in the optimistic habitable zone \citep{Kopparapu2014}. $^{\ddagger}$\,In the zone from which the Earth is seen to transit the Sun. The distance of Sirius~A is from its
+Hipparcos parallax and that of Sirius~B from Gaia~DR3. G~272-61~B, in the same window as G~272-61~A, has a limit of
+$\UsGtwoBUl$\,W. $^{\S}$\,The spectrum used is \ZhBarnNoisePct\,per cent less
+noisy than $\bar\sigma$, so $K$ is below one. $^{\flat}$\,Coherence below \AwLowCohCut, so that the correction $1/C$ is large.}
+\label{tab:coarse}
+\footnotesize
+%
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrcrrrr@{}}
+\hline
+Star & $d$ & $\nu$ & $\bar\sigma$ & $m_w$ & $K$ & $A$ & $C$ & & UL & All & Band~6 & $q$ \\
+ & (pc) & (GHz) & (mJy) & & & & & & (W) & (GHz) & (GHz) & \\
+\hline
+G~272-61~A & 2.72 & 92 & 0.24 & 3.39 & 1.00 & 1.00 & 0.95 & t & $6.0\times10^{13}$ & 6.90 & 0.00 & 1.00 \\
+Proxima Centauri$^{\dagger}$ & 1.30 & 226 & 1.26 & 3.28 & 1.00 & 1.00 & 0.96 & t & $6.8\times10^{13}$ & 6.92 & 6.92 & 1.00 \\
+Sirius~B & 2.67 & 145 & 0.34 & 3.42 & 1.02 & 0.91 & 0.98 & s & $8.8\times10^{13}$ & 20.49 & 0.00 & 1.00 \\
+LSR~J1835+3259 & 5.7 & 90 & 0.17 & 3.30 & 1.00 & 1.00 & 0.82 & e & $2.1\times10^{14}$ & 6.91 & 0.00 & 1.00 \\
+Barnard's Star$^{\S}$ & 1.83 & 224 & 2.30 & 3.30 & 0.90 & 1.00 & 0.97 & t & $2.2\times10^{14}$ & 6.93 & 6.92 & 1.00 \\
+Wolf~359$^{\ddagger}$ & 2.41 & 224 & 1.45 & 3.11 & 1.00 & 1.00 & 0.95 & t & $2.6\times10^{14}$ & 6.86 & 6.86 & 1.00 \\
+$\gamma$~Lep & 8.9 & 226 & 0.13 & 3.47 & 1.00 & 1.00 & 0.98 & s & $3.3\times10^{14}$ & 13.69 & 6.88 & 0.50 \\
+CD$-$23~14742 & 2.98 & 226 & 1.23 & 3.34 & 1.00 & 1.00 & 0.98 & t & $3.5\times10^{14}$ & 6.85 & 6.85 & 1.00 \\
+$\chi^1$~Ori & 8.7 & 97 & 0.16 & 3.06 & 1.00 & 1.00 & 0.83 & e & $4.1\times10^{14}$ & 6.80 & 0.00 & 1.00 \\
+van Maanen's Star$^{\ddagger\flat}$ & 4.3 & 226 & 0.35 & 3.52 & 1.00 & 1.00 & 0.49 & t & $4.4\times10^{14}$ & 6.46 & 6.46 & 1.00 \\
+Kapteyn's Star & 3.9 & 226 & 1.24 & 3.46 & 1.00 & 1.00 & 1.00 & t & $6.2\times10^{14}$ & 6.91 & 6.86 & 0.99 \\
+Luyten's Star$^{\dagger}$ & 3.8 & 226 & 1.43 & 3.30 & 1.00 & 1.00 & 0.99 & t & $6.4\times10^{14}$ & 6.67 & 6.62 & 0.99 \\
+GJ~674 & 4.6 & 226 & 1.19 & 3.38 & 1.00 & 1.00 & 0.99 & t & $7.8\times10^{14}$ & 6.92 & 6.60 & 0.95 \\
+$\gamma$~Vir & 12.0 & 226 & 0.17 & 3.50 & 1.00 & 1.00 & 0.82 & e & $9.6\times10^{14}$ & 14.17 & 5.87 & 0.48 \\
+LP~349-25 & 14.1 & 90 & 0.14 & 3.08 & 1.01 & 1.00 & 0.78 & e & $1.0\times10^{15}$ & 6.91 & 0.00 & 0.84 \\
+GJ~581 & 6.3 & 226 & 1.14 & 3.24 & 1.00 & 1.00 & 0.96 & t & $1.4\times10^{15}$ & 6.87 & 0.82 & 0.12 \\
+CD$-$38~10980 & 12.9 & 226 & 0.27 & 3.29 & 1.00 & 1.00 & 0.65 & t & $2.1\times10^{15}$ & 6.83 & 0.01 & 0.00 \\
+$\eta$~Cru & 19.7 & 226 & 0.31 & 3.41 & 1.00 & 1.00 & 0.98 & t & $3.8\times10^{15}$ & 6.53 & 0.00 & 0.00 \\
+WD~0346$-$011 & 31.0 & 226 & 0.28 & 3.27 & 1.00 & 1.00 & 0.97 & t & $8.7\times10^{15}$ & 6.84 & 0.00 & 0.00 \\
+WD~2039$-$202$^{\flat}$ & 21.8 & 226 & 0.29 & 3.44 & 1.00 & 1.00 & 0.51 & t & $8.7\times10^{15}$ & 6.84 & 0.00 & 0.00 \\
+HR~2562 & 33.9 & 338 & 0.32 & 3.32 & 1.00 & 1.00 & 0.76 & t & $1.5\times10^{16}$ & 6.73 & 0.00 & 0.00 \\
+2MASS J0524$-$1601 & 31.2 & 336 & 0.40 & 3.34 & 0.99 & 1.00 & 0.77 & e & $1.6\times10^{16}$ & 4.97 & 0.00 & 0.00 \\
+HIP~10679 & 39.6 & 233 & 0.49 & 3.28 & 1.01 & 1.00 & 0.64 & e & $3.7\times10^{16}$ & 3.24 & 0.00 & 0.00 \\
+\hline
+$\alpha$~Cen~A & 1.33 & 90 & 0.223 & 3.28 & 1.01 & 1.00 & 0.99 & s & $1.2\times10^{13}$ & -- & -- & -- \\
+$\alpha$~Cen~B & 1.33 & 90 & 0.223 & 3.42 & 1.03 & 1.00 & 0.99 & s & $1.3\times10^{13}$ & -- & -- & -- \\
+Sirius~A & 2.64 & 145 & 0.34 & 3.41 & 1.02 & 1.00 & 0.98 & s & $7.9\times10^{13}$ & -- & -- & -- \\
+Fomalhaut & 7.7 & 350 & 0.50 & 3.35 & 1.00 & 1.00 & 0.87 & t & $1.1\times10^{15}$ & -- & -- & -- \\
+\hline
+\end{tabular}
+\end{table*}
+
+The median limit of the \PlNSysLim{} fine-channel systems is $\PlMedLim$\,W, about \PwMedOverArecibo{} times the Arecibo EIRP
+(Fig.~\ref{fig:limits}). A \BenchDiam\,m dish with an aperture efficiency of \JoBenchEta, radiating a megawatt at \BenchFreqGHz\,GHz,
+has an EIRP of $\JlBenchEirp$\,W, and \KwBenchFracWord{} of the systems have limits below that. Towards $\epsilon$~Eri such a dish
+would need only about \JoEeBenchKWRound\,kW to be seen, and towards $\tau$~Cet, a nearby Sun-like star with candidate planets, the
+limit, from a window near \ZyTauCetGHz\,GHz, also lies below its EIRP. Our best limit for TRAPPIST-1, $\ZsTrappistUlRound\times10^{14}$\,W, comes from
+a Band~7 window near \ZsTrappistFreq\,GHz.
+
+\subsection{How far the limits can be trusted}\label{sec:trust}
+
+The coherence is the largest uncertainty in the limits, and in the three tests it made them err high. With perfect coherence
+everywhere, the median limit of the fine-channel systems would be $\UhMedFineCone$\,W. Where transfer can be compared with
+self-calibration, in observations of $\alpha$~Cen~A, $\gamma$~Lep and 51~Eri, it gave limits higher by factors of \PlTrRatioMin,
+\PwTrRatioMid{} and \BxCohRatioMax. The predicted coherence fell \ZhPredLowPctLo{} to \ZhPredLowPctHi\,per cent below the
+self-calibrated value in all \ZhPredNWord{} self-calibrated observations, of these three stars and of Sirius~A and B. Band~7, which
+sets \YxNFineBandSeven{} of the \YxNFine{} fine-channel limits, has no such test. \UhLowCohNWordCap{} systems, marked in
+Tables~\ref{tab:persys} and~\ref{tab:coarse}, have a coherence below \AwLowCohCut, and their limits, raised by up to a factor of
+\UhMaxCohFactor{} for LP~353-51, are individually uncertain.
+
+The flux scale has a standard error of about \ZhFluxPctBSixSeven\,per cent in Bands~6 and~7 and half that in Band~3
+\citep{ALMAPropGuide,ALMAHandbook}. Our
+continuum flux densities of $\tau$~Cet, 61~Vir, $\eta$~Crv and HD~69830 average \BxContMean~$\pm$~\BxContSE{} times the published
+values \citep{MacGregor2016,Marino2017a,Marino2017b,Kral2020}, consistent with that scale within about one standard error. If the difference is real, the limits are
+about \BxContOffPct{} per cent too low.
+
+\subsection{Which transmitters the limits constrain}\label{sec:excl}
+
+The limits apply only to a narrow class of transmitter. It must be beamed at the Earth, which at these frequencies means a narrow
+beam pointed at us deliberately or by chance, and it must be on throughout the observation that sets the limit. Its frequency must
+fall within the window that sets the star's limit (other windows need more power), and its drift must be nearly constant and within the searched range. It must also lie close
+to the star, since a transmitter elsewhere in the beam is seen with a smaller response $R$ and needs roughly UL$/R$ to be detected as
+often. Averaged over position angle, the response falls to nine-tenths about a fifth of a beam width from the star. Transmitters
+that are intermittent, broadband like the leakage from a whole planet \citep{BRaTs2026}, pointed elsewhere or swept in frequency
+faster than our range are not constrained at all.
+
+Most known planets in these systems lie close enough to their stars. Of the \YgNPlanet{} in the NASA Exoplanet Archive
+\citep[accessed \YgNeaAccess;][]{Christiansen2025}, \YgNPlanetNinety{} keep at least nine-tenths of the response at their semi-major axes,
+among them $\beta$~Pic~c \citep{Lagrange2019}. $\beta$~Pic~b keeps \UwBetPicBWord{} of it, $\epsilon$~Eri~b about a third and HR~2562~b
+about a quarter. The other \UyNPlanetFarRestWord{} keep less. They are $\beta$~Pic~d \citep{Gibbs2026}, 51~Eri~b, TWA~7~b
+\citep{Lagrange2025} and the wide companions of LP~736-15 and UCAC3~176-23654, together with the planet of HD~147513, whose
+white-dwarf companion \YwCdName{} (Table~\ref{tab:coarse}) was observed in a field without the star.
+
+Three systems lie in the zone from which the Earth is now seen to transit the Sun \citep{Heller2016,Kaltenegger2021}, van Maanen's
+Star (Wolf~28), Wolf~359 and PM~J03433+1958. Only the last has a fine-channel limit, from an observation of about
+\YlShortOnSourceMin\,min. \UoHzNSysCap{} systems host a known planet inside the optimistic habitable zone of \citet{Kopparapu2014},
+marked in Tables~\ref{tab:persys} and~\ref{tab:coarse}.
+%
+\section{Frequency coverage and how common transmitters can be}\label{sec:occ}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/coverage_v55.pdf}
+\caption{Frequency coverage. The number of systems observed at each sky frequency in each ALMA band, with fine-channel windows in
+blue and coarse windows in grey. Every window is counted, including those that set no limit, and so are the frequencies of
+molecular lines that the limits leave out.}
+\label{fig:coverage}
+\end{figure*}
+
+We searched only a small part of the spectrum. A typical fine-channel system was searched over \PlCovWidthMed\,GHz, while Band~6
+alone spans \PlBSixGHz\,GHz. The fine-channel windows lie almost all in Bands~6 and~7 and cover \JlCovFineGHz\,GHz of sky frequency,
+crowded around the CO lines that most programmes targeted (Fig.~\ref{fig:coverage}). With the coarse windows the median over all
+\BlAllNSys{} systems is \UsAllWidthMed\,GHz, most of it searched less deeply.
+
+For each system the injections give the chance $q_i(\nu,E)$ of recovering a carrier of EIRP $E$ at each searched frequency $\nu$,
+outside the line bands and averaged over the searched drifts. Its integral over frequency, $W_i(E)=\int q_i\,d\nu$, is the width
+within which the system would have caught a transmitter, and only windows with a measured response at the star contribute.
+
+Suppose that each system transmitted continuously towards the Earth at $10^{15}$\,W, at a frequency uniform across Band~6 in the
+star's frame and the same at every visit, and take the fitted recovery curves as exact. A detection is a crossing of
+$T=\QgCleanT$ away from the lines, and no contributing window contains one (Section~\ref{sec:weak}). Counting every observation of
+each system, we would then expect about \UsCombExp{} detections, about three-quarters of them in coarse channels, and we would have
+missed all \BlAllNSys{} systems about \UyOneInTen. The \PlNSysLim{} fine-channel systems alone would give \UsFineCombExpTwo{} expected
+detections and a \UsFineCombNonePct{} per cent chance of none. Universal hosting of such transmitters is excluded at 95 per cent confidence only
+above $\UsPNinetyFive$\,W.
+
+A tighter bound follows if each transmitter radiates within the band we searched towards its own star. For this separate
+calculation we assume that each host emits one continuous Earth-directed carrier at a frequency drawn uniformly from
+the unmasked frequencies searched towards that system, counting overlapping intervals once. For independent systems with a common
+hosting probability $f$, the chance of finding none in $N$ systems is then
+\begin{equation}
+L_0(f,E)=\prod_{i=1}^{N}\left[1-f\,q_i(E)\right],
+\end{equation}
+where $q_i(E)$ is the mean of $q_i(\nu,E)$ over the searched frequencies of system $i$, from all its windows ($q^{c}$ in
+Table~\ref{tab:persys} and $q$ in Table~\ref{tab:coarse}). If every transmitter radiated within the band
+we recorded towards its star, at most \UsEqThreeCombPct{} per cent of these \BlAllNSys{} systems could host one at $10^{15}$\,W, at
+95 per cent confidence. Since \GwDiscProposalWord{} were observed for their discs or for planet formation, this describes the sample
+and not nearby stars in general.
+
+\needspace{\UyNeedLines\baselineskip}\section{Comparison with centimetre searches}\label{sec:discussion}
+
+\subsection{Sensitivity and gain}\label{sec:cm}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{figures/bl_threshold_v57.pdf}
+\caption{The stars shared with \citet{Price2020}, compared at a nominal S/N of \AzBlSnr{} for a steady unresolved carrier. Both sets
+of threshold powers count the power left in the peak channel, averaged over the carrier's position within a channel
+\citep{Choza2024}. Open circles are the Breakthrough Listen thresholds scaled to each star's distance, plotted at 1.5, 2.3 and
+3.0\,GHz for the Green Bank L- and S-band and the Parkes 10-cm receivers. Filled circles are our threshold powers. Grey lines join
+our point for each of the \AzBlN{} stars to its lowest Breakthrough Listen threshold. The dotted line marks the Arecibo planetary
+radar.}
+\label{fig:multiband}
+\end{figure}
+
+Centimetre searches of the same stars reach far lower powers. For the \AzBlN{} stars shared with Breakthrough Listen
+\citep{Price2020}, our thresholds are a median of about \BlBlRatioMed{} times its lowest threshold for each star
+(Fig.~\ref{fig:multiband}). Here we compare threshold powers, the EIRP at which a steady carrier at the star just
+reaches an S/N of five, counting for both searches the power left in the peak channel. Most of the difference
+is channel width. For a carrier narrower than a channel the threshold power scales as the square root of the channel width, and at
+our median channel width this accounts for a factor of about \PzBlSqrtChan. Receiver noise, spectral response, collecting area and
+integration time make up the rest. The comparison applies to a steady carrier, since Breakthrough Listen's very narrow channels lose
+sensitivity faster to a drifting one.
+
+The comparison is in EIRP, which includes the gain of the transmitting dish. At \AzGainRefGHz\,GHz a dish with the same
+aperture efficiency as at 3\,GHz has about \BlGainTwoThirty{} times the gain, but its
+beam covers a proportionally smaller area of sky and must be pointed more accurately. Our limits also apply at frequencies that no centimetre receiver reaches.
+
+\keepheading\subsection{What to observe next}\label{sec:next}
+
+The coverage of this search grows at no cost, since every new ALMA observation of a nearby star adds to it. A wider instantaneous
+bandwidth, as discussed for ALMA in the next decade \citep{Mason2026}, would sample much more of the spectrum in each observation. A
+transmitter on an orbiting planet is best tested by several observations spread over a few days. HD~23484, whose one other
+observation is shallow, can easily be observed again in Band~6, while the HD~61005 feature lies in Band~10, where a repeat needs the
+driest weather. A deeper observation of TWA~3A, resolving the disc in angle and velocity, would show whether the disc emission
+accounts for its feature. A dedicated search should choose its targets by distance, known planets and achievable depth, as for
+$\alpha$~Cen, $\epsilon$~Eri and $\tau$~Cet.
+%
+\section{Conclusions}\label{sec:conclusions}
+
+We searched public ALMA observations of \BlAllNSys{} stellar systems within 40\,pc for narrowband signals that drift in frequency.
+The answers to our four questions are these.
+
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt,topsep=2pt]
+\item No signal can be attributed to a transmitter. The bright features are carbon monoxide, and the feature towards TWA~3A cannot
+be told apart from the emission of its disc. Faint features are as common as noise predicts, the few stronger ones are only slightly
+more common, and none of the
+strongest returned in the \YwNreoWord{} systems observed again, although at HD~23484 the test would have recovered a continuous
+carrier only about half the time.
+\item For the \BlFineNSys{} systems with fine-channel limits, the median power at which we recovered \UyNinety{} per cent of injected
+carriers, in each system's most sensitive window, was $\PlMedLim$\,W, about \PwMedOverArecibo{} times the EIRP of the Arecibo planetary radar. $\alpha$~Cen~A and B lie below
+that EIRP, and $\epsilon$~Eri needs about twice it.
+\item We searched a median of \PlCovWidthMed\,GHz per fine-channel system, against \PlBSixGHz\,GHz in Band~6 alone. If every system
+hosted a continuous $10^{15}$\,W carrier beamed at the Earth at a random Band~6 frequency, we would still have seen none
+about \UyOneInTen, so the data rule out every system hosting such a transmitter only above $\UsPNinetyFive$\,W, a limit set mainly
+by the coarse channels.
+\item For the \AzBlN{} stars shared with Breakthrough Listen, our thresholds for a steady carrier are a median of \BlBlRatioMed{}
+times higher, mostly because its channels are far narrower. For a fixed transmitting aperture and efficiency, the on-axis gain at
+\AzGainRefGHz\,GHz is about \BlGainTwoThirty{} times that at \UyGainLowGHz\,GHz, and the narrower beam needs correspondingly more
+accurate pointing.
+\end{enumerate}
+
+Towards $\alpha$~Cen and $\epsilon$~Eri ALMA already reaches the power of the Arecibo planetary radar, or comes close to it, but
+most of the millimetre spectrum of even the nearest stars is still unexplored.
+%
+\section*{Acknowledgements}
+We thank the principal investigators and teams whose ALMA observations made this work possible. This work has made use of
+data from the European Space Agency (ESA) mission {\it Gaia} (\url{https://www.cosmos.esa.int/gaia};
+\citealt{GaiaMission2016,GaiaDR3}), processed by the {\it Gaia} Data Processing and Analysis Consortium
+(DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC has been provided by national
+institutions, in particular the institutions participating in the {\it Gaia} Multilateral Agreement. It has also made
+use of the ESA {\it Hipparcos} mission \citep{vanLeeuwen2007}, the SIMBAD database, operated at CDS, Strasbourg,
+France \citep{SIMBAD2000}, the NASA Exoplanet Archive, which is operated by the California Institute of Technology,
+under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program
+\citep{Christiansen2025}, NASA's Astrophysics Data System, the Splatalogue line database \citep{Splatalogue2007} and the
+Breakthrough Listen open data archive \citep{Price2020}. The analysis used \textsc{casa} \PzCasaVer{} \citep{CASA2022}, \textsc{numpy} \ZqVerNumpy{} \citep{Harris2020}, \textsc{scipy} \ZqVerScipy{} \citep{Virtanen2020},
+\textsc{astropy} \ZqVerAstropy{} \citep{Astropy2022}, \textsc{astroquery} \ZqVerAstroquery{} \citep{Ginsburg2019},
+\textsc{pandas} \ZqVerPandas{} and \textsc{matplotlib} \ZqVerMatplotlib{}.
+
+{\scriptsize\raggedright%
+%
+This paper makes use of the following ALMA data: ADS/JAO.ALMA\#2012.1.00142.S, 2012.1.00198.S, 2012.1.00238.S, 2012.1.00268.S, 2012.1.00385.S, 2012.1.00437.S, 2012.1.00482.S, 2012.1.00993.S, 2013.1.00025.S, 2013.1.00170.S, 2013.1.00359.S, 2013.1.00457.S, 2013.1.00523.S, 2013.1.00588.S, 2013.1.00645.S, 2013.1.01147.S, 2013.1.01214.S, 2015.1.00032.S, 2015.1.00182.S, 2015.1.00307.S, 2015.1.00512.S, 2015.1.00633.S, 2015.1.00783.S, 2015.1.01015.S, 2015.1.01210.S, 2015.1.01260.S, 2016.1.00104.S, 2016.1.00195.S, 2016.1.00358.S, 2016.1.00441.S, 2016.1.00515.S, 2016.1.00637.S, 2016.1.00803.S, 2016.1.00817.S, 2016.1.00843.S, 2016.1.00878.S, 2016.1.00880.S, 2016.1.00907.S, 2016.1.01042.S, 2016.1.01253.S, 2016.2.00015.S, 2016.2.00046.S, 2016.2.00097.S, 2016.2.00134.S, 2016.2.00200.S, 2016.A.00013.S, 2017.1.00002.S, 2017.1.00167.S, 2017.1.00200.S, 2017.1.00215.S, 2017.1.00350.S, 2017.1.00561.S, 2017.1.00594.S, 2017.1.00698.S, 2017.1.00704.S, 2017.1.00786.S, 2017.1.00825.S, 2017.1.00828.S, 2017.1.00986.S, 2017.1.01583.S, 2017.1.01644.S, 2018.1.00045.S, 2018.1.00072.S, 2018.1.00126.S, 2018.1.00242.S, 2018.1.00461.S, 2018.1.00470.S, 2018.1.00503.S, 2018.1.00947.S, 2018.1.01149.S, 2018.1.01545.S, 2018.1.01833.S, 2019.1.00189.S, 2019.1.00696.S, 2019.1.01443.T, 2019.1.01517.S, 2019.1.01603.S, 2019.1.01681.S, 2019.2.00208.S, 2021.1.00485.S, 2021.1.01209.S, 2021.1.01626.S, 2021.2.00005.S, 2021.2.00097.S, 2022.1.00134.S, 2022.1.00338.L, 2022.1.00793.S, 2022.1.01163.S, 2023.1.00390.S, 2023.1.00487.S, 2023.1.00802.S, 2023.1.00937.S, 2023.1.01084.S, 2023.1.01576.S, 2024.1.00165.S, 2024.1.00595.S, 2024.1.00722.S, 2024.1.00835.S, 2024.1.01095.S, 2024.A.00040.S, 2025.A.00032.S. ALMA is a partnership of ESO (representing its member states), NSF (USA) and NINS (Japan), together with NRC (Canada), NSTC and ASIAA (Taiwan), and KASI (Republic of Korea), in cooperation with the Republic of Chile. The Joint ALMA Observatory is operated by ESO, AUI/NRAO and NAOJ.
+\par}
+
+\emph{Use of generative artificial intelligence.} Large language models (Anthropic Claude), working through the
+ASTRA framework \citep{White2026ASTRA}, wrote the code for archive retrieval, calibration, the search, the injections
+and the statistical tests, and drafted the text. The authors designed the analysis, made the scientific decisions and
+are responsible for the content. The analysis was tested by recovering synthetic carriers added to the spectra and to the calibrated
+visibilities, by comparing continuum flux densities with published values, and by running the same search on blank sky
+and on fields without a nearby star.
+
+\emph{Author contributions.} G.J.W.\ conceived the survey, defined the sample and led the writing. R.D.\ directed
+the model-written pipeline and ran the retrieval, calibration, search and injection campaigns. Both authors designed
+the vetting and the statistical tests.
+
+\emph{Funding.} This work received no dedicated funding and used only public archival data.
+
+\emph{Competing interests.} The authors declare no competing interests.
+
+
+\emph{Data availability.} All observations used here are public in the ALMA Science Archive. The code and the derived data
+products will be placed on deposit at Zenodo, with a DOI, on publication, and are public now, including the per-window tables, at
+\url{https://github.com/Tilanthi/SETI}. They comprise the ALMA projects
+and EBs used, the star positions, the search configuration, the line list, the injection parameters, the per-window limits
+and frequency coverage, the Band~6 widths of every system, the blank-sky counts of every window, the simulated orbits, the
+complete list of features and the code that reproduces every table and figure.
+%
+%
+\begin{thebibliography}{99}
+\bibitem[Akeson et al.(2021)]{Akeson2021} Akeson R., Beichman C., Kervella P., Fomalont E., Benedict G.~F., 2021, AJ, 162, 14
+\bibitem[Astropy Collaboration et al.(2022)]{Astropy2022} Astropy Collaboration, 2022, ApJ, 935, 167
+\bibitem[Bond et al.(2017)]{Bond2017} Bond H.~E., et al., 2017, ApJ, 840, 70
+\bibitem[Brady et al.(2004)]{Brady2004} Brady P.~R., Creighton J.~D.~E., Wiseman A.~G., 2004, Classical and Quantum Gravity, 21, S1775
+\bibitem[CASA Team(2022)]{CASA2022} CASA Team, 2022, PASP, 134, 114501
+\bibitem[Choza et al.(2024)]{Choza2024} Choza C., et al., 2024, AJ, 167, 10
+\bibitem[Christiansen et al.(2025)]{Christiansen2025} Christiansen J.~L., et al., 2025, PSJ, 6, 186
+\bibitem[Cocconi \& Morrison(1959)]{CocconiMorrison1959} Cocconi G., Morrison P., 1959, Nature, 184, 844
+\bibitem[Cortes et al.(2026)]{ALMAHandbook} Cortes P.~C., et al., 2026, ALMA Cycle~13 Technical Handbook, ALMA Doc. 13.3, ver. 1.0, doi:10.5281/zenodo.18793803
+\bibitem[Cronin-Coltsmann et al.(2023)]{CroninColtsmann2023} Cronin-Coltsmann P.~F., Kennedy G.~M., Kral Q., Lestrade J.-F., Marino S., Matr\`a L., Wyatt M.~C., 2023, MNRAS, 526, 5401
+\bibitem[Czekala et al.(2021)]{Czekala2021} Czekala I., et al., 2021, ApJ, 912, 6
+\bibitem[Dame et al.(2001)]{Dame2001} Dame T.~M., Hartmann D., Thaddeus P., 2001, ApJ, 547, 792
+\bibitem[Dent et al.(2014)]{Dent2014} Dent W.~R.~F., et al., 2014, Science, 343, 1490
+\bibitem[Drake(1961)]{Drake1960} Drake F.~D., 1961, Physics Today, 14, 40
+\bibitem[Enriquez et al.(2017)]{Enriquez2017} Enriquez J.~E., et al., 2017, ApJ, 849, 104
+\bibitem[Gaia Collaboration et al.(2016)]{GaiaMission2016} Gaia Collaboration, Prusti T., et al., 2016, A\&A, 595, A1
+\bibitem[Gaia Collaboration et al.(2023)]{GaiaDR3} Gaia Collaboration, Vallenari A., et al., 2023, A\&A, 674, A1
+\bibitem[Gajjar \& Brown(2026)]{GajjarBrown2026} Gajjar V., Brown G.~C., 2026, ApJ, 999, 210
+\bibitem[Garrett(2026)]{BRaTs2026} Garrett M.~A., 2026, MNRAS, 549, stag991
+\bibitem[Gibbs et al.(2026)]{Gibbs2026} Gibbs A., Ruffio J.-B., Bidot A., et al., 2026, ApJ, 1006, L11
+\bibitem[Ginsburg et al.(2019)]{Ginsburg2019} Ginsburg A., et al., 2019, AJ, 157, 98
+\bibitem[Harris et al.(2020)]{Harris2020} Harris C.~R., et al., 2020, Nature, 585, 357
+\bibitem[Heller \& Pudritz(2016)]{Heller2016} Heller R., Pudritz R.~E., 2016, Astrobiology, 16, 259
+\bibitem[Kaltenegger \& Faherty(2021)]{Kaltenegger2021} Kaltenegger L., Faherty J.~K., 2021, Nature, 594, 505
+\bibitem[Kopparapu et al.(2014)]{Kopparapu2014} Kopparapu R.~K., Ramirez R.~M., SchottelKotte J., Kasting J.~F., Domagal-Goldman S., Eymet V., 2014, ApJ, 787, L29
+\bibitem[Kral et al.(2020)]{Kral2020} Kral Q., Matr\`a L., Kennedy G.~M., Marino S., Wyatt M.~C., 2020, MNRAS, 497, 2811
+\bibitem[Lagrange et al.(2019)]{Lagrange2019} Lagrange A.-M., Meunier N., Rubini P., et al., 2019, Nature Astronomy, 3, 1135
+\bibitem[Lagrange et al.(2025)]{Lagrange2025} Lagrange A.-M., Wilkinson C., M\^alin M., et al., 2025, Nature, 642, 905
+\bibitem[MacGregor et al.(2016)]{MacGregor2016} MacGregor M.~A., Lawler S.~M., Wilner D.~J., et al., 2016, ApJ, 828, 113
+\bibitem[Mamajek et al.(2013)]{Mamajek2013} Mamajek E.~E., et al., 2013, AJ, 146, 154
+\bibitem[Margot et al.(2021)]{Margot2021} Margot J.-L., et al., 2021, AJ, 161, 55
+\bibitem[Margot et al.(2023)]{Margot2023} Margot J.-L., et al., 2023, AJ, 166, 206
+\bibitem[Marino et al.(2017a)]{Marino2017a} Marino S., Wyatt M.~C., Pani\'c O., et al., 2017a, MNRAS, 465, 2595
+\bibitem[Marino et al.(2017b)]{Marino2017b} Marino S., Wyatt M.~C., Kennedy G.~M., et al., 2017b, MNRAS, 469, 3518
+\bibitem[Mason et al.(2025)]{Mason2025} Mason L.~A., Garrett M.~A., Wandia K., Siemion A.~P.~V., 2025, MNRAS, 536, 2127
+\bibitem[Mason et al.(2026)]{Mason2026} Mason L.~A., Garrett M.~A., Sheikh S.~Z., Wandia K., Richards A.~M.~S., Gajjar V., Tremblay C.~D., Siemion A.~P.~V., 2026, Millimetre/Sub-Millimetre SETI: Expanding the Radio Technosignature Parameter Space with ALMA2040, ALMA2040 White Paper (arXiv:2610.22266)
+\bibitem[Matr\`a et al.(2017)]{Matra2017} Matr\`a L., et al., 2017, MNRAS, 464, 1415
+\bibitem[Mauersberger et al.(1996)]{Mauersberger1996} Mauersberger R., Wilson T.~L., Rood R.~T., Bania T.~M., Hein H., Linhart A., 1996, A\&A, 306, 141
+\bibitem[M\"uller et al.(2005)]{CDMS2005} M\"uller H.~S.~P., Schl\"oder F., Stutzki J., Winnewisser G., 2005, J. Mol. Struct., 742, 215
+\bibitem[Myburgh et al.(2026)]{Myburgh2026} Myburgh T., Stiegler N., Tremblay C.~D., Bright J.~S., Donnachie R.~A., 2026, Acta Astronautica, 249, 285
+\bibitem[Pickett et al.(1998)]{Pickett1998} Pickett H.~M., Poynter R.~L., Cohen E.~A., Delitsky M.~L., Pearson J.~C., M\"uller H.~S.~P., 1998, J. Quant. Spectrosc. Radiat. Transfer, 60, 883
+\bibitem[Price et al.(2020)]{Price2020} Price D.~C., et al., 2020, AJ, 159, 86
+\bibitem[Privon et al.(2026)]{ALMAPropGuide} Privon G., et al., 2026, ALMA Cycle~13 Proposer's Guide, ALMA Doc. 13.2, ver. 1.0, doi:10.5281/zenodo.18793859
+\bibitem[Remijan et al.(2007)]{Splatalogue2007} Remijan A.~J., Markwick-Kemper A., ALMA Working Group on Spectral Line Frequencies, 2007, in American Astronomical Society Meeting Abstracts 211, 132.11
+\bibitem[Richards et al.(2022)]{Richards2022} Richards A.~M.~S., Moravec E., Etoka S., Fomalont E.~B., P\'erez-S\'anchez A.~F., Toribio M.~C., Laing R.~A., 2022, Self-calibration and improving image fidelity for ALMA and other radio interferometers, ALMA Memo 620
+\bibitem[Sheikh(2020)]{Sheikh2020} Sheikh S.~Z., 2020, International Journal of Astrobiology, 19, 237
+\bibitem[Sheikh et al.(2019)]{Sheikh2019} Sheikh S.~Z., Wright J.~T., Siemion A., Enriquez J.~E., 2019, ApJ, 884, 14
+\bibitem[Sheikh et al.(2021)]{Sheikh2021} Sheikh S.~Z., et al., 2021, Nature Astronomy, 5, 1153
+\bibitem[Sheikh et al.(2025)]{EarthDetectingEarth2025} Sheikh S.~Z., Huston M.~J., Fan P., Wright J.~T., Beatty T., Martini C., Kopparapu R., Frank A., 2025, AJ, 169, 118
+\bibitem[Steffes \& DeBoer(1994)]{Steffes1994} Steffes P.~G., DeBoer D.~R., 1994, Icarus, 107, 215
+\bibitem[Stephens et al.(2002)]{CloudSat2002} Stephens G.~L., et al., 2002, Bull. Am. Meteorol. Soc., 83, 1771
+\bibitem[Tarter(2001)]{Tarter2001} Tarter J., 2001, ARA\&A, 39, 511
+\bibitem[Thompson et al.(2025)]{Thompson2025} Thompson W., et al., 2025, AJ, 170, 301
+\bibitem[van Leeuwen(2007)]{vanLeeuwen2007} van Leeuwen F., 2007, A\&A, 474, 653
+\bibitem[Vidal et al.(2026)]{SETIreview2025} Vidal C., et al., 2026, The Search for Technosignatures: a Review of Possibilities, arXiv:2605.21093
+\bibitem[Virtanen et al.(2020)]{Virtanen2020} Virtanen P., et al., 2020, Nature Methods, 17, 261
+\bibitem[Wehr et al.(2023)]{EarthCARE2023} Wehr T., et al., 2023, Atmos. Meas. Tech., 16, 3581
+\bibitem[Wenger et al.(2000)]{SIMBAD2000} Wenger M., et al., 2000, A\&AS, 143, 9
+\bibitem[White(2026)]{White2026ASTRA} White G.~J., 2026, RAS Techniques and Instruments, 5, rzag088 (\href{https://arxiv.org/abs/2610.36144}{arXiv:2610.36144})
+\bibitem[Wright et al.(2018)]{Wright2018} Wright J.~T., Kanodia S., Lubar E., 2018, AJ, 156, 260
+\end{thebibliography}
+\space%
+
+\end{document}
+
+

@@ -1,0 +1,77 @@
+{
+ "UgGridCoef": {
+  "value": "12",
+  "meaning": "largest trial drift, Hz s^-1 per GHz (every one of 505 record windows)",
+  "source": "record_drift_coef.csv"
+ },
+ "UgGridAccel": {
+  "value": "3.6",
+  "meaning": "acceleration of the largest drift, m s^-2",
+  "source": "coef x 1e-9 x c"
+ },
+ "UgNPlanets": {
+  "value": "53",
+  "meaning": "known planets in systems with limits (record list)",
+  "source": "planets_r56.csv"
+ },
+ "UgNAbove": {
+  "value": "1",
+  "meaning": "known planets whose edge-on max line-of-sight acceleration exceeds the searched maximum (periastron if e listed)",
+  "source": "planet_accel_r58.csv"
+ },
+ "UgNAboveCirc": {
+  "value": "1",
+  "meaning": "same, circular orbit",
+  "source": "planet_accel_r58.csv"
+ },
+ "UgTrapbAccel": {
+  "value": "4.0",
+  "meaning": "TRAPPIST-1 b max line-of-sight acceleration, edge-on circular, m s^-2",
+  "source": "NEA P, M*"
+ },
+ "UgTrapbRatioPct": {
+  "value": "11",
+  "meaning": "TRAPPIST-1 b excess over the searched maximum, circular, per cent",
+  "source": "planet_accel_r58.csv"
+ },
+ "UgTrapbPhasePct": {
+  "value": "29",
+  "meaning": "share of TRAPPIST-1 b orbital phase outside the range, edge-on circular, per cent",
+  "source": "planet_accel_r58.csv"
+ },
+ "UgTrapbAccelPeri": {
+  "value": "4.05",
+  "meaning": "TRAPPIST-1 b at periastron (e listed), m s^-2",
+  "source": "planet_accel_r58.csv"
+ },
+ "UgSecondName": {
+  "value": "Barnard d",
+  "meaning": "planet with the next-largest acceleration",
+  "source": "planet_accel_r58.csv"
+ },
+ "UgSecondAccel": {
+  "value": "2.9",
+  "meaning": "its max line-of-sight acceleration at periastron, edge-on, m s^-2",
+  "source": "planet_accel_r58.csv"
+ },
+ "UgSheikhNHz": {
+  "value": "200",
+  "meaning": "Sheikh et al. 2019 recommended maximum normalised drift, nHz (200 Hz s^-1 at 1 GHz)",
+  "source": "ApJ 884, 14 abstract"
+ },
+ "UgSheikhFactor": {
+  "value": "17",
+  "meaning": "ratio of the Sheikh et al. recommendation to our maximum",
+  "source": "200/12"
+ },
+ "UgMasonOneGHz": {
+  "value": "4",
+  "meaning": "maximum drift at 1 GHz assumed by Mason et al. 2025 (Eq. 7, after Price et al. 2020), Hz s^-1",
+  "source": "arXiv:2411.19827 s2.2"
+ },
+ "UgGridMargin": {
+  "value": "3",
+  "meaning": "margin applied to the Mason et al. value to give 12 Hz s^-1 per GHz",
+  "source": "seti_drift_search_generic.py l.49-51"
+ }
+}

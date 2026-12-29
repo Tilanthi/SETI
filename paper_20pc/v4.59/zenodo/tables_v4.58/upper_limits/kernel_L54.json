@@ -1,0 +1,86 @@
+{
+ "per_N": {
+  "1": {
+   "sum_centre": 1.0,
+   "sum_half": 0.9999244724036692,
+   "max_abs_sum_dev": 7.552759633078221e-05,
+   "peak_centre": 0.5,
+   "peak_half": 0.42441318157885755,
+   "peak_mean_uniform": 0.4741440082919647,
+   "n_chan_deposited": 15,
+   "fwhm_over_spacing": 2.0
+  },
+  "2": {
+   "sum_centre": 1.0000917920314467,
+   "sum_half": 1.000091792031447,
+   "max_abs_sum_dev": 9.17920314469356e-05,
+   "peak_centre": 0.8488263631577151,
+   "peak_half": 0.5092958178931251,
+   "peak_mean_uniform": 0.7259433675887161,
+   "n_chan_deposited": 15,
+   "fwhm_over_spacing": 1.1560000000000001
+  },
+  "4": {
+   "sum_centre": 1.000091792031447,
+   "sum_half": 1.0000917920314467,
+   "max_abs_sum_dev": 9.17920314469356e-05,
+   "peak_centre": 1.0185916357862501,
+   "peak_half": 0.5012117572906919,
+   "peak_mean_uniform": 0.8634313948827171,
+   "n_chan_deposited": 15,
+   "fwhm_over_spacing": 0.9922999999999997
+  }
+ },
+ "N_fine_main": {
+  "4": 1,
+  "1": 274,
+  "2": 114
+ },
+ "N_other_obs": {
+  "1": 68,
+  "2": 13,
+  "-1": 4
+ },
+ "N_coarse_lowonly": {
+  "1": 528
+ },
+ "offset_distribution": "U(-1/2,1/2) channel, r2_inj.py line 284",
+ "deposit": "r2_inj.py profile(): w_k = sum_{i<N} G(N(k-frac) - i + (N-1)/2), k=-7..7, G = Hann lag window (NLAG 1024) transform; same G as inject_vis_v401.resp",
+ "motion": "tone placed at x0 + drift*dt/chanw at each retained integration centre (r2_inj.py line 240); within-integration sweep not in the injection, applied as eta_smear (smear_r15.py, 90th percentile of |drift|) in E_unit",
+ "limit_window_N_fine": {
+  "4": 1,
+  "1": 45,
+  "2": 14
+ },
+ "limit_window_N_coarse": {
+  "1": 22
+ },
+ "limit_window_N_all": {
+  "4": 1,
+  "1": 67,
+  "2": 14
+ },
+ "mean_peak_limit_windows": 0.5218815499595899,
+ "median_peak_limit_windows": 0.4741440082919647,
+ "fig10": {
+  "median_ratio_record": 2992.638023458887,
+  "median_ratio_exact_N": 2966.4824323996704,
+  "n_stars": 19,
+  "note": "51 Eri limit window N=4: exact mean peak 0.863 vs 0.73 used"
+ },
+ "within_integration": {
+  "fine_max_dx": 0.2286378750256861,
+  "fine_median_dx": 0.05696628591893706,
+  "fine_n_gt_025": 0,
+  "fine_gt_025": [],
+  "coarse_max_dx": 0.0016159007693049318,
+  "t_int_counts": {
+   "6.05": 186,
+   "10.08": 185,
+   "6.14": 8,
+   "2.02": 6,
+   "6.0": 4
+  },
+  "eta_smear_min_coverage": 0.9979465909
+ }
+}

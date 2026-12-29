@@ -1,0 +1,169 @@
+{
+ "cont": {
+  "all": {
+   "stars": [
+    "tau Cet",
+    "61 Vir",
+    "eta Crv",
+    "HD 69830"
+   ],
+   "mean": 0.9329393743554626,
+   "se": 0.05469767439877935,
+   "nsig": 1.2260233434354926,
+   "chi2": 7.411947915214942,
+   "dof": 3,
+   "unweighted": 1.15175625,
+   "sd": 0.5068298480215854
+  },
+  "band6": {
+   "stars": [
+    "tau Cet",
+    "HD 69830"
+   ],
+   "mean": 0.9434464818461392,
+   "se": 0.07710765417700476,
+   "nsig": 0.7334358535151276,
+   "chi2": 4.8407781592114905,
+   "dof": 1,
+   "unweighted": 1.4047034999999999,
+   "sd": 0.6950385897520367
+  },
+  "band7": {
+   "stars": [
+    "61 Vir",
+    "eta Crv"
+   ],
+   "mean": 0.9222968055697538,
+   "se": 0.07760311177580614,
+   "nsig": 1.0012896732121928,
+   "chi2": 2.5337938337493515,
+   "dof": 1,
+   "unweighted": 0.898809,
+   "sd": 0.17782462754635542
+  },
+  "calibration": {
+   "tau Cet": "recalibrated",
+   "61 Vir": "delivered",
+   "eta Crv": "mixed",
+   "HD 69830": "recalibrated"
+  },
+  "per_star": {
+   "tau Cet": {
+    "ratio": 0.913237,
+    "err": 0.0783206,
+    "band": 6,
+    "ref": "MacGregor et al. 2016",
+    "ours_GHz": 225.054,
+    "published_GHz": 234.0
+   },
+   "61 Vir": {
+    "ratio": 1.02455,
+    "err": 0.100741,
+    "band": 7,
+    "ref": "Marino et al. 2017b",
+    "ours_GHz": 340.971,
+    "published_GHz": 340.971
+   },
+   "eta Crv": {
+    "ratio": 0.773068,
+    "err": 0.121701,
+    "band": 7,
+    "ref": "Marino et al. 2017a",
+    "ours_GHz": 350.786,
+    "published_GHz": 341.66
+   },
+   "HD 69830": {
+    "ratio": 1.89617,
+    "err": 0.439833,
+    "band": 6,
+    "ref": "Kral et al. 2020",
+    "ours_GHz": 235.472,
+    "published_GHz": 236.06
+   }
+  },
+  "context": {
+   "Fomalhaut": {
+    "ratio": 0.962173,
+    "err": 0.0290847
+   },
+   "epsilon Eri": {
+    "ratio": 0.984259,
+    "err": 0.278706
+   },
+   "alpha Cen A": {
+    "ratio": 0.564518,
+    "err": 0.0354921
+   }
+  },
+  "decision": "INCLUDE as stated one-sided term",
+  "coherence_corrected": false
+ },
+ "coh_tests": [
+  {
+   "system": "alpha Cen A",
+   "eb": "A002_X85dcf7_X69d",
+   "band": 3,
+   "self": 0.9866,
+   "self_err": 0.015,
+   "transfer": 0.8582,
+   "transfer_err": 0.0439,
+   "ratio": 1.149615474248427
+  },
+  {
+   "system": "gam Lep",
+   "eb": "A002_Xd28a9e_Xbcdf",
+   "band": 6,
+   "self": 0.983,
+   "self_err": 0.0148,
+   "transfer": 0.8345,
+   "transfer_err": 0.0349,
+   "ratio": 1.1779508687837028
+  },
+  {
+   "system": "51 Eri",
+   "eb": "A002_Xb95160_X3e24",
+   "band": 6,
+   "self": 0.9312,
+   "self_err": 0.0258,
+   "transfer": 0.2462,
+   "transfer_err": 0.2855,
+   "ratio": 3.782290820471162
+  }
+ ],
+ "coh_counts": {
+  "bright|s|B3": 2,
+  "bright|s|B4": 1,
+  "bright|t|B7": 1,
+  "coarse|e|B3": 3,
+  "coarse|e|B6": 1,
+  "coarse|e|B7": 1,
+  "coarse|s|B4": 1,
+  "coarse|s|B6": 1,
+  "coarse|t|B3": 1,
+  "coarse|t|B6": 13,
+  "coarse|t|B7": 1,
+  "fine|e|B6": 1,
+  "fine|s|B6": 1,
+  "fine|t|B6": 32,
+  "fine|t|B7": 26
+ },
+ "eps": {
+  "UL": 36422455558801.27,
+  "sig_beam": 0.13912230361451253,
+  "sig_flux": 0.05,
+  "sig_r": 0.14783441873599193,
+  "two_fig_rule_fires": true,
+  "range68": [
+   31037963012328.39,
+   41806948105274.16
+  ],
+  "C": 0.98,
+  "coh_bound": 1.0204081632653061,
+  "cont_term": 0.07188101122955337
+ },
+ "typ": {
+  "all": 0.05006980647850484,
+  "fine": 0.05007713722147463,
+  "with_stat": 0.0539164679925802
+ }
+}

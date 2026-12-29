@@ -1,0 +1,79 @@
+\section{Frequency coverage and how common transmitters can be}\label{sec:occ}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/coverage_v55.pdf}
+\caption{Frequency coverage. The number of systems observed at each sky frequency in each ALMA band, with fine-channel windows in
+blue and coarse windows in grey. Every window is counted, including those that set no limit, and so are the frequencies of
+molecular lines that the limits leave out.}
+\label{fig:coverage}
+\end{figure*}
+
+We searched only a small part of the spectrum. A typical fine-channel system was searched over \PlCovWidthMed\,GHz, while Band~6
+alone spans \PlBSixGHz\,GHz. The fine-channel windows lie almost all in Bands~6 and~7 and cover \JlCovFineGHz\,GHz of sky frequency,
+crowded around the CO lines that most programmes targeted (Fig.~\ref{fig:coverage}). With the coarse windows the median over all
+\BlAllNSys{} systems is \UsAllWidthMed\,GHz, most of it searched less deeply.
+
+For each system the injections give the chance $q_i(\nu,E)$ of recovering a carrier of EIRP $E$ at each searched frequency $\nu$,
+outside the line bands and averaged over the searched drifts. Its integral over frequency, $W_i(E)=\int q_i\,d\nu$, is the width
+within which the system would have caught a transmitter, and only windows with a measured response at the star contribute.
+
+Suppose that each system transmitted continuously towards the Earth at $10^{15}$\,W, at a frequency uniform across Band~6 in the
+star's frame and the same at every visit, and take the fitted recovery curves as exact. A detection is a crossing of
+$T=\QgCleanT$ away from the lines, and no contributing window contains one (Section~\ref{sec:weak}). Counting every observation of
+each system, we would then expect about \UsCombExp{} detections, about three-quarters of them in coarse channels, and we would have
+missed all \BlAllNSys{} systems about \UyOneInTen. The \PlNSysLim{} fine-channel systems alone would give \UsFineCombExpTwo{} expected
+detections and a \UsFineCombNonePct{} per cent chance of none. Universal hosting of such transmitters is excluded at 95 per cent confidence only
+above $\UsPNinetyFive$\,W.
+
+A tighter bound follows if each transmitter radiates within the band we searched towards its own star. For this separate
+calculation we assume that each host emits one continuous Earth-directed carrier at a frequency drawn uniformly from
+the unmasked frequencies searched towards that system, counting overlapping intervals once. For independent systems with a common
+hosting probability $f$, the chance of finding none in $N$ systems is then
+\begin{equation}
+L_0(f,E)=\prod_{i=1}^{N}\left[1-f\,q_i(E)\right],
+\end{equation}
+where $q_i(E)$ is the mean of $q_i(\nu,E)$ over the searched frequencies of system $i$, from all its windows ($q^{c}$ in
+Table~\ref{tab:persys} and $q$ in Table~\ref{tab:coarse}). If every transmitter radiated within the band
+we recorded towards its star, at most \UsEqThreeCombPct{} per cent of these \BlAllNSys{} systems could host one at $10^{15}$\,W, at
+95 per cent confidence. Since \GwDiscProposalWord{} were observed for their discs or for planet formation, this describes the sample
+and not nearby stars in general.
+
+\needspace{\UyNeedLines\baselineskip}\section{Comparison with centimetre searches}\label{sec:discussion}
+
+\subsection{Sensitivity and gain}\label{sec:cm}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\columnwidth]{figures/bl_threshold_v57.pdf}
+\caption{The stars shared with \citet{Price2020}, compared at a nominal S/N of \AzBlSnr{} for a steady unresolved carrier. Both sets
+of threshold powers count the power left in the peak channel, averaged over the carrier's position within a channel
+\citep{Choza2024}. Open circles are the Breakthrough Listen thresholds scaled to each star's distance, plotted at 1.5, 2.3 and
+3.0\,GHz for the Green Bank L- and S-band and the Parkes 10-cm receivers. Filled circles are our threshold powers. Grey lines join
+our point for each of the \AzBlN{} stars to its lowest Breakthrough Listen threshold. The dotted line marks the Arecibo planetary
+radar.}
+\label{fig:multiband}
+\end{figure}
+
+Centimetre searches of the same stars reach far lower powers. For the \AzBlN{} stars shared with Breakthrough Listen
+\citep{Price2020}, our thresholds are a median of about \BlBlRatioMed{} times its lowest threshold for each star
+(Fig.~\ref{fig:multiband}). Here we compare threshold powers, the EIRP at which a steady carrier at the star just
+reaches an S/N of five, counting for both searches the power left in the peak channel. Most of the difference
+is channel width. For a carrier narrower than a channel the threshold power scales as the square root of the channel width, and at
+our median channel width this accounts for a factor of about \PzBlSqrtChan. Receiver noise, spectral response, collecting area and
+integration time make up the rest. The comparison applies to a steady carrier, since Breakthrough Listen's very narrow channels lose
+sensitivity faster to a drifting one.
+
+The comparison is in EIRP, which includes the gain of the transmitting dish. At \AzGainRefGHz\,GHz a dish with the same
+aperture efficiency as at 3\,GHz has about \BlGainTwoThirty{} times the gain, but its
+beam covers a proportionally smaller area of sky and must be pointed more accurately. Our limits also apply at frequencies that no centimetre receiver reaches.
+
+\keepheading\subsection{What to observe next}\label{sec:next}
+
+The coverage of this search grows at no cost, since every new ALMA observation of a nearby star adds to it. A wider instantaneous
+bandwidth, as discussed for ALMA in the next decade \citep{Mason2026}, would sample much more of the spectrum in each observation. A
+transmitter on an orbiting planet is best tested by several observations spread over a few days. HD~23484, whose one other
+observation is shallow, can easily be observed again in Band~6, while the HD~61005 feature lies in Band~10, where a repeat needs the
+driest weather. A deeper observation of TWA~3A, resolving the disc in angle and velocity, would show whether the disc emission
+accounts for its feature. A dedicated search should choose its targets by distance, known planets and achievable depth, as for
+$\alpha$~Cen, $\epsilon$~Eri and $\tau$~Cet.

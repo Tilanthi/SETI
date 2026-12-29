@@ -1,0 +1,90 @@
+{
+ "eb": "A002_Xb77b17_X3940",
+ "system": "TWA 7",
+ "version": "p2_selfcal r42 v1 + r46 L46-2 compact=3.0",
+ "attempts": [
+  {
+   "kind": "cont",
+   "source": "star",
+   "beam_arcsec": [
+    0.18209606409072876,
+    0.14933320879936218
+   ],
+   "peak_before_Jy": 4.933905438520014e-05,
+   "rms_before_Jy": 4.361462105480314e-05,
+   "snr_before": 1.131250328260426,
+   "peak_pix": [
+    1094,
+    819
+   ],
+   "offset_from_pred_arcsec": 0.1764888176821597,
+   "status": "S/N < 10"
+  },
+  {
+   "kind": "cont",
+   "source": "bg0",
+   "beam_arcsec": [
+    0.18209606409072876,
+    0.14933320879936218
+   ],
+   "peak_before_Jy": 0.0012745868880301714,
+   "rms_before_Jy": 4.3579032289017045e-05,
+   "snr_before": 29.247709760443616,
+   "peak_pix": [
+    818,
+    817
+   ],
+   "offset_from_pred_arcsec": 0.0,
+   "fit_major_arcsec": 0.6207515374293251,
+   "compact": false,
+   "status": "not compact (fit 0.6207515374293251 arcsec vs 3.0 x beam 0.546)"
+  },
+  {
+   "kind": "chk",
+   "source": "check",
+   "status": "no check-source data in this block"
+  }
+ ],
+ "line_flags": {
+  "cont": 21
+ },
+ "cont_ms": "<deposit>/SETI/r46/L/coh/eb/A002_Xb77b17_X3940_hook/sc/cont_all.ms",
+ "chk_ms": null,
+ "geom": {
+  "nfield": 1,
+  "fmean_GHz": 341.2521248533357,
+  "bmax_m": 1737.0963431934072,
+  "beam_est_arcsec": 0.10431495265620255,
+  "dish_m": 12.0,
+  "pb_fwhm_arcsec": 17.063482396951304,
+  "spw_GHz": [
+   334.3797728794681,
+   336.27073194194804,
+   348.3789260504633,
+   345.97906854146345
+  ]
+ },
+ "star_offset_from_nearest_field_arcsec": 5.865052852661745,
+ "app_minus_bary_arcsec": 0.0197176412207824,
+ "imaging": {
+  "cell_arcsec": 0.02086299053124051,
+  "imsize": 1636,
+  "mosaic": false,
+  "fov_radius_arcsec": 17.06592625455474
+ },
+ "background_candidates": [
+  {
+   "pix": [
+    818.0,
+    817.0
+   ],
+   "peak_Jy": 0.0012745868880301714,
+   "snr": 29.215170607684627,
+   "pb": 1.0,
+   "sep_from_star_arcsec": 5.866508276615405
+  }
+ ],
+ "verified": false,
+ "reason": "star: S/N < 10; bg0: not compact (fit 0.6207515374293251 arcsec vs 3.0 x beam 0.546); check: no check-source data in this block",
+ "seconds": 134
+}
